@@ -16,7 +16,7 @@ const SISTER_URL = 'https://everystonespeaks.com/';
 //            opens /buy/SLUG/, our own Stripe checkout (src/store.js), and the buyer gets a download page on this
 //            site. Set it once Stripe is set up and a test purchase worked (STRIPE-STORE.md). Until the Worker has a
 //            live Stripe key, /buy/ itself still sends buyers to the Etsy listing, so nothing breaks either way.
-const SHOP_VIA = 'etsy';
+const SHOP_VIA = 'stripe'; // owner, Nov 21, 2026: "Open the Stripe store"
 const ETSY_SHOP = 'https://www.etsy.com/shop/EllaWallShop';
 const ETSY_NAME = 'EllaWallShop';
 // Our Pinterest page (the footer and the About page link to it).
