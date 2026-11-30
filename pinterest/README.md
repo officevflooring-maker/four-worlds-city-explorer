@@ -29,3 +29,15 @@ Don't upload a week twice.
 ## Uploaded
 
 - week-01: Nov 20, 2026 (Settings > Bulk create Pins, "Upload .csv file"; Pinterest says pins appear within about 2 hours)
+
+## Automatic daily pins (owner, Nov 29, 2026)
+
+"i want to schedule daily pins to be automatically posted without my go ahead for Atlas of Cities ... generate and
+keep generating content." The Claude task `atlas-weekly-pinterest-pins` (Tuesdays 9 AM) does it with no OK:
+
+- `php tools/pin-queue.php --next` writes `upload-next.csv`: the next 35 pins, 5 a day (8 AM, 11 AM, 2 PM, 5 PM, 8 PM)
+  for the 7 days after the last scheduled day. The task uploads it in Pinterest's bulk create, then `--uploaded`
+  records each pin in `posted.json` (file => publish date), so no pin goes out twice.
+- When under 14 days wait (`--status`), the task writes new pins into `pins-extra.json` (fresh angles on live pages,
+  facts only from the page), draws them with `make-pins.php`, pushes, then queues them.
+- The week-NN.csv files are the old by-hand way; week-01 is in the ledger as Nov 20.

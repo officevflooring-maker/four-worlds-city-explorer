@@ -12,6 +12,9 @@ const PER_WEEK = 35;   // 5 pins a day: Pinterest favors a steady trickle over a
 
 $redo = in_array('--redo', $argv, true);
 $pins = json_decode(file_get_contents(__DIR__ . '/../pinterest/pins.json'), true);
+$base = $pins;   // the weekly files hold only these; pins-extra.json (new pins the daily-pin task writes) is drawn too
+$extra = __DIR__ . '/../pinterest/pins-extra.json';
+if (is_file($extra)) $pins = array_merge($pins, json_decode(file_get_contents($extra), true));
 $bold = "fontfile='C\\:/Windows/Fonts/georgiab.ttf'";
 $plain = "fontfile='C\\:/Windows/Fonts/georgia.ttf'";
 // Background and the world's color (as in make-og-places.php).
@@ -73,10 +76,10 @@ echo "made $made pictures\n";
 // boards must already exist on the account with exactly these names.
 $dir = __DIR__ . '/../pinterest';
 foreach (glob("$dir/week-*.csv") as $old) unlink($old);
-foreach (array_chunk($pins, PER_WEEK) as $n => $chunk) {
+foreach (array_chunk($base, PER_WEEK) as $n => $chunk) {
   $f = fopen(sprintf('%s/week-%02d.csv', $dir, $n + 1), 'w');
   fputcsv($f, ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'], ',', '"', '');
   foreach ($chunk as $p) fputcsv($f, [substr($p['title'], 0, 100), SITE_URL . "/assets/pins/{$p['file']}.jpg", $p['board'], '', substr($p['desc'], 0, 500), $p['link'], '', ''], ',', '"', '');
   fclose($f);
 }
-echo 'wrote ' . ceil(count($pins) / PER_WEEK) . " weekly upload files\n";
+echo 'wrote ' . ceil(count($base) / PER_WEEK) . " weekly upload files\n";
