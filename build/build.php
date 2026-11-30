@@ -659,11 +659,15 @@ const PIN_BOARDS = ['egypt' => 'Ancient Egypt for Kids', 'roman' => 'Ancient Rom
   'modern' => 'How a Town Works', 'green' => 'Imagined Cities: Nature and Hope', 'future' => 'Space for Kids: Moon and Mars',
   'heaven' => 'Heavenly City for Kids'];
 $pinBoard = fn($w) => PIN_BOARDS[$w];
+// Flat textures (NOT_PIECES) never go on a pin (owner, Nov 29, 2026): their own pages get a real building instead.
+const PIN_FLAT_SWAP = ['modern/water-system' => 'plaza-fountain', 'modern/streets-crosswalks' => 'family-car'];
+foreach (NOT_PIECES as $flat) if (!isset(PIN_FLAT_SWAP[$flat])) exit("build: add $flat to PIN_FLAT_SWAP (no flat textures on pins)\n");
 $pins = [];
 foreach (TEACH_GROUPS as [, $slugs]) foreach ($slugs as $s) {
   $t = $TEACH[$s];
-  // the guide's first building, passing over flat tiles (a crossing, a pile of materials, the water texture) that make a weak picture
-  $first = array_values(array_filter($t['links'], fn($l) => !preg_match('~/(streets-crosswalks|building-materials|water-system)$~', $l)))[0] ?? $t['links'][0];
+  // the guide's first building, passing over flat textures (NOT_PIECES: the crossing, the water) and the pile of
+  // materials. Owner, Nov 29, 2026: "do not use flat texture pictures for pins".
+  $first = array_values(array_filter($t['links'], fn($l) => !in_array($l, NOT_PIECES) && !preg_match('~/building-materials$~', $l)))[0];
   [$pw, $ps] = explode('/', $first);
   $pins[] = ['file' => "lesson-$s", 'big' => $t['h1'], 'small' => 'Free ' . strtolower($t['kind']) . ' · Grades ' . $t['grades'], 'world' => $pw, 'pic' => $ps,
     'title' => $t['title'], 'desc' => $t['desc'] . ' Free to print and share, with no sign-up.', 'link' => url("/teachers/$s/"), 'board' => 'Free Lessons for Teachers and Homeschool'];
@@ -678,7 +682,7 @@ foreach (WORLD_ORDER as $w) foreach ($WORLD_DATA[$w]['pages'] as $slug => $r) {
   $title = sprintf($D['pageTitle'], $r['name']);
   if (strlen($title) > 60 && !empty($D['pageTitleShort'])) $title = sprintf($D['pageTitleShort'], $r['name']);
   if (isset(SEO["$w/$slug"])) $title = SEO["$w/$slug"][0];
-  $byWorld[$w][] = ['file' => "$w-$slug", 'big' => $r['name'], 'small' => $WORLDS[$w]['name'] . ' · ' . $D['cats'][$r['cat']][0], 'world' => $w, 'pic' => $slug === 'water-system' ? 'plaza-fountain' : $slug,   // water-system is a flat water texture
+  $byWorld[$w][] = ['file' => "$w-$slug", 'big' => $r['name'], 'small' => $WORLDS[$w]['name'] . ' · ' . $D['cats'][$r['cat']][0], 'world' => $w, 'pic' => PIN_FLAT_SWAP["$w/$slug"] ?? $slug,
     'title' => $title, 'desc' => $r['summary'] . ' A free illustrated page for kids and teachers, with key words and questions to discuss.', 'link' => url("/worlds/$w/$slug/"), 'board' => $pinBoard($w)];
 }
 for ($i = 0; $byWorld; $i++) foreach ($byWorld as $w => $list) { if (!isset($list[$i])) { unset($byWorld[$w]); continue; } $pins[] = $list[$i]; }

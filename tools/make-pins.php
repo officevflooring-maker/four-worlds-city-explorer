@@ -15,6 +15,11 @@ $pins = json_decode(file_get_contents(__DIR__ . '/../pinterest/pins.json'), true
 $base = $pins;   // the weekly files hold only these; pins-extra.json (new pins the daily-pin task writes) is drawn too
 $extra = __DIR__ . '/../pinterest/pins-extra.json';
 if (is_file($extra)) $pins = array_merge($pins, json_decode(file_get_contents($extra), true));
+// Owner, Nov 29, 2026: "do not use flat texture pictures for pins". NOT_PIECES (build/data.php) are the flat ones.
+preg_match("~const NOT_PIECES = \[(.*?)\];~", file_get_contents(__DIR__ . '/../build/data.php'), $m);
+$flat = array_map(fn($s) => trim($s, " '"), explode(',', $m[1] ?? ''));
+foreach ($pins as $p) if (in_array("{$p['world']}/{$p['pic']}", $flat))
+  exit("{$p['file']}: {$p['world']}/{$p['pic']} is a flat texture; pick a building (no flat textures on pins)\n");
 $bold = "fontfile='C\\:/Windows/Fonts/georgiab.ttf'";
 $plain = "fontfile='C\\:/Windows/Fonts/georgia.ttf'";
 // Background and the world's color (as in make-og-places.php).
