@@ -659,9 +659,11 @@ const PIN_BOARDS = ['egypt' => 'Ancient Egypt for Kids', 'roman' => 'Ancient Rom
   'modern' => 'How a Town Works', 'green' => 'Imagined Cities: Nature and Hope', 'future' => 'Space for Kids: Moon and Mars',
   'heaven' => 'Heavenly City for Kids'];
 $pinBoard = fn($w) => PIN_BOARDS[$w];
-// Flat textures (NOT_PIECES) never go on a pin (owner, Nov 29, 2026): their own pages get a real building instead.
-const PIN_FLAT_SWAP = ['modern/water-system' => 'plaza-fountain', 'modern/streets-crosswalks' => 'family-car'];
-foreach (NOT_PIECES as $flat) if (!isset(PIN_FLAT_SWAP[$flat])) exit("build: add $flat to PIN_FLAT_SWAP (no flat textures on pins)\n");
+// Owner, Nov 29, 2026: "do not use flat texture pictures for pins", then "roads, crosswalks, flat texture = do not
+// use". Flat textures (NOT_PIECES) never go on a pin: the roads page gets no pin at all, the water page a real building.
+const PIN_SKIP = ['modern/streets-crosswalks'];
+const PIN_FLAT_SWAP = ['modern/water-system' => 'plaza-fountain'];
+foreach (NOT_PIECES as $flat) if (!isset(PIN_FLAT_SWAP[$flat]) && !in_array($flat, PIN_SKIP)) exit("build: add $flat to PIN_SKIP or PIN_FLAT_SWAP (no flat textures on pins)\n");
 $pins = [];
 foreach (TEACH_GROUPS as [, $slugs]) foreach ($slugs as $s) {
   $t = $TEACH[$s];
@@ -678,6 +680,7 @@ foreach ($TOURS as $slug => $t) $pins[] = ['file' => "tour-$slug", 'big' => $t['
   'title' => $t['title'], 'desc' => $t['desc'], 'link' => url("/tours/$slug/"), 'board' => $pinBoard($t['world'])];
 $byWorld = [];
 foreach (WORLD_ORDER as $w) foreach ($WORLD_DATA[$w]['pages'] as $slug => $r) {
+  if (in_array("$w/$slug", PIN_SKIP)) continue;
   $D = $WORLD_DATA[$w];
   $title = sprintf($D['pageTitle'], $r['name']);
   if (strlen($title) > 60 && !empty($D['pageTitleShort'])) $title = sprintf($D['pageTitleShort'], $r['name']);
