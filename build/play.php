@@ -139,7 +139,7 @@ foreach ([
   ['City Memory Match', '/memory/', 'Shop', 'A memory game to print: 84 picture cards from seven worlds.', 'memory game matching pairs cards preschool toddler kids print play buy'],
   ['City Dominoes', '/dominoes/', 'Shop', 'Picture dominoes to print, with seven worlds in place of the dots.', 'dominoes tiles matching game preschool toddler kids print play buy'],
   ['Story Starters', '/story-starters/', 'Shop', '70 writing prompts to print, ten from every world.', 'writing prompts story starters creative writing cards journal classroom teacher print buy'],
-] as [$n, $u, $y, $d, $k]) $SEARCH[] = [$n, $u, $y, '', null, $d, $k];
+] as [$n, $u, $y, $d, $k]) if (!shop_hidden_url($u)) $SEARCH[] = [$n, $u, $y, '', null, $d, $k];
 
 $json = [];
 foreach ($SEARCH as [$n, $u, $y, $w, $t, $d, $k]) $json[] = ['n' => $n, 'u' => $u, 'y' => $y, 'w' => $w, 't' => $t[0] ?? '', 'd' => $d, 'k' => search_words($k)];

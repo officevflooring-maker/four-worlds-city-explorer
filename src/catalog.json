@@ -8,7 +8,8 @@
         "site": "atlas",
         "page": "https://atlasofcities.org/life-rpg/",
         "image": "https://atlasofcities.org/assets/og/life-rpg.jpg",
-        "open": "https://life-rpg.atlasofcities.org/"
+        "open": "https://life-rpg.atlasofcities.org/",
+        "paused": true
     },
     "city-builders": {
         "name": "City Builders",

@@ -96,6 +96,7 @@ const elsewhere = (p) => (p.etsy ? 'https://www.etsy.com/listing/' + p.etsy : p.
 export async function buy(request, env, slug) {
   const p = CATALOG[slug];
   if (!p) return text('Not found', 404);
+  if (p.paused) return go(p.page);   // taken off sale for now ('paused' in build/config.php): no checkout
   if (BOTS.test(request.headers.get('User-Agent') || '')) return go(p.page);
   const url = new URL(request.url);
   const testKey = url.searchParams.get('test');

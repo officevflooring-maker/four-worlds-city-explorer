@@ -151,8 +151,13 @@ await t('buy: with Managed Payments off and STRIPE_TAX on, Stripe Tax is asked f
   const f = lastSession().f;
   eq(f['managed_payments[enabled]'], undefined); eq(f['automatic_tax[enabled]'], 'true');
 });
-await t('buy: Life RPG sells without files', async () => {
+await t(CATALOG['life-rpg'].paused ? 'buy: Life RPG is paused, so /buy/ goes to its page with no checkout' : 'buy: Life RPG sells without files', async () => {
+  const before = STRIPE.calls.length;
   const r = await get(makeEnv({ STRIPE_KEY: LIVE }), '/buy/life-rpg/');
+  if (CATALOG['life-rpg'].paused) {   // owner, Dec 5, 2026: off sale for now ('paused' in build/config.php)
+    eq(r.status, 302); eq(r.headers.get('Location'), 'https://atlasofcities.org/life-rpg/'); eq(STRIPE.calls.length, before, 'no Stripe call');
+    return;
+  }
   eq(r.status, 303); eq(lastSession().f['line_items[0][price_data][unit_amount]'], '500');
   eq(lastSession().f['line_items[0][price_data][product_data][tax_code]'], 'txcd_10201000');
 });

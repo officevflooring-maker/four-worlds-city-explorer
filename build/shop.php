@@ -45,7 +45,11 @@ foreach (SHOP + STORE_ALSO as $slug => $p) {
 // Where a product is sold right now (SHOP_VIA in config.php): its Etsy listing, or our Stripe checkout.
 // An empty link means "Coming soon".
 function shop_etsy() { return SHOP_VIA === 'etsy'; }
+// A product the owner took off sale for now ('paused' in config.php): no link, no card in the shop, search or sitemap.
+function shop_paused($slug) { return !empty(SHOP[$slug]['paused']); }
+function shop_hidden_url($url) { global $SHOP_INFO; foreach ($SHOP_INFO as $s => $i) if ($i[1] === $url && shop_paused($s)) return true; return false; }
 function shop_link($slug) {
+  if (shop_paused($slug)) return '';
   if (shop_etsy()) return empty(SHOP[$slug]['etsy']) ? '' : 'https://www.etsy.com/listing/' . SHOP[$slug]['etsy'];
   return "/buy/$slug/";
 }
@@ -61,6 +65,8 @@ function shop_where() { return shop_etsy() ? 'on Etsy, in our shop ' . ETSY_NAME
 // (public/js/site.js sends the product's name to our own server; nothing about the visitor is kept).
 function shop_buy($slug) {
   global $SHOP_INFO;
+  if (shop_paused($slug)) return '<p class="shop-soon">Not for sale right now</p>'
+    . (empty(SHOP[$slug]['open']) ? '' : '<p class="small shop-note">Already bought it? <a href="' . h(SHOP[$slug]['open']) . '">Open Life RPG</a></p>');
   if (!shop_open($slug)) return '<p class="shop-soon">Coming soon · ' . shop_terms($slug) . '</p>';
   $name = h($SHOP_INFO[$slug][0]);
   $price = (shop_from($slug) ? 'from ' : '') . shop_price($slug);
@@ -135,7 +141,7 @@ function shop_refund() {
 function shop_card($slug) {
   global $SHOP_INFO;
   [$name, $url, $kind, $line, $img, $w, $hh] = $SHOP_INFO[$slug];
-  $state = shop_open($slug) ? ucfirst(shop_terms($slug)) : 'Coming soon';
+  $state = shop_open($slug) ? ucfirst(shop_terms($slug)) : (shop_paused($slug) ? 'Not for sale right now' : 'Coming soon');
   return "<li class=\"shop-card shop-card-$slug\"><a href=\"$url\"><span class=\"shop-card-pic\"><img src=\"$img\" width=\"$w\" height=\"$hh\" alt=\"" . h("$name: " . lcfirst($kind)) . "\" loading=\"lazy\" decoding=\"async\"></span>"
     . '<span class="shop-card-text"><span class="shop-kind">' . h($kind) . '</span><span class="shop-name">' . h($name) . '</span>'
     . '<span class="shop-line">' . h($line) . "</span><span class=\"shop-state\">$state</span></span></a></li>";
@@ -143,7 +149,7 @@ function shop_card($slug) {
 function shop_cards($except = '', $only = null) {
   global $SHOP_INFO;
   $slugs = $only ?? array_keys($SHOP_INFO);
-  $slugs = array_filter($slugs, fn($s) => $s !== $except);
+  $slugs = array_filter($slugs, fn($s) => $s !== $except && !shop_paused($s));
   // a shelf of up to five stands in one row on wide screens (--n columns), so no card is left alone
   $n = count($slugs) <= 5 ? ' style="--n:' . count($slugs) . '"' : '';
   return '<ul class="shop-cards"' . $n . '>' . implode('', array_map('shop_card', $slugs)) . '</ul>';
@@ -220,6 +226,7 @@ function shop_page($slug, $o) {
     'desc' => h($o['desc']),
     'class' => "shop shop-$slug",
     'og' => $slug,
+    'noindex' => shop_paused($slug),
     'body' => <<<HTML
 <section class="{$top}">
   <div class="wrap shop-top-inner">
@@ -318,7 +325,7 @@ shop_page('life-rpg', [
   'dark' => true,
   'pic' => '<img src="/assets/life-rpg/phones.webp" width="' . implode('" height="', array_slice(getimagesize(PUB . '/assets/life-rpg/phones.webp'), 0, 2))
     . '" alt="Life RPG on three phones: a hero with seven skills, today\'s quests and a Roman city, with two of the game\'s heroes.">',
-  'again' => $lrpgOpen ? 'Start your first quest today' : 'Life RPG is coming soon',
+  'again' => $lrpgOpen ? 'Start your first quest today' : (shop_paused('life-rpg') ? 'Life RPG is not for sale right now' : 'Life RPG is coming soon'),
   'body' => '<section class="wrap section" aria-labelledby="how-h"><div class="sec-head"><h2 id="how-h">How it works</h2></div>'
     . shop_steps([
       ['Pick today\'s quests.', 'A workout, homework, reading, chores or a step toward a bigger goal.'],
@@ -507,20 +514,20 @@ $SHOP_SHELVES = [
 ];
 $shelves = $jump = '';
 foreach ($SHOP_SHELVES as $i => [$head, $line, $slugs]) {
-  $slugs = array_values(array_filter($slugs, fn($s) => isset($SHOP_INFO[$s])));
+  $slugs = array_values(array_filter($slugs, fn($s) => isset($SHOP_INFO[$s]) && !shop_paused($s)));
   if (!$slugs) continue;
   $id = 'shelf-' . ($i + 1);
   $jump .= '<li><a href="#' . $id . '">' . h($head) . '</a></li>';
   $shelves .= '<section class="wrap section shop-shelf" aria-labelledby="' . $id . '"><div class="sec-head"><h2 id="' . $id . '">' . h($head) . '</h2><p>' . h($line) . '</p></div>' . shop_cards('', $slugs) . '</section>';
 }
-$nProducts = count($SHOP_INFO) - count(SHOP_PACKS);   // the packs hold the same things again
+$nProducts = count($SHOP_INFO) - count(SHOP_PACKS) - count(array_filter(array_keys($SHOP_INFO), 'shop_paused'));   // the packs hold the same things again
 $payWhere = shop_etsy() ? 'On Etsy, where our shop is called ' . ETSY_NAME . '.' : 'On our secure checkout, run by Stripe. No account needed.';
 $payPolicy = shop_etsy() ? "Payment happens on Etsy, under Etsy's own privacy policy." : "Payment happens on Stripe's checkout page, under Stripe's own privacy policy.";
 $payFiles = shop_etsy() ? 'Etsy emails you a download link, and your files stay on your Etsy Purchases page, so you can download again later.' : 'Right after paying you land on your own download page. Bookmark it to download again later. Lost it? Write to the support address on your payment receipt and we will send it again.';
 $payRefund = shop_etsy() ? 'Send us a message on Etsy.' : 'Write to the support address on your payment receipt.';
 page('/shop/', [
   'title' => 'Shop: board games, activity books, classroom packs and posters',
-  'desc' => h('Printable games, a storybook, an activity book, a play set, classroom packs, posters and a calendar from seven worlds, and Life RPG. The rest of the site stays free.'),
+  'desc' => h('Printable games, a storybook, an activity book, a play set, classroom packs, posters and a calendar from seven worlds' . (shop_paused('life-rpg') ? '' : ', and Life RPG') . '. The rest of the site stays free.'),
   'class' => 'shop shop-home-page',
   'body' => <<<HTML
 <section class="wrap section page-head">

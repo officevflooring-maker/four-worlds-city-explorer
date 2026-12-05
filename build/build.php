@@ -382,7 +382,7 @@ HTML,
 // ---------- Support: visitors help by buying from the shop ----------
 // (until a product has its store link, the note says the shop is coming soon)
 $shopNote = array_filter(array_keys(SHOP), 'shop_open')
-  ? 'Printable board games, an activity book, classroom packs, posters and the Life RPG game.'
+  ? 'Printable board games, an activity book, classroom packs, posters' . (shop_paused('life-rpg') ? ' and a calendar.' : ' and the Life RPG game.')
   : 'Coming soon: printable board games, an activity book, classroom packs, posters and the Life RPG game.';
 $supportPay = shop_etsy() ? 'Etsy' : 'Stripe, our payment service';
 page('/support/', [
@@ -555,7 +555,8 @@ foreach (SHOP as $slug => $p) {
     'kind' => $slug === 'life-rpg' ? 'key' : 'pdf', 'site' => 'atlas', 'page' => url($path), 'image' => url("/assets/og/$slug.jpg")]
     + (empty($p['from']) ? [] : ['from' => true, 'preset' => $cents($p['etsy_price'] ?? $p['price'])])
     + (empty($p['etsy']) ? [] : ['etsy' => $p['etsy']])
-    + (empty($p['open']) ? [] : ['open' => $p['open']]);
+    + (empty($p['open']) ? [] : ['open' => $p['open']])
+    + (empty($p['paused']) ? [] : ['paused' => true]);   // /buy/ sends people to the page instead of a checkout
   if (!is_file(PUB . "/assets/og/$slug.jpg")) { fwrite(STDERR, "no share picture public/assets/og/$slug.jpg for the checkout\n"); exit(1); }
 }
 foreach (STORE_ALSO as $slug => $p) {
@@ -598,7 +599,7 @@ $urls['/artwork/'] = '0.7';
 $urls['/about/'] = '0.5';
 $urls['/support/'] = '0.4';
 $urls['/shop/'] = '0.5';
-$urls['/life-rpg/'] = '0.5';
+if (!shop_paused('life-rpg')) $urls['/life-rpg/'] = '0.5';   // a paused product's page is noindex
 $urls['/city-builders/'] = '0.5';
 $urls['/classroom-pack/'] = '0.5';
 $urls['/posters/'] = '0.5';

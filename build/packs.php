@@ -71,7 +71,7 @@ pack_page('bundle', [
   'picAlt' => 'Pages from the printables in the Everything Bundle, spread out like a fan.',
   'again' => 'Every printable, one purchase',
   'faq' => [
-    ['Is Life RPG in the bundle?', 'No. Life RPG is an app with its own key, so it is sold on its own.'],
+    ...(shop_paused('life-rpg') ? [] : [['Is Life RPG in the bundle?', 'No. Life RPG is an app with its own key, so it is sold on its own.']]),
     ['What about printables you add later?', 'The bundle holds the 15 printables listed on this page.'],
   ],
 ]);
