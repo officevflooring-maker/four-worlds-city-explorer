@@ -30,7 +30,7 @@ const PINTEREST_URL = 'https://www.pinterest.com/kubik3016/';
 const SHOP = [
   // 'paused' (owner, Dec 5, 2026): one game only, Good & Faithful (free; a yearly subscription later, not sold on
   // this site). Life RPG is off sale: no Buy button, not in the shop list, search or sitemap, and its page is no longer
-  // built (/life-rpg/ and /buy/life-rpg/ end up on the Good & Faithful site, public/_redirects). Nobody ever bought a
+  // built (/life-rpg/ and /buy/life-rpg/ end up on goodandfaithfulgame.com, public/_redirects). Nobody ever bought a
   // key (D1 orders, Dec 5, 2026).
   'life-rpg'       => ['price' => '$5', 'open' => 'https://life-rpg.atlasofcities.org/', 'tax' => 'txcd_10201000', 'paused' => true],
   'city-builders'  => ['price' => '$3.99', 'etsy' => '4607212846'],
