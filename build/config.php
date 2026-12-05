@@ -28,9 +28,10 @@ const PINTEREST_URL = 'https://www.pinterest.com/kubik3016/';
 // (The Lemon Squeezy checkout links that were here went with that store: Lemon Squeezy is winding down.)
 // The Support page sends visitors to the shop.
 const SHOP = [
-  // 'paused' (owner, Dec 5, 2026): Life RPG is not for sale for now, until the subscription and backups are worked
-  // out. No Buy button; left out of the shop list, search and sitemap; /buy/life-rpg/ goes to its page. Keys already
-  // bought keep working. Remove 'paused' to sell it again.
+  // 'paused' (owner, Dec 5, 2026): one game only, Good & Faithful (free; a yearly subscription later, not sold on
+  // this site). Life RPG is off sale: no Buy button, not in the shop list, search or sitemap, and its page is no longer
+  // built (/life-rpg/ and /buy/life-rpg/ end up on the Good & Faithful site, public/_redirects). Nobody ever bought a
+  // key (D1 orders, Dec 5, 2026).
   'life-rpg'       => ['price' => '$5', 'open' => 'https://life-rpg.atlasofcities.org/', 'tax' => 'txcd_10201000', 'paused' => true],
   'city-builders'  => ['price' => '$3.99', 'etsy' => '4607212846'],
   'classroom-pack' => ['price' => '$5.99', 'etsy' => '4607224048'],

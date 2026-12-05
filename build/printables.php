@@ -271,7 +271,7 @@ shop_page('storybook', [
     . '<section class="band" aria-labelledby="inc-h"><div class="wrap"><div class="sec-head"><h2 id="inc-h">What\'s inside</h2></div>'
     . shop_feats([
       ['📖', 'Seven stories', 'Ancient Egypt, Ancient Rome, the Medieval Kingdom, a modern town, the Green World, Mars and the Heavenly City.'],
-      ['🎨', '63 full-page paintings', 'From Life RPG, the game behind The Atlas of Cities.'],
+      ['🎨', '63 full-page paintings', 'From Good & Faithful, the game behind The Atlas of Cities.'],
       ['🔤', 'Large type', 'A line or two on every page, easy to read aloud and good for early readers.'],
       ['🌙', 'Bedtime-sized chapters', 'Three short chapters in every story, three pages each.'],
       ['💡', 'What was true', 'After each chapter, a short note on real life, with three places to look up on this site. In the Heavenly City, the notes show where the Bible describes it.'],

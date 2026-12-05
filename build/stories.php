@@ -183,7 +183,7 @@ foreach ($storyOrder as $i => $w) {
     $figs = '';
     foreach ($panels as $p => [$cap, $alt]) {
       $big = "/assets/stories/$w/$c-" . ($p + 1) . '-1200.webp';
-      $figs .= '<figure class="story-panel"><button type="button" class="lb" data-full="' . $big . '?v=' . asset_v($big) . '" data-title="' . h("Chapter $c: $title, picture " . ($p + 1)) . '" data-credit="Painting from Life RPG, the game behind The Atlas of Cities" data-download="atlas-of-cities-story-' . $w . "-$c-" . ($p + 1) . '.webp">'
+      $figs .= '<figure class="story-panel"><button type="button" class="lb" data-full="' . $big . '?v=' . asset_v($big) . '" data-title="' . h("Chapter $c: $title, picture " . ($p + 1)) . '" data-credit="Painting from Good &amp; Faithful, the game behind The Atlas of Cities" data-download="atlas-of-cities-story-' . $w . "-$c-" . ($p + 1) . '.webp">'
         . story_img($w, $c, $p + 1, $alt, '(min-width: 1000px) 380px, (min-width: 640px) 46vw, 92vw', $n === 0 && $p === 0 ? 'fetchpriority="high"' : 'loading="lazy"')
         . '</button><figcaption>' . h($cap) . '</figcaption></figure>';
     }
@@ -221,7 +221,7 @@ foreach ($storyOrder as $i => $w) {
 <section class="wrap section story-end" aria-labelledby="end-h">
   <h2 id="end-h">The end. Now explore the real places</h2>
   <p><a class="btn" href="/worlds/{$w}/">Explore the {$name}</a> <a class="btn btn-quiet" href="/worlds/{$w}/people/">Meet the people</a></p>
-  <p class="small">The paintings come from <a href="/life-rpg/">Life RPG</a>, the city-building game behind this site{$tourLink}.</p>
+  <p class="small">The paintings come from Good &amp; Faithful, the city-building game behind this site{$tourLink}.</p>
   <h2>More stories</h2>
   <ul class="story-more">{$more}</ul>
 </section>

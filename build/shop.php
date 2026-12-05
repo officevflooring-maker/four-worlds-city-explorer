@@ -315,7 +315,8 @@ foreach (WORLD_ORDER as $w) {
   $lrpgWorlds .= "<li class=\"world-$w\"><img src=\"/assets/life-rpg/city-$w-wide.webp\" width=\"520\" height=\"300\" alt=\"" . h($WORLDS[$w]['name']) . ' in Life RPG" loading="lazy" decoding="async"><span>' . h($WORLDS[$w]['name']) . '</span></li>';
 }
 $lrpgOpen = shop_open('life-rpg');
-shop_page('life-rpg', [
+// Owner, Dec 5, 2026: one game, Good & Faithful; this old Life RPG page is no longer built (/life-rpg/ goes there, public/_redirects).
+if (!shop_paused('life-rpg')) shop_page('life-rpg', [
   'title' => 'Life RPG: turn real-life goals into quests',
   'desc' => 'Life RPG is a game for grown-ups and teens: finish real-life quests to earn XP, level up and grow your own city in one of seven worlds. One payment, no subscription.',
   'tag' => 'For grown-ups and teens',

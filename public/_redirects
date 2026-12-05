@@ -1,5 +1,9 @@
 # Cloudflare (Workers or Pages). Exact addresses first, then the ones with a * (Cloudflare wants it in that order),
 # and no two rules may match the same address: a * rule wins over an exact one, wherever it is.
+# Owner, Dec 5, 2026: one game, Good & Faithful. The old Life RPG page goes to its site (302: the address changes
+# once it has its own domain).
+/life-rpg https://good-and-faithful.pages.dev/ 302
+/life-rpg/ https://good-and-faithful.pages.dev/ 302
 # The Elven Green World became the Green World (October 2026): every old page goes to its new one. The people
 # and the beetle rider are gone, so they go to the world's own page.
 /worlds/elven /worlds/green/ 301
