@@ -8,6 +8,8 @@ const SITE_DESC = 'Explore seven illustrated cities, from ancient Egypt and Rome
 // Our sister site: Bible lessons for kids that use these pictures (its own repo, every-stone-speaks). The footer,
 // the About page, the Heavenly City pages and the Bible lesson guide link to it.
 const SISTER_URL = 'https://everystonespeaks.com/';
+// Questions address on About, in the footer and in llms.txt. Cloudflare Email Routing forwards it to the owner's Gmail (Dec 6, 2026).
+const HELP_EMAIL = 'help@atlasofcities.org';
 // Our family game (its own repo, good-and-faithful-site). The footer links to it with Every Stone Speaks, as logo cards
 // (owner, Dec 6, 2026: "similar links on atlasofcities" to the ones in that game's footer).
 const GAME_URL = 'https://goodandfaithfulgame.com/';

@@ -149,6 +149,7 @@ function page($path, $o) {
     if ($wc) $nav .= $li; else $navMore .= $li;
   }
   $year = substr(LASTMOD, 0, 4);
+  $help = HELP_EMAIL;
   // free pages end with one or two things from the shop that fit them (build/shop.php)
   if (function_exists('shop_promo_for')) $o['body'] .= shop_promo_for($path);
   $sister = SISTER_URL;
@@ -229,7 +230,7 @@ HTML;
         <a href="{$game}"><img src="/assets/brand/good-and-faithful-320.webp" width="320" height="239" alt="Good &amp; Faithful" loading="lazy" decoding="async"><span><small>A Christian family game: chores, school and Bible verses become quests</small><i>goodandfaithfulgame.com</i></span></a>
         <a href="{$sister}"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="Every Stone Speaks" loading="lazy" decoding="async"><span><small>Free Bible lessons for kids, in pictures</small><i>everystonespeaks.com</i></span></a>
       </div>
-      <p class="small">&copy; {$year} Babko FMC LLC, which owns and runs The Atlas of Cities. The illustrations are free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one.</p>
+      <p class="small">&copy; {$year} Babko FMC LLC, which owns and runs The Atlas of Cities. The illustrations are free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one. Questions: <a href="mailto:{$help}">{$help}</a></p>
     </div>
   </div>
 </footer>
@@ -336,6 +337,7 @@ foreach ($WORLD_DATA as $w => $D) {
   $srcList .= '</ul>';
 }
 $sister = SISTER_URL;
+$help = HELP_EMAIL;
 $aboutPay = shop_etsy() ? "on Etsy, under Etsy's own privacy policy. This site never sees payment or personal details."
   : "on Stripe's secure checkout, under Stripe's own privacy policy. This site never sees card details, names or email addresses. To give each buyer their download page, our server keeps a note of the order: what was bought, the price and the date, and nothing about the buyer.";
 page('/about/', [
@@ -362,6 +364,7 @@ page('/about/', [
 
   <h2 id="owner">Who owns it</h2>
   <p>The Atlas of Cities is owned and run by Babko FMC LLC, which also owns <a href="{$sister}">Every Stone Speaks</a> and <a href="https://goodandfaithfulgame.com/">Good &amp; Faithful</a>. Babko FMC LLC owns this site and the illustrations, guides, games and printables made for it. Bible quotations are in the public domain, and each photo of a real place belongs to the photographer credited with it.</p>
+  <p id="contact">Questions, ideas or a mistake to report: write to <a href="mailto:{$help}">{$help}</a>.</p>
 
   <h2 id="privacy">Privacy</h2>
   <p>This site has no accounts, comments, chat or ads, and it does not track you. It sets no cookies and loads nothing from other websites. Our web host may keep standard server logs.</p>
@@ -644,7 +647,7 @@ file_put_contents(PUB . '/' . INDEXNOW_KEY . '.txt', INDEXNOW_KEY);
 // /llms.txt: a plain map of the site for AI assistants and AI search (llmstxt.org), built from the same data as the
 // pages, so it never says anything the pages don't.
 $llm = '# ' . SITE_NAME . "\n\n> " . SITE_DESC . "\n\n"
-  . "Free for students, teachers and homeschool families, with no sign-up, ads or personal tracking. Every illustration is free to reuse under CC BY 4.0 (credit: " . SITE_NAME . "). Owned and run by Babko FMC LLC, which also owns Every Stone Speaks and Good & Faithful.\n\n## The seven worlds\n\n";
+  . "Free for students, teachers and homeschool families, with no sign-up, ads or personal tracking. Every illustration is free to reuse under CC BY 4.0 (credit: " . SITE_NAME . "). Owned and run by Babko FMC LLC, which also owns Every Stone Speaks and Good & Faithful. Questions: " . HELP_EMAIL . "\n\n## The seven worlds\n\n";
 foreach (WORLD_ORDER as $w) $llm .= '- [' . $WORLDS[$w]['name'] . '](' . url("/worlds/$w/") . '): ' . $WORLDS[$w]['lead'] . "\n";
 $llm .= "\nEach world has one page per building, with an illustration, how it worked, key words, discussion questions and sources. Every building is listed in the sitemap: " . url('/sitemap.xml') . "\n\n## Lessons for teachers and homeschool\n\n";
 foreach (TEACH_GROUPS as [$label, $slugs]) foreach ($slugs as $s) $llm .= '- [' . $TEACH[$s]['h1'] . '](' . url("/teachers/$s/") . '): ' . $TEACH[$s]['desc'] . "\n";
