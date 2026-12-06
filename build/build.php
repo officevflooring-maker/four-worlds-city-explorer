@@ -197,7 +197,7 @@ HTML;
 <meta property="og:image:alt" content="{$ogAlt}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -208,7 +208,7 @@ HTML;
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt=""> <span>The Atlas of Cities</span></a>
+    <a class="brand" href="/"><img src="/assets/brand/aoc-icon-64.webp" width="32" height="32" alt=""> <span>The Atlas of Cities</span></a>
     <nav aria-label="Main" id="main-nav"><ul class="nav-worlds">{$nav}</ul><ul class="nav-more">{$navMore}</ul></nav>
     <div class="hdr-tools">
       <a class="hdr-search" href="/search/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></a>

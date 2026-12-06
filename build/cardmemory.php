@@ -23,7 +23,7 @@ function cm_frame($name) {
 // A small card for the game's place on /play/: a world's card, or the back (null).
 function cm_mini($w = null) {
   $in = $w ? '<img class="cm-art" src="/assets/card-memory/' . $w . '.webp" width="480" height="564" alt="" loading="lazy" decoding="async">'
-    : '<span class="cm-logo"><img src="/favicon.svg" width="44" height="44" alt=""></span>';
+    : '<span class="cm-logo"><img src="/assets/brand/aoc-icon-64.webp" width="44" height="44" alt=""></span>';
   $frame = '/assets/card-memory/frame-' . ($w ?? 'gold') . '.webp';
   [$fw, $fh] = getimagesize(PUB . $frame);
   return '<span class="pa-cmcard" style="' . cm_frame($w ?? 'gold') . '"><span class="cm-win">' . $in . '</span>'

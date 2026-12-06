@@ -78,7 +78,7 @@
       b.setAttribute('aria-label', faceDown(c));
       var inner = make('span', 'mem-inner');
       var back = make('span', 'mem-face mem-back'), logo = make('img');
-      logo.src = '/favicon.svg'; logo.alt = ''; logo.width = 48; logo.height = 48;
+      logo.src = '/assets/brand/aoc-icon-64.webp'; logo.alt = ''; logo.width = 48; logo.height = 48;
       back.appendChild(logo);
       var front = make('span', 'mem-face mem-front world-' + c.it.w + ' face-' + c.face);
       if (c.face !== 'name') { var im = make('img'); im.src = c.it.t; im.alt = ''; front.appendChild(im); }

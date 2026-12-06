@@ -86,7 +86,7 @@
     if (o.home) el.appendChild(make('span', 'hc-tag', '+' + BONUS));
     return el;
   }
-  var cardBack = function () { var b = make('span', 'hc hc-down'); var i = make('img'); i.src = '/favicon.svg'; i.alt = ''; b.appendChild(i); return b; };
+  var cardBack = function () { var b = make('span', 'hc hc-down'); var i = make('img'); i.src = '/assets/brand/aoc-icon-64.webp'; i.alt = ''; b.appendChild(i); return b; };
 
   // ---------- Screens ----------
   var screens = ['.hcg-start', '.hcg-duel', '.hcg-end', '.hcg-album'];

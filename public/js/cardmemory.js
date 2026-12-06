@@ -49,7 +49,7 @@
       b.setAttribute('aria-label', 'Card ' + (n + 1) + ', face down');
       var inner = make('span', 'cm-inner');
       var back = make('span', 'cm-logo');
-      back.appendChild(pic('/favicon.svg'));
+      back.appendChild(pic('/assets/brand/aoc-icon-64.webp'));
       inner.append(framed('cm-back', data.back, 'gold', back, 'Atlas of Cities', ''),
         framed('cm-front world-' + d.c.w, d.c.style, d.c.w, pic(ART + d.c.w + '.webp', 'cm-art'), d.c.name, d.c.no));
       b.appendChild(inner);
