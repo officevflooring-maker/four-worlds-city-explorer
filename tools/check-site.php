@@ -11,6 +11,7 @@ $site = $m[1];
 $linksOut = [$site, 'creativecommons.org/licenses/by/4.0'];
 if (preg_match("~'open' *=> *'([^']+)~", $config, $m)) $linksOut[] = $m[1];
 if (preg_match("~const SISTER_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];
+if (preg_match("~const GAME_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];   // our family game (footer card, Dec 6, 2026)
 // our Etsy shop's listings (the Buy buttons while SHOP_VIA is 'etsy') and our Pinterest page
 $linksOut[] = 'https://www.etsy.com/listing/';
 if (preg_match("~const PINTEREST_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];

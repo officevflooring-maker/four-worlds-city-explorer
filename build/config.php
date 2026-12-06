@@ -8,6 +8,9 @@ const SITE_DESC = 'Explore seven illustrated cities, from ancient Egypt and Rome
 // Our sister site: Bible lessons for kids that use these pictures (its own repo, every-stone-speaks). The footer,
 // the About page, the Heavenly City pages and the Bible lesson guide link to it.
 const SISTER_URL = 'https://everystonespeaks.com/';
+// Our family game (its own repo, good-and-faithful-site). The footer links to it with Every Stone Speaks, as logo cards
+// (owner, Dec 6, 2026: "similar links on atlasofcities" to the ones in that game's footer).
+const GAME_URL = 'https://goodandfaithfulgame.com/';
 // Where the Buy buttons go:
 //   'etsy'   (owner, Nov 11, 2026) every button opens the product's listing in our Etsy shop. A product with no
 //            'etsy' listing (Life RPG, which needs a key) says "Coming soon", and the Poster Set has a fixed price

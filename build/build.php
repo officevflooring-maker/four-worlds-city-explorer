@@ -152,6 +152,7 @@ function page($path, $o) {
   // free pages end with one or two things from the shop that fit them (build/shop.php)
   if (function_exists('shop_promo_for')) $o['body'] .= shop_promo_for($path);
   $sister = SISTER_URL;
+  $game = GAME_URL;
   $pinterest = PINTEREST_URL;
   // Shared full-screen viewer for any page with .lb image buttons (Roman pages, Artwork).
   $lightbox = empty($o['lightbox']) ? '' : <<<HTML
@@ -223,7 +224,11 @@ HTML;
     <img class="footer-logo" src="/assets/brand/atlas-emblem-200.webp" srcset="/assets/brand/atlas-emblem-200.webp 200w, /assets/brand/atlas-emblem-400.webp 400w" sizes="110px" width="200" height="192" alt="" loading="lazy" decoding="async">
     <div>
       <p><strong>The Atlas of Cities: Past, Present and Imagined</strong> - a free educational project about how cities work, for classrooms and <a href="/teachers/homeschool/">homeschool families</a>.</p>
-      <p>No accounts, no ads, no tracking. <a href="/about/">About</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a> · Sister site: <a href="{$sister}">Every Stone Speaks</a>, Bible lessons for kids</p>
+      <p>No accounts, no ads, no tracking. <a href="/about/">About</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a></p>
+      <div class="footer-sites" role="group" aria-label="Our other sites">
+        <a href="{$game}"><img src="/assets/brand/good-and-faithful-320.webp" width="320" height="239" alt="Good &amp; Faithful" loading="lazy" decoding="async"><span><small>A Christian family game: chores, school and Bible verses become quests</small><i>goodandfaithfulgame.com</i></span></a>
+        <a href="{$sister}"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="Every Stone Speaks" loading="lazy" decoding="async"><span><small>Free Bible lessons for kids, in pictures</small><i>everystonespeaks.com</i></span></a>
+      </div>
       <p class="small">Illustrations &copy; {$year} The Atlas of Cities, free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one.</p>
     </div>
   </div>
