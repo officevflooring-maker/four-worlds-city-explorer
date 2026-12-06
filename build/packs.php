@@ -113,7 +113,7 @@ $joinBox = <<<HTML
       <div class="hp" aria-hidden="true"><label for="join-website">Leave this empty</label><input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Join the list</button>
     </form>
-    <p class="join-small">We keep only your email address and the day you joined, and we never share or sell it. <a href="/about/#email-list">Privacy</a> · <a href="/free/remove/">Leave the list</a></p>
+    <p class="join-small">We keep only your email address, the day you joined and the page you joined on, and we never share or sell it. <a href="/about/#email-list">Privacy</a> · <a href="/free/remove/">Leave the list</a></p>
   </div>
 </section>
 HTML;

@@ -65,7 +65,7 @@ page('/teachers/', [
   <h1>Free lessons for school and homeschool</h1>
   <p class="lead">{$teachCount} ready-to-use guides for public and private school classrooms and homeschool families, built around the questions students ask most: how cities work, ancient Egypt and Rome, castles and the Middle Ages, the story of Jesus, nature and living in space. Each one links to illustrated building pages with photos and sources.</p>
   <ul class="plain-points">
-    <li>Free, with no sign-up, ads or tracking.</li>
+    <li>Free, with no sign-up, ads or personal tracking.</li>
     <li>Grade ranges, time needed and subject areas for every guide.</li>
     <li>Free to print and share for teaching: use your browser's print button on any page.</li>
     <li>All illustrations are free to reuse under CC BY 4.0.</li>
@@ -160,7 +160,7 @@ page('/teachers/homeschool/', [
 <section class="wrap section page-head">
   <p class="tag">Homeschool</p>
   <h1>Free homeschool resources</h1>
-  <p class="lead">Seven illustrated cities to explore, from ancient Egypt, Rome and a medieval castle town to a modern town and a settlement on Mars, with lesson guides, printables and games. All free for homeschool families and co-ops, with no sign-up, ads or tracking.</p>
+  <p class="lead">Seven illustrated cities to explore, from ancient Egypt, Rome and a medieval castle town to a modern town and a settlement on Mars, with lesson guides, printables and games. All free for homeschool families and co-ops, with no sign-up, ads or personal tracking.</p>
   <ul class="plain-points">
     <li>Most of it suits ages 8 to 14, and the Bible lesson starts at kindergarten.</li>
     <li>Free to print and share, for one family or a whole co-op.</li>

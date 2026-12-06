@@ -154,7 +154,7 @@ page('/', [
       <h1 class="hero-q">How does a city <span>work?</span></h1>
       <p class="lead">Explore seven illustrated cities, from ancient Egypt and a medieval castle town to a settlement on Mars. Open any building, meet the people and compare how each world solves the same problems.</p>
       <p class="hero-actions"><a class="btn" href="#worlds">Choose a world</a> <a class="btn btn-quiet" href="/tours/">Take a guided tour</a></p>
-      <p class="hero-free">Free for everyone. No sign-up, ads or tracking.</p>
+      <p class="hero-free">Free for everyone. No sign-up, ads or personal tracking.</p>
     </div>
     <div class="hero3-map">
       <div class="city hero-city" style="--n:6;--y0:9">

@@ -224,12 +224,12 @@ HTML;
     <img class="footer-logo" src="/assets/brand/atlas-emblem-200.webp" srcset="/assets/brand/atlas-emblem-200.webp 200w, /assets/brand/atlas-emblem-400.webp 400w" sizes="110px" width="200" height="192" alt="" loading="lazy" decoding="async">
     <div>
       <p><strong>The Atlas of Cities: Past, Present and Imagined</strong> - a free educational project about how cities work, for classrooms and <a href="/teachers/homeschool/">homeschool families</a>.</p>
-      <p>No accounts, no ads, no tracking. <a href="/about/">About</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a></p>
+      <p>No accounts, no ads, no personal tracking. <a href="/about/">About</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a></p>
       <div class="footer-sites" role="group" aria-label="Our other sites">
         <a href="{$game}"><img src="/assets/brand/good-and-faithful-320.webp" width="320" height="239" alt="Good &amp; Faithful" loading="lazy" decoding="async"><span><small>A Christian family game: chores, school and Bible verses become quests</small><i>goodandfaithfulgame.com</i></span></a>
         <a href="{$sister}"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="Every Stone Speaks" loading="lazy" decoding="async"><span><small>Free Bible lessons for kids, in pictures</small><i>everystonespeaks.com</i></span></a>
       </div>
-      <p class="small">Illustrations &copy; {$year} The Atlas of Cities, free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one.</p>
+      <p class="small">&copy; {$year} Babko FMC LLC, which owns and runs The Atlas of Cities. The illustrations are free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one.</p>
     </div>
   </div>
 </footer>
@@ -340,7 +340,7 @@ $aboutPay = shop_etsy() ? "on Etsy, under Etsy's own privacy policy. This site n
   : "on Stripe's secure checkout, under Stripe's own privacy policy. This site never sees card details, names or email addresses. To give each buyer their download page, our server keeps a note of the order: what was bought, the price and the date, and nothing about the buyer.";
 page('/about/', [
   'title' => 'About, privacy and artwork',
-  'desc' => h('About The Atlas of Cities: a free educational website with no accounts, ads or tracking. Privacy, accessibility, artwork reuse and sources.'),
+  'desc' => h('About The Atlas of Cities: a free educational website with no accounts, ads or personal tracking. Privacy, accessibility, artwork reuse and sources.'),
   'class' => 'about',
   'body' => <<<HTML
 <section class="wrap section page-head narrow">
@@ -360,6 +360,9 @@ page('/about/', [
   <p>The <strong>Heavenly City</strong> is the holy city the Bible promises, the new Jerusalem, that God's people await (Revelation 21:2). Its paintings are an artist's picture of it from the Bible's words. As you explore it, its <span class="badge badge-belief">Gospel</span> sections tell the story of Jesus in 35 parts, as the Bible tells it, with chapter and verse, and its <span class="badge badge-belief">Bible</span> sections share more words from Scripture. A few Green World pages also share Bible verses about God the Creator. Bible quotations are from the Berean Standard Bible, which is in the public domain.</p>
   <p id="sister">Our sister site, <a href="{$sister}">Every Stone Speaks</a>, uses pictures from all seven worlds for free Bible lessons for kids, families and Sunday schools: a walk through seven cities, from the first garden to the city God is preparing, where every building points to Jesus.</p>
 
+  <h2 id="owner">Who owns it</h2>
+  <p>The Atlas of Cities is owned and run by Babko FMC LLC, which also owns <a href="{$sister}">Every Stone Speaks</a> and <a href="https://goodandfaithfulgame.com/">Good &amp; Faithful</a>. Babko FMC LLC owns this site and the illustrations, guides, games and printables made for it. Bible quotations are in the public domain, and each photo of a real place belongs to the photographer credited with it.</p>
+
   <h2 id="privacy">Privacy</h2>
   <p>This site has no accounts, comments, chat or ads, and it does not track you. It sets no cookies and loads nothing from other websites. Our web host may keep standard server logs.</p>
   <p id="email-list">The one form is the email list on the <a href="/free/">free sampler</a> page, for parents, teachers and other grown-ups. Joining is optional: the sampler downloads without it. If you join, we keep your email address, the day you joined and the page you joined on, and nothing else. We use it only to write a few times a year with new free pages, new packs and shop news, and we never share or sell it. When we choose an email service to send these emails, we will name it here. You can <a href="/free/remove/">leave the list</a> at any time, and your address is deleted; that page also removes an address a child entered by mistake. To stop robots filling the list, Cloudflare, our web host, briefly limits how many tries one connection can make. We don't store IP addresses.</p>
@@ -371,7 +374,7 @@ page('/about/', [
   <p>Every building is listed in text as well as on the map. The site works with a keyboard and screen readers, respects reduced-motion settings, and has no autoplay or flashing effects.</p>
 
   <h2 id="artwork">Artwork and reuse</h2>
-  <p>All illustrations of the seven worlds are free for everyone to use, under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a> license. You can copy, print, change, share and use them for any purpose, including in lessons, books, websites and commercial projects. The only condition is to credit them, for example: "Illustration: The Atlas of Cities".</p>
+  <p>The illustrations of the seven worlds were made with the help of AI image tools, then chosen and checked by people. Babko FMC LLC shares all of them free for everyone to use, under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a> license. You can copy, print, change, share and use them for any purpose, including in lessons, books, websites and commercial projects. The only condition is to credit them, for example: "Illustration: The Atlas of Cities".</p>
   <p>Save or print any of them from the <a href="/artwork/">Artwork</a> page.</p>
   <p>The <a href="/teachers/">teacher guides</a>, worksheets, glossary and question bank are free to print and share for teaching. Please credit The Atlas of Cities.</p>
   <p>Photos of real places come from Wikimedia Commons and are public domain or shared under Creative Commons licenses. Each photo is credited where it appears, and all licenses are listed on the <a href="/credits/">photo credits</a> page.</p>
@@ -392,13 +395,13 @@ $shopNote = array_filter(array_keys(SHOP), 'shop_open')
 $supportPay = shop_etsy() ? 'Etsy' : 'Stripe, our payment service';
 page('/support/', [
   'title' => 'Support this free project',
-  'desc' => h('The Atlas of Cities is free for everyone, with no ads, accounts or tracking. Buying from the shop helps add new worlds and fact-checking.'),
+  'desc' => h('The Atlas of Cities is free for everyone, with no ads, accounts or personal tracking. Buying from the shop helps add new worlds and fact-checking.'),
   'class' => 'support',
   'body' => <<<HTML
 <section class="wrap section page-head narrow">
   <p class="tag">Support</p>
   <h1>Help keep it free</h1>
-  <p class="lead">The Atlas of Cities is free for everyone, with no ads, accounts or tracking. If it helps your class or your family, you can help it grow by buying something from the shop.</p>
+  <p class="lead">The Atlas of Cities is free for everyone, with no ads, accounts or personal tracking. If it helps your class or your family, you can help it grow by buying something from the shop.</p>
   <p><a class="btn btn-big" href="/shop/">Visit the shop</a></p>
   <p class="small">{$shopNote}</p>
   <h2>What support pays for</h2>
@@ -472,7 +475,7 @@ foreach (WORLD_ORDER as $w) {
     // License data per image, so search engines can show the artwork as free to reuse.
     $artLd[] = ['@type' => 'ImageObject', 'contentUrl' => url($full), 'name' => $label, 'license' => 'https://creativecommons.org/licenses/by/4.0/',
       'acquireLicensePage' => url('/about/#artwork'), 'creditText' => 'Illustration: The Atlas of Cities',
-      'creator' => ['@type' => 'Organization', 'name' => SITE_NAME], 'copyrightNotice' => SITE_NAME];
+      'creator' => ['@type' => 'Organization', 'name' => SITE_NAME], 'copyrightNotice' => 'Babko FMC LLC'];
   }
   $artTotal += $count;
   $inner = '';
@@ -641,7 +644,7 @@ file_put_contents(PUB . '/' . INDEXNOW_KEY . '.txt', INDEXNOW_KEY);
 // /llms.txt: a plain map of the site for AI assistants and AI search (llmstxt.org), built from the same data as the
 // pages, so it never says anything the pages don't.
 $llm = '# ' . SITE_NAME . "\n\n> " . SITE_DESC . "\n\n"
-  . "Free for students, teachers and homeschool families, with no sign-up, ads or tracking. Every illustration is free to reuse under CC BY 4.0 (credit: " . SITE_NAME . ").\n\n## The seven worlds\n\n";
+  . "Free for students, teachers and homeschool families, with no sign-up, ads or personal tracking. Every illustration is free to reuse under CC BY 4.0 (credit: " . SITE_NAME . "). Owned and run by Babko FMC LLC, which also owns Every Stone Speaks and Good & Faithful.\n\n## The seven worlds\n\n";
 foreach (WORLD_ORDER as $w) $llm .= '- [' . $WORLDS[$w]['name'] . '](' . url("/worlds/$w/") . '): ' . $WORLDS[$w]['lead'] . "\n";
 $llm .= "\nEach world has one page per building, with an illustration, how it worked, key words, discussion questions and sources. Every building is listed in the sitemap: " . url('/sitemap.xml') . "\n\n## Lessons for teachers and homeschool\n\n";
 foreach (TEACH_GROUPS as [$label, $slugs]) foreach ($slugs as $s) $llm .= '- [' . $TEACH[$s]['h1'] . '](' . url("/teachers/$s/") . '): ' . $TEACH[$s]['desc'] . "\n";
