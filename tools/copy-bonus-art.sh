@@ -4,12 +4,14 @@
 #     -> public/assets/worlds/{world}/guide-{256,512}.webp
 #     Ancient Egypt's guide is the redraw without elf ears (the game took it in at 15:06 on 2026-11-03); the files
 #     below skip the older picture with elf ears.
+#     The Green World's guide is the redraw with one hand on the watering can (Dec 5, 2026; the older 1024 x 1024
+#     picture had an extra hand on the can), so her crop below is for the new 1199 x 1312 picture.
 #   cert_{world}: the certificate frames, and seal: the gold seal, for the tour certificates
 #     -> public/assets/certificates/{world}-{768,1536}.webp and seal-{160,320}.webp
 # Usage: bash tools/copy-bonus-art.sh   (needs ffmpeg with libwebp; skips files that already exist)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LRPG="${LRPG_ART:-/c/Users/ax707/OneDrive/Desktop/Stuff/Life Game/life-rpg/art}"
+LRPG="${LRPG_ART:-/c/Users/ax707/Projects/life-game/life-rpg/art}"
 B="$LRPG/inbox/done/bonus"
 webp() { # in, out, filter, quality
   [ -f "$2" ] && return
@@ -17,7 +19,7 @@ webp() { # in, out, filter, quality
 C="$ROOT/public/assets/certificates"
 mkdir -p "$C"
 # Where each figure sits in its 1024 x 1024 picture (w:h:x:y). The Green World's source files are named "elven".
-declare -A FIG=([roman]=778:1016:98:4 [modern]=886:1014:46:6 [green]=874:983:93:31 [future]=902:994:87:13 [heaven]=908:1012:51:0 [egypt]=872:1019:51:5 [medieval]=904:1018:45:6)
+declare -A FIG=([roman]=778:1016:98:4 [modern]=886:1014:46:6 [green]=1137:1312:46:0 [future]=902:994:87:13 [heaven]=908:1012:51:0 [egypt]=872:1019:51:5 [medieval]=904:1018:45:6)
 for world in "${!FIG[@]}"; do
   src="$world"; [ "$world" = green ] && src=elven
   [ "$world" = egypt ] && [ -z "$(find "$B/guide_egypt.png" -newermt '2026-11-03 15:00')" ] && { echo "skip egypt: the guide with elf ears"; continue; }

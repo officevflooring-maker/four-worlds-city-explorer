@@ -285,7 +285,7 @@
 
   // ---------- Badges: earned by exploring and playing (passport page), with a note when one is new ----------
   // Change THUMBS_V when a badge's thumbnail is redrawn, so browsers drop their 30-day copy.
-  var THUMBS_V = '20261107';
+  var THUMBS_V = '20261207';
   var BADGES = [
     ['first', 'First stamp', 'Open any place page.', 'modern/people-3'],
     ['traveler', 'World traveler', 'Visit a place in all seven worlds.', 'roman/chariot'],
