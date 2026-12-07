@@ -12,7 +12,7 @@ function other_worlds($w) {
 }
 
 // Photo credit and caption for one Wikimedia Commons photo.
-function photo_figure($w, $p, $cls = '') {
+function photo_figure($w, $p, $cls = '', $sizes = '(min-width: 900px) 760px, 100vw') {
   global $PHOTO_CAPTIONS;
   $cap = $PHOTO_CAPTIONS[$w][$p['img']] ?? '';
   if ($cap === '') fwrite(STDERR, "missing caption $w/{$p['img']}\n");
@@ -21,7 +21,7 @@ function photo_figure($w, $p, $cls = '') {
   $f1600 = "/assets/photos/$w/{$p['img']}-1600.webp";
   [$pw, $ph] = getimagesize(PUB . $f800);
   return '<figure class="photo ' . $cls . '"><button type="button" class="lb" data-full="' . $f1600 . '" data-title="' . h($cap) . '" data-credit="' . h($credit) . '" data-download="' . "$w-{$p['img']}.webp" . '" aria-label="View full size: ' . h($cap) . '">'
-    . '<img src="' . $f800 . '" srcset="' . $f800 . ' 800w, ' . $f1600 . ' 1600w" sizes="(min-width: 900px) 760px, 100vw" width="' . $pw . '" height="' . $ph . '" alt="' . h($cap) . '" loading="lazy" decoding="async"></button>'
+    . '<img src="' . $f800 . '" srcset="' . $f800 . ' 800w, ' . $f1600 . ' 1600w" sizes="' . $sizes . '" width="' . $pw . '" height="' . $ph . '" alt="' . h($cap) . '" loading="lazy" decoding="async"></button>'
     . '<figcaption>' . h($cap) . ' <span class="credit">' . h($credit) . '</span></figcaption></figure>';
 }
 
@@ -516,8 +516,17 @@ HTML,
 
 // People of each world: /worlds/{world}/people/ (content in build/people.php).
 function people_page($w) {
-  global $WORLDS, $WORLD_DATA, $PEOPLE, $PEOPLE_INTRO;
+  global $WORLDS, $WORLD_DATA, $PEOPLE, $PEOPLE_INTRO, $PEOPLE_GEAR;
   [$title, $intro, $tag] = $PEOPLE_INTRO[$w];
+  // What a legionary wore (Rome only): six photos, then a line on Ephesians 6 with a link to our sister site's lesson.
+  $gear = '';
+  if (!empty($PEOPLE_GEAR[$w])) {
+    $tiles = '';
+    foreach ($PEOPLE_GEAR[$w] as $p) $tiles .= '<li><h3>' . h($p['name']) . '</h3>' . photo_figure($w, $p, 'gear-photo', '(min-width: 900px) 360px, (min-width: 560px) 45vw, 100vw') . '</li>';
+    $gear = '<section class="wrap section gear" id="legionary-gear" aria-labelledby="gear-h"><h2 id="gear-h">What a legionary wore</h2>'
+      . '<p class="lead">From head to toe, mostly real pieces kept in museums. Click a photo to see it full size.</p><ul class="gear-grid">' . $tiles . '</ul>'
+      . '<p class="gear-note">The apostle Paul lived in this Roman world. In his letter to the Ephesians he used a soldier\'s belt, breastplate, shoes, shield, helmet and sword as a picture of what God gives His people (Ephesians 6:14-17). Our sister site has <a href="' . SISTER_URL . 'armor-of-god/">the armor of God for kids</a>.</p></section>';
+  }
   $label = $WORLDS[$w]['name'];
   [$bcls, $btxt] = SECTION_TAGS[$tag];
   [$tourSlug, $tour] = world_tour($w);
@@ -559,6 +568,7 @@ function people_page($w) {
   <p class="lead"><span class="badge {$bcls}">{$btxt}</span> {$introH}</p>
   <ul class="people">{$cards}</ul>
 </section>
+{$gear}
 <section class="wrap section next" aria-labelledby="next-h">
   <h2 id="next-h">Keep exploring</h2>
   <p><a class="btn" href="/worlds/{$w}/">Back to the {$label} map</a> {$tourBtn}</p>

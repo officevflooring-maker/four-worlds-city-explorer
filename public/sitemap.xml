@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://atlasofcities.org/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
   <url><loc>https://atlasofcities.org/worlds/egypt/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/egypt/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/egypt/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/roman/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/roman/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/roman/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/medieval/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/medieval/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/medieval/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/modern/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/modern/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/modern/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/green/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/green/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/green/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/future/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/future/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/future/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/heaven/</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/worlds/heaven/people/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/worlds/heaven/people/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/heaven/story/</loc><lastmod>2026-11-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/worlds/egypt/pyramid/</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/egypt/pyramid.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/egypt/sphinx/</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/egypt/sphinx.webp</image:loc></image:image></url>

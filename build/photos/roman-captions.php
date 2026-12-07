@@ -108,4 +108,11 @@ $PHOTO_CAPTIONS["roman"] = [
   'donkey-cart-2' => 'Roman amphorae displayed beneath the amphitheater in Pula, Croatia.',
   'donkey-cart-3' => 'A stretch of old road near Villach, Austria, along the line of a Roman road.',
   'litter-1' => 'A decorated sedan chair, a later relative of the Roman litter, in Amalfi, Italy.',
+  // What a legionary wore (the people page, $PEOPLE_GEAR in build/people.php)
+  'legionary-helmet' => 'An iron legionary helmet from the early first century AD, with cheek guards and a wide neck guard. Roman Legionary Museum, Caerleon, Wales.',
+  'legionary-breastplate' => 'Strip armor (lorica segmentata) from the Corbridge Hoard in England: a modern copy on the left, the rusted pieces found there on the right.',
+  'legionary-belt' => 'A reenactor in a copy of a soldier\'s belt, with an apron of studded leather straps hanging in front.',
+  'legionary-sword' => 'A Roman short sword (gladius), rusted, beside its decorated scabbard. Found in Germany.',
+  'legionary-shield' => 'A curved shield (scutum) of painted wood and hide from the mid-200s AD, found at Dura-Europos in Syria. It is the only one of its kind known to survive. Yale University Art Gallery.',
+  'legionary-sandal' => 'A soldier\'s sandal (caliga) from the first century AD, with iron hobnails under the sole. Landesmuseum Mainz, Germany.',
 ];

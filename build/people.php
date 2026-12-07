@@ -92,3 +92,27 @@ $PEOPLE = [
   'worker-2' => ['Carpenter', 'Carrying oak beams', 'Carpenters built the timber frames of houses and halls, roofs, floors, carts and the scaffolding builders stood on. They joined beams with wooden pegs instead of nails, using joints that could last for centuries.', ['town-house', 'great-hall', 'building-materials']],
 ],
 ];
+
+// What a legionary wore (the Roman people page, under the people): five pieces in museums and one reenactor's copy, from
+// head to toe. Photos from Wikimedia Commons, cropped and saved as public/assets/photos/roman/legionary-*-{800,1600}.webp;
+// captions in build/photos/roman-captions.php; listed on the Credits page.
+$PEOPLE_GEAR = ['roman' => [
+  ['img' => 'legionary-helmet', 'name' => 'Helmet', 'file' => 'File:Caerleon, Roman Legionary Museum, Early c1st iron legionary helmet - geograph.org.uk - 7604412.jpg',
+    'author' => 'Michael Garlick', 'license' => 'CC BY-SA 2.0', 'licenseUrl' => 'https://creativecommons.org/licenses/by-sa/2.0',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Caerleon,_Roman_Legionary_Museum,_Early_c1st_iron_legionary_helmet_-_geograph.org.uk_-_7604412.jpg'],
+  ['img' => 'legionary-breastplate', 'name' => 'Body armor', 'file' => 'File:Lorica segmentata remains and recreation.jpg',
+    'author' => 'FropFrop', 'license' => 'CC BY-SA 4.0', 'licenseUrl' => 'https://creativecommons.org/licenses/by-sa/4.0',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Lorica_segmentata_remains_and_recreation.jpg'],
+  ['img' => 'legionary-belt', 'name' => 'Belt', 'file' => 'File:Roman cingulum 1.jpg',
+    'author' => 'Matthias Kabel', 'license' => 'CC BY-SA 3.0', 'licenseUrl' => 'https://creativecommons.org/licenses/by-sa/3.0/',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Roman_cingulum_1.jpg'],
+  ['img' => 'legionary-sword', 'name' => 'Sword', 'file' => 'File:Mainz sword.jpg',
+    'author' => 'Jononmac46', 'license' => 'CC BY-SA 4.0', 'licenseUrl' => 'https://creativecommons.org/licenses/by-sa/4.0',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Mainz_sword.jpg'],
+  ['img' => 'legionary-shield', 'name' => 'Shield', 'file' => 'File:Ag-obj-5959-001-pub-large.jpg',
+    'author' => 'Yale University Art Gallery', 'license' => 'Public domain', 'licenseUrl' => '',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Ag-obj-5959-001-pub-large.jpg'],
+  ['img' => 'legionary-sandal', 'name' => 'Sandal', 'file' => 'File:Caliga, Roman soldiers sandal from the 1st Century AD, Landesmuseum, Mainz (11408265805).jpg',
+    'author' => 'Carole Raddato', 'license' => 'CC BY-SA 2.0', 'licenseUrl' => 'https://creativecommons.org/licenses/by-sa/2.0',
+    'page' => 'https://commons.wikimedia.org/wiki/File:Caliga,_Roman_soldiers_sandal_from_the_1st_Century_AD,_Landesmuseum,_Mainz_(11408265805).jpg'],
+]];

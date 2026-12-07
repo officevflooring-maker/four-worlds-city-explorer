@@ -365,6 +365,15 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 
 /* Photo credits */
 .credit-list { list-style: none; padding: 0; }
+/* What a legionary wore (Roman people page): 3 across, 2 on tablets, 1 on small phones; each photo whole on a mat, so tall and wide pieces both fit */
+.gear-grid { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+@media (min-width: 900px) { .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gear-grid h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.gear-grid .photo { margin: 0; }
+.gear-grid .photo img { aspect-ratio: 4 / 3; object-fit: contain; background: #ece6da; }
+.gear-grid figcaption { font-size: .88rem; }
+.gear-note { margin: 1.4rem 0 0; max-width: 70ch; }
+@media (max-width: 420px) { .gear-grid { grid-template-columns: 1fr; } }
 .credit-row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .credit-row img { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; }
 .credit-row p { margin: 0 0 .2rem; font-size: .93rem; }

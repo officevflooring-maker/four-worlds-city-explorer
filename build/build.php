@@ -522,6 +522,13 @@ foreach ($WORLD_DATA as $w => $D) {
         . ' · <a href="' . h($p['page']) . '" rel="noopener">Original file</a></p></div></li>';
     }
   }
+  foreach ($PEOPLE_GEAR[$w] ?? [] as $p) {
+    $lic = $p['licenseUrl'] ? '<a href="' . h($p['licenseUrl']) . '" rel="license noopener">' . h($p['license']) . '</a>' : h($p['license']);
+    $list .= '<li class="credit-row"><img src="/assets/photos/' . $w . '/' . $p['img'] . '-800.webp" width="120" height="80" alt="" loading="lazy">'
+      . '<div><p><strong>' . h($PHOTO_CAPTIONS[$w][$p['img']] ?? $p['file']) . '</strong></p>'
+      . '<p>Used on: <a href="/worlds/' . $w . '/people/#legionary-gear">' . h($PEOPLE_INTRO[$w][0]) . '</a> · By ' . h($p['author']) . ' · ' . $lic
+      . ' · <a href="' . h($p['page']) . '" rel="noopener">Original file</a></p></div></li>';
+  }
   if ($list) $rows .= '<h2>' . h($WORLDS[$w]['name']) . '</h2><ul class="credit-list">' . $list . '</ul>';
 }
 page('/credits/', [
