@@ -8,6 +8,8 @@
 
   var N = 6, Y0 = 12, KEY = 'atlas.city';
   var LETTER = { g: 'egypt', r: 'roman', k: 'medieval', m: 'modern', e: 'green', f: 'future', h: 'heaven' };
+  var CODE = {};
+  Object.keys(LETTER).forEach(function (l) { CODE[LETTER[l]] = l; });
   var WORLD = { egypt: 'Ancient Egypt', roman: 'Ancient Rome', medieval: 'the Medieval Kingdom', modern: 'the Modern Town', green: 'the Green World', future: 'the Robotic Future', heaven: 'the Heavenly City' };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -30,6 +32,13 @@
   });
   var bases = {};
   all('[data-base]').forEach(function (b) { bases[b.dataset.base] = { tex: b.dataset.tex, road: b.dataset.road, btn: b }; });
+  // Roads between the squares: off unless the Roads button is on (kept in this browser).
+  var roads = !!store.get('atlas.roads', false);
+  var roadsBtn = root.querySelector('[data-act="roads"]');
+  var drawRoads = function () {
+    city.classList.toggle('no-roads', !roads);
+    if (roadsBtn) roadsBtn.setAttribute('aria-pressed', String(roads));
+  };
   needEls.forEach(function (li) { li.appendChild(document.createElement('span')).className = 'sr-only need-state'; });
 
   // Games finished and badges (see public/js/site.js) are kept in this browser only.
@@ -125,10 +134,10 @@
   var encode = function () {
     var parts = state.cells.map(function (c) { return [c.g, c.b].filter(Boolean).join('+'); });
     while (parts.length && !parts[parts.length - 1]) parts.pop();
-    return state.base.charAt(0) + ';' + parts.join('.');
+    return CODE[state.base] + ';' + parts.join('.');
   };
   var decode = function (s) {
-    var m = /^([rmef]);(.*)$/.exec(s || '');
+    var m = /^([grkmefh]);(.*)$/.exec(s || '');
     if (!m) return null;
     var st = { base: LETTER[m[1]], cells: blank() };
     m[2].split('.').slice(0, N * N).forEach(function (cell, k) {
@@ -360,15 +369,12 @@
       if (d) { e.preventDefault(); selectTab(tabs[(n + d + tabs.length) % tabs.length], true); }
     });
   });
-  var tabWorld = function () {
-    var t = tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0];
-    return t ? t.id.replace('pal-tab-', '') : 'modern';
-  };
+  var showTab = function (w) { var t = document.getElementById('pal-tab-' + w); if (t) selectTab(t); };
 
   // ---------- Actions ----------
-  // A random city from the world shown in the palette: one building for each need first, then more.
+  // A random city from the world of the chosen ground: one building for each need first, then more.
   var randomCity = function () {
-    var w = tabWorld();
+    var w = state.base;
     var mine = Object.keys(pieces).map(function (c) { return pieces[c]; }).filter(function (p) { return p.world === w; });
     var buildings = shuffle(mine.filter(function (p) { return p.kind === 'b'; }));
     var tree = mine.filter(function (p) { return p.kind === 't'; })[0];
@@ -385,9 +391,10 @@
     });
     buildings.forEach(function (p) { if (!used[p.code] && free.length > 11) put(p); });
     while (free.length > 7) state.cells[free.pop()].b = tree.code;
-    state.cells[free.pop()].g = w.charAt(0) + '~water';
-    state.cells[free.pop()].g = w.charAt(0) + '~grass';
+    state.cells[free.pop()].g = CODE[w] + '~water';
+    state.cells[free.pop()].g = CODE[w] + '~grass';
     setBase(w); drawAll(); save();
+    showTab(w);
     say('A random city in ' + WORLD[w] + '. Change anything you like.');
   };
   var loadImg = function (src) {
@@ -404,7 +411,7 @@
     // Units are the map's (1 = 1% of its width), with a margin on each side; the empty sky is cut off below.
     var W = 1600, M = 3, k = W / (100 + 2 * M), PAD = 8, H = Math.round((66 + PAD) * k);
     var base = bases[state.base];
-    var srcs = [base.tex, base.road];
+    var srcs = roads ? [base.tex, base.road] : [base.tex];
     state.cells.forEach(function (c) { [c.g, c.b].forEach(function (code) { if (code && srcs.indexOf(pieces[code].src) < 0) srcs.push(pieces[code].src); }); });
     Promise.all(srcs.map(loadImg)).then(function (imgs) {
       var im = {};
@@ -417,7 +424,7 @@
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
       var cs = getComputedStyle(city);
       var road = cs.getPropertyValue('--road').trim() || '#6b6e73', curb = cs.getPropertyValue('--curb').trim() || '#d9d6cf';
-      var L = 70.71 * k, cell = L / N, rw = cell * 0.32;
+      var L = 70.71 * k, cell = L / N, rw = roads ? cell * 0.32 : 0;
       var pattern = function (img, x, y) {
         if (!img) return '#cfc8ba';
         var p = ctx.createPattern(img, 'repeat');
@@ -433,10 +440,12 @@
       ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 3 * k; ctx.shadowOffsetY = 1.5 * k;
       ctx.fillStyle = curb; ctx.fillRect(-rw / 2 - 0.5 * k, -rw / 2 - 0.5 * k, L + rw + k, L + rw + k);
       ctx.shadowColor = 'transparent';
-      ctx.fillStyle = road; ctx.fillRect(-rw / 2, -rw / 2, L + rw, L + rw);
+      if (roads) { ctx.fillStyle = road; ctx.fillRect(-rw / 2, -rw / 2, L + rw, L + rw); }
       ctx.fillStyle = pattern(im[base.tex], 0, 0); ctx.fillRect(0, 0, L, L);
-      ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
-      for (var q = 0; q <= N; q++) { ctx.fillRect(q * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, q * cell - rw / 2, L + rw, rw); }
+      if (roads) {
+        ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
+        for (var q = 0; q <= N; q++) { ctx.fillRect(q * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, q * cell - rw / 2, L + rw, rw); }
+      }
       state.cells.forEach(function (c, n) {
         if (!c.g) return;
         var x = (n % N) * cell + rw / 2, y = Math.floor(n / N) * cell + rw / 2;
@@ -507,6 +516,12 @@
       say('Cleared. Press Undo to bring it back.');
     },
     random: randomCity,
+    roads: function () {
+      roads = !roads;
+      store.set('atlas.roads', roads);
+      drawRoads();
+      say(roads ? 'Roads on. Press Roads again to hide them.' : 'Roads off. More room to build.');
+    },
     picture: picture,
     link: copyLink,
     print: function () { window.print(); }
@@ -526,7 +541,7 @@
     var t = e.target.closest('.b-tool');
     if (t) { setTool(t.dataset.tool); return; }
     var b = e.target.closest('[data-base]');
-    if (b) { if (b.dataset.base !== state.base) { remember(); setBase(b.dataset.base); save(); } return; }
+    if (b) { if (b.dataset.base !== state.base) { remember(); setBase(b.dataset.base); save(); } showTab(b.dataset.base); return; }
     var a = e.target.closest('[data-act]');
     if (a && actions[a.dataset.act]) actions[a.dataset.act]();
   });
@@ -538,6 +553,8 @@
     var st = decode(linked || saved);
     if (st) state = st;
     setBase(state.base);
+    drawRoads();
+    showTab(state.base);
     drawAll();
     if (!state.cells.every(isEmpty)) say(linked && linked !== saved ? 'Here is a shared city. Change anything you like.' : 'Welcome back. Your city is just as you left it.');
   };

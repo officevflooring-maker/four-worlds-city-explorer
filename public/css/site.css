@@ -818,6 +818,10 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .bcell:focus-visible { outline: none; }
 .bcell:focus-visible .bcell-g { outline: .6cqw solid var(--focus); }
 .builder-city .tile > img { pointer-events: auto; }
+/* Roads are off unless the Roads button is on: the ground squares then fill the whole map (owner, Dec 7, 2026). */
+.builder-city.no-roads .city-ground { --rw: 0px; box-shadow: 0 0 0 .5cqw var(--curb), 1.5cqw 1.5cqw 4cqw rgb(0 0 0 / .28); }
+.builder-city.no-roads .city-ground::before { content: none; }
+.b-roads[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .builder-city .tile.ghost { opacity: .6; }
 .builder-city .tile.ghost img { pointer-events: none; filter: drop-shadow(0 0 .6cqw #fff); }
 .builder-city .tile.pop img { animation: pop .35s ease-out; }

@@ -367,11 +367,12 @@ page('/play/city-builder/', [
         <button type="button" class="ctrl" data-act="undo" disabled>Undo</button>
         <button type="button" class="ctrl" data-act="random">Random city</button>
         <button type="button" class="ctrl" data-act="clear">Clear</button>
+        <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Roads</button>
       </div>
       <div class="b-ground" role="group" aria-label="Ground and streets"><span class="b-label">Ground</span>{$grounds}</div>
     </div>
     <div class="b-stage">
-      <div class="city builder-city world-modern" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
+      <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
         <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build.">{$cellsH}</div></div>
         <ul class="city-tiles" aria-hidden="true"></ul>
       </div>
