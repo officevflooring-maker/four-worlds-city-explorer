@@ -461,7 +461,7 @@
       order.forEach(function (n) {
         var p = pieces[state.cells[n].b], img = im[p.src];
         if (!img) return;
-        var i = n % N, j = Math.floor(n / N), s = p.kind === 't' ? 0.62 : 0.7;
+        var i = n % N, j = Math.floor(n / N), s = p.kind === 't' ? (roads ? 0.62 : 0.7) : (roads ? 0.7 : 0.8);
         var w = s * 96 / N * k, h = w * img.naturalHeight / img.naturalWidth;
         var x = (M + 50 + (i - j) * 50 / N - s * 48 / N) * k;
         var y = (PAD + Y0 + (i + j + 1 + s) * 25 / N + s * 4.8 / N) * k - h;

@@ -821,6 +821,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 /* Roads are off unless the Roads button is on: the ground squares then fill the whole map (owner, Dec 7, 2026). */
 .builder-city.no-roads .city-ground { --rw: 0px; box-shadow: 0 0 0 .5cqw var(--curb), 1.5cqw 1.5cqw 4cqw rgb(0 0 0 / .28); }
 .builder-city.no-roads .city-ground::before { content: none; }
+/* Without roads each square has more room, so buildings and trees are drawn bigger. */
+.builder-city.no-roads { --s: .8; }
+.builder-city.no-roads .tile-tree { --s: .7; }
 .b-roads[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .builder-city .tile.ghost { opacity: .6; }
 .builder-city .tile.ghost img { pointer-events: none; filter: drop-shadow(0 0 .6cqw #fff); }
