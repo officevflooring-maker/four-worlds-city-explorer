@@ -64,9 +64,30 @@ async function count(request, env, ctx, kind) {
 }
 
 /* ---------- the owner's numbers ---------- */
+// /stats/NUMBERS_KEY/numbers.json: page views per day for the last 15 days (Pacific days), and the pages, referring
+// websites and button clicks of the 7 days ending yesterday. Plain counts only, as on the stats page.
+async function numbers(env) {
+  const ago = (n) => DAY.format(new Date(Date.now() - n * 86400000));
+  const from = ago(7), to = ago(1);
+  const [days, pages, refs, events] = (await env.DB.batch([
+    env.DB.prepare('SELECT day, SUM(n) AS n FROM hits WHERE day >= ? GROUP BY day ORDER BY day').bind(ago(15)),
+    env.DB.prepare('SELECT path, SUM(n) AS n FROM hits WHERE day BETWEEN ? AND ? GROUP BY path ORDER BY n DESC LIMIT 15').bind(from, to),
+    env.DB.prepare('SELECT host, SUM(n) AS n FROM refs WHERE day BETWEEN ? AND ? GROUP BY host ORDER BY n DESC LIMIT 15').bind(from, to),
+    env.DB.prepare('SELECT name, SUM(n) AS n FROM events WHERE day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC LIMIT 30').bind(from, to),
+  ])).map((r) => r.results);
+  return new Response(JSON.stringify({ today: today(), from, to, days, pages, refs, events }),
+    { headers: { 'Content-Type': 'application/json; charset=utf-8', ...PRIVATE } });
+}
+
 async function stats(env, key, file) {
   const real = await setting(env, 'stats_key');
-  if (!real || key !== real) return text('Not found', 404);
+  if (!real) return text('Not found', 404);
+  // numbers only, for the weekly report (claude-bridge site_numbers.py): its own key, made from the stats key, opens
+  // just the counts as JSON, never the orders or the email list
+  if (key !== real) {
+    if (file === 'numbers.json' && key === (await sha256(real + '|numbers')).slice(0, 32)) return await numbers(env);
+    return text('Not found', 404);
+  }
   // the email list as a spreadsheet file (src/signup.js)
   if (file === 'signups.csv') {
     return new Response(await listCsv(env), { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="atlas-email-list-${today()}.csv"`, ...PRIVATE } });
