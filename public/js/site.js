@@ -59,6 +59,18 @@
   };
   document.querySelectorAll('[data-surprise]').forEach(function (b) { b.hidden = false; b.addEventListener('click', surprise); });
 
+  // When a search finds nothing: a few words that always find something, as buttons that search for them.
+  var TRY_WORDS = ['pyramid', 'aqueduct', 'castle', 'library', 'Mars', 'garden', 'chariot', 'market'];
+  var tryWords = function (tag, go) {
+    var box = make(tag, 'try-words', 'Popular: ');
+    TRY_WORDS.forEach(function (w) {
+      var b = make('button', 'chip', w); b.type = 'button';
+      b.addEventListener('click', function () { go(w); });
+      box.append(b, ' ');
+    });
+    return box;
+  };
+
   var dlg = null;
   var buildSearch = function () {
     var d = make('dialog', 'search-dlg');
@@ -89,6 +101,7 @@
           var none = make('li', 'sd-none', 'Nothing found for \u201c' + q.trim() + '\u201d. Try another word, or ');
           var all = make('a', '', 'see everything from A to Z'); all.href = '/search/?q=' + encodeURIComponent(q.trim());
           none.append(all, '.'); list.appendChild(none);
+          list.appendChild(tryWords('li', function (w) { input.value = w; draw(); input.focus(); }));
         }
         status.textContent = q.trim() ? (found.length ? found.length + ' found' : 'Nothing found') : '';
       }).catch(function () {
@@ -155,6 +168,7 @@
       // a letter with nothing left is greyed, not removed, so the letter grid keeps its shape
       jumps.forEach(function (a) { var off = document.getElementById(a.getAttribute('href').slice(1)).hidden; a.classList.toggle('az-dim', off); if (off) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled'); });
       spCount.textContent = words.length ? (n ? n + ' ' + noun + (n === 1 ? '' : 's') + ' found' : 'Nothing found. Try another word.') : '';
+      if (words.length && !n) spCount.appendChild(tryWords('span', function (w) { spq.value = w; filter(); spq.focus(); }));
       try { history.replaceState(null, '', words.length ? '?q=' + encodeURIComponent(spq.value.trim()) : location.pathname); } catch (e) {}
     };
     spq.addEventListener('input', filter);
@@ -195,7 +209,7 @@
     var note = make('p', 'pp-note');
     var check = make('span', 'pp-check', '\u2713'); check.setAttribute('aria-hidden', 'true');
     var msg = got >= all ? (isNew ? ' New stamp! You have visited every place in ' : ' You have visited every place in ') + NAMES[hw] + '. '
-      : (isNew ? ' New passport stamp: ' : ' Passport stamp: ') + got + ' of ' + all + ' places in ' + NAMES[hw] + '. ';
+      : (isNew ? ' New passport stamp: ' : ' Passport stamp: ') + got + ' of ' + all + ' places and vehicles in ' + NAMES[hw] + '. ';
     var ppLink = make('a', '', 'Your passport'); ppLink.href = '/play/passport/';
     note.append(check, msg, ppLink);
     var facts = document.querySelector('.b-intro .facts');
@@ -214,7 +228,7 @@
   if (worldHere && dirH && visited(worldHere[1])) {
     var ww = worldHere[1], p = make('p', 'pp-progress');
     var pl = make('a', '', 'See your passport'); pl.href = '/play/passport/';
-    p.append(bar(visited(ww), totals[ww]), 'You have visited ' + visited(ww) + ' of ' + totals[ww] + ' places. ', pl);
+    p.append(bar(visited(ww), totals[ww]), 'You have visited ' + visited(ww) + ' of ' + totals[ww] + ' places and vehicles. ', pl);
     dirH.after(p);
   }
   document.querySelectorAll('.wcard[data-world]').forEach(function (card) {
@@ -414,6 +428,13 @@
     toggle.addEventListener('change', function () { city.classList.toggle('show-labels', toggle.checked); });
   }
 
+  // People on phones: the row stops fading once it is scrolled to its end.
+  document.querySelectorAll('.crowd').forEach(function (row) {
+    var edge = function () { row.classList.toggle('at-end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); };
+    row.addEventListener('scroll', edge, { passive: true });
+    edge();
+  });
+
   // City map: zoom, drag to pan, full screen, highlight a group, and an info strip.
   document.querySelectorAll('[data-map]').forEach(function (shell) {
     var view = shell.querySelector('.map-view');
@@ -442,8 +463,7 @@
       var d = Number(b.dataset.zoom);
       setZoom(d === 0 ? 0 : z + d);
     });
-    // Phones start a little zoomed in, centered, so buildings are big enough to tap.
-    if (view.clientWidth < 640) setZoom(1);
+    // The map opens showing the whole city on every screen; the + button zooms in.
 
     // Drag to pan with a mouse (touch screens scroll natively).
     var drag = null;

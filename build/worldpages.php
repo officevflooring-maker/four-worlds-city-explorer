@@ -397,7 +397,7 @@ HTML,
     $crossBlock = $cross ? '<h2 id="cross-h">The same idea in other worlds</h2><ul class="places places-3">' . $cross . '</ul>' : '';
     $prev = $slugs[($k - 1 + count($slugs)) % count($slugs)];
     $next = $slugs[($k + 1) % count($slugs)];
-    $hero = img($w, $slug, "Illustration of the " . strtolower($r['name']) . " ($label)", '(min-width: 900px) 480px, 90vw', 'fetchpriority="high"');
+    $hero = crop_img($w, $slug, "Illustration of the " . strtolower($r['name']) . " ($label)", 480, 90, 'fetchpriority="high"');
     $heroFull = "/assets/artwork/$w/" . artwork_name($r['src']) . '.webp';
     $nameH = h($r['name']);
     $aka = '';

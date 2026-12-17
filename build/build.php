@@ -48,6 +48,20 @@ function img($world, $name, $alt, $sizes, $attrs = '') {
   return sprintf('<img src="/assets/worlds/%s/%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" decoding="async"%s>',
     $world, $set[$first][0], implode(', ', $srcset), $sizes, $first, $ratioH, h($alt), $attrs ? " $attrs" : '');
 }
+// A world picture cut down to its drawing, so it fills its frame instead of floating in empty space.
+// The bounds come from tools/art-bounds.py (build/art-bounds.json); a picture that already fills its square is left whole.
+// $boxPx and $boxVw are how wide the frame is drawn on wide and narrow screens (for the browser's choice of size).
+function crop_img($w, $name, $alt, $boxPx, $boxVw, $attrs = '') {
+  static $bounds = null;
+  if ($bounds === null) $bounds = json_decode((string) @file_get_contents(__DIR__ . '/art-bounds.json'), true) ?: [];
+  $b = $bounds["$w/$name"] ?? null;
+  if (!$b) return img($w, $name, $alt, "(min-width: 900px) {$boxPx}px, {$boxVw}vw", $attrs);
+  [$l, $t, $r, $btm, $shape] = $b;
+  $bw = $r - $l; $bh = $btm - $t;
+  $sizes = '(min-width: 900px) ' . round($boxPx / $bw) . 'px, ' . round($boxVw / $bw) . 'vw';
+  $style = sprintf('--ar:%s;--l:%s%%;--t:%s%%;--s:%s%%', round($bw * $shape / $bh, 4), round(-$l / $bw * 100, 3), round(-$t / $bh * 100, 3), round(100 / $bw, 3));
+  return '<span class="crop" style="' . $style . '">' . img($w, $name, $alt, $sizes, $attrs) . '</span>';
+}
 // What a picture of a place, a vehicle or a person shows, for picture searches and screen readers:
 // "Illustration of the aqueduct (Ancient Rome)". Trees, horizons and ground stay empty: they are decoration.
 function art_alt($w, $name) {

@@ -10,11 +10,11 @@
   --night: #142039;
   --cream: #fff6e2;
   --cream-line: #f0dcae;
-  --roman: #b3431d;
+  --roman: #a63d1a;
   --modern: #2459c4;
-  --green: #2f7d34;
-  --future: #00798c;
-  --egypt: #95650f;
+  --green: #2a7030;
+  --future: #006d7e;
+  --egypt: #84590b;
   --heaven: #6a4fb3;
   --medieval: #9b1c3c;
   --accent: var(--brand);
@@ -1854,3 +1854,30 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .cmp-cell .cmp-more { margin-top: auto; padding-top: .5rem; }
 .cmp-cell.cmp-plain { background: transparent; border-style: dashed; border-top-style: solid; }
 .cmp-none { color: var(--muted); font-weight: 500; font-style: italic; }
+/* A picture cut down to its drawing (crop_img() in build/build.php) */
+.crop { position: relative; display: block; aspect-ratio: var(--ar); overflow: hidden; }
+.crop > img { position: absolute; left: var(--l); top: var(--t); width: var(--s); max-width: none; height: auto; }
+.b-art .crop { width: min(100%, calc(460px * var(--ar))); margin-inline: auto; }
+.b-art .lb .crop > img { width: var(--s); max-height: none; margin: 0; }
+/* Search with no results: popular words to try */
+.try-words { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .6rem; font-weight: 600; color: var(--muted); list-style: none; }
+.sd-results .try-words { padding: 0 1rem 1rem; }
+.sp-count .try-words { font-size: .95rem; }
+/* Play page on phones: two games to a row, the pictures scaled to fit */
+@media (max-width: 760px) {
+  .play .play-cards:not(.hunt-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .play .play-cards:not(.hunt-cards) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .play .play-cards:not(.hunt-cards) .pa { zoom: .72; }
+  .play .play-cards:not(.hunt-cards) .play-text { padding: .7rem .8rem .9rem; }
+  .play .play-cards:not(.hunt-cards) .play-title { font-size: 1.1rem; }
+  .play .play-cards:not(.hunt-cards) .what { font-size: .85rem; }
+}
+/* People on phones: the sideways row fades at the edge, with a hint */
+.crowd-hint { display: none; }
+@media (max-width: 760px) {
+  .crowd { -webkit-mask: linear-gradient(90deg, #000 82%, transparent); mask: linear-gradient(90deg, #000 82%, transparent); }
+  .crowd-hint { display: block; margin: -.6rem 0 1rem; font-size: .9rem; font-weight: 600; color: var(--muted); }
+}
+@media (max-width: 760px) { .crowd.at-end { -webkit-mask: none; mask: none; } }
+/* the whole city fits at the first zoom level: no sideways scroll bar for the few pixels of trees past the edge */
+.map-view:not(.zoomed) { overflow-x: hidden; }

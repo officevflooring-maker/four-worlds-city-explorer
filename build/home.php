@@ -39,11 +39,11 @@ foreach ($blocks as $w => [$io, $jo, $slugs, $tj]) {
     if (!isset($WORLD_DATA[$w]['pages'][$s])) { fwrite(STDERR, "home hero: unknown page $w/$s\n"); continue; }
     $name = $WORLD_DATA[$w]['pages'][$s]['name'];
     $heroTiles .= '<li class="tile" style="--i:' . $i . ';--j:' . $j . '"><a class="tile-btn" href="/worlds/' . $w . '/' . $s . '/">'
-      . img($w, $s, art_alt($w, $s), '(min-width: 900px) 120px, 15vw', ($w === 'egypt' && $k === 0 ? 'fetchpriority="high" ' : '') . 'draggable="false"')
+      . img($w, $s, art_alt($w, $s), '(min-width: 900px) 120px, 15vw', ($w === 'egypt' && $k === 0 ? 'fetchpriority="high" ' : 'loading="lazy" ') . 'draggable="false"')
       . '<span class="tile-label">' . h($name . ' · ' . $WORLDS[$w]['short']) . '</span></a></li>';
   }
   // the world's own trees
-  foreach ([0, 1] as $di) $heroTiles .= '<li class="tile tile-tree" style="--i:' . ($io + $di) . ';--j:' . ($jo + $tj) . '" aria-hidden="true">' . img($w, $WORLD_DATA[$w]['tree'], '', '(min-width: 900px) 120px, 15vw', 'draggable="false"') . '</li>';
+  foreach ([0, 1] as $di) $heroTiles .= '<li class="tile tile-tree" style="--i:' . ($io + $di) . ';--j:' . ($jo + $tj) . '" aria-hidden="true">' . img($w, $WORLD_DATA[$w]['tree'], '', '(min-width: 900px) 120px, 15vw', 'draggable="false" loading="lazy"') . '</li>';
 }
 // Street life on the front edges: [world, image, page link, u, v]. Whole numbers are street lines. As on the
 // world maps, vehicles drive along the left front street, each in front of its own world.
@@ -195,6 +195,7 @@ page('/', [
 <section class="wrap section" aria-labelledby="people-h">
   <div class="sec-head"><h2 id="people-h">Meet the people</h2><p>Senators and soldiers, runners and dog walkers, scribes and Mars engineers. Find out who uses each city, and how.</p></div>
   <ul class="crowd">{$crowd}</ul>
+  <p class="crowd-hint" aria-hidden="true">Swipe to meet everyone &rarr;</p>
   <ul class="world-links">{$peopleLinks}</ul>
 </section>
 
