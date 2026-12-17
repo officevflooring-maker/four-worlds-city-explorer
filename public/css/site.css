@@ -1843,3 +1843,14 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .toast-x { width: 1.8rem; height: 1.8rem; }
 }
 .about-jump { margin: 1.2rem 0 1.6rem; }
+/* Compare cards: a linked card's heading is the link; a card with no page is plainer */
+.cmp-cell { display: flex; flex-direction: column; position: relative; }
+.cmp-cell.cmp-linked:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgb(20 32 57 / .1); }
+.cmp-cell h3 a { color: var(--ink); text-decoration: none; }
+.cmp-cell h3 a::after { content: " \2192"; color: var(--accent); }
+.cmp-cell h3 a::before, .cmp-more a::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.cmp-cell h3 a:focus-visible, .cmp-more a:focus-visible { outline: none; }
+.cmp-cell:has(a:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
+.cmp-cell .cmp-more { margin-top: auto; padding-top: .5rem; }
+.cmp-cell.cmp-plain { background: transparent; border-style: dashed; border-top-style: solid; }
+.cmp-none { color: var(--muted); font-weight: 500; font-style: italic; }

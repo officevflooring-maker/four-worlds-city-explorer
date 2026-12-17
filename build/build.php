@@ -300,12 +300,18 @@ foreach ($COMPARE as [$key, $label, $question, $cells]) {
     [$imgName, $name, $prompt] = $cells[$w];
     // Link to the building page: the one named in the data, or a page with the same name as the image.
     $page = $cells[$w][3] ?? (isset($WORLD_DATA[$w]['pages'][$imgName]) ? $imgName : null);
-    $more = $page ? '<p class="cmp-more"><a href="/worlds/' . $w . '/' . $page . '/">Read about the ' . h(strtolower($WORLD_DATA[$w]['pages'][$page]['name'])) . '</a></p>' : '';
+    // A card whose picture has its own page: the heading is the link. A card that points to a related page names that
+    // page in its link. A card with no page (the street pictures) says so, and looks plainer (site.css).
+    $href = $page ? '/worlds/' . $w . '/' . $page . '/' : '';
+    $own = $page && $page === $imgName;
+    $head = $own ? '<a href="' . $href . '">' . h($name) . '</a>' : h($name);
+    $more = $own ? '' : ($page ? '<p class="cmp-more">Read more: <a href="' . $href . '">' . h($WORLD_DATA[$w]['pages'][$page]['name']) . '</a></p>'
+      : '<p class="cmp-more cmp-none">A street picture, with no page of its own</p>');
     $art = str_starts_with($imgName, 'ground-')
       ? '<img class="tex-img" src="' . tex($w, $imgName) . '" width="512" height="512" alt="' . h("$name in the {$WORLDS[$w]['name']} city, seen from above") . '" loading="lazy">'
       : img($w, $imgName, "$name in the {$WORLDS[$w]['name']} city", '(min-width: 1000px) 230px, 45vw', 'loading="lazy"');
-    $li .= '<li class="cmp-cell world-' . $w . '"><p class="tag">' . h($WORLDS[$w]['name']) . '</p><div class="cmp-art">' . $art . '</div>'
-      . '<h3>' . h($name) . '</h3><p>' . h($prompt) . '</p>' . $more . '</li>';
+    $li .= '<li class="cmp-cell world-' . $w . ($page ? ' cmp-linked' : ' cmp-plain') . '"><p class="tag">' . h($WORLDS[$w]['name']) . '</p><div class="cmp-art">' . $art . '</div>'
+      . '<h3>' . $head . '</h3><p>' . h($prompt) . '</p>' . $more . '</li>';
   }
   $rows .= '<section class="cmp-row" id="' . $key . '" aria-labelledby="cmp-' . $key . '"><h2 id="cmp-' . $key . '">' . h($label) . '</h2>'
     . '<p class="cmp-q">' . h($question) . '</p><ul class="cmp-grid">' . $li . '</ul></section>';
