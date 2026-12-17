@@ -152,7 +152,8 @@
         if (on) n++;
       });
       secs.forEach(function (s) { s.hidden = !s.querySelector('[data-s]:not([hidden])'); });
-      jumps.forEach(function (a) { a.parentNode.hidden = document.getElementById(a.getAttribute('href').slice(1)).hidden; });
+      // a letter with nothing left is greyed, not removed, so the letter grid keeps its shape
+      jumps.forEach(function (a) { var off = document.getElementById(a.getAttribute('href').slice(1)).hidden; a.classList.toggle('az-dim', off); if (off) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled'); });
       spCount.textContent = words.length ? (n ? n + ' ' + noun + (n === 1 ? '' : 's') + ' found' : 'Nothing found. Try another word.') : '';
       try { history.replaceState(null, '', words.length ? '?q=' + encodeURIComponent(spq.value.trim()) : location.pathname); } catch (e) {}
     };
@@ -354,20 +355,21 @@
     x.addEventListener('click', function () { t.remove(); });
     t.append(im, tx, x);
     document.body.appendChild(t);
-    toastTimer = setTimeout(function () { t.classList.add('toast-out'); setTimeout(function () { t.remove(); }, 400); }, 8000);
+    toastTimer = setTimeout(function () { t.classList.add('toast-out'); setTimeout(function () { t.remove(); }, 400); }, matchMedia('(max-width: 640px)').matches ? 5000 : 8000);
   };
-  window.atlasBadges = function () {
+  window.atlasBadges = function (onLoad) {
     stamps = store.get(PP, {}) || {};
     var got = earned(), seen = store.get('atlas.badges', {}) || {};
     var fresh = BADGES.filter(function (b) { return got[b[0]] && !seen[b[0]]; });
     if (fresh.length) {
       fresh.forEach(function (b) { seen[b[0]] = 1; });
       store.set('atlas.badges', seen);
-      showToast(fresh);
+      // a badge earned by opening the page waits a moment, so it doesn't cover the page as it opens
+      if (onLoad) setTimeout(function () { showToast(fresh); }, 3500); else showToast(fresh);
     }
     drawBadges(got);
   };
-  window.atlasBadges();
+  window.atlasBadges(true);
 
   // Question bank: a question of the day (the same for everyone on a given day), and another on request.
   var qotd = document.querySelector('.qotd');

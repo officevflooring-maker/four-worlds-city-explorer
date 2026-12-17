@@ -165,8 +165,8 @@ foreach ($az as $letter => $list) {
     $li .= '<li data-s="' . h(search_words("$n $y " . ($w ? $WORLDS[$w]['name'] : '') . " $k $d")) . '"' . ($w ? ' class="world-' . $w . '"' : '') . '><a href="' . h($u) . '"><span class="az-art">' . $art . '</span><span class="az-text"><span class="az-name">' . h($n) . '</span><span class="az-meta">' . h($meta) . '</span></span></a></li>';
   }
   $azH .= '<section class="az-sec" id="az-' . strtolower($letter) . '" aria-labelledby="azh-' . strtolower($letter) . '"><h2 id="azh-' . strtolower($letter) . '">' . $letter . '</h2><ul class="az">' . $li . '</ul></section>';
-  $azJump .= '<li><a href="#az-' . strtolower($letter) . '">' . $letter . '</a></li>';
 }
+$azJump = az_jump(array_keys($az), fn($l) => 'az-' . strtolower($l));
 $searchCount = count($SEARCH);
 page('/search/', [
   'title' => 'Find a page: every building, vehicle, person and tour, A to Z',

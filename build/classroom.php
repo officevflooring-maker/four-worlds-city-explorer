@@ -216,8 +216,8 @@ foreach ($gloss as $letter => $list) {
   }
   $id = 'az-' . strtolower($letter);
   $glossH .= '<section class="az-sec" id="' . $id . '" aria-labelledby="' . $id . '-h"><h2 id="' . $id . '-h">' . $letter . '</h2><dl class="gl-list">' . $items . '</dl></section>';
-  $glossJump .= '<li><a href="#' . $id . '">' . $letter . '</a></li>';
 }
+$glossJump = az_jump(array_keys($gloss), fn($l) => 'az-' . strtolower($l));
 page('/teachers/glossary/', [
   'title' => "City glossary: $glossCount key words with meanings",
   'desc' => h("A free glossary of $glossCount key words about cities, buildings, engineering, nature and space, each with a simple meaning and an illustrated page."),

@@ -106,7 +106,8 @@ function shop_promo_for($path) {
   }
   elseif (preg_match('~^/stories/~', $path)) $pick = ['storybook', 'story-starters'];
   elseif (preg_match('~^/tours/~', $path)) $pick = ['journey', 'trivia'];
-  elseif ($path === '/teachers/' || $path === '/teachers/homeschool/') $pick = ['bundle', 'classroom-pack', 'wordwall'];
+  elseif ($path === '/teachers/homeschool/') $pick = ['bundle', 'classroom-pack', 'wordwall'];
+  elseif ($path === '/teachers/') $pick = null;   // the Teachers page has its own shop band
   elseif ($path === '/teachers/worksheets/') $pick = ['classroom-pack', 'activity'];
   elseif (preg_match('~^/teachers/worksheets/~', $path)) $pick = null;   // a worksheet prints its whole page
   elseif ($path === '/teachers/glossary/') $pick = ['wordwall', 'classroom-pack'];
@@ -521,6 +522,7 @@ foreach ($SHOP_SHELVES as $i => [$head, $line, $slugs]) {
   $jump .= '<li><a href="#' . $id . '">' . h($head) . '</a></li>';
   $shelves .= '<section class="wrap section shop-shelf" aria-labelledby="' . $id . '"><div class="sec-head"><h2 id="' . $id . '">' . h($head) . '</h2><p>' . h($line) . '</p></div>' . shop_cards('', $slugs) . '</section>';
 }
+$nBundle = count(SHOP_PACKS['bundle']);
 $nProducts = count($SHOP_INFO) - count(SHOP_PACKS) - count(array_filter(array_keys($SHOP_INFO), 'shop_paused'));   // the packs hold the same things again
 $payWhere = shop_etsy() ? 'On Etsy, where our shop is called ' . ETSY_NAME . '.' : 'On our secure checkout, run by Stripe. No account needed.';
 $payPolicy = shop_etsy() ? "Payment happens on Etsy, under Etsy's own privacy policy." : "Payment happens on Stripe's checkout page, under Stripe's own privacy policy.";
@@ -534,7 +536,7 @@ page('/shop/', [
 <section class="wrap section page-head">
   <p class="tag">Shop · For grown-ups</p>
   <h1>Games, activities and classroom packs</h1>
-  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site, and two packs that cost less than buying one by one. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
+  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site. Buy one at a time, or save with a pack: the Everything Bundle has all {$nBundle} printables in one purchase. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
   <ul class="shop-jump">{$jump}</ul>
 </section>
 {$shelves}

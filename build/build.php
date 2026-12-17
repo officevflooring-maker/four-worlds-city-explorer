@@ -145,7 +145,9 @@ function page($path, $o) {
   foreach ($links as $href => $label) {
     $cur = $href === $path ? ' aria-current="page"' : ($href !== '/' && str_starts_with($section, $href) ? ' aria-current="true"' : '');
     $wc = str_starts_with($href, '/worlds/') ? ' class="nav-' . basename($href) . '"' : '';
-    $li = "<li><a href=\"$href\"$cur$wc>" . h($label) . "</a></li>";
+    // a world link carries its full name for the phone menu (site.css shows one or the other)
+    $text = $wc ? '<span class="nl-short">' . h($label) . '</span><span class="nl-full">' . h($GLOBALS['WORLDS'][basename($href)]['name']) . '</span>' : h($label);
+    $li = "<li><a href=\"$href\"$cur$wc>$text</a></li>";
     if ($wc) $nav .= $li; else $navMore .= $li;
   }
   $year = substr(LASTMOD, 0, 4);
@@ -225,7 +227,7 @@ HTML;
     <img class="footer-logo" src="/assets/brand/atlas-emblem-200.webp" srcset="/assets/brand/atlas-emblem-200.webp 200w, /assets/brand/atlas-emblem-400.webp 400w" sizes="110px" width="200" height="192" alt="" loading="lazy" decoding="async">
     <div>
       <p><strong>The Atlas of Cities: Past, Present and Imagined</strong> - a free educational project about how cities work, for classrooms and <a href="/teachers/homeschool/">homeschool families</a>.</p>
-      <p>No accounts, no ads, no personal tracking. <a href="/about/">About</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a></p>
+      <p>No accounts, no ads, no personal tracking. <a href="/about/">About</a> · <a href="/about/#contact">Contact</a> · <a href="/support/">Support this project</a> · <a href="/about/#privacy">Privacy</a> · <a href="/search/">Find a page</a> · <a href="/about/#sources">Sources</a> · <a href="/credits/">Photo credits</a> · <a href="/shop/">Shop</a> · <a href="/free/">Free sampler</a> · <a href="{$pinterest}" rel="noopener">Pinterest</a></p>
       <div class="footer-sites" role="group" aria-label="Our other sites">
         <a href="{$game}"><img src="/assets/brand/good-and-faithful-320.webp" width="320" height="239" alt="Good &amp; Faithful" loading="lazy" decoding="async"><span><small>A Christian family game: chores, school and Bible verses become quests</small><i>goodandfaithfulgame.com</i></span></a>
         <a href="{$sister}"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="Every Stone Speaks" loading="lazy" decoding="async"><span><small>Free Bible lessons for kids, in pictures</small><i>everystonespeaks.com</i></span></a>
@@ -245,6 +247,16 @@ HTML;
   @mkdir(dirname($file), 0777, true);
   file_put_contents($file, version_assets($html));
   echo "wrote $path\n";
+}
+
+// The letter list on the A to Z pages: # and A to Z always, so the grid has full rows; a letter with nothing is greyed.
+function az_jump($have, $id) {
+  $o = '';
+  foreach (array_merge(['#'], range('A', 'Z')) as $l) {
+    $o .= in_array($l, $have, true) ? '<li><a href="#' . $id($l) . '">' . $l . '</a></li>'
+      : '<li><span class="az-off" title="Nothing starts with ' . ($l === '#' ? 'a number' : $l) . '">' . $l . '</span></li>';
+  }
+  return $o;
 }
 
 function crumbs($items) {
@@ -331,10 +343,13 @@ HTML,
 
 // ---------- About ----------
 $srcList = '';
+$srcTotal = 0;
 foreach ($WORLD_DATA as $w => $D) {
-  $srcList .= '<h3>' . h($WORLDS[$w]['name']) . '</h3><ul class="sources">';
+  // one folded list per world, so the page stays short (the text is still in the page for search engines)
+  $srcTotal += count($D['sources']);
+  $srcList .= '<details class="src-world world-' . $w . '"><summary><span>' . h($WORLDS[$w]['name']) . '</span> <span class="src-n">' . count($D['sources']) . ' sources</span></summary><ul class="sources">';
   foreach ($D['sources'] as $s) $srcList .= '<li>' . h($s) . '</li>';
-  $srcList .= '</ul>';
+  $srcList .= '</ul></details>';
 }
 $sister = SISTER_URL;
 $help = HELP_EMAIL;
@@ -349,8 +364,9 @@ page('/about/', [
   <img class="about-logo" src="/assets/brand/atlas-wordmark-360.webp" srcset="/assets/brand/atlas-wordmark-360.webp 360w, /assets/brand/atlas-wordmark-720.webp 720w" sizes="(min-width: 640px) 220px, 180px" width="360" height="364" alt="The Atlas of Cities">
   <h1>About this project</h1>
   <p class="lead">The Atlas of Cities is a free educational and creative website. It uses illustrated cities to help visitors notice how cities work and think about what makes a good place to live.</p>
+  <nav aria-label="On this page"><ul class="jump about-jump"><li><a href="#worlds-are">The worlds</a></li><li><a href="#owner">Who we are</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#artwork">Artwork and reuse</a></li><li><a href="#sources">Sources</a></li></ul></nav>
 
-  <h2>What each world is</h2>
+  <h2 id="worlds-are">What each world is</h2>
   <p><strong>Ancient Egypt</strong>, <strong>ancient Rome</strong> and the <strong>Medieval Kingdom</strong> are historical settings. Each of their building pages keeps history separate from the artist's interpretation and lists the sources it is based on. The illustrations are not exact reconstructions; photos of real sites show what survives today.</p>
   <p>The <strong>modern town</strong> is imagined, but its pages explain real buildings, vehicles and systems: why towns need them, how they are built and who they serve.</p>
   <p>The <strong>Green World</strong> is drawn from real nature: its buildings are design ideas from forests, water and plants, each paired with real nature-based technology. The <strong>robotic future</strong> is speculative. Neither describes a real culture or a prediction. Each page uses labels so you always know what you are reading:</p>
@@ -367,7 +383,7 @@ page('/about/', [
   <p id="contact">Questions, ideas or a mistake to report: write to <a href="mailto:{$help}">{$help}</a>.</p>
 
   <h2 id="privacy">Privacy</h2>
-  <p>This site has no accounts, comments, chat or ads, and it does not track you. It sets no cookies and loads nothing from other websites. Our web host may keep standard server logs.</p>
+  <p>This site has no accounts, comments, chat or ads. It sets no cookies and loads nothing from other websites. We only count page opens and button clicks, as plain numbers with nothing about you (see below). Our web host may keep standard server logs.</p>
   <p id="email-list">The one form is the email list on the <a href="/free/">free sampler</a> page, for parents, teachers and other grown-ups. Joining is optional: the sampler downloads without it. If you join, we keep your email address, the day you joined and the page you joined on, and nothing else. We use it only to write a few times a year with new free pages, new packs and shop news, and we never share or sell it. When we choose an email service to send these emails, we will name it here. You can <a href="/free/remove/">leave the list</a> at any time, and your address is deleted; that page also removes an address a child entered by mistake. To stop robots filling the list, Cloudflare, our web host, briefly limits how many tries one connection can make. We don't store IP addresses.</p>
   <p id="counting">We do count how often each page is opened, which website a visit came from, and how often a Buy or download button is clicked, so we know what is useful. The count is a plain number kept on our own server. It stores no cookie, no IP address and nothing about you or your device, and it is not shared with anyone.</p>
   <p>Passport stamps, quiz scores and the city you build are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
@@ -383,8 +399,9 @@ page('/about/', [
   <p>Photos of real places come from Wikimedia Commons and are public domain or shared under Creative Commons licenses. Each photo is credited where it appears, and all licenses are listed on the <a href="/credits/">photo credits</a> page.</p>
 
   <h2 id="sources">Sources</h2>
-  <p>The building pages are based on these sources, listed by world. Each page also lists the sources it uses.</p>
+  <p>The building pages are based on {$srcTotal} sources. Open a world to see its list. Each building page also lists the sources it uses.</p>
   {$srcList}
+  <p class="small"><a href="#main">Back to the top</a></p>
 </section>
 HTML,
   'ld' => [crumbs([['Home', '/'], ['About', '/about/']])],

@@ -50,7 +50,7 @@ foreach ([
 ] as [$href, $tag, $title, $text]) $tools .= '<li class="guide-card tool-card"><a href="' . $href . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
 $hubList = [];
 foreach (array_keys($TEACH) as $k => $slug) $hubList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $TEACH[$slug]['h1'], 'url' => url("/teachers/$slug/")];
-$promo = shop_cards('', ['classroom-pack', 'wordwall', 'bingo', 'planners']);
+$promo = shop_cards('', ['bundle', 'classroom-pack', 'wordwall', 'bingo']);
 // The guided tours belong with the lessons (build/tours.php, loaded before this file).
 $teachTours = '';
 foreach (array_keys($TOURS) as $slug) $teachTours .= tour_card($slug);

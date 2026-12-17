@@ -1798,3 +1798,48 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .footer-sites small { font-size: .98rem; }
 .footer-sites i { font-style: normal; font-size: .88rem; color: var(--gold); }
 @media (max-width: 680px) { .footer-sites { grid-template-columns: minmax(0, 1fr); } .footer-sites img { width: 112px; } }
+
+/* ---------- Review fixes, Dec 16, 2026 ---------- */
+/* hero: who the site is for */
+.hero-for { margin: -.1rem 0 .7rem; font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; color: var(--brand); }
+/* About: jump links, folded source lists */
+.about-jump { margin: 1.2rem 0 .4rem; }
+.about h2[id], .about p[id] { scroll-margin-top: 84px; }
+.src-world { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin: .5rem 0; }
+.src-world summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 1rem; font-weight: 700; cursor: pointer; }
+.src-world .src-n { font-weight: 600; font-size: .88rem; color: var(--muted); }
+.src-world .sources { padding: 0 1.2rem 1rem 2.2rem; margin: 0; }
+.src-world .sources li { font-size: .95rem; }
+@media print { .src-world > .sources { display: block; } }
+/* menu: short world names on the wide header, full names in the phone menu */
+.nl-full { display: none; }
+@media (max-width: 1180px) {
+  .has-menu .nl-short { display: none; }
+  .has-menu .nl-full { display: inline; }
+  .has-menu .nav-worlds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* breadcrumbs on phones: one line, the page itself left out (its title is right below) */
+@media (max-width: 640px) {
+  .crumbs ol { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+  .crumbs li[aria-current] { display: none; }
+  .crumbs li { display: flex; align-items: center; flex: none; }
+  .crumbs li:has(+ li[aria-current]) { flex: 0 1 auto; min-width: 0; }
+  .crumbs li:has(+ li[aria-current]) a { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+/* tour numbers: one row */
+.guide-meta.tour-meta { grid-template-columns: max-content minmax(0, 1fr) max-content; gap: .6rem 1.4rem; }
+/* letter lists: # and A to Z in full rows, empty letters greyed */
+.az-off { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px dashed var(--line); border-radius: 8px; color: #b9b0a2; font-weight: 700; cursor: default; }
+.az-jump a.az-dim { opacity: .35; pointer-events: none; }
+@media screen and (max-width: 1180px) {
+  .az-jump { display: grid; grid-template-columns: repeat(9, minmax(0, 2.6rem)); gap: .3rem; }
+  .az-jump a, .az-off { width: auto; }
+}
+/* the badge note on phones: a slim bar at the bottom edge */
+@media (max-width: 640px) {
+  .toast { left: 8px; right: 8px; bottom: 8px; max-width: none; padding: .45rem .6rem; gap: .5rem; border-width: 1px; border-radius: 12px; font-size: .92rem; }
+  .toast img { width: 34px; height: 34px; }
+  .toast a { display: inline; }
+  .toast-x { width: 1.8rem; height: 1.8rem; }
+}
+.about-jump { margin: 1.2rem 0 1.6rem; }
