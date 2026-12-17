@@ -137,6 +137,8 @@ The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`,
 - **Email list** (`src/signup.js`, since Nov 18, 2026). The box on `/free/` (`build/packs.php`) posts to `/signup/`: an email address, the "I'm 18 or older" tick and a hidden field only robots fill in. The `subscribers` table keeps the address, when it joined, the page and the promise it was given (`PROMISE` in signup.js: "a few emails a year: new free pages, new packs and shop news"). Nothing else. `/free/remove/` deletes an address. The sampler still downloads without joining. The owner downloads the list at `/stats/KEY/signups.csv`. Robots are held back by the hidden field, the browser's Origin header, Cloudflare's rate limiter (`SIGNUP_LIMIT` in `wrangler.jsonc`, nothing stored) and a cap of 300 new addresses a day. No email is sent yet: the owner picks an email service before the first one, and then the About page's privacy section names it. Tests: `node tools/signup-test.mjs`.
 - **Trying it at home:** `npx wrangler dev` serves the site with the script, using a local copy of the database (`npx wrangler d1 execute atlasofcities --local --file=src/schema.sql` makes its tables).
 
+Picture frames: `python tools/art-bounds.py` records where each world picture's drawing sits in its transparent square (`build/art-bounds.json`), so `crop_img()` can show a place page's picture cut to its drawing. Run it after adding or retaking pictures.
+
 Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture, which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
 
 The sitemap gives each page the day its content last changed (`build/lastmod.json`, kept by the build).
