@@ -9,7 +9,7 @@
 # Usage: bash tools/copy-green-redraw.sh && bash tools/make-thumbs.sh && php tools/make-og-places.php green
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LRPG="${LRPG_ART:-/c/Users/ax707/Projects/life-game/life-rpg/art}"
+LRPG="${LRPG_ART:-/c/Users/ax707/Projects/good-and-faithful/good-and-faithful-game/art}"
 IN="$LRPG/inbox/done/elven"
 W="$ROOT/public/assets/worlds/green"; A="$ROOT/public/assets/artwork/green"
 webp() { ffmpeg -nostdin -loglevel error -y -i "$1" -vf "$3" -c:v libwebp -quality "$4" -compression_level 4 "$2"; }

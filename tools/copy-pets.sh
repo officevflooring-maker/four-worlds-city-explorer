@@ -7,7 +7,7 @@
 # Usage: bash tools/copy-pets.sh   (needs ffmpeg with libwebp; skips files that already exist)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LRPG="${LRPG_ART:-/c/Users/ax707/Projects/life-game/life-rpg/art}"
+LRPG="${LRPG_ART:-/c/Users/ax707/Projects/good-and-faithful/good-and-faithful-game/art}"
 P="$LRPG/inbox/done/pets"
 OUT="$ROOT/public/assets/pets"
 webp() { # in, out, filter, quality

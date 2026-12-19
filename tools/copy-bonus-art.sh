@@ -11,7 +11,7 @@
 # Usage: bash tools/copy-bonus-art.sh   (needs ffmpeg with libwebp; skips files that already exist)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LRPG="${LRPG_ART:-/c/Users/ax707/Projects/life-game/life-rpg/art}"
+LRPG="${LRPG_ART:-/c/Users/ax707/Projects/good-and-faithful/good-and-faithful-game/art}"
 B="$LRPG/inbox/done/bonus"
 webp() { # in, out, filter, quality
   [ -f "$2" ] && return
