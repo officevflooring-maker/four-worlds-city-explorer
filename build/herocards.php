@@ -153,7 +153,7 @@ page('/play/hero-cards/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Hero Cards</li></ol></nav>
 </div>
-<section class="wrap section hcg" data-herocards aria-labelledby="hc-h">
+<section class="wrap section game hcg" data-herocards aria-labelledby="hc-h">
   <h1 id="hc-h">Hero Cards</h1>
   <div class="hcg-start">
     <div class="hcg-fan" aria-hidden="true">{$hcFan}</div>

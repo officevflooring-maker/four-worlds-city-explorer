@@ -59,7 +59,7 @@ The site is live at https://atlasofcities.org. After each change:
 | `/teachers/{guide}/` | One guide each: quick answer, grades, time, steps, FAQ (FAQPage data), building pages to use, sources |
 | `/teachers/free-images-for-classroom/` | How to use and credit the site's CC BY art |
 | `/compare/` | One city question across all seven worlds (printable) |
-| `/play/` | Play and create: the 13 games below |
+| `/play/` | City games for kids: the City Builder on top, then the other 11 games in three groups with the visitor's own best results (`public/js/playhub.js` reads them from the browser), the passport and more to explore |
 | `/play/city-builder/` | City builder: more than 340 pieces (buildings, trees, ground, people and vehicles) from all seven worlds on a 6 x 6, 8 x 8 or 10 x 10 city; ten needs, ten challenges, zoom, full screen, name your city, save a picture, copy a link, print a worksheet. My cities keeps every city built in this browser (`atlas.cities`); a shared city becomes the visitor's own copy once they change it. Links: `#pick=CODE` opens it with a piece picked, `#challenge=ID` starts a challenge with a new city (ids in `CHALLENGES`, `build/cities.php`), `#city=...` is a saved city. Six example cities to start from are `EXAMPLE_CITIES` in the same file; the guide `/teachers/city-builder-challenges/` lists every challenge with its link |
 | `/play/quiz/` | City quiz: ten questions in five kinds (name it, which world, same job in another world, key words, who works here) |
 | `/play/map-hunt/` | Map hunt: read a clue, find the place on a world map (the game runs on `/worlds/{world}/#hunt`) |

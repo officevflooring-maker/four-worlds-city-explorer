@@ -65,7 +65,7 @@ foreach (WORLD_ORDER as $w) {
 $cityPics = '';
 foreach (EXAMPLE_CITIES as $slug => [$name, , , $alt, $code])
   $cityPics .= '<li><a href="' . h("/play/city-builder/#city=$code") . '"><img src="/assets/cities/' . $slug . '-480.webp" srcset="/assets/cities/' . $slug . '-480.webp 480w, /assets/cities/' . $slug . '-800.webp 800w" sizes="(min-width: 761px) 230px, 150px" width="480" height="270" alt="' . h($alt) . '" decoding="async" loading="lazy"><span>' . h($name) . '</span></a></li>';
-$gameRow = play_cards(['/play/world-sort/', '/play/shadows/', '/play/quiz/', '/play/puzzle/', '/play/map-hunt/', '/play/passport/']);
+$gameRow = play_cards(['/play/world-sort/', '/play/shadows/', '/play/quiz/', '/play/puzzle/', '/play/map-hunt/', '/play/passport/'], true);
 
 // Teachers: four guides with a picture, and a row of printables.
 $needPics = '';

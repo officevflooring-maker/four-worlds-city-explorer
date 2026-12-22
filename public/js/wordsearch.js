@@ -12,7 +12,8 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var set = 'roman', last = {}, puzzle = null, cells = [], N = 12, found = {}, nFound = 0, first = null, preview = [];
+  var on = root.querySelector('[data-set][aria-pressed="true"]');
+  var set = on ? on.getAttribute('data-set') : 'all', last = {}, puzzle = null, cells = [], N = 12, found = {}, nFound = 0, first = null, preview = [];
 
   var say = function (text) { count.textContent = text; };
   var tally = function () { return 'Found ' + nFound + ' of ' + puzzle.w.length + ' words.'; };

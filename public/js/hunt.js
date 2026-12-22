@@ -19,13 +19,18 @@
   var tiles = Array.prototype.slice.call(map.querySelectorAll('.tile[data-name]:not(.decor)'));
   var round = [], at = 0, firstTry = 0, tries = 0, solved = false, active = false;
 
-  // The clue is the place's one-line summary, with the words of its name hidden.
+  // The clue is the place's one-line summary with the words of its name left blank. It comes back as text, hidden words, text, ...
+  // Hidden words side by side ("green roof", "statues of emperors") share one blank.
+  var SMALL = ['the', 'and', 'for', 'with', 'from', 'that', 'its', 'above', 'many', 'long'];
   var clueFor = function (tile) {
+    var words = tile.getAttribute('data-name').toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter(function (w) { return w.length > 2 && SMALL.indexOf(w) < 0; });
+    var ways = words.map(function (w) { return w.length === 3 ? w + 's?\\b' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + '(?:y|ies)[a-z]*' : w + '[a-z]*'; });
     var text = tile.getAttribute('data-sum');
-    tile.getAttribute('data-name').toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).forEach(function (w) {
-      if (w.length > 3) text = text.replace(new RegExp('\\b' + w + '[a-z]*', 'gi'), '\u2026');
-    });
-    return text;
+    if (ways.length) text = text.replace(new RegExp('\\b(?:' + ways.join('|') + ')', 'gi'), '\u0001$&\u0002').replace(/\u0002([ -](?:of )?)\u0001/g, '$1');
+    return text.split(/[\u0001\u0002]/);
+  };
+  var fillIn = function () {
+    bar.querySelectorAll('.blank').forEach(function (b) { b.textContent = b.getAttribute('data-word'); b.classList.add('on'); b.style.width = ''; });
   };
   var reset = function () {
     tiles.forEach(function (t) { t.classList.remove('hunt-ok', 'hunt-no', 'hunt-show', 'on'); });
@@ -43,7 +48,15 @@
     solved = false;
     bar.innerHTML = '';
     var top = make('p', 'hunt-top', 'Clue ' + (at + 1) + ' of ' + round.length + ' \u00b7 Found on the first try: ' + firstTry);
-    var clue = make('p', 'hunt-clue', clueFor(round[at]));
+    var clue = make('p', 'hunt-clue');
+    clueFor(round[at]).forEach(function (part, i) {
+      if (i % 2 === 0) { clue.appendChild(document.createTextNode(part)); return; }
+      var b = make('span', 'blank');
+      b.setAttribute('data-word', part);
+      b.style.width = Math.max(2.2, part.length * .5) + 'em';
+      b.appendChild(make('span', 'sr-only', 'blank'));
+      clue.appendChild(b);
+    });
     var msg = make('p', 'hunt-msg', 'Find this place on the map.');
     msg.setAttribute('aria-live', 'polite');
     var acts = make('p', 'hunt-acts');
@@ -61,6 +74,7 @@
     var tile = round[at];
     solved = true;
     reset();
+    fillIn();
     tile.classList.add(found ? 'hunt-ok' : 'hunt-show');
     var name = tile.getAttribute('data-name');
     var m = say(found ? (tries ? 'Found it: ' : 'Found it on the first try: ') + name + '. ' : 'It was the ' + name + '. ', found ? 'ok' : '');
@@ -97,6 +111,7 @@
   var start = function () {
     active = true;
     map.classList.add('hunting');
+    shell.classList.add('hunt-on');   // the clue and the whole city fit on one screen (site.css)
     if (labels) { labels.checked = false; labels.disabled = true; map.classList.remove('show-labels'); }
     info.hidden = true;
     bar.hidden = false;
@@ -113,6 +128,7 @@
   var stop = function () {
     active = false;
     map.classList.remove('hunting');
+    shell.classList.remove('hunt-on');
     reset();
     if (labels) labels.disabled = false;
     info.hidden = false;
@@ -145,5 +161,10 @@
 
   startBtn.hidden = false;
   startBtn.addEventListener('click', start);
-  if (location.hash === '#hunt') start();
+  if (location.hash === '#hunt') {
+    start();
+    // The browser goes to #hunt (the heading) once the page has loaded: come back to the clue.
+    var back = function () { requestAnimationFrame(function () { if (active) shell.scrollIntoView({ block: 'start' }); }); };
+    if (document.readyState === 'complete') back(); else window.addEventListener('load', back);
+  }
 })();

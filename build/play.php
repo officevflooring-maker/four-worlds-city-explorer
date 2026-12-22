@@ -190,8 +190,30 @@ HTML,
   'ld' => [crumbs([['Home', '/'], ['Find a page', '/search/']])],
 ]);
 
-// ---------- Cards for the activities (play hub, and a few on the home page) ----------
-function play_cards($only = null) {
+// ---------- Cards for the activities (the Play page, the home page, and under every game) ----------
+// The Play page shows the City Builder on top, then these in rows of four (two to a row on phones), so no row has an
+// empty place. Everything but the passport is a game.
+const PLAY_GROUPS = [
+  'Look closely' => ['/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/'],
+  'Show what you know' => ['/play/world-sort/', '/play/quiz/', '/play/map-hunt/', '/play/word-search/'],
+  'Cards and stamps' => ['/play/hero-cards/', '/play/card-memory/', '/play/memory/', '/play/passport/'],
+];
+function play_games() {
+  return array_values(array_diff(array_merge(['/play/city-builder/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
+}
+$gameCount = count(play_games());   // also on the home page
+
+// One card: a picture and a title, and on the Play page one short line and a fact. public/js/playhub.js fills .play-mine
+// with the visitor's own best result.
+function play_card($href, $title, $art, $what = '', $fact = '', $go = 'arrow') {
+  $mine = $fact !== '' ? '<span class="play-mine" data-mine="' . basename($href) . '"></span>' : '';
+  return '<li class="play-card"><a href="' . $href . '">' . $art . '<span class="play-text"><span class="play-title">' . h($title) . '</span>'
+    . ($what !== '' ? '<span class="what">' . h($what) . '</span>' . $mine : '') . '</span>'
+    . ($fact !== '' ? '<span class="play-fact">' . h($fact) . '</span>' : '')
+    . ($what !== '' ? '<span class="play-dot dot-' . $go . '" aria-hidden="true"></span>' : '') . '</a></li>';
+}
+// The cards of these pages, in this order. $short: the picture and the title alone.
+function play_cards($only, $short = false) {
   global $WORLD_DATA, $WORLDS;   // $WORLDS for each world's face
   $total = 0;
   foreach ($WORLD_DATA as $D) $total += count($D['pages']);
@@ -213,63 +235,77 @@ function play_cards($only = null) {
   $pz = '';
   $pzSrc = thumb('green', 'treetop-village')[0] ?? '';
   for ($k = 0; $k < 9; $k++) $pz .= '<span' . ($k === 5 ? ' class="out"' : '') . ' style="background-image:url(' . $pzSrc . ');background-position:' . ($k % 3) * 50 . '% ' . intdiv($k, 3) * 50 . '%"></span>';
-  $cards = [
-    ['/play/city-builder/', 'Build your own city', 'Mix buildings from all seven worlds, then try the ten challenges.', 'Start building', '<span class="pa pa-build" aria-hidden="true"><span class="pa-ground"></span>' . $b . '</span>'],
-    ['/play/world-sort/', 'World sort', 'A race against the clock: send each picture home to its world.', 'Start sorting', '<span class="pa pa-sort" aria-hidden="true"><span class="pa-sortcard">' . thumb_img(thumb('egypt', 'camel')) . '</span><span class="pa-bins">' . $bins . '</span></span>'],
-    ['/play/shadows/', 'Shadow match', 'Whose shadow is it? Find the building, person or vehicle that fits.', 'Match shadows', '<span class="pa pa-shadow" aria-hidden="true"><span class="pa-sil">' . thumb_img(thumb('green', 'deer-statue')) . '</span><span class="pa-col">' . thumb_img(thumb('green', 'deer-statue')) . '</span></span>'],
-    ['/play/zoom/', 'Zoom detective', 'A close-up slowly zooms out. Name it early to score more.', 'Start zooming', '<span class="pa pa-zoom" aria-hidden="true"><span class="pa-zf">' . thumb_img(thumb('medieval', 'windmill')) . '</span></span>'],
-    ['/play/odd-one-out/', 'Odd one out', 'Four pictures, and one does not belong. Can you spot it?', 'Spot it', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $odd . '</span></span>'],
-    ['/play/puzzle/', 'Picture puzzle', 'Swap the mixed-up pieces until the picture is whole again.', 'Solve a puzzle', '<span class="pa pa-puzzle" aria-hidden="true"><span class="pa-pz">' . $pz . '</span></span>'],
-    ['/play/quiz/', 'City quiz', 'Five quizzes: buildings, worlds, jobs, key words and people.', 'Take the quiz', '<span class="pa pa-quiz" aria-hidden="true">' . thumb_img(thumb('roman', 'aqueduct')) . '<span class="pa-q">?</span><span class="pa-opts"><span></span><span></span><span></span></span></span>'],
-    ['/play/map-hunt/', 'Map hunt', 'Read a clue, then find the place on a city map.', 'Start hunting', '<span class="pa pa-hunt" aria-hidden="true"><span class="pa-lens">' . thumb_img(thumb('green', 'treetop-village')) . '</span><span class="pa-handle"></span></span>'],
-    ['/play/memory/', 'Memory match', 'Turn over two cards at a time and find the pairs that go together.', 'Play memory', '<span class="pa pa-mem" aria-hidden="true"><span class="pa-card pa-card-back"><img src="/assets/brand/aoc-icon-64.webp" width="44" height="44" alt=""></span><span class="pa-card">' . thumb_img(thumb('roman', 'aqueduct')) . '</span><span class="pa-card">' . thumb_img(thumb('future', 'water-recycler')) . '</span></span>'],
-    ['/play/card-memory/', 'Card memory', 'Turn over painted trading cards and match the seven city worlds.', 'Flip the cards', '<span class="pa pa-cm" aria-hidden="true">' . cm_mini() . cm_mini('medieval') . cm_mini('heaven') . '</span>'],
-    ['/play/hero-cards/', 'Hero Cards', 'Duel the computer with painted cards from seven worlds, then collect them in an album.', 'Play a duel', '<span class="pa pa-hc" aria-hidden="true">' . hc_card_html(hc_by_id('modern_heli')) . hc_card_html(hc_by_id('medieval_knight')) . hc_card_html(hc_by_id('green_fox')) . '</span>'],
-    ['/play/word-search/', 'Word search', 'Find ten hidden city words, then learn what they mean.', 'Find words', '<span class="pa pa-words" aria-hidden="true"><span class="pa-letters">' . $letters . '</span></span>'],
-    ['/stories/', 'Picture-book stories', 'A painted story in three chapters for every world. Read it, print it or listen.', 'Read a story', '<span class="pa pa-story" aria-hidden="true">' . story_img('medieval', 1, 3, '', '(min-width: 900px) 360px, 90vw') . '</span>'],
-    ['/play/passport/', 'Your city passport', "Collect stamps and badges. Can you visit all $total places?", 'See your stamps', '<span class="pa pa-pass" aria-hidden="true">' . $stamps . '</span>'],
+  $cards = [   // address => [title, one short line, a fact, the picture]
+    '/play/city-builder/' => ['Build your own city', 'Mix buildings from all seven worlds.', '10 needs', '<span class="pa pa-build" aria-hidden="true"><span class="pa-ground"></span>' . $b . '</span>'],
+    '/play/shadows/' => ['Shadow match', 'Find the building, person or vehicle that fits the shadow.', '10 shadows', '<span class="pa pa-shadow" aria-hidden="true"><span class="pa-sil">' . thumb_img(thumb('green', 'deer-statue')) . '</span><span class="pa-col">' . thumb_img(thumb('green', 'deer-statue')) . '</span></span>'],
+    '/play/zoom/' => ['Zoom detective', 'A close-up slowly zooms out. Name it early to score more.', '10 pictures', '<span class="pa pa-zoom" aria-hidden="true"><span class="pa-zf">' . thumb_img(thumb('medieval', 'windmill')) . '</span></span>'],
+    '/play/odd-one-out/' => ['Odd one out', 'Four pictures, and one does not belong. Can you spot it?', '10 puzzles', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $odd . '</span></span>'],
+    '/play/puzzle/' => ['Picture puzzle', 'Swap the mixed-up pieces until the picture is whole again.', '9 to 25 pieces', '<span class="pa pa-puzzle" aria-hidden="true"><span class="pa-pz">' . $pz . '</span></span>'],
+    '/play/world-sort/' => ['World sort', 'Send each picture home to its world before time runs out.', '1 minute', '<span class="pa pa-sort" aria-hidden="true"><span class="pa-sortcard">' . thumb_img(thumb('egypt', 'camel')) . '</span><span class="pa-bins">' . $bins . '</span></span>'],
+    '/play/quiz/' => ['City quiz', 'Buildings, worlds, jobs, key words and people.', '5 quizzes', '<span class="pa pa-quiz" aria-hidden="true">' . thumb_img(thumb('roman', 'aqueduct')) . '<span class="pa-q">?</span><span class="pa-opts"><span></span><span></span><span></span></span></span>'],
+    '/play/map-hunt/' => ['Map hunt', 'Read a clue, then find the place on a city map.', '8 clues', '<span class="pa pa-hunt" aria-hidden="true"><span class="pa-lens">' . thumb_img(thumb('green', 'treetop-village')) . '</span><span class="pa-handle"></span></span>'],
+    '/play/word-search/' => ['Word search', 'Find the hidden city words, then learn what they mean.', '10 words', '<span class="pa pa-words" aria-hidden="true"><span class="pa-letters">' . $letters . '</span></span>'],
+    '/play/hero-cards/' => ['Hero Cards', 'Duel the computer, and collect the cards in an album.', '56 cards', '<span class="pa pa-hc" aria-hidden="true">' . hc_card_html(hc_by_id('modern_heli')) . hc_card_html(hc_by_id('medieval_knight')) . hc_card_html(hc_by_id('green_fox')) . '</span>'],
+    '/play/card-memory/' => ['Card memory', 'Turn over painted cards and match the seven city worlds.', '7 pairs', '<span class="pa pa-cm" aria-hidden="true">' . cm_mini() . cm_mini('medieval') . cm_mini('heaven') . '</span>'],
+    '/play/memory/' => ['Memory match', 'Turn over two cards at a time and find what goes together.', '6 pairs', '<span class="pa pa-mem" aria-hidden="true"><span class="pa-card pa-card-back"><img src="/assets/brand/aoc-icon-64.webp" width="44" height="44" alt=""></span><span class="pa-card">' . thumb_img(thumb('roman', 'aqueduct')) . '</span><span class="pa-card">' . thumb_img(thumb('future', 'water-recycler')) . '</span></span>'],
+    '/play/passport/' => ['Your city passport', 'Collect a stamp for every place you visit, and badges too.', "$total places", '<span class="pa pa-pass" aria-hidden="true">' . $stamps . '</span>'],
   ];
   $out = '';
-  foreach ($cards as [$href, $title, $text, $go, $art]) {
-    if ($only && !in_array($href, $only)) continue;
-    $out .= '<li class="play-card"><a href="' . $href . '">' . $art . '<span class="play-text"><span class="play-title">' . h($title) . '</span><span class="what">' . h($text) . '</span><span class="play-go">' . h($go) . ' <span aria-hidden="true">&rarr;</span></span></span></a></li>';
+  foreach ($only as $href) {
+    [$title, $what, $fact, $art] = $cards[$href];
+    $out .= $short ? play_card($href, $title, $art) : play_card($href, $title, $art, $what, $fact, $href === '/play/passport/' ? 'arrow' : 'play');
   }
   return $out;
 }
 
 require __DIR__ . '/cardmemory.php';   // Card memory: its small cards are on the hub
 
-// ---------- Play hub ----------
-$playCards = play_cards();
-// Every card but the passport is a game.
-$gameCount = substr_count($playCards, 'class="play-card"') - 1;
-// Compare the worlds is part of Play: the same need in all seven worlds (not a game, so it is not counted).
+// ---------- The Play page ----------
+$gameWord = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen'][$gameCount - 10] ?? (string)$gameCount;
+$playGroups = '';
+foreach (PLAY_GROUPS as $name => $list) $playGroups .= '<h2 class="play-group">' . h($name) . '</h2><ul class="play-cards hub-cards">' . play_cards($list) . '</ul>';
+// The top picture is the city of the home page; it opens in the builder.
+$hubCity = h('/play/city-builder/#city=' . HOME_CITY);
+// More to explore: stories, comparing, tours and printables.
 $cmpArt = '';
 foreach ([['roman', 'aqueduct'], ['egypt', 'lotus-pool'], ['future', 'water-recycler'], ['heaven', 'fountain-of-life']] as [$w, $s]) $cmpArt .= '<span>' . thumb_img(thumb($w, $s)) . '</span>';
-$compareCard = '<li class="play-card"><a href="/compare/"><span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $cmpArt . '</span></span>'
-  . '<span class="play-text"><span class="play-title">Compare the worlds</span><span class="what">One need, seven worlds: see how each city brings water, travel and more.</span>'
-  . '<span class="play-go">Compare them <span aria-hidden="true">&rarr;</span></span></span></a></li>';
-$gameWord = ['Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][$gameCount - 6] ?? (string)$gameCount;
+$tourArt = '';
+foreach (['egypt', 'roman', 'future'] as $w) foreach ($TOURS as $t) if ($t['world'] === $w) { $tourArt .= person_img($w, $t['guide'], '110px'); break; }
+$sheetArt = '';
+foreach (['city-needs-poster', 'plan-a-city', 'egypt-word-search'] as $s) $sheetArt .= '<img src="/assets/sheets/' . $s . '.webp" width="408" height="528" alt="" loading="lazy" decoding="async">';
+$moreCards = play_card('/stories/', 'Picture-book stories', '<span class="pa pa-story" aria-hidden="true">' . story_img('medieval', 1, 3, '', '(min-width: 900px) 280px, 46vw') . '</span>', 'A painted story in three chapters for every world.')
+  . play_card('/compare/', 'Compare the worlds', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $cmpArt . '</span></span>', 'How does each city bring water, move goods and more?')
+  . play_card('/tours/', 'Guided tours', '<span class="pa pa-tour" aria-hidden="true">' . $tourArt . '</span>', 'Short walks with a guide and a question at every stop.')
+  . play_card('/teachers/worksheets/', 'Things to print', '<span class="pa pa-print" aria-hidden="true">' . $sheetArt . '</span>', 'Word searches, a city planning sheet, a poster and more.');
 $promo = shop_cards('', ['journey', 'trivia', 'activity', 'playset']);
 // The games, listed for search engines.
-preg_match_all('~<li class="play-card"><a href="([^"]+)">.*?<span class="play-title">([^<]+)</span>~', $playCards, $pm, PREG_SET_ORDER);
 $playList = [];
+preg_match_all('~<li class="play-card"><a href="([^"]+)">.*?<span class="play-title">([^<]+)</span>~', play_cards(play_games()), $pm, PREG_SET_ORDER);
 foreach ($pm as $k => [, $href, $name]) $playList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => html_entity_decode($name, ENT_QUOTES | ENT_HTML5), 'url' => url($href)];
 page('/play/', [
-  'title' => 'Play and create: free city games for kids',
+  'title' => "City games for kids: $gameCount free games to play online",
   'desc' => h("$gameWord free city games for kids: build a city, race to sort pictures, match shadows, zoom in, spot the odd one out, solve puzzles, quizzes and map hunts. No sign-up."),
   'class' => 'play',
+  'js' => ['playhub'],
   'body' => <<<HTML
-<section class="wrap section page-head">
-  <h1>Play and create</h1>
-  <p class="lead">{$gameWord} free games about how cities work, and a passport to collect stamps. No sign-up, and nothing leaves your device.</p>
-  <ul class="play-cards">{$playCards}{$compareCard}</ul>
+<section class="wrap section play-top">
+  <h1>City games for kids</h1>
+  <p class="lead">{$gameWord} free games. No sign-up, and your scores stay on your device.</p>
+  <div class="play-big">
+    <div class="play-big-text">
+      <h2>Build your own city</h2>
+      <p>Mix buildings from all seven worlds. The builder checks the ten things every city needs, like clean water, food and homes.</p>
+      <p class="play-big-go"><a class="btn btn-big" href="/play/city-builder/" data-mine="city-builder">Start building</a> <a class="btn btn-quiet" href="/teachers/city-builder-challenges/">Try a challenge</a></p>
+    </div>
+    <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 550px, (min-width: 861px) 46vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: a castle and a windmill in the middle, golden palaces and a forest village behind them, a rocket base, a modern town, an amphitheater, and pyramids by a river" fetchpriority="high" decoding="async"><span>Open this city<i> and change it</i></span></a>
+  </div>
+  {$playGroups}
 </section>
-<section class="wrap section next" aria-labelledby="more-h">
-  <h2 id="more-h">More ways to explore</h2>
-  <p><a class="btn" href="/tours/">Take a guided tour</a> <button type="button" class="btn btn-quiet" data-surprise hidden>Surprise me</button></p>
+<section class="wrap section hub-more" aria-labelledby="more-h">
+  <div class="sec-row"><h2 id="more-h">More to explore</h2><p class="sec-go"><button type="button" class="btn btn-quiet" data-surprise hidden>Surprise me</button></p></div>
+  <ul class="play-cards hub-cards">{$moreCards}</ul>
 </section>
-<section class="band shop-promo" aria-labelledby="promo-h"><div class="wrap"><div class="sec-head"><p class="tag">From the shop</p><h2 id="promo-h">Games to play away from the screen</h2><p>The games here are free. These ones you print at home and play around the table:</p></div>{$promo}<p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See everything in the shop</a></p></div></section>
+<section class="band shop-promo hub-shop" aria-labelledby="promo-h"><div class="wrap"><div class="sec-head"><p class="tag">From the shop</p><h2 id="promo-h">Games to play away from the screen</h2><p>The games here are free. These ones you print at home and play around the table:</p></div>{$promo}<p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See everything in the shop</a></p></div></section>
 HTML,
   'ld' => [crumbs([['Home', '/'], ['Play and create', '/play/']]),
     ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Free city games', 'numberOfItems' => count($playList), 'itemListElement' => $playList]],
@@ -539,6 +575,7 @@ function quiz_game($g) {
   $lead = h($g['lead']);
   $attrs = ' data-key="' . $g['key'] . '" data-done="' . $g['done'] . '"' . (empty($g['need']) ? '' : ' data-need="' . $g['need'] . '"');
   $extras = game_extras($g['path'], $g['howto'][0], $g['howto'][1]);
+  $other = $g['path'] === '/play/quiz/' ? 'quiz' : 'game';
   page($g['path'], [
     'title' => $g['title'],
     'desc' => h($g['desc']),
@@ -548,25 +585,30 @@ function quiz_game($g) {
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">{$h1}</li></ol></nav>
 </div>
-<section class="wrap section quiz" data-quiz{$attrs} aria-labelledby="quiz-h">
+<section class="wrap section game quiz" data-quiz{$attrs} aria-labelledby="quiz-h">
   <h1 id="quiz-h">{$h1}</h1>
   <div class="quiz-start">
     <p class="lead">{$lead}</p>
-    <ul class="qmodes">{$modes}</ul>
+    {$modes}
   </div>
   <div class="quiz-play" hidden>
-    <div class="q-top"><p class="q-count"></p><p class="q-score"></p></div>
-    <div class="q-bar" aria-hidden="true"><span></span></div>
-    <h2 class="q-ask" tabindex="-1"></h2>
-    <div class="q-pic"></div>
-    <div class="q-options"></div>
-    <div class="q-feedback" aria-live="polite"></div>
-    <p class="q-next-row"><button type="button" class="btn q-next" hidden>Next question</button></p>
+    <div class="q-top"><p class="q-count"></p><div class="q-bar" aria-hidden="true"><span></span></div><p class="q-score"></p><button type="button" class="ctrl q-other">Stop</button></div>
+    <div class="q-stage">
+      <div class="q-pic"></div>
+      <div class="q-side">
+        <h2 class="q-ask" tabindex="-1"></h2>
+        <div class="q-options"></div>
+        <div class="q-foot">
+          <div class="q-feedback" aria-live="polite"></div>
+          <button type="button" class="btn q-next" hidden>Next question</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="quiz-end" hidden>
     <h2 class="q-result" tabindex="-1"></h2>
     <p class="q-msg"></p>
-    <p><button type="button" class="btn q-again">Play again</button> <button type="button" class="btn btn-quiet q-other">Choose another quiz</button></p>
+    <p><button type="button" class="btn q-again">Play again</button> <button type="button" class="btn btn-quiet q-other">Choose another {$other}</button></p>
     <h3>Read about them</h3>
     <ul class="q-review"></ul>
   </div>
@@ -588,7 +630,7 @@ quiz_game([
   'lead' => 'Ten questions each. Choose a quiz:',
   'modes' => [
     ['name', 'Name that building', 'Look at the picture and pick its name.', [['roman', 'pantheon'], ['modern', 'public-library']]],
-    ['world', 'Which world?', 'Is it from Egypt, Rome, the medieval kingdom, the modern town, the Green World, the future or the heavenly city?', [['medieval', 'royal-castle'], ['future', 'radio-telescope']]],
+    ['world', 'Which world?', 'Pick the world each picture comes from.', [['medieval', 'royal-castle'], ['future', 'radio-telescope']]],
     ['job', 'Same job, different world', 'Find the building that does the same job in another world.', [['roman', 'aqueduct'], ['future', 'water-recycler']]],
     ['words', 'Key words', 'Read the meaning and pick the right word.', [['roman', 'library'], ['green', 'tree-library']]],
     ['people', 'Who works here?', 'Meet a person and find the place where they work or live.', [['modern', 'worker-1'], ['future', 'people-2']]],
@@ -649,6 +691,7 @@ quiz_game([
 ]);
 
 // The first screen of a game: a button for each way to play, with two pictures. The game's script reads data-mode.
+// They stand in one row on laptops, so there is never an empty place at the end (--n columns).
 function game_modes($modes, $art = '') {
   $out = '';
   foreach ($modes as [$m, $title, $text, $pics]) {
@@ -656,44 +699,30 @@ function game_modes($modes, $art = '') {
     foreach ($pics as [$w, $s]) $a .= '<span class="world-' . $w . '">' . thumb_img(thumb($w, $s), '', '') . '</span>';
     $out .= '<li><button type="button" class="qmode" data-mode="' . $m . '"><span class="qmode-art' . $art . '" aria-hidden="true">' . $a . '</span><span class="qmode-title">' . h($title) . '</span><span class="what">' . h($text) . '</span><span class="qbest" data-best="' . $m . '"></span></button></li>';
   }
-  return $out;
+  return '<ul class="qmodes" style="--n:' . count($modes) . '">' . $out . '</ul>';
 }
 
-// Below every game: how to play it, what it teaches, and three other games (different ones on each page).
+// Below every game: how to play it, what it teaches, and the next six games (different ones on each page).
 function game_extras($self, $how, $learn, $howTitle = 'How to play', $learnTitle = 'What you learn') {
-  $games = [
-    '/play/city-builder/' => ['Build your own city', 'Mix buildings from seven worlds.'],
-    '/play/world-sort/' => ['World sort', 'Send each picture home, against the clock.'],
-    '/play/shadows/' => ['Shadow match', 'Whose shadow is it?'],
-    '/play/zoom/' => ['Zoom detective', 'Name it from a close-up.'],
-    '/play/odd-one-out/' => ['Odd one out', 'Which picture does not belong?'],
-    '/play/puzzle/' => ['Picture puzzle', 'Swap the pieces back into place.'],
-    '/play/quiz/' => ['City quiz', 'Five quizzes with pictures.'],
-    '/play/map-hunt/' => ['Map hunt', 'Find places on a map from clues.'],
-    '/play/memory/' => ['Memory match', 'Turn over cards and find the pairs.'],
-    '/play/hero-cards/' => ['Hero Cards', 'Duel the computer and collect cards.'],
-    '/play/card-memory/' => ['Card memory', 'Match the painted city cards.'],
-    '/play/word-search/' => ['Word search', 'Ten hidden city words.'],
-  ];
-  $keys = array_keys($games);
-  $at = array_search($self, $keys);
-  $more = '';
-  for ($k = 1; $k <= 3; $k++) {
-    $href = $keys[(($at === false ? -1 : $at) + $k) % count($keys)];
-    $more .= '<li><a href="' . $href . '"><strong>' . h($games[$href][0]) . '</strong><span>' . h($games[$href][1]) . '</span></a></li>';
-  }
+  $games = play_games();
+  $at = array_search($self, $games);
+  $next = [];
+  for ($k = 1; $k <= 6; $k++) $next[] = $games[(($at === false ? -1 : $at) + $k) % count($games)];
   return '<section class="wrap section game-about" aria-labelledby="how-h"><div class="game-about-grid">'
     . '<div><h2 id="how-h">' . h($howTitle) . '</h2><p>' . h($how) . '</p></div>'
     . '<div><h2>' . h($learnTitle) . '</h2><p>' . h($learn) . '</p></div></div>'
-    . '<h2 class="more-games-h">More games</h2><ul class="more-games">' . $more . '</ul>'
-    . '<p><a class="btn btn-quiet" href="/play/">See all the games</a></p></section>';
+    . '<div class="sec-row row-sub"><h2>More games</h2><p class="sec-go"><a href="/play/">See all ' . count($games) . ' games <span aria-hidden="true">&rarr;</span></a></p></div>'
+    . '<ul class="play-cards play-row">' . play_cards($next, true) . '</ul></section>';
 }
 
 // ---------- World sort: send pictures to their worlds before the minute is up (public/js/sort.js) ----------
 $sortItems = [];
 foreach ($quizItems as $it) if ($it['t']) $sortItems[] = ['w' => $it['w'], 'n' => $it['n'], 't' => $it['t'], 'u' => $it['u']];
 foreach ($quizPeople as $p) if ($p['t']) $sortItems[] = ['w' => $p['w'], 'n' => $p['n'], 't' => $p['t'], 'u' => $p['u']];
-$sortData = json_encode(['worlds' => $worldNames, 'items' => $sortItems], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+// Each button shows a picture of its world.
+$sortFaces = [];
+foreach (WORLD_ORDER as $w) $sortFaces[$w] = thumb($w, $WORLDS[$w]['card'])[0] ?? '';
+$sortData = json_encode(['worlds' => $worldNames, 'faces' => $sortFaces, 'items' => $sortItems], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 $sortModes = game_modes([
   ['world', 'Which world?', 'Seven worlds, one minute. Send each picture home to its world.', [['egypt', 'pyramid'], ['future', 'hover-car']]],
   ['time', 'Long ago, today or beyond?', 'Is it from long ago, from today, from a possible future, from the Green World or from the Heavenly City?', [['roman', 'chariot'], ['green', 'mushroom-cottage']]],
@@ -709,15 +738,14 @@ page('/play/world-sort/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">World sort</li></ol></nav>
 </div>
-<section class="wrap section quiz sorter" data-sort aria-labelledby="sort-h">
+<section class="wrap section game quiz sorter" data-sort aria-labelledby="sort-h">
   <h1 id="sort-h">World sort</h1>
   <div class="sort-start">
     <p class="lead">Pictures pop up one at a time. Tap where each one belongs, as fast as you can, before the minute is up. Choose a game:</p>
-    <ul class="qmodes">{$sortModes}</ul>
+    {$sortModes}
   </div>
   <div class="sort-play quiz-play" hidden>
-    <div class="q-top"><p class="sort-time"></p><p class="sort-score"></p></div>
-    <div class="q-bar sort-bar" aria-hidden="true"><span></span></div>
+    <div class="q-top"><p class="sort-time"></p><div class="q-bar sort-bar" aria-hidden="true"><span></span></div><p class="sort-score"></p><button type="button" class="ctrl sort-other">Stop</button></div>
     <div class="sort-stage"><figure class="sort-card"></figure><p class="sort-streak" aria-hidden="true"></p></div>
     <p class="sort-say sr-only" aria-live="polite"></p>
     <div class="sort-bins" role="group" aria-label="Where does it belong?"></div>
@@ -764,7 +792,7 @@ page('/play/puzzle/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Picture puzzle</li></ol></nav>
 </div>
-<section class="wrap section quiz puzzle" data-puzzle aria-labelledby="pz-h">
+<section class="wrap section game quiz puzzle" data-puzzle aria-labelledby="pz-h">
   <h1 id="pz-h">Picture puzzle</h1>
   <div class="pz-start">
     <p class="lead">Choose how many pieces, then a picture. The pieces get mixed up: tap two pieces to swap them, or drag one onto another, until the picture is whole again.</p>
@@ -777,11 +805,13 @@ page('/play/puzzle/', [
       <div class="pz-board" role="group" aria-label="Puzzle pieces. Use the arrow keys to move between pieces, and Enter to pick one up or swap it."></div>
       <div class="pz-peek" hidden></div>
     </div>
-    <p class="pz-say" aria-live="polite"></p>
-    <p class="pz-actions"><button type="button" class="btn btn-quiet pz-peek-btn" aria-pressed="false">Peek at the picture</button> <button type="button" class="btn btn-quiet pz-other">Choose another picture</button></p>
-    <div class="pz-won" hidden>
-      <p class="pz-won-msg"></p>
-      <p><button type="button" class="btn pz-again">Mix it up again</button> <a class="btn btn-quiet pz-read" href="/">Read about it</a></p>
+    <div class="pz-side">
+      <p class="pz-say" aria-live="polite"></p>
+      <div class="pz-won" hidden>
+        <p class="pz-won-msg"></p>
+        <p><button type="button" class="btn pz-again">Mix it up again</button> <a class="btn btn-quiet pz-read" href="/">Read about it</a></p>
+      </div>
+      <p class="pz-actions"><button type="button" class="btn btn-quiet pz-peek-btn" aria-pressed="false">Peek at the picture</button> <button type="button" class="btn btn-quiet pz-other">Choose another picture</button></p>
     </div>
   </div>
   <noscript><p class="setting-note">The picture puzzle needs JavaScript. You can still explore every building from the <a href="/">home page</a>.</p></noscript>
@@ -920,7 +950,7 @@ page('/play/word-search/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Word search</li></ol></nav>
 </div>
-<section class="wrap section wsearch" data-wsearch aria-labelledby="ws-h">
+<section class="wrap section game wsearch" data-wsearch aria-labelledby="ws-h">
   <h1 id="ws-h">Word search</h1>
   <p class="lead">Find ten hidden city words. They read across, down or diagonally. Tap the first letter, then the last.</p>
   <div class="ws-bar">
@@ -961,17 +991,19 @@ page('/play/memory/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Memory match</li></ol></nav>
 </div>
-<section class="wrap section memory" data-memory aria-labelledby="mem-h">
+<section class="wrap section game memory" data-memory aria-labelledby="mem-h">
   <h1 id="mem-h">Memory match</h1>
   <div class="mem-start">
     <p class="lead">Turn over two cards at a time and find all six pairs. Choose a game:</p>
-    <ul class="qmodes mem-modes">{$memModes}</ul>
+    {$memModes}
   </div>
   <div class="mem-play" hidden>
     <div class="q-top"><p class="mem-pairs"></p><p class="mem-moves"></p></div>
     <ul class="mem-grid"></ul>
-    <p class="mem-status" aria-live="polite"></p>
-    <p class="mem-actions"><button type="button" class="btn mem-again">New game</button> <button type="button" class="btn btn-quiet mem-other">Choose another game</button></p>
+    <div class="game-foot">
+      <p class="mem-status" aria-live="polite"></p>
+      <p class="mem-actions"><button type="button" class="btn mem-again">New game</button> <button type="button" class="btn btn-quiet mem-other">Choose another game</button></p>
+    </div>
   </div>
   <noscript><p class="setting-note">Memory match needs JavaScript. You can still explore every building from the <a href="/">home page</a>.</p></noscript>
 </section>
@@ -1000,7 +1032,7 @@ page('/play/map-hunt/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Map hunt</li></ol></nav>
 </div>
-<section class="wrap section page-head">
+<section class="wrap section page-head game">
   <h1>Map hunt</h1>
   <p class="lead">Read a clue, then find the place on the city map. Eight clues a round. Pick a city:</p>
   <ul class="play-cards hunt-cards">{$huntCards}</ul>

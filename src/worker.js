@@ -71,7 +71,7 @@ async function numbers(env) {
   const from = ago(7), to = ago(1);
   const [days, pages, refs, events] = (await env.DB.batch([
     env.DB.prepare('SELECT day, SUM(n) AS n FROM hits WHERE day >= ? GROUP BY day ORDER BY day').bind(ago(15)),
-    env.DB.prepare('SELECT path, SUM(n) AS n FROM hits WHERE day BETWEEN ? AND ? GROUP BY path ORDER BY n DESC LIMIT 15').bind(from, to),
+    env.DB.prepare('SELECT path, SUM(n) AS n FROM hits WHERE day BETWEEN ? AND ? GROUP BY path ORDER BY n DESC LIMIT 60').bind(from, to),
     env.DB.prepare('SELECT host, SUM(n) AS n FROM refs WHERE day BETWEEN ? AND ? GROUP BY host ORDER BY n DESC LIMIT 15').bind(from, to),
     env.DB.prepare('SELECT name, SUM(n) AS n FROM events WHERE day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC LIMIT 30').bind(from, to),
   ])).map((r) => r.results);

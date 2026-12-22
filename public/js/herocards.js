@@ -141,6 +141,7 @@
     $('.hcg-you-sum').textContent = ''; $('.hcg-cpu-sum').textContent = '';
     $('.hcg-next').hidden = true;
     $('.hcg-status').textContent = 'Pick one of your cards.';
+    $('.hcg-duel').classList.remove('shown');
     hand(true);
   }
   function hand(open) {
@@ -191,10 +192,11 @@
     $('.hcg-seat:last-child').className = 'hcg-seat' + (b > a ? ' won' : '');
     $('.hcg-score').textContent = 'You ' + G.score[0] + ' · Computer ' + G.score[1];
     $('.hcg-status').textContent = text;
+    $('.hcg-duel').classList.add('shown');   // on phones the two cards take the place of the hand
     var next = $('.hcg-next');
     next.textContent = G.at + 1 < ROUNDS ? 'Next round' : 'See who won';
     next.hidden = false;
-    next.focus();
+    next.focus({ preventScroll: true });
   }
   function next() {
     $$('.hcg-seat').forEach(function (s) { s.className = 'hcg-seat'; });
@@ -202,8 +204,7 @@
     G.at++;
     if (G.at >= ROUNDS) return end();
     round();
-    // On a phone the round's stat and the hand are above the table: bring them back into view, and the keyboard
-    // to the first card.
+    // The keyboard goes back to the first card, and the round's stat stays in view.
     var first = $('.hcg-pick');
     if (first) first.focus({ preventScroll: true });
     $('.q-top').scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });

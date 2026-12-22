@@ -9,7 +9,7 @@
   var data = JSON.parse(dataEl.textContent);
   var ORDER = ['egypt', 'roman', 'medieval', 'modern', 'green', 'future', 'heaven'];
   var TIME = 60, KEY = 'atlas.sort', NEED = 15;   // seconds in a game; right answers that earn the badge
-  // The buttons for each game: [label, the worlds it takes, class for its color].
+  // The buttons for each game: [label, the worlds it takes, class for its color]. The picture is the first world's.
   var BINS = {
     world: ORDER.map(function (w) { return [data.worlds[w][0], [w], 'world-' + w]; }),
     time: [['Long ago', ['egypt', 'roman', 'medieval'], 'bin-past'], ['Today', ['modern'], 'bin-today'], ['Possible future', ['future'], 'bin-future'], ['Green World', ['green'], 'bin-nature'], ['Heavenly City', ['heaven'], 'bin-heaven']]
@@ -25,6 +25,7 @@
   var theWorld = function (w) { return (w === 'roman' || w === 'egypt' ? '' : 'the ') + data.worlds[w][0]; };
   var start = $('.sort-start'), play = $('.sort-play'), end = $('.sort-end'), card = $('.sort-card'), bins = $('.sort-bins');
   var mode = null, deck = [], cur = null, right = 0, streak = 0, bestStreak = 0, left = 0, last = 0, timer = 0, busy = false, missed = [];
+  var toTop = function () { root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
 
   var binOf = function (w) {
     var at = -1;
@@ -34,13 +35,15 @@
   var say = function (text) { $('.sort-say').textContent = text; };
   var drawBins = function () {
     bins.innerHTML = '';
-    bins.className = 'sort-bins bins-' + BINS[mode].length;
+    bins.className = 'sort-bins';
+    bins.style.setProperty('--n', BINS[mode].length);
     BINS[mode].forEach(function (b, n) {
       var btn = make('button', 'sort-bin ' + b[2]);
       btn.type = 'button';
-      var key = make('span', 'sort-key', String(n + 1));
+      var key = make('span', 'sort-key', String(n + 1)), face = make('img', 'sort-face');
       key.setAttribute('aria-hidden', 'true');
-      btn.append(key, make('span', 'sort-label', b[0]));
+      face.src = data.faces[b[1][0]]; face.alt = '';
+      btn.append(key, face, make('span', 'sort-label', b[0]));
       btn.addEventListener('click', function () { drop(n); });
       bins.appendChild(btn);
     });
@@ -107,9 +110,9 @@
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= BINS[mode].length) { e.preventDefault(); drop(n - 1); }
   };
+  var halt = function () { clearInterval(timer); document.removeEventListener('keydown', keys); };
   var finish = function () {
-    clearInterval(timer);
-    document.removeEventListener('keydown', keys);
+    halt();
     play.hidden = true;
     end.hidden = false;
     var best = store.get(KEY, {}) || {};
@@ -137,7 +140,7 @@
     });
     $('.sort-missed-box').hidden = !missed.length;
     $('.q-result').focus({ preventScroll: true });
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    toTop();
   };
   var begin = function (m) {
     mode = m;
@@ -153,7 +156,7 @@
     clearInterval(timer);
     timer = setInterval(tick, 200);
     document.addEventListener('keydown', keys);
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    toTop();
     bins.querySelector('.sort-bin').focus({ preventScroll: true });
   };
   var drawBest = function () {
@@ -163,6 +166,15 @@
 
   root.querySelectorAll('.qmode').forEach(function (b) { b.addEventListener('click', function () { begin(b.getAttribute('data-mode')); }); });
   $('.sort-again').addEventListener('click', function () { begin(mode); });
-  $('.sort-other').addEventListener('click', function () { end.hidden = true; start.hidden = false; drawBest(); root.querySelector('.qmode').focus(); });
+  // "Stop" while playing, and "Choose another" at the end: back to the first screen.
+  root.querySelectorAll('.sort-other').forEach(function (b) {
+    b.addEventListener('click', function () {
+      halt();
+      end.hidden = true; play.hidden = true; start.hidden = false;
+      drawBest();
+      root.querySelector('.qmode').focus({ preventScroll: true });
+      toTop();
+    });
+  });
   drawBest();
 })();

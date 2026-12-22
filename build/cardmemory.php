@@ -46,13 +46,15 @@ page('/play/card-memory/', [
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Card memory</li></ol></nav>
 </div>
-<section class="wrap section cm" data-cardmemory aria-labelledby="cm-h">
+<section class="wrap section game cm" data-cardmemory aria-labelledby="cm-h">
   <h1 id="cm-h">Card memory</h1>
   <p class="lead">Turn over two cards at a time and find the seven pairs of city cards.</p>
   <div class="q-top"><p class="cm-pairs"></p><p class="cm-moves"></p><p class="cm-best"></p></div>
   <ul class="cm-grid"></ul>
-  <p class="cm-status" aria-live="polite"></p>
-  <p class="cm-actions"><button type="button" class="btn cm-again">Shuffle and play again</button></p>
+  <div class="game-foot">
+    <p class="cm-status" aria-live="polite"></p>
+    <p class="cm-actions"><button type="button" class="btn cm-again">Shuffle and play again</button></p>
+  </div>
   <noscript><p class="setting-note">Card memory needs JavaScript. You can still explore all seven worlds from the <a href="/">home page</a>.</p></noscript>
 </section>
 <script type="application/json" id="cardmemory-data">{$cmJson}</script>

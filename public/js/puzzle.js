@@ -8,6 +8,7 @@
   if (!root || !dataEl) return;
   var pics = JSON.parse(dataEl.textContent);
   var KEY = 'atlas.puzzle', SIZE = 900;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Sky behind each world's picture, top and bottom.
   var SKY = {
     egypt: ['#f3dcae', '#fbf1dd'], roman: ['#efdcc4', '#fbf5ec'], medieval: ['#cfdcec', '#f3f6fa'], modern: ['#c4dcf2', '#eef5fb'],
@@ -204,7 +205,7 @@
     $('.pz-read').href = pic.u;
     $('.pz-read').textContent = 'Read about the ' + pic.n;
     say('Mixing up the pieces…');
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     paint(pic).then(function (u) {
       if (url && url.indexOf('blob:') === 0) URL.revokeObjectURL(url);
       url = u;

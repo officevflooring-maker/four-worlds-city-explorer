@@ -38,6 +38,7 @@
   };
   var start = $('.quiz-start'), play = $('.quiz-play'), end = $('.quiz-end');
   var mode = null, qs = [], at = 0, score = 0, zoomTimer = 0;
+  var toTop = function () { root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
 
   // Whose shadow? A black shape, and four pictures in color of the same kind (people with people).
   var shadows = function (pool, same) {
@@ -220,6 +221,9 @@
     $('.q-score').textContent = 'Score: ' + score;
     $('.q-bar span').style.width = (at / qs.length * 100) + '%';
     $('.q-ask').textContent = q.ask;
+    // A question with a picture has it on the left on laptops, with the answers beside it.
+    $('.q-stage').classList.toggle('q-two', !!q.pic);
+    $('.q-foot').classList.remove('on');
     var pic = $('.q-pic');
     pic.innerHTML = '';
     if (q.tag) pic.appendChild(make('p', 'tag', q.tag));
@@ -269,6 +273,7 @@
     fb.innerHTML = '';
     var verdict = o.ok ? 'Right!' + (q.points ? ' +' + pts + (pts === 1 ? ' point.' : ' points.') : '') : 'Not quite. The answer is ' + q.right + '.';
     fb.append(make('p', o.ok ? 'fb-ok' : 'fb-no', verdict), make('p', '', q.why));
+    $('.q-foot').classList.add('on');
     $('.q-score').textContent = 'Score: ' + score;
     $('.q-bar span').style.width = ((at + 1) / qs.length * 100) + '%';
     var next = $('.q-next');
@@ -310,7 +315,7 @@
       ul.appendChild(li);
     });
     $('.q-result').focus({ preventScroll: true });
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    toTop();
   };
   var begin = function (m) {
     mode = m;
@@ -318,7 +323,7 @@
     at = 0; score = 0;
     start.hidden = true; end.hidden = true; play.hidden = false;
     show();
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    toTop();
   };
   var drawBest = function () {
     var best = store.get(KEY, {}) || {};
@@ -331,6 +336,15 @@
   root.querySelectorAll('.qmode').forEach(function (b) { b.addEventListener('click', function () { begin(b.getAttribute('data-mode')); }); });
   $('.q-next').addEventListener('click', function () { at++; if (at < qs.length) show(); else finish(); });
   $('.q-again').addEventListener('click', function () { begin(mode); });
-  $('.q-other').addEventListener('click', function () { clearInterval(zoomTimer); end.hidden = true; play.hidden = true; start.hidden = false; drawBest(); root.querySelector('.qmode').focus(); });
+  // "Stop" while playing, and "Choose another" at the end: back to the first screen.
+  root.querySelectorAll('.q-other').forEach(function (b) {
+    b.addEventListener('click', function () {
+      clearInterval(zoomTimer);
+      end.hidden = true; play.hidden = true; start.hidden = false;
+      drawBest();
+      root.querySelector('.qmode').focus({ preventScroll: true });
+      toTop();
+    });
+  });
   drawBest();
 })();

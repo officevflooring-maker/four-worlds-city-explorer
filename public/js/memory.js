@@ -8,6 +8,7 @@
   var data = JSON.parse(dataEl.textContent);
   var items = data.items, jobs = data.jobs, worlds = data.worlds;
   var PAIRS = 6, KEY = 'atlas.memory';
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -141,7 +142,7 @@
     start.hidden = true;
     play.hidden = false;
     deal();
-    root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     grid.querySelector('.mem-card').focus({ preventScroll: true });
   };
   root.querySelectorAll('.qmode').forEach(function (b) { b.addEventListener('click', function () { begin(b.getAttribute('data-mode')); }); });
