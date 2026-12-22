@@ -112,6 +112,8 @@ $CITY_NEEDS = [
 // printables (city-project-cards and city-project-rubric in classroom.php) are made from them.
 // The example is a City Builder link; tools/make-classroom-pictures.sh makes its pictures.
 const EXAMPLE_CITY = EXAMPLE_CITIES['riverside'][4];
+// Every place's page prints as a fact sheet. One of each world, as pictures for the page of printables.
+const FACT_SHEETS = ['egypt' => 'pyramid', 'roman' => 'amphitheater', 'medieval' => 'windmill', 'modern' => 'skyscraper', 'green' => 'treetop-village', 'future' => 'launch-pad', 'heaven' => 'pearl-gate'];
 // [what the day is about, what to do, picture, link, link text]
 $PROJECT_DAYS = [
   ['What does a city need?', 'List everything people need in a city. Then check the list against the ten needs.', 'modern/public-library', '/teachers/what-does-a-city-need/', 'See the ten needs'],

@@ -5,6 +5,20 @@
 // descriptions to about 155.
 const SEO = [
   // Added 2026-12-22 (Search Console, 8 weeks: each was shown 90 to 1,000 times with almost no clicks).
+  'medieval/tournament-field' => ['Jousting arena: what the lists were and how a joust worked',
+    'Knights jousted on a fenced field called the lists. See how blunted lances and a wooden barrier made it safer, and why every shield had a coat of arms.'],
+  'roman/donkey-cart' => ['Roman donkey cart (carrus): how goods moved around Rome',
+    'Donkeys and mules hauled oil, wine and fish sauce in clay jars called amphorae. See the cart up close, and the hill in Rome made of millions of broken jars.'],
+  'modern/town-hall' => ['What is a town hall used for? Who works there, and why',
+    'The town hall, or city hall, is where a mayor and council decide on budgets, streets and parks. See what happens inside, and how residents have a say.'],
+  'roman/warehouse' => ['Horrea: the warehouses that fed ancient Rome',
+    'Horrea were Roman warehouses, often storerooms around a courtyard, for grain, olive oil and wine. See how they kept food dry, and one still standing in Ostia.'],
+  'roman/temple' => ['Roman temples: the podium, the columns and what was inside',
+    'A Roman temple usually stood on a high platform with steps only at the front. See what was kept inside, why crowds stayed outside, and temples to visit today.'],
+  'egypt/sailing-boat' => ['Egyptian boats on the Nile: sail south, drift north',
+    'The wind pushed boats south and the current carried them north, so the Nile was Egypt\'s main road. See the model boats and the great boat found by a pyramid.'],
+  'egypt/camel' => ['Did ancient Egypt have camels? When they really arrived',
+    'Camels became common in Egypt only in Greek and Roman times. For thousands of years before that, donkeys carried the loads. See how camels fit the desert.'],
   'roman/litter' => ['Roman litter: who rode in one, and who carried it',
     'A litter was a covered couch on poles, carried through the crowded streets of Rome. See who was allowed to ride, who the bearers were, and what came later.'],
   'egypt/scribe-school' => ['Scribe school in ancient Egypt: how children learned to write',

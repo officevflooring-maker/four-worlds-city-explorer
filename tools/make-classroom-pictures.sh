@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Makes the pictures of the classroom pages, from the built site in public/:
 #   public/assets/sheets/<printable>.webp   a small picture of every printable, the way it comes out of the printer
+#   public/assets/sheets/fact-<world>.webp   the same for one place of each world (FACT_SHEETS in build/teach.php)
 #   public/assets/cities/<city>-*.webp   the City Builder's example cities (EXAMPLE_CITIES in build/cities.php)
 #   public/assets/cities/seven-worlds-*.webp   the city at the top of the home page (HOME_CITY in the same file)
 #   public/assets/og/city-builder.jpg   the sharing picture of the City Builder and its challenges
@@ -25,6 +26,8 @@ php -r '
     $jobs[] = ["name" => $slug, "path" => "/teachers/worksheets/$slug/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
       ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\"", "quiet" => true], ["wait" => 400], ["shot" => "$slug.png"]]];
   }
+  if ($what !== "home") foreach (FACT_SHEETS as $w => $s) $jobs[] = ["name" => "fact-$w", "path" => "/worlds/$w/$s/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
+    ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\";document.querySelectorAll(\".b-hero img,.b-grid img\").forEach(i=>i.loading=\"eager\")", "quiet" => true], ["wait" => 700], ["shot" => "fact-$w.png"]]];
   // the City Builder draws its example cities; each picture is caught before it is saved, without the words and the sky
   $catch = "CanvasRenderingContext2D.prototype.fillText=function(){};HTMLCanvasElement.prototype.toBlob=function(f){window.cityPicture=this.toDataURL();f(null)};"
     . "(function(p,fill){p.fillRect=function(x,y,w,h){if(w!==this.canvas.width||h!==this.canvas.height)fill.call(this,x,y,w,h)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fillRect);";
@@ -63,6 +66,10 @@ for f in public/teachers/worksheets/*/index.html; do
   s="$(basename "$(dirname "$f")")"
   [ -f "$TMP/$s.png" ] || continue
   ffmpeg -nostdin -loglevel error -y -i "$TMP/$s.png" -vf "scale=408:-1:flags=lanczos" -c:v libwebp -quality 78 "public/assets/sheets/$s.webp"
+done
+for f in "$TMP"/fact-*.png; do
+  [ -f "$f" ] || continue
+  ffmpeg -nostdin -loglevel error -y -i "$f" -vf "scale=408:-1:flags=lanczos" -c:v libwebp -quality 78 "public/assets/sheets/$(basename "$f" .png).webp"
 done
 # the home page's city, cut to its drawing, with nothing behind it
 [ -f "$TMP/seven-worlds.png" ] && for w in 1600 1200 900 640; do

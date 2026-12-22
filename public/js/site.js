@@ -208,10 +208,10 @@
     var got = visited(hw), all = totals[hw];
     var note = make('p', 'pp-note');
     var check = make('span', 'pp-check', '\u2713'); check.setAttribute('aria-hidden', 'true');
-    var msg = got >= all ? (isNew ? ' New stamp! You have visited every place in ' : ' You have visited every place in ') + NAMES[hw] + '. '
-      : (isNew ? ' New passport stamp: ' : ' Passport stamp: ') + got + ' of ' + all + ' places and vehicles in ' + NAMES[hw] + '. ';
+    var msg = got >= all ? [(isNew ? ' New stamp! You have seen all of ' : ' You have seen all of ') + NAMES[hw] + '. ']
+      : [(isNew ? ' New stamp: ' : ' Stamp: ') + got + ' of ' + all, make('span', 'b-long', ' in ' + NAMES[hw]), '. '];   // phones leave out the world's name
     var ppLink = make('a', '', 'Your passport'); ppLink.href = '/play/passport/';
-    note.append(check, msg, ppLink);
+    note.append(check); note.append.apply(note, msg); note.append(ppLink);
     var facts = document.querySelector('.b-intro .facts');
     if (facts) facts.after(note);
     ppNote = note; ppNew = isNew;
@@ -251,7 +251,7 @@
     });
     document.querySelector('.pp-total strong').textContent = sum;
     var clear = document.querySelector('.pp-clear');
-    var saved = ['atlas.passport', 'atlas.badges', 'atlas.done', 'atlas.quiz', 'atlas.hunt', 'atlas.memory', 'atlas.challenges', 'atlas.challenge', 'atlas.city', 'atlas.cities', 'atlas.sort', 'atlas.shadows', 'atlas.zoom', 'atlas.odd', 'atlas.puzzle', 'atlas.cardmemory', 'atlas.pet'];
+    var saved = ['atlas.passport', 'atlas.badges', 'atlas.done', 'atlas.quiz', 'atlas.hunt', 'atlas.memory', 'atlas.challenges', 'atlas.challenge', 'atlas.city', 'atlas.cities', 'atlas.sort', 'atlas.shadows', 'atlas.zoom', 'atlas.odd', 'atlas.puzzle', 'atlas.cardmemory', 'atlas.checks', 'atlas.pet'];
     clear.hidden = !saved.some(function (k) { return store.get(k, null) !== null; });
     clear.addEventListener('click', function () {
       if (!window.confirm('Clear your stamps, badges, scores and saved cities on this device? This cannot be undone.')) return;
@@ -416,9 +416,18 @@
   });
   window.addEventListener('afterprint', function () { document.body.classList.remove('print-key'); });
 
-  // Print buttons (Compare page).
+  // Print buttons. Pictures further down the page load first, so none is missing on paper.
   document.querySelectorAll('.js-print').forEach(function (b) {
-    b.addEventListener('click', function () { window.print(); });
+    b.addEventListener('click', function () {
+      var wait = Array.prototype.filter.call(document.querySelectorAll('main img[loading="lazy"]'), function (i) { return !i.complete && !i.closest('.shop-promo, .b-more, [hidden]'); });
+      var left = wait.length, go = function () { if (left < 0) return; left = -1; window.print(); };
+      if (!left) return go();
+      wait.forEach(function (i) {
+        i.onload = i.onerror = function () { if (--left === 0) go(); };
+        i.loading = 'eager';
+      });
+      setTimeout(go, 4000);
+    });
   });
 
   // "Show building names" toggle on the city map.
@@ -593,8 +602,8 @@
       if (sel) parts = Array.prototype.slice.call(document.querySelectorAll(sel));
       else {
         parts = [document.querySelector('h1'), document.querySelector('.b-intro .lead')];
-        document.querySelectorAll('.b-body > .read:not(.sources-box):not(.teach-box)').forEach(function (sec) {
-          sec.querySelectorAll('h2, h3, p, li, dt, dd').forEach(function (e) { parts.push(e); });
+        document.querySelectorAll('.b-grid > .read:not(.sources-box):not(.teach-box)').forEach(function (sec) {
+          sec.querySelectorAll('h2, h3, p:not(.check-go, .check-done), li, dt, dd').forEach(function (e) { parts.push(e); });
         });
       }
       var run = reading = {};
@@ -678,14 +687,15 @@
       save.href = it.dataset.full;
       save.setAttribute('download', it.dataset.download || '');
     };
-    items.forEach(function (it, i) {
-      it.addEventListener('click', function () {
-        opener = it;
-        show(i);
-        lb.showModal();
-        lb.querySelector('.lb-close').focus();
-      });
-    });
+    var open = function (el, i) {
+      opener = el;
+      show(i);
+      lb.showModal();
+      lb.querySelector('.lb-close').focus();
+    };
+    items.forEach(function (it, i) { it.addEventListener('click', function () { open(it, i); }); });
+    // a second button for a picture that is on the page already (data-lb: its number among the .lb buttons)
+    document.querySelectorAll('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { open(b, +b.getAttribute('data-lb')); }); });
     lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
     // Previous and next skip pictures in a hidden part of the page (the Artwork page shows one world at a time).
     var step = function (d) {

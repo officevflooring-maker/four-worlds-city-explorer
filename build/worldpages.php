@@ -11,16 +11,34 @@ function other_worlds($w) {
   return $out;
 }
 
+// The photographer's name as Wikimedia Commons gives it, without that site's doubled words, talk-page stamps and footnote marks.
+function photo_author($p) {
+  $n = trim(str_replace("\u{A0}", ' ', $p['author']));
+  $n = preg_replace([
+    '~^(Unknown (?:author|artist))\1.*$~',
+    '~^No machine-readable author provided\. (.+?) assumed .*$~',
+    '~^The original uploader was (.+?)\.$~',
+    '~^Photo(?:graphy|graph| taken by myself)(?: by)? (?=[A-Z])~',
+    '~ \((?:talk\b|category\b|see ).*$~',
+    '~^(?:en:)?User:~',
+    '~\[\d+\]~',
+    '~\)\.$~',
+  ], ['$1', '$1', '$1', '', '', '', '', ')'], $n);
+  return preg_replace_callback('~^(?:unknown|anonymous|ancient)\b~', fn($m) => ucfirst($m[0]), trim($n));   // user names keep their own small letters
+}
+
 // Photo credit and caption for one Wikimedia Commons photo.
 function photo_figure($w, $p, $cls = '', $sizes = '(min-width: 900px) 760px, 100vw') {
   global $PHOTO_CAPTIONS;
   $cap = $PHOTO_CAPTIONS[$w][$p['img']] ?? '';
   if ($cap === '') fwrite(STDERR, "missing caption $w/{$p['img']}\n");
-  $credit = 'Photo: ' . $p['author'] . ', ' . $p['license'] . ', via Wikimedia Commons';
+  $credit = 'Photo: ' . photo_author($p) . ', ' . $p['license'] . ', via Wikimedia Commons';
   $f800 = "/assets/photos/$w/{$p['img']}-800.webp";
   $f1600 = "/assets/photos/$w/{$p['img']}-1600.webp";
   [$pw, $ph] = getimagesize(PUB . $f800);
-  return '<figure class="photo ' . $cls . '"><button type="button" class="lb" data-full="' . $f1600 . '" data-title="' . h($cap) . '" data-credit="' . h($credit) . '" data-download="' . "$w-{$p['img']}.webp" . '" aria-label="View full size: ' . h($cap) . '">'
+  // beside the text of a place's page every photo has the same frame: square and tall ones stand in it whole, wide ones keep their shape
+  $cls = trim('photo ' . $cls . ($pw < $ph * 1.2 ? ' photo-tall' : ($pw > $ph * 1.75 ? ' photo-wide' : '')));
+  return '<figure class="' . $cls . '"><button type="button" class="lb" data-full="' . $f1600 . '" data-title="' . h($cap) . '" data-credit="' . h($credit) . '" data-download="' . "$w-{$p['img']}.webp" . '" aria-label="View full size: ' . h($cap) . '">'
     . '<img src="' . $f800 . '" srcset="' . $f800 . ' 800w, ' . $f1600 . ' 1600w" sizes="' . $sizes . '" width="' . $pw . '" height="' . $ph . '" alt="' . h($cap) . '" loading="lazy" decoding="async"></button>'
     . '<figcaption>' . h($cap) . ' <span class="credit">' . h($credit) . '</span></figcaption></figure>';
 }
@@ -147,6 +165,23 @@ function vehicle_fit($w, $slug, $side) {
 }
 function person_fit($w) { return isset(PEOPLE_SCALE[$w]) ? ';--sc:' . PEOPLE_SCALE[$w] : ''; }
 
+// Three key words from other pages of the same world that could not be the answer, for "Check yourself" on a place's
+// page (public/js/check.js). Words that share a word with this one's name or meaning are left out.
+const PLAIN_WORDS = ['that', 'with', 'from', 'used', 'they', 'this', 'their', 'which', 'when', 'where', 'made', 'into', 'have', 'like', 'such', 'more', 'other', 'often', 'called', 'people', 'word', 'someone', 'something'];
+function other_words($w, $slug, $term, $def) {
+  global $WORLD_DATA;
+  $stems = fn($s) => array_map(fn($x) => rtrim($x, 's'), array_filter(preg_split('/[^a-z]+/', strtolower($s)), fn($x) => strlen($x) > 3 && !in_array($x, PLAIN_WORDS)));
+  $mine = $stems("$term $def");
+  $list = [];
+  foreach ($WORLD_DATA[$w]['pages'] as $s => $r) if ($s !== $slug) foreach ($r['words'] as $t => $d) {
+    if (strlen($t) > 24 || isset($list[strtolower($t)]) || array_intersect($stems("$t $d"), $mine)) continue;
+    $list[strtolower($t)] = $t;
+  }
+  foreach (array_keys($WORLD_DATA[$w]['pages'][$slug]['words']) as $t) unset($list[strtolower($t)]);
+  uasort($list, fn($a, $b) => crc32("$slug $term $a") <=> crc32("$slug $term $b"));
+  return array_slice(array_values($list), 0, 3);
+}
+
 // Buildings in other worlds that share a group with this one (see build/crosslinks.php).
 function cross_links($w, $slug) {
   global $CROSSLINKS, $WORLD_DATA;
@@ -173,6 +208,7 @@ function full_world($w) {
   $story = $D['story'] ?? null;
   if ($story) uasort($pages, fn($a, $b) => $a['part'][0] <=> $b['part'][0]);
   $label = $W['name'];
+  $the = in_array($w, ['egypt', 'roman']) ? '' : 'the ';   // "in the Medieval Kingdom", "in Ancient Rome"
 
   // Map: buildings on a 6 x 6 grid with streets between them, plus people and vehicles on the streets.
   $map = '';
@@ -335,10 +371,10 @@ HTML,
     $catLabel = $D['cats'][$r['cat']][0];
     $facts = '';
     foreach ($r['facts'] as $flabel => $val) $facts .= '<div><dt>' . h($flabel) . '</dt><dd>' . h($val) . '</dd></div>';
-    // Sections, with a photo placed after each one while photos last.
-    $body = '';
-    $toc = '';
-    $pi = 0;
+    // The page is two columns wide (one on a phone). Each cell is half a row: a part of the text and its photo, parts
+    // without a photo two by two, then the drawing with things to look for. A cell left alone fills its row (.wide).
+    $half = '(min-width: 1212px) 572px, (min-width: 700px) 47vw, 100vw';
+    $cells = [];
     foreach ($r['sections'] as $n => $sec) {
       $id = 's' . ($n + 1);
       // A world can give every section a default label (Rome: History); a section can override it.
@@ -352,8 +388,7 @@ HTML,
         if ($gospel) $txt = 'Part ' . $r['part'][0] . ' of ' . count($pages);
         $badge = '<span class="badge ' . $cls . '">' . $txt . '</span> ';
       }
-      $toc .= '<li><a href="#' . $id . '">' . h($sec[0]) . '</a></li>';
-      $body .= '<section class="read" aria-labelledby="' . $id . '"><h2 id="' . $id . '">' . $badge . h($sec[0]) . '</h2>';
+      $body = '<section class="read" aria-labelledby="' . $id . '"><h2 id="' . $id . '">' . $badge . h($sec[0]) . '</h2>';
       foreach (array_slice($sec, 1) as $part) {
         if (isset($part['tag'])) continue;
         if (isset($part['list'])) {
@@ -364,21 +399,25 @@ HTML,
           foreach ($part as $para) $body .= '<p>' . h($para) . '</p>';
         }
       }
-      $body .= '</section>';
       if ($gospel) $body .= story_pager($w, $slug, $pages);
-      if (isset($photos[$pi])) $body .= photo_figure($w, $photos[$pi++]);
+      $cells[] = $body . '</section>';
+      if (isset($photos[$n])) $cells[] = photo_figure($w, $photos[$n], '', $half);
     }
-    $more = '';
-    for (; $pi < count($photos); $pi++) $more .= photo_figure($w, $photos[$pi], 'photo-small');
-    if ($more) $body .= '<div class="photo-grid">' . $more . '</div>';
-    $toc .= '<li><a href="#artwork">In this artwork</a></li><li><a href="#think">Think about it</a></li><li><a href="#sources">Sources</a></li>';
+    foreach (array_slice($photos, count($r['sections'])) as $p) $cells[] = photo_figure($w, $p, '', $half);
+    $artWide = count($cells) % 2 ? '' : ' wide';
+    $body = implode("\n    ", $cells);
+    $long = str_word_count(html_entity_decode(strip_tags($body))) > 290 ? ' paper-long' : '';   // on paper: one photo, so that the page still fits on one sheet
 
     $look = '';
     foreach ($r['look'] as $l) $look .= '<li>' . h($l) . '</li>';
     $qs = '';
     foreach ($r['questions'] as $q) $qs .= '<li>' . h($q) . '</li>';
     $words = '';
-    foreach ($r['words'] as $t => $d) $words .= '<div><dt>' . h($t) . '</dt><dd>' . h($d) . '</dd></div>';
+    foreach ($r['words'] as $t => $d) {
+      // a meaning that names its own word would give the answer away, so that word is not asked
+      $ask = stripos($d, $t) === false ? ' data-more="' . h(implode('|', other_words($w, $slug, $t, $d))) . '"' : '';
+      $words .= "<div$ask><dt>" . h($t) . '</dt><dd>' . h($d) . '</dd></div>';
+    }
     $srcs = '';
     foreach ($r['sources'] as $s) {
       if (!isset($D['sources'][$s])) { fwrite(STDERR, "unknown source $w/$slug: $s\n"); continue; }
@@ -387,16 +426,33 @@ HTML,
     $rel = '';
     foreach ($r['related'] as $s) {
       if (!isset($pages[$s])) { fwrite(STDERR, "unknown related page $w/$slug: $s\n"); continue; }
-      $rel .= building_card($w, $s, '(min-width: 900px) 200px, 45vw');
+      $rel .= building_card($w, $s, '(min-width: 641px) 100px, 28vw');
     }
     $cross = '';
-    foreach (cross_links($w, $slug) as [$ow, $os]) $cross .= str_replace('<span class="place-name">', '<span class="tag">' . h($WORLDS[$ow]['name']) . '</span><span class="place-name">', building_card($ow, $os, '(min-width: 900px) 200px, 45vw'));
+    $shortName = fn($n) => preg_replace('~ \([^)]*\)$~', '', $n);   // small pictures leave out the second name: "Snack bar (thermopolium)"
+    foreach (cross_links($w, $slug) as [$ow, $os]) {
+      $cross .= '<li class="place place-link world-' . $ow . '" data-pp="' . "$ow/$os" . '"><a href="/worlds/' . $ow . '/' . $os . '/"><span class="place-art">' . img($ow, $os, art_alt($ow, $os), '(min-width: 900px) 150px, 28vw', 'loading="lazy"')
+        . '</span><span class="tag">' . h($WORLDS[$ow]['name']) . '</span><span class="place-name">' . h($shortName($WORLD_DATA[$ow]['pages'][$os]['name'])) . '</span></a></li>';
+    }
+    // The world's people who are at home here (build/people.php). One person's story fits; two or three show their names.
+    $folks = '';
+    $here = array_filter($PEOPLE[$w] ?? [], fn($p) => in_array($slug, $p[3]));
+    foreach ($here as $file => [$pname, $prole, $ptext]) {
+      $folks .= '<li><a href="/worlds/' . $w . '/people/#' . $file . '">' . img($w, $file, art_alt($w, $file), '140px', 'loading="lazy"') . '<span><b>' . h($pname) . '</b><span class="sr-only">. </span><small>' . h($prole) . '</small>'
+        . (count($here) === 1 ? '<span class="sr-only">. </span><span class="folk-text">' . h($ptext) . '</span>' : '') . '</span></a></li>';
+    }
     // Teacher guides that use this building page.
     global $TEACH;
     $guides = '';
-    foreach ($TEACH as $gs => $g) if (in_array("$w/$slug", $g['links'])) $guides .= '<li><a href="/teachers/' . $gs . '/">' . h($g['h1']) . '</a> <span class="what">(' . h($g['kind']) . ', grades ' . h($g['grades']) . ')</span></li>';
-    $guideBlock = $guides ? '<section class="read teach-box" aria-labelledby="teach-h"><h2 id="teach-h">Use it in class</h2><ul class="read-list">' . $guides . '</ul></section>' : '';
-    $crossBlock = $cross ? '<h2 id="cross-h">The same idea in other worlds</h2><ul class="places places-3">' . $cross . '</ul>' : '';
+    foreach ($TEACH as $gs => $g) if (in_array("$w/$slug", $g['links'])) $guides .= '<li><a href="/teachers/' . $gs . '/">' . h($g['h1']) . '</a> <span class="what">(' . h($g['kind']) . ', ' . (ctype_alpha(substr($g['grades'], 1, 1)) ? '' : 'grades ') . h($g['grades']) . ')</span></li>';
+    // The last cells: people, teacher guides and sources. The sources fill their row when they would stand alone in it.
+    $tail = [];
+    if ($folks) $tail[] = '<section class="read b-card folks-box" aria-labelledby="folks-h"><h2 id="folks-h">Who you might meet here</h2><ul class="folks' . (count($here) > 1 ? ' folks-many' : '') . '">' . $folks . '</ul></section>';
+    if ($guides) $tail[] = '<section class="read b-card teach-box" aria-labelledby="teach-h"><h2 id="teach-h">Use it in class</h2><ul class="read-list">' . $guides . '</ul></section>';
+    $srcWide = count($tail) % 2 ? '' : ' wide';
+    $tail[] = '<section class="read b-card sources-box' . $srcWide . '" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>' . h($D['sourcesIntro']) . '</p><ul class="sources">' . $srcs . '</ul></section>';
+    $tail = implode("\n    ", $tail);
+    $crossBlock = $cross ? '<h2 id="cross-h">The same idea in other worlds</h2><ul class="places places-pics">' . $cross . '</ul>' : '';
     $prev = $slugs[($k - 1 + count($slugs)) % count($slugs)];
     $next = $slugs[($k + 1) % count($slugs)];
     $hero = crop_img($w, $slug, "Illustration of the " . strtolower($r['name']) . " ($label)", 480, 90, 'fetchpriority="high"');
@@ -409,17 +465,20 @@ HTML,
     }
     $summaryH = h($r['summary']);
     $artH = h($r['art']);
-    // Vehicles have a second illustration: the back view.
-    $rear = '';
+    // The drawing again, next to the things to look for. Vehicles show their second illustration there: the back view.
+    // data-lb opens the page's first full-size picture, so the viewer doesn't list the same drawing twice.
+    $look2 = '<button type="button" class="art-zoom" data-lb="0" aria-label="View the illustration full size">' . crop_img($w, $slug, 'The ' . strtolower($r['name']) . ' again, to look at closely', 260, 60, 'loading="lazy"') . '</button>';
     if (!empty($r['vehicle'])) {
       $rearFull = "/assets/artwork/$w/" . artwork_name($r['src']) . '-back.webp';
-      $rear = '<figure class="rear-view"><button type="button" class="lb" data-full="' . $rearFull . '" data-title="' . h($r['name']) . ' (back view)" data-credit="Illustration: The Atlas of Cities, free to use under CC BY 4.0" data-download="' . "$w-$slug-back.webp" . '" aria-label="View the back view full size">'
+      $look2 = '<figure class="rear-view"><button type="button" class="lb art-zoom" data-full="' . $rearFull . '" data-title="' . h($r['name']) . ' (back view)" data-credit="Illustration: The Atlas of Cities, free to use under CC BY 4.0" data-download="' . "$w-$slug-back.webp" . '" aria-label="View the back view full size">'
         . img($w, "rear-$slug", 'Back view of the ' . strtolower($r['name']) . " ($label)", '(min-width: 900px) 260px, 60vw', 'loading="lazy"') . '</button><figcaption>Back view</figcaption></figure>';
     }
     $catH = h($catLabel);
-    $prevName = h($pages[$prev]['name']);
-    $nextName = h($pages[$next]['name']);
-    $srcIntro = h($D['sourcesIntro']);
+    $step = fn($s, $rel, $label) => '<a href="/worlds/' . $w . '/' . $s . '/" rel="' . $rel . '">' . img($w, $s, '', '64px', 'loading="lazy"') . '<span class="pg-text"><span>' . $label . '</span> ' . h($shortName($pages[$s]['name'])) . '</span></a>';
+    $prevLink = $step($prev, 'prev', 'Previous');
+    $nextLink = $step($next, 'next', 'Next');
+    $pageUrl = url("/worlds/$w/$slug/");
+    $pageAddress = preg_replace('~^https?://|/$~', '', $pageUrl);
     // The illustration is free to reuse, and says so to search engines (Google Images shows it as licensable).
     $images = [['@type' => 'ImageObject', 'contentUrl' => url($heroFull), 'license' => 'https://creativecommons.org/licenses/by/4.0/',
       'acquireLicensePage' => url('/artwork/'), 'creditText' => SITE_NAME, 'creator' => ['@type' => 'Organization', 'name' => SITE_NAME],
@@ -438,9 +497,10 @@ HTML,
     if (isset(SEO["$w/$slug"])) [$pageTitle, $desc] = SEO["$w/$slug"];
     // On the world's map (or driving around it), so the page can point to it there.
     $onMap = in_array($slug, $D['map']) || !empty($r['vehicle']);
-    $findH = $onMap ? '<a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/#find-' . $slug . '">Find it on the map</a> ' : '';
+    // (these names are shorter on a phone, so the buttons stay in one row)
+    $findH = $onMap ? '<a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/#find-' . $slug . '"><span class="b-long">Find it on the map</span><span class="b-short">Map</span></a> ' : '';
     // Every building and vehicle is a city builder piece: open the builder with this one picked.
-    if (!in_array("$w/$slug", NOT_PIECES)) $findH = '<a class="btn btn-sm" href="/play/city-builder/#pick=' . WORLD_LETTER[$w] . $slug . '">' . (empty($r['vehicle']) ? 'Build' : 'Put') . ' it in your city</a> ' . $findH;
+    if (!in_array("$w/$slug", NOT_PIECES)) $findH = '<a class="btn btn-sm" href="/play/city-builder/#pick=' . WORLD_LETTER[$w] . $slug . '">' . (empty($r['vehicle']) ? '<span class="b-short">Build it</span><span class="b-long">Build it in' : '<span class="b-short">Add to city</span><span class="b-long">Add it to') . ' your city</span></a> ' . $findH;
     page("/worlds/$w/$slug/", [
       'title' => $pageTitle,
       'desc' => h($desc),
@@ -449,6 +509,7 @@ HTML,
       'ogAlt' => $r['name'] . ', ' . $label . ': an illustration from ' . SITE_NAME,
       'class' => "world world-$w building",
       'lightbox' => true,
+      'js' => ['check'],
       'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/worlds/{$w}/">{$label}</a></li><li><a href="/worlds/{$w}/#{$r['cat']}">{$catH}</a></li><li aria-current="page">{$nameH}</li></ol></nav>
@@ -461,46 +522,40 @@ HTML,
     {$aka}
     <p class="lead">{$summaryH}</p>
     <dl class="facts">{$facts}</dl>
-    <p class="b-tools">{$findH}<button type="button" class="btn btn-quiet btn-sm" data-listen hidden aria-pressed="false">Listen</button></p>
+    <p class="b-tools">{$findH}<button type="button" class="btn btn-quiet btn-sm" data-listen hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print</button> <button type="button" class="btn btn-quiet btn-sm" data-copy="{$pageUrl}" hidden>Copy link</button></p>
+    <p class="paper-name">Name <i></i> Date <i></i></p>
   </div>
 </section>
 
-<div class="wrap b-layout">
-  <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol></aside>
-  <article class="b-body">
+<article class="wrap b-grid{$long}">
     {$body}
-    <section class="read art-box" id="artwork" aria-labelledby="art-h">
-      <h2 id="art-h"><span class="badge badge-art">Art</span> In this artwork</h2>
-      <p>{$artH}</p>
-      {$rear}
-      <h3>Look closer</h3>
-      <ul class="read-list">{$look}</ul>
+    <section class="read b-card art-box{$artWide}" id="artwork" aria-labelledby="art-h">
+      {$look2}
+      <div class="art-say">
+        <h2 id="art-h"><span class="badge badge-art">Art</span> In this artwork</h2>
+        <p>{$artH}</p>
+        <div><h3>Look closer</h3><ul class="read-list">{$look}</ul></div>
+      </div>
     </section>
-    <section class="read" id="think" aria-labelledby="think-h">
+    <section class="read b-card think-box" id="think" aria-labelledby="think-h">
       <h2 id="think-h">Think about it</h2>
       <ol class="questions">{$qs}</ol>
-      <h3>Key words</h3>
+    </section>
+    <section class="read b-card words-box" id="words" data-key="{$w}/{$slug}" aria-labelledby="words-h">
+      <h2 id="words-h">Key words</h2>
       <dl class="words">{$words}</dl>
+      <p class="check-go" hidden><button type="button" class="btn btn-sm">Check yourself</button></p>
     </section>
-    {$guideBlock}
-    <section class="read sources-box" id="sources" aria-labelledby="src-h">
-      <h2 id="src-h">Sources</h2>
-      <p>{$srcIntro}</p>
-      <ul class="sources">{$srcs}</ul>
-    </section>
-  </article>
-</div>
+    {$tail}
+</article>
 
-<section class="wrap section" aria-labelledby="rel-h">
-  <h2 id="rel-h">Related buildings</h2>
+<section class="wrap section b-more" aria-labelledby="rel-h">
+  <h2 id="rel-h">More in {$the}{$label}</h2>
   <ul class="places places-3">{$rel}</ul>
+  <nav class="pager pager-pics" aria-label="Previous and next in {$the}{$label}">{$prevLink}<a href="/worlds/{$w}/" class="pager-all">See all</a>{$nextLink}</nav>
   {$crossBlock}
-  <nav class="pager" aria-label="More buildings">
-    <a href="/worlds/{$w}/{$prev}/" rel="prev"><span>Previous</span> {$prevName}</a>
-    <a href="/worlds/{$w}/" class="pager-all">All buildings</a>
-    <a href="/worlds/{$w}/{$next}/" rel="next"><span>Next</span> {$nextName}</a>
-  </nav>
 </section>
+<p class="paper-from">From The Atlas of Cities, {$pageAddress}. Free to copy for your class.</p>
 HTML,
       'ld' => [
         crumbs([['Home', '/'], [$label, "/worlds/$w/"], [$r['name'], "/worlds/$w/$slug/"]]),

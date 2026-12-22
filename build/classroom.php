@@ -268,11 +268,20 @@ function sheet_card($slug, $name = '') {
     . ($line ? '<span class="tag">Grades ' . h($grades) . '</span>' : '') . '<span class="sheet-t">' . h($name ?: $h1) . '</span>' . ($line ? '<span class="what">' . h($line) . '</span>' : '') . '</a></li>';
 }
 foreach (array_keys($sheetBy) as $s) if (!isset(HUB_SHEETS[$s]) && !preg_match('/-(vocabulary|word-search)$/', $s)) fwrite(STDERR, "printable not on the worksheets page: $s\n");
-$sheetCards = '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', array_diff(array_keys(HUB_SHEETS), HUB_NATURE))) . '</ul></section>'
-  . '<section class="cat" aria-labelledby="k-nature"><h2 id="k-nature">Learn from nature</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', HUB_NATURE)) . '</ul></section>';
+// Every place's own page prints as a fact sheet: one card for each world, to its list of places.
+$factN = 0;
+$factCards = '';
+foreach (FACT_SHEETS as $w => $s) {
+  $n = count($WORLD_DATA[$w]['pages']);
+  $factN += $n;
+  $factCards .= '<li class="sheet-card world-' . $w . '"><a href="/worlds/' . $w . '/#dir-h"><span class="sheet-art">' . sheet_pic("fact-$w") . '</span><span class="sheet-t">' . h($WORLDS[$w]['name']) . '</span><span class="what">' . $n . ' sheets</span></a></li>';
+}
+$sheetCards = '<section class="cat" aria-labelledby="k-fact"><h2 id="k-fact">Fact sheets</h2><p>Every place in the atlas prints as a fact sheet with questions, key words and room to write: ' . $factN . ' in all. Open a place and press Print.</p><ul class="sheet-grid sheet-grid-7 sheet-worlds">' . $factCards . '</ul></section>'
+  . '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid sheet-list">' . implode('', array_map('sheet_card', array_diff(array_keys(HUB_SHEETS), HUB_NATURE))) . '</ul></section>'
+  . '<section class="cat" aria-labelledby="k-nature"><h2 id="k-nature">Learn from nature</h2><ul class="sheet-grid sheet-list sheet-list-2">' . implode('', array_map('sheet_card', HUB_NATURE)) . '</ul></section>';
 foreach ([['vocabulary', 'Key words', 'Match ten words to their meanings. Grades 3 to 8, with an answer key.'],
           ['word-search', 'Word searches', 'Find ten words and read what each one means. Grades 2 to 6, with an answer key.']] as [$kind, $h2, $line])
-  $sheetCards .= '<section class="cat" aria-labelledby="k-' . $kind . '"><h2 id="k-' . $kind . '">' . $h2 . '</h2><p>' . $line . '</p><ul class="sheet-grid sheet-grid-7">'
+  $sheetCards .= '<section class="cat" aria-labelledby="k-' . $kind . '"><h2 id="k-' . $kind . '">' . $h2 . '</h2><p>' . $line . '</p><ul class="sheet-grid sheet-grid-7 sheet-worlds">'
     . implode('', array_map(fn($w) => sheet_card("$w-$kind", $WORLDS[$w]['name']), WORLD_ORDER)) . '</ul></section>';
 // Four more to look at under each printable: a world's other sheet first, then the ones after it on the page.
 function more_sheets($slug) {
@@ -300,7 +309,7 @@ page('/teachers/worksheets/', [
 </div>
 <section class="wrap section page-head">
   <h1>Printable worksheets</h1>
-  <p class="lead">{$sheetCount} free printables that go with the seven city worlds. Each one fits on a page, and the puzzles have answer keys.</p>
+  <p class="lead">{$sheetCount} free printables that go with the seven city worlds, and a fact sheet for every place. The puzzles have answer keys.</p>
   <div>{$sheetCards}</div>
 </section>
 HTML,

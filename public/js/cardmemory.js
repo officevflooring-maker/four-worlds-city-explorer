@@ -34,7 +34,7 @@
     $('.cm-pairs').textContent = 'Pairs: ' + found + ' of ' + data.cards.length;
     $('.cm-moves').textContent = 'Moves: ' + moves;
     var best = store.get(KEY, null);
-    $('.cm-best').textContent = best ? 'Your best: ' + best + ' moves' : '';
+    $('.cm-best').textContent = best ? 'Your best: ' + best : '';
   };
   var deal = function () {
     cards = [];
@@ -91,10 +91,18 @@
   var finish = function (line) {
     var prev = store.get(KEY, null);
     if (!prev || moves < prev) store.set(KEY, moves);
-    say(line + ' You found all seven pairs in ' + moves + ' moves!' + (prev && moves < prev ? ' That is your best yet.' : ''));
+    say('You found all seven pairs in ' + moves + ' moves!' + (prev && moves < prev ? ' That is your best yet.' : '') + ' ' + line);
     counts();
     $('.cm-again').focus({ preventScroll: true });
+    // on a phone the last words and the button are below the cards
+    var foot = $('.game-foot'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (foot.getBoundingClientRect().bottom > window.innerHeight) foot.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
   };
-  $('.cm-again').addEventListener('click', function () { deal(); grid.querySelector('.cm-card').focus({ preventScroll: true }); });
+  $('.cm-again').addEventListener('click', function () {
+    deal();
+    var first = grid.querySelector('.cm-card');
+    first.focus({ preventScroll: true });
+    if (first.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
+  });
   deal();
 })();
