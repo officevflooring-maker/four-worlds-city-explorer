@@ -13,6 +13,13 @@ for big in "$ROOT"/public/assets/worlds/*/horizon-960.webp; do
   ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgba,scale=480:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
   n=$((n + 1))
 done
+# A few wide pictures (sphinx, aqueduct, sky bridge) come 960 and 1600 px wide as well.
+for big in "$ROOT"/public/assets/worlds/*/*-960.webp; do
+  small="${big%-960.webp}-480.webp"
+  [ -f "$small" ] && continue
+  ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgba,scale=480:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
+  n=$((n + 1))
+done
 for big in "$ROOT"/public/assets/worlds/*/*-480.webp; do
   case "$big" in */horizon-480.webp) continue ;; esac
   small="${big%-480.webp}-240.webp"

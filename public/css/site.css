@@ -87,68 +87,138 @@ main:focus { outline: none; }
 @media (max-width: 600px) { .footer-inner { flex-direction: column; align-items: flex-start; } .footer-logo { width: 92px; } }
 
 /* Home */
-.hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 .aside-note { margin-top: 1rem; max-width: 75ch; }
 .aside-note h3 { font-size: 1.05rem; margin-bottom: .3rem; }
 .setting-note { background: var(--paper); border-left: 4px solid var(--accent); padding: .8rem 1rem; border-radius: 0 10px 10px 0; max-width: 75ch; }
-.world-cards { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-.world-card a { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: var(--radius); overflow: hidden; color: var(--ink); text-decoration: none; transition: box-shadow .2s, transform .2s; }
-.world-card a:hover { box-shadow: 0 10px 28px rgb(0 0 0 / .12); transform: translateY(-2px); }
-.world-card-art { display: block; padding: 1rem 1rem .25rem; background: linear-gradient(rgb(255 253 249 / .55), rgb(255 253 249 / .9)), var(--tex) center / 160px; }
-.world-card-text { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem 1.25rem; flex: 1; }
-.world-card-name { font: 700 1.4rem/1.15 var(--serif); }
-.world-card-lead { color: var(--muted); font-size: .95rem; flex: 1; }
-.world-card-go { font-weight: 700; color: var(--accent); }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding: 0; list-style: none; counter-reset: s; }
 .steps li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem 1.1rem 3.4rem; position: relative; counter-increment: s; }
 .steps li::before { content: counter(s); position: absolute; left: 1rem; top: 1rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
-.panel-later { border-style: dashed; }
 
-/* World pages */
-.world-hero { position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, #fff), var(--bg)); overflow: hidden; }
-.world-horizon img { width: 100%; height: clamp(120px, 22vw, 300px); object-fit: cover; object-position: center bottom; }
-.world-hero-text { padding-block: 1.5rem .5rem; }
+/* World pages (build/worldpages.php): the title, things to do and the whole city map on one screen. On laptops the words
+   and the card that says what you point at stand beside the map; on phones the map comes right after the title.
+   --hdr is the sticky header, --vh one hundredth of the screen. The map is 100 wide and 62 high. */
+.wm { --hdr: 60px; padding-block: 14px clamp(.8rem, .4rem + 1.4vw, 1.8rem); scroll-margin-top: var(--hdr); }
+.wm-in { display: flex; justify-content: center; gap: 20px; width: min(1840px, 100% - 40px); margin-inline: auto; scroll-margin-top: calc(var(--hdr) + 14px); }
+.wm-side { flex: 1 1 0; display: flex; flex-direction: column; gap: .8rem; min-width: 320px; max-width: 460px; }
+.wm-about .tag { margin: 0; }
+.wm-about h1 { margin: 0 0 .25rem; font-size: clamp(1.9rem, 1.1rem + 1.7vw, 2.9rem); }
+.wm-about p:last-child { margin: 0; color: #2f3a48; line-height: 1.5; }
+.wm-go { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; }
+.wm-main:not(.wm-half) { grid-column: 1 / -1; }
+.wm-btn { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 48px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: 600 .96rem/1.2 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
+.wm-btn:hover { border-color: var(--accent); box-shadow: 0 4px 12px rgb(0 0 0 / .1); }
+.wm-btn svg { flex: none; width: 24px; height: 24px; color: var(--accent); }
+.wm-main .wm-btn { justify-content: center; border-color: var(--accent); background: var(--accent); color: #fff; font-size: 1.05rem; }
+.wm-main .wm-btn:hover { filter: brightness(1.08); }
+.wm-main svg { color: inherit; }
+.wm-stage { position: relative; display: flex; flex-direction: column; flex: none; width: min(100% - 340px, (100 * var(--vh) - var(--hdr) - 28px) / .62); overflow: hidden; border-radius: 18px; background: linear-gradient(var(--sky), var(--land) 34%); }
+/* the world's own landscape stands behind the city: --hw is its width, --hx and --hy where it starts, --he where the drawing ends */
+.wm-sky { position: absolute; inset: 0; container-type: inline-size; }
+.wm-sky img { position: absolute; left: var(--hx); top: calc(var(--hy) * 1cqw); width: var(--hw); max-width: none; -webkit-mask: linear-gradient(#000 calc(var(--he) - 26%), transparent var(--he)); mask: linear-gradient(#000 calc(var(--he) - 26%), transparent var(--he)); }
+.world-egypt    { --sky: #fdf0d3; --land: #ecd3a1; --hw: 130%; --hx: -30%; --hy: .8; --he: 99%; }
+.world-roman    { --sky: #e3eef8; --land: #d9d7ae; --hw: 110%; --hx: -5%; --hy: -12.2; --he: 93%; }
+.world-medieval { --sky: #dfecf8; --land: #c9dba8; --hw: 130%; --hx: -24%; --hy: 1.4; --he: 99%; }
+.world-modern   { --sky: #dfeefb; --land: #c8dbb9; --hw: 130%; --hx: -15%; --hy: -16.5; --he: 84%; }
+.world-green    { --sky: #e0f1ef; --land: #bdd6a9; --hw: 100%; --hx: 0%; --hy: -4.3; --he: 74%; }
+.world-future   { --sky: #f5e3d3; --land: #cfae9b; --hw: 110%; --hx: -5%; --hy: -15.2; --he: 99%; }
+.world-heaven   { --sky: #e3edfd; --land: #f3ecdf; --hw: 110%; --hx: -5%; --hy: 0; --he: 99%; }
 .hint { color: var(--muted); }
 .toggle { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; cursor: pointer; }
 .toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
-
-/* City map: a section with a toolbar, a pannable/zoomable view and an info strip. */
-.map-section { padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0; }
-.map-head { display: flex; justify-content: space-between; align-items: end; gap: .5rem 1.5rem; flex-wrap: wrap; }
-.map-head .hint { margin-bottom: .6rem; }
-.map-links { font-weight: 600; margin: 0 0 .6rem; }
-.map-shell { background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent) 13%, var(--bg)), var(--bg) 70%); border-block: 1px solid var(--line); margin-bottom: 1.5rem; }
-.map-tools { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; padding-block: .8rem .2rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .chip { font: 600 .86rem/1 var(--sans); padding: .55rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.map-ctrl { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .zoom { display: inline-flex; gap: .25rem; }
 .ctrl { min-width: 2.5rem; height: 2.5rem; padding: 0 .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 700 .95rem/1 var(--sans); cursor: pointer; }
 .ctrl:hover { border-color: var(--accent); color: var(--accent); }
-.map-view { overflow: auto; scrollbar-width: thin; }
-.map-view.can-drag { cursor: grab; }
+/* the map's buttons stand in the empty corner under the city (for the keyboard they come before its places) */
+.map-tools { position: absolute; z-index: 1; order: 1; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; width: 310px; }
+.map-tools .ctrl { font-size: .9rem; font-weight: 600; }
+.map-pick { max-width: 194px; }
+.wm-stage:not(.zoomed-in) :is([data-zoom="-1"], [data-zoom="0"]) { display: none; }   /* nothing to zoom out of yet */
+.zoomed-in .z-word { display: none; }
+@media (min-width: 900px) {   /* beside long words the stage is taller than the city: the city and its landscape stand in the middle */
+  .wm-stage { justify-content: center; }
+  .wm-sky { container-type: size; }
+  .wm-sky img { top: calc(var(--hy) * 1cqw + max(0px, 100cqh - 62cqw) / 2); }
+}
+.map-view { position: relative; isolation: isolate; aspect-ratio: 100 / 62; overflow: hidden; scrollbar-width: thin; }
+.map-view.zoomed { overflow: auto; cursor: grab; }
 .map-view.dragging { cursor: grabbing; user-select: none; }
-.map-view.zoomed { max-height: min(82vh, 980px); }
-.map-info { display: flex; align-items: center; gap: 1rem; min-height: 5.5rem; padding-block: .4rem 1rem; }
-.map-info img { width: 76px; height: 76px; object-fit: contain; flex: none; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
-.map-info p { margin: 0; }
-.map-info .mi-name { font: 700 1.15rem/1.2 var(--serif); }
-.map-info .mi-cat { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
-.map-info-empty { color: var(--muted); }
-.map-shell:fullscreen { background: var(--bg); overflow: auto; display: flex; flex-direction: column; }
-.map-shell:fullscreen .map-view { flex: 1; max-height: none; }
-.map-shell:fullscreen .city { width: calc(min(100vw - 2rem, (100vh - 10rem) * 1.45) * var(--zoom, 1)); }
+/* what you point at, or tapped */
+.map-info { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: .5rem; min-height: 128px; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.mi { display: flex; align-items: center; gap: .9rem; }
+.mi img { flex: none; width: 96px; height: 96px; object-fit: contain; border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, #fff); padding: 5px; }
+.mi p { margin: 0; font-size: .95rem; line-height: 1.4; }
+.map-info .mi-cat { margin: 0; font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.mi .mi-name { font: 700 1.2rem/1.2 var(--serif); }
+.mi .mi-go { margin-top: .3rem; font-weight: 700; }
+.mi .mi-hint { color: var(--muted); font-size: .92rem; line-height: 1.3; }
+/* a group's places (or a hunt's) as small pictures: full rows, the last one in the middle */
+.mi-group { --w: 33.33%; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -4px; padding: 0; }
+.mi-group.four { --w: 25%; }
+.mi-group li { width: var(--w); padding: 3px; }
+.mi-group a { display: block; height: 100%; padding: 3px; border-radius: 10px; color: var(--ink); font: 600 .76rem/1.2 var(--sans); text-align: center; text-decoration: none; }
+.mi-group a:hover { background: color-mix(in srgb, var(--accent) 12%, #fff); }
+.mi-group img { width: 100%; height: 50px; object-fit: contain; margin-bottom: 2px; }
+@media (min-width: 900px) {   /* the card keeps its height */
+  .map-info .mi-group img { height: 44px; }
+  .map-info .mi-group span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+.on-touch { display: none; }
+@media (hover: none) { .on-mouse { display: none; } .on-touch { display: inline; } }
+@media (min-width: 900px) and (min-height: 800px) {
+  .map-info { container: info / size; }
+  @container info (min-height: 290px) {
+    .mi { flex-direction: column; text-align: center; }
+    .mi img { width: 190px; height: 190px; }
+    .mi p { font-size: 1.02rem; }
+    .mi-cat { text-align: center; }
+    .mi-group { row-gap: .5rem; }
+    .map-info .mi-group img { height: 84px; }
+    .mi-group a { font-size: .88rem; }
+  }
+}
+@media (max-width: 899px) {
+  .wm-in { flex-direction: column; gap: .8rem; width: calc(100% - 32px); }
+  .wm-side { display: contents; }
+  .wm-about { order: 1; }
+  .hunt-bar { order: 2; }
+  .wm-stage { order: 3; align-self: auto; width: auto; margin-inline: -16px; border-radius: 0; }
+  .map-info { order: 4; flex: none; min-height: 116px; }
+  .wm-go { order: 5; }
+  .map-tools { position: static; width: auto; justify-content: center; padding: .6rem 16px .7rem; }
+  .map-view.zoomed { aspect-ratio: auto; height: min(62vh, 62vw * var(--zoom)); }
+}
+@media (max-width: 760px) { .wm { --hdr: 0px; padding-top: .7rem; } }
+@media (max-width: 640px) {
+  .wm-about h1 { font-size: 2.1rem; }
+  .wm-half svg { display: none; }
+  .map-tools { flex-wrap: nowrap; gap: 6px; }
+  .map-pick { flex: 1 1 0; min-width: 0; }
+  .map-full, .wm-stage [data-zoom="0"], .z-word { display: none; }
+}
+@media (min-width: 641px) and (max-width: 899px) { .wm-go { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wm-go:has(.wm-half) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Full screen: the map alone, with what you point at (or the clue) in its empty corners. */
+.wm-in:fullscreen { display: block; width: 100%; background: linear-gradient(var(--sky), var(--land) 34%); }
+.wm-in:fullscreen .wm-about, .wm-in:fullscreen .wm-go { display: none; }
+.wm-in:fullscreen .wm-stage { position: static; width: 100%; height: 100%; margin: 0; border-radius: 0; background: none; }
+.wm-in:fullscreen .wm-sky { container-type: size; }
+.wm-in:fullscreen .wm-sky img { top: calc(var(--hy) * 1cqw + max(0px, 100cqh - 62cqw) / 2); }
+.wm-in:fullscreen .map-view { display: grid; width: 100%; height: 100%; aspect-ratio: auto; }
+.wm-in:fullscreen .map-view .city { width: calc(min(100vw, 100vh / .62) * var(--zoom, 1)); margin: auto; }
+.wm-in:fullscreen :is(.map-info, .hunt-bar) { position: absolute; z-index: 1; left: 16px; width: min(340px, 44vw); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+.wm-in:fullscreen .map-info { bottom: 16px; container: none; }
+@media (max-width: 899px) { .wm-in:fullscreen .map-info { bottom: 84px; } }
+.wm-in:fullscreen .hunt-bar { top: 16px; }
+.wm-in:fullscreen .map-tools { position: absolute; right: 16px; bottom: 16px; }
 
 /* The isometric city: an n x n diamond grid (--n), with --y0 of headroom for tall pieces at the back.
    Sizes use container units (cqw) so the whole map scales with its width. Buildings take --s of their
    cell, leaving streets between them. */
 .city { container-type: inline-size; position: relative; margin: 1rem auto 1.5rem; max-width: 1000px; --s: .7; --road: #cdbb9b; --curb: #f4ead6; }
-.city-6 { max-width: 1180px; }
-.map-view .city { width: calc(min(100%, 1280px) * var(--zoom, 1)); max-width: none; margin: .5rem auto 0; aspect-ratio: 100 / 62; }
+.map-view .city { width: calc(100% * var(--zoom, 1)); max-width: none; margin: 0; aspect-ratio: 100 / 62; }
 .world-modern .city { --road: #6b6e73; --curb: #d9d6cf; }
 .world-green .city { --road: #b8996a; --curb: #8fb36a; }
 .world-future .city { --road: #3d4a57; --curb: #6fe0f0; }
@@ -180,7 +250,13 @@ main:focus { outline: none; }
 .tile-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tile:has(.tile-btn:hover), .tile:has(.tile-btn:focus-visible) { z-index: 50; }
 .tile-label { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); white-space: nowrap; background: rgb(29 35 43 / .9); color: #fff; font: 600 clamp(.6rem, 1.35cqw, .9rem)/1.2 var(--sans); padding: .2em .6em; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s; }
-.tile-btn:hover .tile-label, .tile-btn:focus-visible .tile-label, .show-labels .tile-label { opacity: 1; }
+.tile-btn:hover .tile-label, .tile-btn:focus-visible .tile-label { opacity: 1; }
+/* All names, or those of a group: a layer above the city (site.js), so no building in front covers them. */
+.city-names { position: absolute; inset: 0; z-index: 44; pointer-events: none; }
+.city-names span { display: none; position: absolute; left: calc((50 + (var(--i) - var(--j)) * 50 / var(--n)) * 1cqw); top: calc((var(--y0) + (var(--i) + var(--j) + 1.7) * 25 / var(--n)) * 1cqw); transform: translate(-50%, -100%); padding: .2em .6em; border-radius: 999px; background: rgb(29 35 43 / .9); color: #fff; font: 600 clamp(.6rem, 1.35cqw, .9rem)/1.2 var(--sans); white-space: nowrap; }
+.show-labels:not(.filtering) .city-names span, .city.filtering .city-names .on { display: block; }
+.city:is(.show-labels, .filtering) .tile:not(.decor, .found) .tile-label { display: none; }
+@container (max-width: 560px) { .city.filtering :is(.city-names .on, .tile.on:not(.found) .tile-label) { display: none; } }   /* on a phone the card has the names */
 /* People and vehicles stand on the streets: --u and --v are grid points (whole numbers are streets). */
 .decor { left: calc((50 + (var(--u) - var(--v)) * 50 / var(--n)) * 1cqw); top: calc((var(--y0) + (var(--u) + var(--v)) * 25 / var(--n) + .5) * 1cqw);
   transform: translate(-50%, -100%); z-index: var(--z); }
@@ -189,8 +265,6 @@ main:focus { outline: none; }
 .decor-person { width: calc(4.8cqw * var(--sc, 1)); }
 .decor-car { width: calc(var(--w, 6) * 1cqw); transform: translate(-50%, calc(var(--b, 1) * -100%)); }
 .decor .tile-label { bottom: -1.2em; font-size: clamp(.55rem, 1.1cqw, .8rem); }
-.show-labels .decor .tile-label, .city.hide-decor .decor { display: none; }
-.show-labels .decor-person .tile-label { display: none; }
 /* Highlighting one group: everything else fades. */
 .city.filtering .tile:not(.on) { opacity: .28; filter: grayscale(.8); }
 .city.filtering .tile.on .tile-label { opacity: 1; }
@@ -205,7 +279,6 @@ main:focus { outline: none; }
 .place h3 { margin-bottom: .25rem; }
 .what { color: var(--muted); }
 details summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: .3rem 0; }
-.place-body h4:first-child { margin-top: .4rem; }
 .ask { font-weight: 600; border-left: 3px solid var(--accent); padding-left: .7rem; }
 .cite { font-size: .88rem; color: var(--muted); }
 .badge { display: inline-block; font: 700 .68rem/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: .3em .5em; border-radius: 4px; vertical-align: .12em; margin-right: .3rem; }
@@ -234,8 +307,6 @@ details summary { cursor: pointer; font-weight: 700; color: var(--accent); paddi
 .cmp-cell p:last-child { margin: 0; }
 .cmp-more { margin-top: .5rem; font-weight: 600; font-size: .92rem; }
 .discuss ul { padding-left: 1.2rem; }
-.later-list { padding: 0; list-style: none; }
-.later-list li { border-left: 4px solid var(--accent); background: var(--paper); padding: .7rem 1rem; margin-bottom: .6rem; border-radius: 0 10px 10px 0; }
 
 /* Roman building directory: cards are links */
 .cat { margin-top: 2rem; scroll-margin-top: 80px; }
@@ -384,7 +455,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 
 /* Responsive */
 @media (max-width: 960px) {
-  .world-cards { grid-template-columns: repeat(2, 1fr); }
   .cmp-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
@@ -409,21 +479,17 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 /* A phone held sideways is only as tall as a few lines: the menu scrolls away with the page. */
 @media (max-height: 500px) { .site-header { position: static; } }
 @media (max-width: 760px) {
-  .hero-inner, .two-col { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; }
   .words div { grid-template-columns: 1fr; gap: .1rem; }
   .pager { grid-template-columns: 1fr 1fr; }
   .pager-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .lb-stage { grid-template-columns: minmax(0, 1fr); }
   .lb-step { display: none; }
-  .city-6:not(.show-labels) .tile-label { display: none; }
-  .city-6 .tile-label { font-size: .55rem; padding: .1em .35em; }
-  .hero-art { max-width: 420px; margin-inline: auto; }
+  .city-6 .tile-label { font-size: .6rem; padding: .15em .45em; }
   .steps { grid-template-columns: 1fr; }
   .site-header { position: static; }
 }
 @media (max-width: 520px) {
-  .world-cards { grid-template-columns: 1fr; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
   /* related places are side-by-side cards already: one to a row */
   .places-3 { grid-template-columns: minmax(0, 1fr); }
@@ -436,10 +502,10 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .tile-btn:hover img, .tile-btn:focus-visible img, .world-card a:hover { transform: none; }
+  .tile-btn:hover img, .tile-btn:focus-visible img { transform: none; }
 }
 @media print {
-  .site-header, .site-footer, .crumbs, .skip, .jump, .js-print, .hero-actions, .b-toc, .pager, .lightbox { display: none; }
+  .site-header, .site-footer, .crumbs, .skip, .jump, .js-print, .b-toc, .pager, .lightbox { display: none; }
   /* Printing one artwork: only the print sheet appears. */
   body.print-one > *:not(.print-sheet) { display: none !important; }
   body.print-one .print-sheet { display: block; text-align: center; }
@@ -652,11 +718,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .stops::before { display: none; }
   .stop { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .stop-art { max-width: 260px; margin-inline: auto; }
-}
-@media (max-width: 760px) {
-  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; max-width: 100%; }
-  .map-tools { flex-direction: column; align-items: stretch; }
-  .map-ctrl { justify-content: space-between; }
 }
 @media (max-width: 560px) {
   .person { grid-template-columns: 96px minmax(0, 1fr); }
@@ -1058,27 +1119,28 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .hunt-msg { min-height: 1.5em; margin: 0 0 .5rem; color: var(--muted); font-weight: 600; }
 .hunt-msg.ok { color: #1d6b2a; }
 .hunt-msg.no { color: #a5281b; }
+.hunt-msg a { white-space: nowrap; }
 .hunt-acts, .hunt-others { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; }
 .hunt-others { margin-top: .5rem; font-weight: 600; }
-.city.hunting .tile-label { display: none !important; }
-/* While you hunt, the clue and the whole city are on one screen: the group buttons go, the clue's buttons stand beside
-   it, and the city is as wide as the height left under the clue allows (it is 100 wide and 62 high). */
-.hunt-on:not(:fullscreen) { display: grid; grid-template: "bar" auto "map" auto / minmax(0, 1fr); scroll-margin-top: 60px; }
-.hunt-on .map-info, .hunt-on .chips, .hunt-on .toggle { display: none; }
-.hunt-on .hunt-bar { grid-area: bar; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; padding-block: .6rem; }
-.hunt-on .hunt-top, .hunt-on .hunt-clue, .hunt-on .hunt-msg { grid-column: 1; }
-.hunt-on .hunt-msg { margin: 0; }
-.hunt-on .hunt-acts { grid-area: 1 / 2 / span 3; }
-.hunt-on .hunt-others { grid-area: 4 / 1 / auto / -1; margin: .2rem 0 0; }
-.hunt-on .map-view, .hunt-on .map-tools { grid-area: map; }
-.hunt-on:not(:fullscreen) .map-view .city { width: calc(min(100%, 1280px, max(330px, (100 * var(--vh) - 226px) / .62)) * var(--zoom, 1)); }
-.hunt-on:not(:fullscreen) .map-tools { z-index: 31; align-self: end; justify-self: end; width: auto; margin: 0 1rem .6rem; padding: 0; }
-@media (max-width: 760px) {
-  .hunt-on:not(:fullscreen) { grid-template: "bar" auto "map" auto "tools" auto / minmax(0, 1fr); scroll-margin-top: 0; }
-  .hunt-on .hunt-bar { grid-template-columns: minmax(0, 1fr); }
-  .hunt-on .hunt-acts { grid-area: auto; margin-top: .4rem; }
-  .hunt-on:not(:fullscreen) .map-tools { grid-area: tools; justify-self: center; margin-top: .4rem; }
+.hunt-dots { display: inline-flex; gap: 5px; margin-left: .8rem; vertical-align: -1px; }
+.hunt-dots i { width: 12px; height: 12px; border: 2px solid #b9bdc4; border-radius: 50%; background: #fff; }
+.hunt-dots .now { border-color: var(--accent); }
+.hunt-dots .ok { border-color: #2a8a3c; background: #2a8a3c; }
+.hunt-dots .late { border-color: #b9bdc4; background: #b9bdc4; }
+.hunt-board { margin-bottom: .7rem; }
+.hunt-board a { border: 2px solid var(--line); }
+.hunt-board .ok a { border-color: #2a8a3c; }
+.city.hunting :is(.tile-label, .city-names) { display: none !important; }
+/* While you hunt, the clue stands where the title was, and the city stays as it is: one screen on laptops and phones. */
+.hunt-on :is(.wm-about, .wm-go, .map-info, .map-pick, .toggle) { display: none; }
+@media (min-width: 900px) {
+  .hunt-on:not(:fullscreen) .hunt-bar { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 1.4rem 1.5rem; }
+  .hunt-on:not(:fullscreen) .hunt-top { font-size: .95rem; }
+  .hunt-on:not(:fullscreen) .hunt-dots i { width: 15px; height: 15px; }
+  .hunt-on:not(:fullscreen) .hunt-clue { margin-block: .6rem 1rem; font-size: clamp(1.4rem, .6rem + 1.1vw, 1.95rem); }
+  .hunt-on:not(:fullscreen) .hunt-board img { height: 64px; }
 }
+@media (max-width: 899px) { .hunt-on .hunt-bar { margin: 0; padding: .7rem .9rem; } .hunt-on .hunt-msg { margin-bottom: .3rem; } }
 .city .tile.hunt-ok img { filter: drop-shadow(0 0 .5cqw #fff) drop-shadow(0 0 1.4cqw #2fbf4a) !important; }
 .city .tile.hunt-show img { filter: drop-shadow(0 0 .5cqw #fff) drop-shadow(0 0 1.4cqw var(--gold)) !important; }
 .city .tile.hunt-ok, .city .tile.hunt-show { z-index: 45; }
@@ -1533,7 +1595,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .shop-promo .tag { color: var(--brand); }
 
 /* ---------- More games: cards on the play hub ---------- */
-.play-more { margin: 1.4rem 0 0; text-align: center; }
 .pa-sort { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: linear-gradient(160deg, #eef3fb, #f6efe2); }
 .pa-sortcard { display: grid; place-items: center; width: 100px; height: 100px; border-radius: 18px; background: #fff; box-shadow: 0 8px 16px rgb(0 0 0 / .15); transform: rotate(-6deg); transition: transform .3s; }
 .pa-sortcard img { width: 84px; height: auto; }
@@ -1669,11 +1730,82 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .sort-fly, .pz-board, .pz-piece, .q-sil img { transition: none; }
 }
 
-/* ---------- World pages: the world at a glance; people on the map and on tour ---------- */
-.glance { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; }
-.glance li { padding: .35rem .8rem; border: 1px solid color-mix(in srgb, var(--accent) 30%, #fff); border-radius: 999px; background: color-mix(in srgb, var(--accent) 8%, #fff); font-size: .92rem; }
-.glance strong { color: var(--accent); }
-.glance a { font-weight: 700; }
+/* ---------- World pages: the list of places, and picture cards for what comes next ---------- */
+.dir { padding-top: clamp(1rem, .6rem + 1vw, 1.6rem); }
+.dir-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 2rem; align-items: start; margin-bottom: 1.1rem; }
+.dir-head h2 { margin-bottom: .4rem; }
+.dir-head p { margin-bottom: .9rem; }
+.dir-head .jump { gap: .45rem; margin-block: 0; }
+.dir .aside-note { max-width: none; }
+.dir-head .jump a { padding: .3rem .8rem; font-size: .96rem; }
+.dir-head .panel { padding: 1rem 1.2rem; font-size: .96rem; line-height: 1.5; }
+.dir-head .panel h3 { margin-bottom: .3rem; font-size: 1.1rem; }
+.dir-head .dir-note { margin: 0; padding-top: .6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.dir .cat { margin-top: 1.7rem; }
+.cat-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; }
+.cat-h h3, .cat-h .what { margin: 0; }
+/* three to a row; a group of four stands in twos, and the last two of five or eight share a row */
+.places-dir { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: .7rem; }
+.places-dir > li { grid-column: span 2; }
+.places-dir.r1 > li:nth-last-child(-n+4), .places-dir.r2 > li:nth-last-child(-n+2) { grid-column: span 3; }
+.places-dir.r1 > li:only-child { grid-column: 1 / -1; }
+.places-dir .what { display: block; line-height: 1.45; }
+@media (max-width: 960px) {
+  .places-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .places-dir > li, .places-dir.r1 > li:nth-last-child(-n+4), .places-dir.r2 > li:nth-last-child(-n+2) { grid-column: auto; }
+  .places-dir > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* on phones the list starts sooner: the "about" box comes after it */
+@media (max-width: 760px) {
+  .dir { display: flex; flex-direction: column; }
+  .dir-head { display: contents; }
+  .dir-head .panel { order: 1; margin-top: 1.6rem; }
+  .dir .aside-note { order: 2; }
+}
+@media (max-width: 640px) {
+  .places-dir { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .places-dir .place-link > * { grid-template-columns: 78px minmax(0, 1fr); column-gap: .8rem; padding: .6rem .7rem; }
+  .places-dir .place-art { padding: .2rem; }
+  .places-dir .place-art img { max-height: 72px; }
+  .places-dir .what { line-height: 1.38; }
+  .cat-h .what { flex-basis: 100%; }
+}
+.wm-next { padding-top: .6rem; }
+@media print {   /* on paper: the title and the list of places */
+  .wm-stage, .wm-go, .map-info, .hunt-bar, .wm-next, .dir .aside-note, .dir .btn, .pp-progress { display: none !important; }
+  .wm-in { display: block; width: min(1180px, 100% - 2.5rem); }
+  .wm-side { max-width: none; }
+  .dir { padding-block: .5rem 0; }
+  .dir-head { display: block; }
+  .dir-head .panel { margin-top: .6rem; }
+  .places-dir { gap: .4rem; }
+  .places-dir > li { break-inside: avoid; }
+  .places-dir .place-link > * { grid-template-columns: 58px minmax(0, 1fr); column-gap: .6rem; padding: .4rem .5rem; }
+  .places-dir .place-art { padding: .1rem; background: none; }
+  .places-dir .place-art img { max-height: 54px; }
+  .places-dir .what { -webkit-line-clamp: none; font-size: 8.5pt; line-height: 1.3; }
+  .dir .cat { margin-top: .8rem; }
+  .dir .cat-h { break-after: avoid; }
+}
+.wm-more { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; margin: .9rem 0 0; padding: 0; }
+.wm-more a { display: flex; flex-direction: column; align-items: center; height: 100%; padding-bottom: .8rem; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; }
+.wm-more a:hover { box-shadow: 0 10px 26px rgb(0 0 0 / .13); }
+.wm-pic { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; height: 132px; margin-bottom: .6rem; overflow: hidden; background: color-mix(in srgb, var(--accent) 11%, #fff); }
+.wm-pic img { width: auto; height: 122px; max-width: none; }
+.wm-fill .wm-pic img { width: 100%; height: 100%; object-fit: cover; }
+.wm-people .wm-pic img { height: 104px; margin-inline: -21px; }
+.wm-tour .wm-pic img:first-child { margin-right: -34px; }
+.wm-tour .wm-pic img:last-child { height: 104px; }
+.wm-sheet .wm-pic { align-items: flex-start; }
+.wm-sheet .wm-pic img { width: 74%; height: auto; margin-top: 12px; box-shadow: 0 4px 12px rgb(20 32 57 / .25); }
+.wm-four .wm-pic { display: grid; grid-template-columns: repeat(2, 76px); place-content: center; gap: 0 10px; }
+.wm-four .wm-pic img { width: 76px; height: 64px; object-fit: contain; }
+.wm-more .tag { margin: 0 .5rem .1rem; font-size: .7rem; letter-spacing: .04em; }
+.wm-t { padding-inline: .5rem; font: 700 1.04rem/1.25 var(--serif); }
+.wm-h { margin-top: 1.8rem; }
+@media (max-width: 960px) { .wm-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wm-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } .wm-pic { height: 116px; } .wm-pic img { height: 106px; } }
+/* people on the map and on tour */
 .person-more { margin: .4rem 0 0; font-size: .92rem; font-weight: 600; }
 .play-line { margin: .8rem 0 0; }
 /* Egypt and Heaven people pictures leave more room above the head (PEOPLE_SCALE in build/people.php), so they are
@@ -2057,8 +2189,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .hub-cards, .hunt-cards { --art: 120px; }
   .hub-cards .pa, .hunt-cards .pa { zoom: .6; }
 }
-/* the whole city fits at the first zoom level: no sideways scroll bar for the few pixels of trees past the edge */
-.map-view:not(.zoomed) { overflow-x: hidden; }
 
 /* ================= Home page (build/home.php) ================= */
 /* Top: the logo and the question, a city with a piece of every world, and three ways in. On phones the city comes

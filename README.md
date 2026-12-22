@@ -12,7 +12,7 @@ No accounts, cookies, ads or third-party requests. The one form is the free samp
 - `build/` holds the content (`data.php`), settings (`config.php`) and the page generator (`build.php`). Edit content there, then run `php build/build.php` to regenerate the HTML in `public/`.
 - World and building pages: content in `build/worlds/{world}.php`, photo captions in `build/photos/{world}-captions.php`, photo credits in `build/photos/{world}.json`.
 - `tools/fetch-photos.php` finds openly licensed photos on Wikimedia Commons (searches in `tools/photo-queries.txt`, rejected files in `tools/photo-reject.txt`). Every photo was checked by eye.
-- Checks: `bash tools/check-site.sh` (links, images, alt text, outbound links) and `php tools/deep-check.php` (ids, JSON-LD, stray characters, titles, sitemap).
+- Checks: `bash tools/check-site.sh` (links, images, alt text, outbound links) and `php tools/deep-check.php` (ids, JSON-LD, stray characters, titles, photos missing from their page, sitemap).
 - `tools/copy-people-vehicles.sh` copies the people art (first pose of each walk strip; the Modern Town's runner is the second pose, the first one is cut off) and the vehicle art (front and back views). Rome, the Modern Town and the Robotic Future use people-batch-03 and vehicle-batch-01. Egypt, the Medieval Kingdom and the Heavenly City use the Life RPG game's art folder. The Green World uses the game's people and vehicle-batch-01's vehicles. Source images are never changed.
 - `tools/copy-artwork.sh` exports every supplied illustration for the Artwork page (`public/assets/artwork/`).
 - `tools/make-thumbs.sh` makes the small preview images in `public/assets/thumbs/` (search results, city builder, quiz, passport) from the web-sized building images, people, vehicles and ground textures.
@@ -46,7 +46,7 @@ The site is live at https://atlasofcities.org. After each change:
 | Path | Page |
 | --- | --- |
 | `/` | Home: a city made of all seven worlds with their names on it, numbers, world cards, City Builder and games, teachers and printables, tours, vehicles through time, people, compare, artwork, shop (`build/home.php`; its styles are the last part of `site.css`) |
-| `/worlds/{world}/` | City map (6 x 6 with streets, people and vehicles; zoom, pan, full screen, group highlighting) and a directory of its places (`build/worldpages.php`) |
+| `/worlds/{world}/` | The city map on the first screen, in front of the world's own landscape (6 x 6 with streets, people and vehicles; point at or tap a place to read what it is, light up a group, names, zoom, full screen, map hunt), then its places by group. Printed, it is the list of places, three or four pages (`build/worldpages.php`) |
 | `/worlds/{world}/{place}/` | One page per place: what it was for, how it worked, photos of real sites, artwork notes, questions, key words with a short word quiz, people, sources. Printed, it is a fact sheet with room to write (one page for almost all; the print rules are at the end of `site.css`) |
 | `/worlds/{world}/{vehicle}/` | Three or four vehicle pages per world (`build/vehicles.php`), with front and back views |
 | `/worlds/{world}/people/` | The people of each world (`build/people.php`) |
@@ -144,7 +144,7 @@ The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`,
 
 Picture frames: `python tools/art-bounds.py` records where each world picture's drawing sits in its transparent square (`build/art-bounds.json`), so `crop_img()` can show a place page's picture cut to its drawing. Run it after adding or retaking pictures.
 
-Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (a 480 px size of the horizons, and a 256 px size of the ground textures for the city builder and the home page), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
+Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (480 and 240 px sizes of the few that only had big ones, a 480 px size of the horizons, and a 256 px size of the ground textures for the city builder and the home page), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
 
 The sitemap gives each page the day its content last changed (`build/lastmod.json`, kept by the build).
 

@@ -6,7 +6,7 @@
   var startBtn = shell && shell.querySelector('.hunt-start');
   if (!startBtn) return;
   var map = shell.querySelector('.city'), bar = shell.querySelector('.hunt-bar'), info = shell.querySelector('.map-info');
-  var labels = document.getElementById('show-labels');
+  var labels = document.getElementById('show-labels'), pick = shell.querySelector('.map-pick');
   var world = (document.body.className.match(/\bworld-(egypt|roman|medieval|modern|green|future|heaven)\b/) || [])[1];
   var KEY = 'atlas.hunt', ROUND = 8;
   var store = {
@@ -17,7 +17,7 @@
   var button = function (text, cls, fn) { var b = make('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; };
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var tiles = Array.prototype.slice.call(map.querySelectorAll('.tile[data-name]:not(.decor)'));
-  var round = [], at = 0, firstTry = 0, tries = 0, solved = false, active = false;
+  var round = [], res = [], at = 0, firstTry = 0, tries = 0, solved = false, active = false;
 
   // The clue is the place's one-line summary with the words of its name left blank. It comes back as text, hidden words, text, ...
   // Hidden words side by side ("green roof", "statues of emperors") share one blank.
@@ -41,13 +41,22 @@
     map.classList.add('filtering');
     tiles.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-cat') === cat); });
   };
+  // One dot for each clue: green when it was found on the first try.
+  var dots = function () {
+    var box = make('span', 'hunt-dots');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'Found on the first try: ' + firstTry);
+    round.forEach(function (t, i) { box.append(make('i', res[i] || (i === at ? 'now' : ''))); });
+    return box;
+  };
   var say = function (text, cls) { var m = bar.querySelector('.hunt-msg'); m.className = 'hunt-msg' + (cls ? ' ' + cls : ''); m.textContent = text; return m; };
   var showClue = function () {
     reset();
     tries = 0;
     solved = false;
     bar.innerHTML = '';
-    var top = make('p', 'hunt-top', 'Clue ' + (at + 1) + ' of ' + round.length + ' \u00b7 Found on the first try: ' + firstTry);
+    var top = make('p', 'hunt-top', 'Clue ' + (at + 1) + ' of ' + round.length);
+    top.append(dots());
     var clue = make('p', 'hunt-clue');
     clueFor(round[at]).forEach(function (part, i) {
       if (i % 2 === 0) { clue.appendChild(document.createTextNode(part)); return; }
@@ -73,6 +82,8 @@
   var reveal = function (found) {
     var tile = round[at];
     solved = true;
+    res[at] = found && !tries ? 'ok' : 'late';
+    bar.querySelector('.hunt-dots').replaceWith(dots());
     reset();
     fillIn();
     tile.classList.add(found ? 'hunt-ok' : 'hunt-show');
@@ -101,25 +112,35 @@
     var msg = make('p', 'hunt-msg', firstTry === round.length ? 'A perfect hunt. You know this city well.' : (prev && firstTry > prev ? 'That is your best score in this city.' : 'Play again for new clues.'));
     var acts = make('p', 'hunt-acts');
     acts.append(button('Play again', 'btn', start), ' ', button('Back to exploring', 'ctrl', stop));
+    // The places of this round, each a link to its page; the ones found on the first try have a green ring.
+    var board = make('ul', 'mi-group four hunt-board');
+    round.forEach(function (t, i) {
+      var li = make('li', res[i]), a = make('a'), im = make('img');
+      im.src = t.querySelector('img').currentSrc;
+      im.alt = '';
+      a.href = t.querySelector('a').href;
+      a.append(im, make('span', '', t.getAttribute('data-name')));
+      if (res[i] === 'ok') a.append(make('span', 'sr-only', ', found on the first try'));
+      li.append(a);
+      board.append(li);
+    });
     var others = make('p', 'hunt-others');
     var more = make('a', '', 'Hunt in another city');
     more.href = '/play/map-hunt/';
     others.appendChild(more);
-    bar.append(head, msg, acts, others);
+    bar.append(head, msg, board, acts, others);
     head.focus({ preventScroll: true });
   };
   var start = function () {
     active = true;
+    if (pick.value) { pick.value = ''; pick.dispatchEvent(new Event('change')); }   // no group stays lit up
     map.classList.add('hunting');
-    shell.classList.add('hunt-on');   // the clue and the whole city fit on one screen (site.css)
+    shell.classList.add('hunt-on');   // the clue takes the place of the title beside the map (site.css)
     if (labels) { labels.checked = false; labels.disabled = true; map.classList.remove('show-labels'); }
     info.hidden = true;
     bar.hidden = false;
-    // The clue stays in view below the header while you look around the map.
-    var hdr = document.querySelector('.site-header');
-    bar.style.top = (hdr && getComputedStyle(hdr).position === 'sticky' ? hdr.offsetHeight + 8 : 8) + 'px';
-    startBtn.hidden = true;
     round = shuffle(tiles.slice()).slice(0, ROUND);
+    res = [];
     at = 0;
     firstTry = 0;
     showClue();
@@ -134,7 +155,6 @@
     info.hidden = false;
     bar.hidden = true;
     bar.innerHTML = '';
-    startBtn.hidden = false;
     startBtn.focus({ preventScroll: true });
   };
 

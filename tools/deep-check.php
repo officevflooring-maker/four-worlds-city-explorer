@@ -1,7 +1,7 @@
 <?php
 // Finds problems tools/check-site.sh cannot see, in every generated page under public/:
 // duplicate ids, broken JSON-LD, stray escape characters, doubled words, empty captions,
-// over-long titles and descriptions, and sitemap entries that do not match a page.
+// over-long titles and descriptions, photos missing from their page, and sitemap entries that do not match a page.
 // Usage: php tools/deep-check.php   (exit code 1 if anything is found)
 $pub = dirname(__DIR__) . '/public';
 $problems = 0;
@@ -38,6 +38,16 @@ foreach ($pages as $file) {
   if (preg_match('#<meta name="description" content="([^"]*)"#', $html, $d)) {
     $len = ulen(html_entity_decode($d[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     if ($len < 50 || $len > 300) report($p, "description length $len");
+  }
+}
+
+// Every photo in build/photos/{world}.json stands on the page of its place.
+foreach (glob(dirname(__DIR__) . '/build/photos/*.json') as $file) {
+  $w = basename($file, '.json');
+  foreach (json_decode(file_get_contents($file), true) as $slug => $photos) {
+    if (!is_file("$pub/worlds/$w/$slug/index.html")) continue;   // a place taken out again
+    $html = file_get_contents("$pub/worlds/$w/$slug/index.html");
+    foreach ($photos as $ph) if (strpos($html, "/assets/photos/$w/{$ph['img']}-") === false) report("/worlds/$w/$slug/", "photo {$ph['img']} is missing");
   }
 }
 

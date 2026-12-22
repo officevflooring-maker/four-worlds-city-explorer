@@ -430,36 +430,38 @@
     });
   });
 
-  // "Show building names" toggle on the city map.
-  var city = document.querySelector('.city');
-  var toggle = document.getElementById('show-labels');
-  if (city && toggle) {
-    toggle.addEventListener('change', function () { city.classList.toggle('show-labels', toggle.checked); });
-  }
-
-  // City map: zoom, drag to pan, full screen, highlight a group, and an info strip.
+  // City map: zoom, drag to pan, full screen, names, a group to light up, and a card that says what you point at.
   document.querySelectorAll('[data-map]').forEach(function (shell) {
     var view = shell.querySelector('.map-view');
     var map = shell.querySelector('.city');
     var info = shell.querySelector('.map-info');
     var empty = info.innerHTML;
     var tiles = Array.prototype.slice.call(map.querySelectorAll('.tile[data-name]'));
-    var levels = [1, 1.5, 2, 2.75];
+    var levels = view.clientWidth < 640 ? [1, 2, 3] : [1, 1.5, 2, 2.75];
     var z = 0;
+    shell.querySelector('.map-tools').hidden = false;
 
+    // The page loads small pictures. Drawn bigger, a picture may need its next size (never the biggest file).
+    var sharpen = function () {
+      var dpr = window.devicePixelRatio || 1;
+      map.querySelectorAll('img[sizes]').forEach(function (i) {
+        var w = Math.ceil(Math.min(i.clientWidth * .85, i.getAttribute('width') / dpr));   // a little soft beats a second download
+        if (w > (i.drawn || 0)) { i.drawn = w; i.sizes = w + 'px'; }
+      });
+      if (map.clientWidth * dpr > 2400) ['--tex', '--roadtex'].forEach(function (p) { map.style.setProperty(p, map.style.getPropertyValue(p).replace(/-256\.webp[^)"']*/, '.webp')); });
+    };
     var setZoom = function (n) {
       var cx = (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth;
       var cy = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight;
       z = Math.max(0, Math.min(levels.length - 1, n));
-      map.style.setProperty('--zoom', levels[z]);
+      view.style.setProperty('--zoom', levels[z]);
       view.classList.toggle('zoomed', z > 0);
-      view.classList.toggle('can-drag', z > 0);
+      view.parentNode.classList.toggle('zoomed-in', z > 0);
+      if (z) sharpen();
       view.scrollLeft = cx * view.scrollWidth - view.clientWidth / 2;
       view.scrollTop = cy * view.scrollHeight - view.clientHeight / 2;
     };
-    var zoomBox = shell.querySelector('.zoom');
-    zoomBox.hidden = false;
-    zoomBox.addEventListener('click', function (e) {
+    shell.querySelector('.zoom').addEventListener('click', function (e) {
       var b = e.target.closest('[data-zoom]');
       if (!b) return;
       var d = Number(b.dataset.zoom);
@@ -497,44 +499,85 @@
       });
       document.addEventListener('fullscreenchange', function () {
         fs.textContent = document.fullscreenElement === shell ? 'Exit full screen' : 'Full screen';
+        sharpen();
       });
     }
 
-    // Info strip: shows what the pointer or keyboard focus is on.
+    // Names stand above the whole city, so no building in front covers them. A small map zooms in to make room for them.
+    var names = make('div', 'city-names'), zoomedForNames = false;
+    names.setAttribute('aria-hidden', 'true');
+    tiles.forEach(function (t) {
+      if (t.classList.contains('decor')) return;
+      var s = make('span', '', t.dataset.name);
+      ['--i', '--j'].forEach(function (p) { s.style.setProperty(p, t.style.getPropertyValue(p)); });
+      s.dataset.cat = t.dataset.cat;
+      names.append(s);
+    });
+    map.append(names);
+    var toggle = document.getElementById('show-labels');
+    toggle.checked = false;
+    toggle.addEventListener('change', function () {
+      map.classList.toggle('show-labels', toggle.checked);
+      if (toggle.checked && map.clientWidth < 700) { zoomedForNames = true; setZoom(1); }
+      else if (!toggle.checked && zoomedForNames) { zoomedForNames = false; setZoom(0); }
+    });
+
+    // The card: what the pointer or the keyboard is on.
     var describe = function (tile) {
       if (map.classList.contains('hunting')) return;
-      var a = tile.querySelector('a');
-      var src = tile.querySelector('img').currentSrc;
-      info.innerHTML = '';
-      var img = document.createElement('img');
-      img.src = src; img.alt = '';
-      var box = document.createElement('div');
-      var cat = document.createElement('p'); cat.className = 'mi-cat'; cat.textContent = tile.dataset.catname;
-      var name = document.createElement('p'); name.className = 'mi-name'; name.textContent = tile.dataset.name;
-      var sum = document.createElement('p'); sum.textContent = tile.dataset.sum + ' ';
-      var link = document.createElement('a'); link.href = a.href; link.textContent = 'Open page';
-      sum.appendChild(link);
-      box.append(cat, name, sum);
-      info.append(img, box);
+      var card = make('div', 'mi'), box = make('div'), img = make('img'), go = make('p', 'mi-go'), link = make('a', '', 'Open page');
+      img.src = tile.querySelector('img').currentSrc; img.alt = '';
+      link.href = tile.querySelector('a').href;
+      go.append(link);
+      box.append(make('p', 'mi-cat', tile.dataset.catname), make('p', 'mi-name', tile.dataset.name), make('p', '', tile.dataset.sum), go);
+      card.append(img, box);
+      info.replaceChildren(card);
     };
     tiles.forEach(function (t) {
       t.addEventListener('mouseenter', function () { describe(t); });
       t.addEventListener('focusin', function () { describe(t); });
     });
-
-    // Highlight one group.
-    var chips = shell.querySelectorAll('.chip');
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        var f = c.dataset.filter;
-        chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-        map.classList.toggle('filtering', !!f);
-        var n = 0;
-        tiles.forEach(function (t) { var on = !f || t.dataset.cat === f; t.classList.toggle('on', on && !!f); if (on && f) n++; });
-        if (f) { info.innerHTML = ''; var p = document.createElement('p'); p.className = 'map-info-empty'; p.textContent = c.textContent + ': ' + n + ' highlighted on the map.'; info.append(p); }
-        else info.innerHTML = empty;
-      });
+    // On a touch screen the places are small: the first tap lights one up and says what it is, a second one opens it.
+    var touch = false;
+    map.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+    map.addEventListener('click', function (e) {
+      if (!touch || map.classList.contains('hunting')) return;
+      var t = e.target.closest('.tile[data-name]');
+      if (!t || t.classList.contains('found')) return;
+      e.preventDefault();
+      tiles.forEach(function (o) { o.classList.toggle('found', o === t); });
+      describe(t);
     });
+
+    // Light up one group.
+    var pick = shell.querySelector('.map-pick');
+    pick.value = '';
+    // The card shows the lit-up places as small pictures; pointing at one makes it glow on the map.
+    var showGroup = function () {
+      var list = make('ul', 'mi-group');
+      tiles.forEach(function (t) {
+        if (!t.classList.contains('on')) return;
+        var li = make('li'), a = make('a'), im = make('img');
+        im.src = t.querySelector('img').currentSrc; im.alt = '';
+        a.href = t.querySelector('a').href;
+        a.append(im, make('span', '', t.dataset.name));
+        a.addEventListener('mouseenter', function () { t.classList.add('found'); });
+        a.addEventListener('mouseleave', function () { t.classList.remove('found'); });
+        li.append(a);
+        list.append(li);
+      });
+      if (list.children.length > 6 || list.children.length === 4) list.classList.add('four');
+      info.replaceChildren(make('p', 'mi-cat', pick.options[pick.selectedIndex].text), list);
+    };
+    pick.addEventListener('change', function () {
+      var f = pick.value;
+      pick.options[0].text = f ? 'Everything' : 'Light up a group';
+      map.classList.toggle('filtering', !!f);
+      tiles.forEach(function (t) { t.classList.toggle('on', !!f && t.dataset.cat === f); t.classList.remove('found'); });
+      Array.prototype.forEach.call(names.children, function (s) { s.classList.toggle('on', !!f && s.dataset.cat === f); });
+      if (f) showGroup(); else info.innerHTML = empty;
+    });
+    view.addEventListener('mouseleave', function () { if (pick.value) showGroup(); });
 
     // "Find it on the map" links from the place pages (#find-{page}): show that place, glowing, and say what it is.
     var find = function () {

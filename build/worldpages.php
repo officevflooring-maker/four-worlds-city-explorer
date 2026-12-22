@@ -4,13 +4,6 @@
 // Included from build.php, which defines page(), img() and the other helpers.
 
 // ---------- Full worlds: city map + one page per building ----------
-function other_worlds($w) {
-  global $WORLDS;
-  $out = '';
-  foreach (WORLD_ORDER as $o) if ($o !== $w) $out .= '<li><a class="world-link world-' . $o . '" href="/worlds/' . $o . '/">' . h($WORLDS[$o]['name']) . '</a></li>';
-  return $out;
-}
-
 // The photographer's name as Wikimedia Commons gives it, without that site's doubled words, talk-page stamps and footnote marks.
 function photo_author($p) {
   $n = trim(str_replace("\u{A0}", ' ', $p['author']));
@@ -199,6 +192,41 @@ function cross_links($w, $slug) {
   return array_slice(array_values($out), 0, 6);
 }
 
+// The first screen of a world: small drawings (24 x 24) for the buttons beside its map.
+const WM_ICONS = [
+  'start'  => 'M7.5 4.6v14.8L19.6 12z',
+  'hunt'   => 'M10.4 2.6a7.8 7.8 0 1 0 4.7 14l4.7 4.7 1.7-1.7-4.7-4.7a7.8 7.8 0 0 0-6.4-12.3zm0 2.4a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8z',
+  'tour'   => 'M12 2.2c-4 0-7 3-7 6.9 0 4.9 7 12.7 7 12.7s7-7.8 7-12.7c0-3.9-3-6.9-7-6.9zm0 9.5a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z',
+  'people' => 'M8.5 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM16.7 11.2a3 3 0 1 0 0-6.1 3 3 0 0 0 0 6.1zM1.8 20c0-4.3 2.7-7.3 6.7-7.3s6.7 3 6.7 7.3zM16.8 20c0-2.8-.8-5-2.3-6.6.7-.4 1.4-.6 2.2-.6 3.4 0 5.5 2.7 5.5 7.2z',
+  'story'  => 'M11.2 6.3C9 4.9 5.6 4.3 2 4.8v13.7c3.6-.5 7 .1 9.2 1.5zM12.8 6.3c2.2-1.4 5.6-2 9.2-1.5v13.7c-3.6-.5-7 .1-9.2 1.5z',
+  'build'  => 'M12 1.9 3 6.8v10.4l9 4.9 9-4.9V6.8zM12 4.3l5.9 3.2L12 10.7 6.1 7.5zM5.1 9.4l5.8 3.1v6.4l-5.8-3.1zM13.1 18.9v-6.4l5.8-3.1v6.4z',
+];
+function wm_icon($id) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' . WM_ICONS[$id] . '"/></svg>'; }
+// Building with a world's pieces: [the words, the City Builder's link after #, its picture: an example city or a place].
+const WORLD_BUILD = [
+  'egypt'    => ['Build a Nile town', 'challenge=nile-town', 'palm-bend'],
+  'roman'    => ['Build a Roman town', 'challenge=roman-town', 'aurelia'],
+  'medieval' => ['Build a castle town', 'challenge=castle-town', 'oakwell'],
+  'modern'   => ['Build your own town', '', 'riverside'],
+  'green'    => ['Build a forest city', 'challenge=forest-city', 'fern-hollow'],
+  'future'   => ['Build a Mars base', 'challenge=mars-base', 'red-valley'],
+  'heaven'   => ['Build a heavenly city', 'challenge=heaven-city', 'heaven/pearl-gate'],
+];
+// The place shown beside the map until you point at another one (a world with a story starts with part 1).
+const WORLD_STAR = ['egypt' => 'pyramid', 'roman' => 'amphitheater', 'medieval' => 'royal-castle', 'modern' => 'town-hall', 'green' => 'treetop-village', 'future' => 'greenhouse-dome'];
+// One place in a world's list: its picture beside its name and what it does (and which part of the world's story it tells).
+function dir_card($w, $slug) {
+  global $WORLD_DATA;
+  $r = $WORLD_DATA[$w]['pages'][$slug];
+  return '<li class="place place-link world-' . $w . '" data-pp="' . "$w/$slug" . '"><a href="/worlds/' . $w . '/' . $slug . '/">'
+    . '<span class="place-art">' . img($w, $slug, art_alt($w, $slug), '96px', 'loading="lazy"') . '</span>'
+    . (isset($r['part']) ? '<span class="tag">Part ' . $r['part'][0] . '</span>' : '') . '<span class="place-name">' . h($r['name']) . '</span><span class="what">' . h($r['summary']) . '</span></a></li>';
+}
+// A picture card under a world's list: [address, small line, title, picture].
+function wm_card($href, $tag, $title, $pic, $cls = '') {
+  return '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a href="' . $href . '"><span class="wm-pic">' . $pic . '</span><span class="tag">' . h($tag) . '</span><span class="wm-t">' . h($title) . '</span></a></li>';
+}
+
 function full_world($w) {
   global $WORLDS, $WORLD_DATA, $PHOTOS;
   $W = $WORLDS[$w];
@@ -212,7 +240,7 @@ function full_world($w) {
 
   // Map: buildings on a 6 x 6 grid with streets between them, plus people and vehicles on the streets.
   $map = '';
-  $tileSizes = '(min-width: 1100px) 220px, 22vw';
+  $tileSizes = '(min-width: 1500px) 160px, (min-width: 900px) 110px, 12vw';   // zoomed in, site.js asks for bigger ones
   $tileData = function ($slug) use ($w, $pages, $D) {
     $r = $pages[$slug];
     return ' data-cat="' . $r['cat'] . '" data-name="' . h($r['name']) . '" data-catname="' . h($D['cats'][$r['cat']][0]) . '" data-sum="' . h($r['summary']) . '"';
@@ -236,7 +264,7 @@ function full_world($w) {
   foreach (array_keys($VEHICLES[$w] ?? []) as $k => $vslug) {
     [$u, $v, $side] = $carSpots[$k];
     $decor .= '<li class="tile decor decor-car" style="' . decor_at($u, $v) . vehicle_fit($w, $vslug, $side) . '"' . $tileData($vslug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $vslug . '/">'
-      . img($w, $side . $vslug, art_alt($w, $side . $vslug), '90px', 'draggable="false" loading="lazy"') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
+      . img($w, $side . $vslug, art_alt($w, $side . $vslug), '(min-width: 900px) 90px, 9vw', 'draggable="false" loading="lazy"') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
   }
   // People: three on the sidewalk between the vehicles, the rest along the right front street.
   $personSpots = [[.45, 6.2], [1.95, 6.2], [3.4, 6.2], [6.2, 5.55], [6.2, 4.45], [6.2, 3.35], [6.2, 2.2], [6.2, 1.05]];
@@ -247,48 +275,68 @@ function full_world($w) {
       . img($w, $file, art_alt($w, $file), '64px', 'draggable="false" loading="lazy"') . '<span class="tile-label">' . h($pname) . '</span></a></li>';
   }
   $map .= $decor;
-  // Filter buttons: one per building group shown on the map, plus people and vehicles.
+  // The groups to light up on the map: every building group shown on it, plus people and vehicles.
   $onMap = [];
   foreach ($D['map'] as $slug) if ($slug !== 'tree') $onMap[$pages[$slug]['cat']] = true;
-  $filters = '<button type="button" class="chip" data-filter="" aria-pressed="true">Everything</button>';
+  $groups = '<option value="">Light up a group</option>';
   foreach ($D['cats'] as $cat => [$clabel]) {
-    if (isset($onMap[$cat]) || ($cat === 'vehicles' && in_array('vehicles', array_column($pages, 'cat')))) $filters .= '<button type="button" class="chip" data-filter="' . $cat . '" aria-pressed="false">' . h($clabel) . '</button>';
+    if (isset($onMap[$cat]) || ($cat === 'vehicles' && in_array('vehicles', array_column($pages, 'cat')))) $groups .= '<option value="' . $cat . '">' . h($clabel) . '</option>';
   }
-  if (!empty($PEOPLE[$w])) $filters .= '<button type="button" class="chip" data-filter="people" aria-pressed="false">People</button>';
-  // Directory by category
+  if (!empty($PEOPLE[$w])) $groups .= '<option value="people">People</option>';
+  // The list of places by group. Rows are always full: three to a row, and what is left over in twos (class r1 or r2).
   $dir = '';
   $jump = '';
   foreach ($D['cats'] as $cat => [$clabel, $blurb]) {
-    $cards = '';
-    foreach ($pages as $slug => $r) if ($r['cat'] === $cat) $cards .= building_card($w, $slug);
-    if ($cards === '') continue;
-    $dir .= '<section class="cat" id="' . $cat . '" aria-labelledby="cat-' . $cat . '"><h3 id="cat-' . $cat . '">' . h($clabel) . '</h3><p class="what">' . h($blurb) . '</p><ul class="places">' . $cards . '</ul></section>';
+    $cards = array_map(fn($slug) => dir_card($w, $slug), array_keys(array_filter($pages, fn($r) => $r['cat'] === $cat)));
+    if (!$cards) continue;
+    $dir .= '<section class="cat" id="' . $cat . '" aria-labelledby="cat-' . $cat . '"><div class="cat-h"><h3 id="cat-' . $cat . '">' . h($clabel) . '</h3><p class="what">' . h($blurb) . '</p></div>'
+      . '<ul class="places places-3 places-dir r' . count($cards) % 3 . '">' . implode('', $cards) . '</ul></section>';
     $jump .= '<li><a href="#' . $cat . '">' . h($clabel) . '</a></li>';
   }
-  $others = other_worlds($w);
-  $horizon = img($w, 'horizon', '', '100vw', 'fetchpriority="high"');
+  $horizon = img($w, 'horizon', '', '(min-width: 900px) 70vw, 60vw');
   $count = count($pages);
-  // The world at a glance, and its guided tour.
-  global $TOURS, $PEOPLE;
-  [$tourSlug, $tour] = world_tour($w);
   $vehicleCount = count(array_filter($pages, fn($r) => !empty($r['vehicle'])));
-  $photoCount = array_sum(array_map('count', $PHOTOS[$w] ?? []));
-  $glance = '<li><strong>' . ($count - $vehicleCount) . '</strong> places</li><li><strong>' . $vehicleCount . '</strong> vehicles</li>' . (empty($PEOPLE[$w]) ? '' : '<li><strong>' . count($PEOPLE[$w]) . '</strong> people</li>')
-    . ($photoCount ? '<li><strong>' . $photoCount . '</strong> photos of real places</li>' : '')
-    . ($story ? '<li><a href="/worlds/' . $w . '/story/">' . h($story['title']) . ', in ' . $count . ' parts</a></li>' : '')
-    . ($tour ? '<li><a href="/tours/' . $tourSlug . '/">Guided tour: ' . h($tour['h1']) . '</a></li>' : '')
-    . (is_file(PUB . "/assets/stories/$w/1-1-600.webp") ? '<li><a href="/stories/' . $w . '/">Picture-book story</a></li>' : '');
-  $storyStart = $story ? '<p class="lead">' . h($story['lead']) . '</p><p><a class="btn" href="/worlds/' . $w . '/' . array_key_first($pages) . '/">Start with part 1</a> <a class="btn btn-quiet" href="/worlds/' . $w . '/story/">See all ' . $count . ' parts</a></p>' : '';
-  $peopleLink = empty($PEOPLE[$w]) ? '' : '<a href="/worlds/' . $w . '/people/">Meet the people</a> · ';
-  $tourLink = $tour ? '<a href="/tours/' . $tourSlug . '/">Take the tour</a>' : '<a href="/tours/">Guided tours</a>';
-  $groundTex = tex($w, $W['ground']);
-  $roadTex = tex($w, 'ground-crossroads');
+  // Things to do here, beside the map; the same ones as picture cards under the list.
+  global $PEOPLE;
+  [$tourSlug, $tour] = world_tour($w);
+  [$buildText, $buildLink, $buildPic] = WORLD_BUILD[$w];
+  $buildHref = '/play/city-builder/' . ($buildLink ? "#$buildLink" : '');
+  $firstHref = "/worlds/$w/" . array_key_first($pages) . '/';
+  $btn = fn($href, $icon, $text, $cls = '') => '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a class="wm-btn" href="' . $href . '">' . wm_icon($icon) . '<span>' . h($text) . '</span></a></li>';
+  $go = ($story ? $btn($firstHref, 'start', 'Start with part 1', 'wm-main wm-half') : '')
+    . '<li' . ($story ? '' : ' class="wm-main"') . '><button type="button" class="wm-btn hunt-start" hidden>' . wm_icon('hunt') . '<span>Play the map hunt</span></button></li>'
+    . $btn("/tours/$tourSlug/", 'tour', 'Guided tour')
+    . $btn("/worlds/$w/people/", 'people', 'Meet the people')
+    . $btn("/stories/$w/", 'story', 'Picture story')
+    . $btn($buildHref, 'build', $buildText);
+  $faces = '';
+  foreach (array_slice(array_keys($PEOPLE[$w]), 0, 3) as $f) $faces .= person_img($w, $f, '90px');
+  $cityPic = str_contains($buildPic, '/') ? img($w, basename($buildPic), '', '190px', 'loading="lazy"')
+    : '<img src="/assets/cities/' . $buildPic . '-480.webp" width="480" height="270" alt="" decoding="async" loading="lazy">';
+  $four = '';
+  foreach ([['roman', 'aqueduct'], ['egypt', 'lotus-pool'], ['future', 'water-recycler'], ['heaven', 'fountain-of-life']] as [$cw, $cs]) $four .= '<span>' . img($cw, $cs, '', '80px', 'loading="lazy"') . '</span>';
+  $more = wm_card("/worlds/$w/people/", count($PEOPLE[$w]) . ' to meet', 'Who lives here?', $faces, 'wm-people')
+    . wm_card("/tours/$tourSlug/", 'Guided tour', $tour['h1'], img($w, basename($tour['stops'][0][0]), '', '150px', 'loading="lazy"') . person_img($w, $tour['guide'], '90px'), 'wm-tour')
+    . wm_card("/stories/$w/", 'Picture story', 'A story in three chapters', story_img($w, 1, 1, '', '200px'), 'wm-fill')
+    . wm_card($buildHref, 'City Builder', $buildText, $cityPic, str_contains($buildPic, '/') ? '' : 'wm-fill')
+    . wm_card("/teachers/worksheets/$w-word-search/", 'To print', 'Word search', sheet_pic("$w-word-search"), 'wm-sheet')
+    . wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four');
+  $others = '';
+  foreach (WORLD_ORDER as $o) if ($o !== $w) $others .= wm_card("/worlds/$o/", $WORLDS[$o]['short'], $WORLDS[$o]['name'], img($o, $WORLDS[$o]['card'], '', '150px', 'loading="lazy"'), "world-$o");
+  $groundTex = tex($w, $W['ground'] . '-256');
+  $roadTex = tex($w, 'ground-crossroads-256');
+  $leadH = h($W['lead']);
+  $star = WORLD_STAR[$w] ?? array_key_first($pages);
+  $r = $pages[$star];
+  $first = '<div class="mi">' . img($w, $star, '', '96px') . '<div><p class="mi-hint"><span class="on-mouse">Point at anything on the map.</span><span class="on-touch">Tap anything on the map.</span></p><p class="mi-name">' . h($r['name']) . '</p><p>' . h($r['summary']) . '</p><p class="mi-go"><a href="/worlds/' . $w . '/' . $star . '/">Open page</a></p></div></div>';
+  $parts = '<p class="dir-go">' . ($story ? '<a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/story/">Read all ' . $count . ' parts in order</a> ' : '')
+    . '<button type="button" class="btn btn-quiet btn-sm js-print">Print this list</button></p>';
   $introH = h($D['intro']);
   // Over the list: the words people search for ("36 town buildings and places, plus 4 vehicles"), or the story and its parts.
   $listH = h($story ? $story['title'] . ", in $count parts" : sprintf($D['h2'], $count - $vehicleCount) . ($vehicleCount ? ", plus $vehicleCount vehicles" : ''));
   $noteH = h($D['note']);
   $sister = sister_box($D);
-  $aside = empty($D['aside']) ? '' : '<aside class="panel aside-note" aria-labelledby="aside-h"><h3 id="aside-h">' . h($D['aside'][0]) . '</h3><p>' . h($D['aside'][1]) . '</p></aside>';
+  [$asideH, $asideP] = array_map('h', $D['aside']);
   $itemList = [];
   foreach (array_keys($pages) as $k => $slug) $itemList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $pages[$slug]['name'], 'url' => url("/worlds/$w/$slug/")];
   page("/worlds/$w/", [
@@ -298,61 +346,56 @@ function full_world($w) {
     'class' => "world world-$w",
     'js' => ['hunt'],
     'body' => <<<HTML
-<section class="world-hero">
-  <div class="world-horizon" aria-hidden="true">{$horizon}</div>
-  <div class="wrap world-hero-text">
-    <p class="tag">{$W['type']}</p>
-    <h1>{$label}</h1>
-    <p class="lead">{$introH}</p>
-    <ul class="glance" aria-label="{$label} at a glance">{$glance}</ul>
-  </div>
-</section>
-
-<section class="map-section" id="hunt" aria-labelledby="map-h">
-  <div class="wrap map-head">
-    <div>
-      <h2 id="map-h">Look around the city</h2>
-      <p class="hint">Select any building, person or vehicle to open its page. Everything is also listed below.</p>
+<section class="wm" id="hunt" aria-label="{$label}: city map">
+  <div class="wm-in" data-map>
+    <div class="wm-side">
+      <div class="wm-about">
+        <p class="tag">{$W['type']}</p>
+        <h1>{$label}</h1>
+        <p>{$leadH}</p>
+      </div>
+      <ul class="wm-go">{$go}</ul>
+      <div class="hunt-bar" hidden></div>
+      <div class="map-info" aria-live="polite">{$first}</div>
     </div>
-    <p class="map-links">{$peopleLink}{$tourLink}</p>
-  </div>
-  <div class="map-shell" data-map>
-    <div class="wrap map-tools">
-      <div class="chips" role="group" aria-label="Highlight on the map">{$filters}</div>
-      <div class="map-ctrl">
-        <label class="toggle"><input type="checkbox" id="show-labels"> Names</label>
-        <span class="zoom" role="group" aria-label="Zoom" hidden><button type="button" class="ctrl" data-zoom="-1" aria-label="Zoom out">&minus;</button><button type="button" class="ctrl" data-zoom="0" aria-label="Reset zoom">Fit</button><button type="button" class="ctrl" data-zoom="1" aria-label="Zoom in">+</button></span>
+    <div class="wm-stage">
+      <div class="wm-sky" aria-hidden="true">{$horizon}</div>
+      <div class="map-tools" hidden>
+        <select class="ctrl map-pick" aria-label="Light up a group on the map">{$groups}</select>
+        <label class="ctrl toggle"><input type="checkbox" id="show-labels"> Names</label>
+        <span class="zoom" role="group" aria-label="Zoom"><button type="button" class="ctrl" data-zoom="-1" aria-label="Zoom out">&minus;</button><button type="button" class="ctrl" data-zoom="0" aria-label="Show the whole city">Fit</button><button type="button" class="ctrl" data-zoom="1" aria-label="Zoom in"><span class="z-word">Zoom </span>+</button></span>
         <button type="button" class="ctrl map-full" hidden>Full screen</button>
-        <button type="button" class="ctrl hunt-start" hidden>Map hunt</button>
+      </div>
+      <div class="map-view">
+        <div class="city city-6" style="--tex:url({$groundTex});--roadtex:url({$roadTex});--n:6;--y0:10">
+          <div class="city-ground" aria-hidden="true"></div>
+          <ul class="city-tiles" aria-label="Buildings, people and vehicles in the {$label} city">{$map}</ul>
+        </div>
       </div>
     </div>
-    <div class="wrap hunt-bar" hidden></div>
-    <div class="map-view">
-      <div class="city city-6" style="--tex:url({$groundTex});--roadtex:url({$roadTex});--n:6;--y0:10">
-        <div class="city-ground" aria-hidden="true"></div>
-        <ul class="city-tiles" aria-label="Buildings, people and vehicles in the {$label} city">{$map}</ul>
-      </div>
-    </div>
-    <div class="wrap map-info" aria-live="polite"><p class="map-info-empty">Point at anything on the map to learn what it is.</p></div>
-  </div>
-  <div class="wrap">
-    <p class="setting-note">{$noteH}</p>
-    {$aside}{$sister}
   </div>
 </section>
 
-<section class="wrap section" aria-labelledby="dir-h">
-  <h2 id="dir-h">{$listH}</h2>
-  {$storyStart}
-  <nav aria-label="Building groups"><ul class="jump">{$jump}</ul></nav>
+<section class="wrap section dir" aria-labelledby="dir-h">
+  <div class="dir-head">
+    <div>
+      <h2 id="dir-h">{$listH}</h2>
+      <p>{$introH}</p>
+      {$parts}
+      <nav aria-label="Building groups"><ul class="jump">{$jump}</ul></nav>
+    </div>
+    <aside class="panel" aria-labelledby="aside-h"><h3 id="aside-h">{$asideH}</h3><p>{$asideP}</p><p class="dir-note">{$noteH}</p></aside>
+  </div>
   {$dir}
+  {$sister}
 </section>
 
-<section class="wrap section next" aria-labelledby="next-h">
+<section class="wrap section next wm-next" aria-labelledby="next-h">
   <h2 id="next-h">Keep exploring</h2>
-  <p><a class="btn" href="/compare/">Compare all seven worlds</a> <a class="btn btn-quiet" href="/artwork/#{$w}">See all {$label} artwork</a></p>
-  <p class="play-line">Games with this world: <a href="#hunt">Map hunt</a> · <a href="/play/world-sort/">World sort</a> · <a href="/play/shadows/">Shadow match</a> · <a href="/play/puzzle/">Picture puzzle</a></p>
-  <ul class="world-links">{$others}</ul>
+  <ul class="wm-more">{$more}</ul>
+  <h2 class="wm-h">Six more worlds</h2>
+  <ul class="wm-more wm-worlds">{$others}</ul>
+  <p class="play-line">Also: <a href="/artwork/#{$w}">All {$label} artwork</a> · <a href="/teachers/worksheets/{$w}-vocabulary/">Key words to print</a> · <a href="/play/world-sort/">World sort</a> · <a href="/play/shadows/">Shadow match</a> · <a href="/play/puzzle/">Picture puzzle</a></p>
 </section>
 HTML,
     'ld' => [
@@ -364,7 +407,7 @@ HTML,
 
   // One page per building
   $slugs = array_keys($pages);
-  $photosAll = $PHOTOS[$w] ?? [];
+  $photosAll = $PHOTOS[$w];
   foreach ($slugs as $k => $slug) {
     $r = $pages[$slug];
     $photos = $photosAll[$slug] ?? [];
@@ -459,7 +502,8 @@ HTML,
     $heroFull = "/assets/artwork/$w/" . artwork_name($r['src']) . '.webp';
     $nameH = h($r['name']);
     $aka = '';
-    if (!empty($r['latin'])) {
+    // "Also called: orchard" says nothing under the title "Orchard". A Latin word stays: it says which language it is.
+    if (!empty($r['latin']) && (!empty($D['akaLang']) || stripos($r['name'], $r['latin']) === false)) {
       $lang = empty($D['akaLang']) ? '' : ' lang="' . $D['akaLang'] . '"';
       $aka = '<p class="latin">' . h($D['aka']) . ': <i' . $lang . '>' . h($r['latin']) . '</i></p>';
     }

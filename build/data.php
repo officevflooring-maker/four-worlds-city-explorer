@@ -22,7 +22,7 @@ $WORLDS = [
   ],
   'medieval' => [
     'name' => 'Medieval Kingdom', 'short' => 'Medieval', 'type' => 'Historical setting',
-    'lead' => 'A market town of medieval Europe. Open any of 38 places, from the castle to the windmill, with photos of real medieval sites.',
+    'lead' => 'A market town of medieval Europe. Open any of 34 places, from the castle to the windmill, with photos of real medieval sites.',
     'card' => 'royal-castle', 'ground' => 'ground-grass',
   ],
   'modern' => [

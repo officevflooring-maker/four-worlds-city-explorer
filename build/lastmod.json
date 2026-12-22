@@ -1,6 +1,6 @@
 {
     "/": [
-        "9346eb7da9681c9580cb3df8353a9d1f",
+        "fdf8a34ae5956ccdb50cdc97fb7e3a41",
         "2026-12-22"
     ],
     "/404.html": [
@@ -40,8 +40,8 @@
         "2026-12-05"
     ],
     "/compare/": [
-        "fb86158428d0b875244d45c384ae0910",
-        "2026-12-17"
+        "75fadcf21734ad4a9cf4e59875450bff",
+        "2026-12-22"
     ],
     "/credits/": [
         "56ae9e7d17aefe5027a387353f839440",
@@ -104,7 +104,7 @@
         "2026-12-22"
     ],
     "/play/city-builder/": [
-        "c2e59b8c163b4ed896accc85dba6c985",
+        "f823f738fe10ea53700b78dddd30a0c3",
         "2026-12-22"
     ],
     "/play/hero-cards/": [
@@ -132,11 +132,11 @@
         "2026-12-22"
     ],
     "/play/quiz/": [
-        "7960d1fc5a6a4b429426e118310ef43c",
+        "eca7acbd1aa4696ee6c9dff198a40715",
         "2026-12-22"
     ],
     "/play/shadows/": [
-        "e97beb72e3b39d057ff62b9faca7ed10",
+        "7183e3000cea4a35a2e385b0cf691d88",
         "2026-12-22"
     ],
     "/play/word-search/": [
@@ -148,7 +148,7 @@
         "2026-12-22"
     ],
     "/play/zoom/": [
-        "8ae95bbaff605bcbcb3fe35a69fbf2ad",
+        "efe7f5c72e4a54249dc77454e7b3c05e",
         "2026-12-22"
     ],
     "/playset/": [
@@ -160,7 +160,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "1a722786fe37cebea0d8376ac2a90ea4",
+        "3dd4b018faf5245bb5fb78931e6de06c",
         "2026-12-22"
     ],
     "/shop/": [
@@ -224,7 +224,7 @@
         "2026-12-22"
     ],
     "/teachers/build-a-roman-aqueduct/": [
-        "e1445cf056b1e506ca63b2826e742d72",
+        "fa447b2a6f111dd073d359ffda52bf3b",
         "2026-12-22"
     ],
     "/teachers/city-builder-challenges/": [
@@ -264,7 +264,7 @@
         "2026-12-22"
     ],
     "/teachers/free-images-for-classroom/": [
-        "c466be86374199158397565908561db5",
+        "1c42187329cc5f58ad61ea2fa37d895c",
         "2026-12-22"
     ],
     "/teachers/glossary/": [
@@ -284,11 +284,11 @@
         "2026-12-22"
     ],
     "/teachers/how-did-roman-aqueducts-work/": [
-        "fe1693afe5045fe0afb630e3a400f691",
+        "07d9cb1d96914b0e73b17e6471b6fabf",
         "2026-12-22"
     ],
     "/teachers/how-do-cities-get-clean-water/": [
-        "f134c6c35c75ddcd08acb0dc67aa86cf",
+        "79adfcb30d18065413fea36b700f3404",
         "2026-12-22"
     ],
     "/teachers/how-local-government-works/": [
@@ -296,7 +296,7 @@
         "2026-12-22"
     ],
     "/teachers/how-were-the-pyramids-built/": [
-        "6c044577584ef2ad69ad61d246a4a276",
+        "e8e5b71f0220de15a991d7d842e1660f",
         "2026-12-22"
     ],
     "/teachers/life-on-the-space-station/": [
@@ -312,7 +312,7 @@
         "2026-11-11"
     ],
     "/teachers/roman-engineering-lesson/": [
-        "3cf3c5e3dc431cb056aa29fe44ea34ed",
+        "7c1d652e1863245e7a06b8a25b082773",
         "2026-12-22"
     ],
     "/teachers/solarpunk-explained/": [
@@ -320,7 +320,7 @@
         "2026-12-22"
     ],
     "/teachers/story-of-jesus-bible-lesson/": [
-        "24721b08683f26fe27b85d6e47aa359f",
+        "926cce86a20b1858751c36de983bdf7a",
         "2026-12-22"
     ],
     "/teachers/sustainable-city-project-ideas/": [
@@ -332,7 +332,7 @@
         "2026-12-22"
     ],
     "/teachers/what-does-a-city-need/": [
-        "a82740adfcfcf3e958b51f49964e1bdb",
+        "dd040237dbcff6231db6e1194c45ec3f",
         "2026-12-22"
     ],
     "/teachers/worksheets/": [
@@ -444,8 +444,8 @@
         "2026-12-07"
     ],
     "/tours/city-of-goodness/": [
-        "14b856d20e519218df341442b04f6962",
-        "2026-12-17"
+        "2a5619289ca6824de9db8467eb93f367",
+        "2026-12-22"
     ],
     "/tours/ecological-design/": [
         "8c7abf9d6aefd83b38b0feef87c4b1a3",
@@ -468,8 +468,8 @@
         "2026-12-17"
     ],
     "/tours/roman-engineering/": [
-        "d07d2e01e8579695697e762f3119b6d9",
-        "2026-12-17"
+        "1758da203da1a2c23bf2e202d1cac899",
+        "2026-12-22"
     ],
     "/trivia/": [
         "0d07be0120563632cc78c920f88ec6eb",
@@ -480,7 +480,7 @@
         "2026-12-05"
     ],
     "/worlds/egypt/": [
-        "b5275f89d76e8eb86e1ed6a880db31ae",
+        "6d3cd494f79dd84124df3147eaa99216",
         "2026-12-22"
     ],
     "/worlds/egypt/archery-range/": [
@@ -500,7 +500,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/caravan-camp/": [
-        "1a5bdd1c6cc0df5a8fa5a21acf51693b",
+        "e733b366c12e524b7b6f113353d17f94",
         "2026-12-22"
     ],
     "/worlds/egypt/cat-statue/": [
@@ -560,7 +560,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/lotus-pool/": [
-        "b97dd07e842ab69cd4ba3d3687f849d2",
+        "2cc5baff9a2b4b91288df311181e96c6",
         "2026-12-22"
     ],
     "/worlds/egypt/market/": [
@@ -572,7 +572,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/obelisk/": [
-        "b517e6d4b9b2c8184e910a1b61cef40e",
+        "bd2ef33166d864558aa14901366ea0e4",
         "2026-12-22"
     ],
     "/worlds/egypt/ox-cart/": [
@@ -600,7 +600,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/pyramid/": [
-        "b45349d2a88938b941f24098ec3e4835",
+        "22a8695c15d2c906cd472cdbf98a0659",
         "2026-12-22"
     ],
     "/worlds/egypt/rooftop-house/": [
@@ -616,7 +616,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/sailing-boat/": [
-        "91d0fbe6d45f20aeedc9d85953986a88",
+        "e544e9881a4ada3857bbc3734b5b06dc",
         "2026-12-22"
     ],
     "/worlds/egypt/scribe-school/": [
@@ -624,7 +624,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/sphinx/": [
-        "cd8eacfe5c1e704192f1de524fbc6b97",
+        "306d2bf121f47655ae21d8ba02062fa3",
         "2026-12-22"
     ],
     "/worlds/egypt/stone-sledge/": [
@@ -640,7 +640,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/twin-colossi/": [
-        "b70b31b66369d0ad68cc03f7ece5f104",
+        "d32f91ee2f74d6c986d3636f62144de5",
         "2026-12-22"
     ],
     "/worlds/egypt/village-house/": [
@@ -652,7 +652,7 @@
         "2026-12-22"
     ],
     "/worlds/future/": [
-        "c3dbcb14bb9a2ab2c854dd1ccbddf2d9",
+        "5c4ede476e90e66764a54741742bdc39",
         "2026-12-22"
     ],
     "/worlds/future/airlock-hangar/": [
@@ -704,7 +704,7 @@
         "2026-12-22"
     ],
     "/worlds/future/ice-mine/": [
-        "7e1c1637301b86f8655ff4ea1a816f84",
+        "4ce5a46141f9449ea001b936a26b2640",
         "2026-12-22"
     ],
     "/worlds/future/indoor-farm/": [
@@ -716,7 +716,7 @@
         "2026-12-22"
     ],
     "/worlds/future/launch-pad/": [
-        "d48f481815b00b328925b21d3d8106a1",
+        "e11648169e5c80343e44a5377c301466",
         "2026-12-22"
     ],
     "/worlds/future/lunar-base/": [
@@ -776,7 +776,7 @@
         "2026-12-22"
     ],
     "/worlds/future/rover-track/": [
-        "91c5f3d4bcf8e7196343f56e475057ec",
+        "63cfa3a4c04e2f725f29440e7348fc45",
         "2026-12-22"
     ],
     "/worlds/future/science-lab/": [
@@ -800,7 +800,7 @@
         "2026-12-22"
     ],
     "/worlds/future/telepresence/": [
-        "bff366cecc63a4b988165e306b36539a",
+        "22de1b8c9f4d67d074f4e3a40a099bf7",
         "2026-12-22"
     ],
     "/worlds/future/tree-pod-habitat/": [
@@ -808,11 +808,11 @@
         "2026-12-22"
     ],
     "/worlds/future/water-recycler/": [
-        "b71d3eec9d531a0cc7e4518ba45053ed",
+        "61156da4058ee1620cb238cb70c4a117",
         "2026-12-22"
     ],
     "/worlds/green/": [
-        "aacb821ba6b64becdcbe5aef69b38e99",
+        "b518db7a04968dac5e77ce4ff23188e2",
         "2026-12-22"
     ],
     "/worlds/green/building-materials/": [
@@ -864,7 +864,7 @@
         "2026-12-22"
     ],
     "/worlds/green/garden-court/": [
-        "60d129a08949e35bea67ceecdd14052d",
+        "cc8e17c3a3c2fc6538e1c0a442c3e840",
         "2026-12-22"
     ],
     "/worlds/green/gathering-circle/": [
@@ -924,7 +924,7 @@
         "2026-12-22"
     ],
     "/worlds/green/spring-circle/": [
-        "66da7bdd94bbb874aa187c6b10e6c6d0",
+        "207784660677371fb7fa351b562a0bd4",
         "2026-12-22"
     ],
     "/worlds/green/stag-monument/": [
@@ -960,7 +960,7 @@
         "2026-12-22"
     ],
     "/worlds/green/wetland-fountain/": [
-        "d91e9a76564402afa9aaff070d56f6a8",
+        "5cf0e59297f111dbfaf252f7faade776",
         "2026-12-22"
     ],
     "/worlds/green/wild-grove/": [
@@ -972,7 +972,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/": [
-        "f3c86e539005fdd79dc8659add50795a",
+        "23756c1cfe7ac062859015d2ea224407",
         "2026-12-22"
     ],
     "/worlds/heaven/angel-statue/": [
@@ -988,7 +988,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/building-materials/": [
-        "11703cc3531b983ef003f5ac7c7bb839",
+        "5e202ee46636ba6f54eb2005976f7426",
         "2026-12-22"
     ],
     "/worlds/heaven/cloud-carriage/": [
@@ -1004,7 +1004,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/fountain-of-life/": [
-        "1f865aabb5d7bb76e10d900cb83ba5cb",
+        "ca808a45675f6c05328f052fa791c78f",
         "2026-12-22"
     ],
     "/worlds/heaven/fruit-donkey/": [
@@ -1096,16 +1096,16 @@
         "2026-12-22"
     ],
     "/worlds/heaven/sky-bridge/": [
-        "2990508c167ea301f162df9322cd9aac",
+        "e8e1df88d24070466ddd906162e29f51",
         "2026-12-22"
     ],
     "/worlds/heaven/spring-pool/": [
-        "74f0801f8f2861caa25fe2a6e3a0c3cb",
+        "ad55dd97e98ff757bf3851f347030b47",
         "2026-12-22"
     ],
     "/worlds/heaven/story/": [
-        "e3b84300090112254068371653c842aa",
-        "2026-11-21"
+        "71c5514ffa0fe721abbef33b70e3ca1e",
+        "2026-12-22"
     ],
     "/worlds/heaven/swan-boat/": [
         "112f6af9a02b71017f91870cf28b3234",
@@ -1116,7 +1116,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/victors-arena/": [
-        "d09652230fccab3d8df802e6b2b3242d",
+        "6fcc0144bddb4be27f12445dbe57cb8d",
         "2026-12-22"
     ],
     "/worlds/heaven/welcome-hall/": [
@@ -1124,7 +1124,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/": [
-        "43b0d33eb961cca3486e9a26a0288429",
+        "dd5964a41a6d76cadfd1a4d56dfa5382",
         "2026-12-22"
     ],
     "/worlds/medieval/abbey/": [
@@ -1132,7 +1132,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/archery-butts/": [
-        "fc67b637b4f49e6904a83c05e150a1bf",
+        "6eaf1981574d102c92733df78c5cd61b",
         "2026-12-22"
     ],
     "/worlds/medieval/bakery/": [
@@ -1160,7 +1160,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/crane/": [
-        "ace0c67f93911b6ae9d4c4fbe858c98c",
+        "3cf95ad39c3cedb91c0ced704277b568",
         "2026-12-22"
     ],
     "/worlds/medieval/donkey-cart/": [
@@ -1172,7 +1172,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/feast-hall/": [
-        "4b972e90ad2dcffcca301e84c53c2e01",
+        "35150f1cf25afdb14fab058f20fc11e1",
         "2026-12-22"
     ],
     "/worlds/medieval/gatehouse/": [
@@ -1180,11 +1180,11 @@
         "2026-12-22"
     ],
     "/worlds/medieval/great-hall/": [
-        "bf2768f2b3c7b9a68732e764883804d5",
+        "11e21cb17e3f3f47d7c9685a4a4c8156",
         "2026-12-22"
     ],
     "/worlds/medieval/guild-hall/": [
-        "32fbddc1d63009869558392654b57a31",
+        "b7670f11b2605e5fe04b2895528f166d",
         "2026-12-22"
     ],
     "/worlds/medieval/hay-cart/": [
@@ -1200,19 +1200,19 @@
         "2026-12-22"
     ],
     "/worlds/medieval/kitchen/": [
-        "5d6737171b5e90bcb11dec66744f33fe",
+        "d07869556920b953282626e301aa73ba",
         "2026-12-22"
     ],
     "/worlds/medieval/knight-statue/": [
-        "b8020c1cc5adbfe3ff2aab380c31f45a",
+        "ee14daa7dc85342e73630aa5b2113a4c",
         "2026-12-22"
     ],
     "/worlds/medieval/manor-house/": [
-        "79658127d76cf172188400a7588261ab",
+        "60ee44691f0466e073c6e037fc9dfdc9",
         "2026-12-22"
     ],
     "/worlds/medieval/market-cross/": [
-        "bc5ec81b5f728c5ca2edb54cbf793499",
+        "aa29c7fee288a7ccd517ccaf7fef8d6b",
         "2026-12-22"
     ],
     "/worlds/medieval/market-hall/": [
@@ -1224,7 +1224,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/orchard/": [
-        "df155be62f85bd9774d995348b25922b",
+        "1f2b072f6c2da5cbebb90ef8a1651da2",
         "2026-12-22"
     ],
     "/worlds/medieval/peasant-cottage/": [
@@ -1240,7 +1240,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/scriptorium/": [
-        "3dd97d99517c4ac5b6a711bf2937d783",
+        "d3ee8dca17a1fed4d8ea54113ed3f5de",
         "2026-12-22"
     ],
     "/worlds/medieval/shepherds-cottage/": [
@@ -1252,7 +1252,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/tower-house/": [
-        "fc32862664ffa26e4039c43b0a743521",
+        "3ad1b575837ffb81ea8c851c7c84874b",
         "2026-12-22"
     ],
     "/worlds/medieval/town-house/": [
@@ -1272,7 +1272,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/village-well/": [
-        "14554537b9441b6a0dce298196b2ff94",
+        "cba0587ccfd00ce770ecf6a29602f589",
         "2026-12-22"
     ],
     "/worlds/medieval/watchtower/": [
@@ -1284,7 +1284,7 @@
         "2026-12-22"
     ],
     "/worlds/modern/": [
-        "445f4c34d62cc6a080a7f1eb413a9d1f",
+        "3bd344051ddd08791dfa9af58bfb09bf",
         "2026-12-22"
     ],
     "/worlds/modern/apartment-building/": [
@@ -1384,11 +1384,11 @@
         "2026-12-22"
     ],
     "/worlds/modern/public-art/": [
-        "5026f1b08cdcda9746fa7e2b29e8ca3b",
+        "678fb336977b900ff1d1830184798253",
         "2026-12-22"
     ],
     "/worlds/modern/public-library/": [
-        "20b878d5e7751060c61288ad9e0533d8",
+        "7463a98d41ab6811bc0099cff9d285c4",
         "2026-12-22"
     ],
     "/worlds/modern/recreation-center/": [
@@ -1448,11 +1448,11 @@
         "2026-12-22"
     ],
     "/worlds/modern/water-system/": [
-        "0234a7bd293d1e94ec62e9826a53c8cb",
+        "66e08f132823fade634ee66187958da2",
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "8a364684a6246507f54b362a466fbbf5",
+        "9d5e2f5946c7263a6f744a5f713a4c6e",
         "2026-12-22"
     ],
     "/worlds/roman/amphitheater/": [
@@ -1464,7 +1464,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/aqueduct/": [
-        "e6019d632da0f1351f07f8f62030369b",
+        "6fb595273574fe9c2dd3c6964afd42f3",
         "2026-12-22"
     ],
     "/worlds/roman/basilica/": [
@@ -1472,7 +1472,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/building-materials/": [
-        "97e52daab6bc1389092a71f1dd9ff5ee",
+        "ce7a49874b95a247f282d817d9af1893",
         "2026-12-22"
     ],
     "/worlds/roman/chariot/": [
@@ -1524,7 +1524,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/imperial-statue/": [
-        "2a621ea70dcc3870ce74ee61e76b585e",
+        "0de3219319431a37864cb432f632fae4",
         "2026-12-22"
     ],
     "/worlds/roman/inn/": [
@@ -1536,11 +1536,11 @@
         "2026-12-22"
     ],
     "/worlds/roman/lighthouse/": [
-        "0180fae41e33525213f6043f0f072f1c",
+        "f20c633d3237fb97e8b16f1d739c0faf",
         "2026-12-22"
     ],
     "/worlds/roman/litter/": [
-        "a5c974fad9de774ac4914d5deae9a85e",
+        "286d80fe660bd20889ed189b796cbfdf",
         "2026-12-22"
     ],
     "/worlds/roman/mausoleum/": [
@@ -1564,11 +1564,11 @@
         "2026-12-22"
     ],
     "/worlds/roman/public-baths/": [
-        "fe0629b6a2a617e2269ca7b76cf4cb4f",
+        "1280e2be52ab805ea0a16e822d16b090",
         "2026-12-22"
     ],
     "/worlds/roman/public-fountain/": [
-        "f7c9e3557487757d685f21c78649667d",
+        "78aa39f0fc10523b8b506b383090acdc",
         "2026-12-22"
     ],
     "/worlds/roman/records-office/": [
