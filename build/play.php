@@ -371,9 +371,9 @@ $cbFaq = [
   ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Your city can have 36, 64 or 100 squares."],
-  ['How do I save my city?', 'Your city is kept in this browser, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
+  ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. The guide What does a city need? goes with it."],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
@@ -412,7 +412,7 @@ page('/play/city-builder/', [
       <div class="b-set">
         <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Roads</button>
         <button type="button" class="ctrl" data-act="random">Random city</button>
-        <button type="button" class="ctrl" data-act="clear">Clear</button>
+        <button type="button" class="ctrl" data-act="fresh">New city</button>
         <button type="button" class="ctrl" data-act="challenges">Challenges</button>
       </div>
     </div>
@@ -435,6 +435,7 @@ page('/play/city-builder/', [
     <div class="b-goals" hidden><strong class="chal-title"></strong><ul class="chal-goals"></ul><button type="button" class="chal-stop" aria-label="Stop this challenge" title="Stop this challenge">×</button></div>
     <div class="b-stage">
       <label class="b-name"><span class="sr-only">Name of your city</span><input type="text" id="city-name" maxlength="32" placeholder="Name your city" autocomplete="off" spellcheck="false"></label>
+      <button type="button" class="ctrl b-mybtn" data-act="mine" hidden>My cities <span>0</span></button>
       <div class="b-view">
         <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
           <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build."></div></div>
@@ -478,6 +479,12 @@ page('/play/city-builder/', [
     <h2 id="chal-h">Challenges <span class="b-score"><strong class="chal-n">0</strong> of {$chalCount} done</span></h2>
     <ul class="chal-list">{$chalCards}</ul>
   </section>
+  <dialog class="b-mine" aria-labelledby="mine-h">
+    <div class="mine-top"><h2 id="mine-h">My cities</h2><button type="button" class="ctrl b-ico" data-act="closemine" aria-label="Close" title="Close">×</button></div>
+    <ul class="mine-list"><li><button type="button" class="mine-new" data-act="fresh"><b aria-hidden="true">+</b>New city</button></li></ul>
+    <p class="mine-note">Kept in this browser only. To open a city on another device, copy its link.</p>
+    <template class="mine-tpl"><li class="mine"><button type="button" class="mine-open"><span class="mine-pic"></span><em>On the map</em><strong></strong><small></small></button><button type="button" class="mine-del">Delete</button></li></template>
+  </dialog>
   <div class="b-sheet-q">
     <p>1. Which need was the hardest to meet? How did you meet it?</p><i></i><i></i>
     <p>2. Who would like to live in your city? Why?</p><i></i><i></i>
@@ -853,7 +860,7 @@ page('/play/passport/', [
 </section>
 <div class="wrap pp-all">{$pp}</div>
 <section class="wrap section pp-foot">
-  <p>Stamps, badges, scores and your saved city stay only in this browser, on this device. Nobody else can see them.</p>
+  <p>Stamps, badges, scores and your saved cities stay only in this browser, on this device. Nobody else can see them.</p>
   <p><button type="button" class="btn btn-quiet pp-clear" hidden>Clear all my saved progress</button></p>
 </section>
 <noscript><style>.pp-grid img { filter: none; opacity: 1; }</style><p class="wrap setting-note">Passport stamps need JavaScript, but every place is still listed here.</p></noscript>

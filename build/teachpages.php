@@ -43,7 +43,7 @@ $questionCount = 0;
 foreach ($WORLD_DATA as $D) foreach ($D['pages'] as $r) { $wordCount += count($r['words']); $questionCount += count($r['questions']); }
 $tools = '';
 foreach ([
-  ['/teachers/worksheets/', 'Printables', 'Printable worksheets', 'Vocabulary, word searches, a compare chart, matching and a city planner, all with answer keys.'],
+  ['/teachers/worksheets/', 'Printables', 'Printable worksheets', 'Vocabulary, word searches, matching, a compare chart, a city planner and a poster, with answer keys.'],
   ['/teachers/glossary/', 'Reference', "Glossary of $wordCount city words", 'Every key word from the building pages, with a simple meaning.'],
   ['/teachers/question-bank/', 'Discussion', 'Question bank', "$questionCount questions for warm-ups, discussions and writing, with a question of the day."],
   ['/play/', 'Games', 'Games for class', 'City builder challenges, five quizzes, map hunts, memory match and word search.'],
@@ -210,7 +210,6 @@ function iso_time($t) {
 // Online activities that go with a guide: [link, name, one line].
 const TEACH_PLAY = [
   'design-a-city-project' => ['/play/city-builder/', 'Build your own city', 'Students can sketch their city online first and check that it meets every need.'],
-  'what-does-a-city-need' => ['/play/city-builder/', 'Build your own city', 'Students build a city and tick off all ten needs as they go.'],
   'sustainable-city-project-ideas' => ['/play/city-builder/', 'Build your own city', 'Mix nature, homes and work, then check what the city still needs.'],
   'design-a-mars-colony-project' => ['/play/city-builder/', 'Build your own city', 'Build a Moon or Mars settlement from the Robotic Future buildings.'],
   'fantasy-city-worldbuilding' => ['/play/city-builder/', 'Build your own city', 'Lay out a green city, or mix all seven worlds into a new one.'],
@@ -219,6 +218,69 @@ const TEACH_PLAY = [
   'ancient-rome-vs-modern-cities' => ['/play/quiz/', 'City quiz', 'The "Same job, different world" quiz matches Roman buildings with modern ones.'],
   'discussion-questions-what-makes-a-good-city' => ['/play/city-builder/', 'Build your own city', 'Build a city first, then use these questions to talk about it.'],
 ];
+// Printables that go with a guide (build/classroom.php makes them, and each one links back to its guides).
+const EGYPT_SHEETS = ['egypt-vocabulary', 'egypt-word-search'];
+const ROMAN_SHEETS = ['roman-vocabulary', 'roman-word-search'];
+const MEDIEVAL_SHEETS = ['medieval-vocabulary', 'medieval-word-search'];
+const MODERN_SHEETS = ['modern-vocabulary', 'modern-word-search'];
+const GREEN_SHEETS = ['green-vocabulary', 'green-word-search'];
+const FUTURE_SHEETS = ['future-vocabulary', 'future-word-search'];
+const GUIDE_SHEETS = [
+  'design-a-city-project' => ['plan-a-city', 'city-needs-matching', 'city-needs-poster'],
+  'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => ROMAN_SHEETS, 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
+  'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
+  'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => EGYPT_SHEETS,
+  'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => MEDIEVAL_SHEETS, 'daily-life-in-a-medieval-town' => MEDIEVAL_SHEETS,
+  'how-local-government-works' => MODERN_SHEETS, 'how-do-cities-get-clean-water' => MODERN_SHEETS,
+  'what-does-a-city-need' => ['city-needs-matching', 'city-needs-poster', 'plan-a-city'],   // shown as cards on the page itself
+  'urban-planning-for-students' => ['plan-a-city', 'city-needs-poster'],
+  'explore-your-town-scavenger-hunt' => ['city-needs-poster', 'modern-word-search'],
+  'sustainable-city-project-ideas' => ['plan-a-city', 'green-vocabulary'],
+  'biomimicry-examples-for-students' => GREEN_SHEETS, 'solarpunk-explained' => GREEN_SHEETS,
+  'design-a-mars-colony-project' => ['plan-a-city', 'future-vocabulary', 'earth-and-mars-matching'],
+  'how-could-humans-live-on-mars' => ['future-vocabulary', 'future-word-search', 'earth-and-mars-matching'], 'life-on-the-space-station' => FUTURE_SHEETS,
+  'story-of-jesus-bible-lesson' => ['heaven-vocabulary', 'heaven-word-search'],
+  'fantasy-city-worldbuilding' => ['plan-a-city'],
+  'discussion-questions-what-makes-a-good-city' => ['city-needs-poster', 'compare-four-cities-chart'],
+];
+function sheet_label($slug) {
+  global $WORLDS;
+  static $names = ['plan-a-city' => 'Plan a city', 'city-needs-matching' => 'Match the city needs', 'city-needs-poster' => '10 things every city needs (poster)',
+    'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities'];
+  return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
+}
+// What a city needs ($CITY_NEEDS in teach.php): ten small pictures at the top of the guide, each a link to its need below.
+function need_tiles() {
+  global $CITY_NEEDS;
+  $out = '';
+  $n = 0;
+  foreach ($CITY_NEEDS as $id => [, $short, , , $pic]) {
+    [$w, $s] = explode('/', $pic);
+    $out .= '<li><a href="#need-' . $id . '">' . img($w, $s, '', '96px') . '<span><b>' . ++$n . '</b> ' . h($short) . '</span></a></li>';
+  }
+  return '<ol class="need-tiles">' . $out . '</ol>';
+}
+// One card for each need: what it does, its buildings, and pictures of the same need long ago, today and in space.
+// Its parts are not list items, so the Listen button reads each sentence once.
+function need_cards() {
+  global $CITY_NEEDS, $WORLD_DATA;
+  $out = '';
+  $n = 0;
+  foreach ($CITY_NEEDS as $id => [$name, , $text, $buildings, , $eras]) {
+    $pics = '';
+    foreach (['Long ago', 'Today', 'In space'] as $i => $when) {
+      [$key, $label] = explode('|', $eras[$i]) + [1 => ''];
+      [$w, $s] = explode('/', $key);
+      if (!isset($WORLD_DATA[$w]['pages'][$s])) { fwrite(STDERR, "unknown need picture $id: $key\n"); continue; }
+      $label = $label ?: trim(preg_replace('/\s*\(.*?\)/', '', $WORLD_DATA[$w]['pages'][$s]['name']));
+      $flat = in_array($key, NOT_PIECES) ? ' flat' : '';   // ground seen from above, laid down like the other pictures (site.css)
+      $pics .= '<a class="world-' . $w . '" href="/worlds/' . $w . '/' . $s . '/"><span class="era">' . $when . '</span><span class="era-pic' . $flat . '">'
+        . img($w, $s, art_alt($w, $s), '(min-width: 900px) 120px, 28vw', 'loading="lazy"') . '</span><span class="era-name">' . h($label) . '</span></a>';
+    }
+    $out .= '<section class="need-card" id="need-' . $id . '" aria-labelledby="need-' . $id . '-h"><div><h3 id="need-' . $id . '-h"><b>' . ++$n . '</b> ' . h($name) . '</h3><p>' . h($text) . '</p><p class="need-bld"><strong>Buildings:</strong> ' . h($buildings) . '</p></div><div class="eras">' . $pics . '</div></section>';
+  }
+  return '<div class="need-cards">' . $out . '</div>';
+}
 $slugsT = array_keys($TEACH);
 foreach ($slugsT as $k => $slug) {
   $t = $TEACH[$slug];
@@ -241,6 +303,17 @@ foreach ($slugsT as $k => $slug) {
         $body .= '<' . $tag . ' class="read-list">';
         foreach ($part['list'] as $li) $body .= '<li>' . h($li) . '</li>';
         $body .= '</' . $tag . '>';
+      } elseif (isset($part['needs'])) {
+        $body .= need_cards();
+      } elseif (isset($part['cards'])) {
+        // ['cards' => [[link, kind, title, one line, picture 'world/name' or 'posters/name'], ...]]
+        $body .= '<ul class="places places-3 trio">';
+        foreach ($part['cards'] as [$href, $tag, $title, $text, $pic]) {
+          [$cw, $cs] = explode('/', $pic);
+          $picH = $cw === 'posters' ? '<img src="/assets/' . $pic . '-340.webp" width="340" height="440" alt="" decoding="async" loading="lazy">' : img($cw, $cs, '', '90px', 'loading="lazy"');
+          $body .= '<li class="place place-link"><a href="' . $href . '"><span class="place-art">' . $picH . '</span><span class="tag">' . h($tag) . '</span><span class="place-name">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
+        }
+        $body .= '</ul>';
       } else {
         foreach ($part as $para) $body .= '<p>' . h($para) . '</p>';
       }
@@ -253,13 +326,14 @@ foreach ($slugsT as $k => $slug) {
     $faq .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
     $faqLd[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
   }
-  $toc .= '<li><a href="#faq">Questions</a></li><li><a href="#pages">Building pages to use</a></li><li><a href="#sources">Sources</a></li>';
+  $toc .= '<li><a href="#faq">Questions</a></li>' . ($t['links'] ? '<li><a href="#pages">Building pages to use</a></li>' : '') . '<li><a href="#sources">Sources</a></li>';
   $cards = '';
   foreach ($t['links'] as $key) {
     [$w, $s] = explode('/', $key);
     if (!isset($WORLD_DATA[$w]['pages'][$s])) { fwrite(STDERR, "unknown teacher link $slug: $key\n"); continue; }
     $cards .= str_replace('<span class="place-name">', '<span class="tag">' . h($WORLDS[$w]['name']) . '</span><span class="place-name">', building_card($w, $s, '(min-width: 900px) 200px, 45vw'));
   }
+  $pagesBox = $cards ? '<section class="read" id="pages" aria-labelledby="pages-h"><h2 id="pages-h">Building pages to use with this guide</h2><ul class="places places-3">' . $cards . '</ul></section>' : '';
   $srcs = '';
   foreach ($t['sources'] as $s) {
     if (!isset($TEACH_SOURCES[$s])) { fwrite(STDERR, "unknown teacher source $slug: $s\n"); continue; }
@@ -277,7 +351,10 @@ foreach ($slugsT as $k => $slug) {
   $grades = h($t['grades']);
   $time = h($t['time']);
   $subjects = h($t['subjects']);
+  $tiles = empty($t['tiles']) ? '' : need_tiles();
   $try = isset(TEACH_PLAY[$slug]) ? '<p class="try-it"><span class="badge badge-art">Try it online</span> <a href="' . TEACH_PLAY[$slug][0] . '">' . h(TEACH_PLAY[$slug][1]) . '</a>. ' . h(TEACH_PLAY[$slug][2]) . '</p>' : '';
+  if (isset(GUIDE_SHEETS[$slug]) && empty($t['tiles'])) $try .= '<p class="try-it"><span class="badge badge-art">Print it</span> '
+    . implode(', ', array_map(fn($s) => '<a href="/teachers/worksheets/' . $s . '/">' . h(sheet_label($s)) . '</a>', GUIDE_SHEETS[$slug])) . '</p>';
   // A guide that pairs with another guide: 'next' => [link, badge, link text, rest of the line].
   if (!empty($t['next'])) $try .= '<p class="try-it"><span class="badge badge-art">' . h($t['next'][1]) . '</span> <a href="' . $t['next'][0] . '">' . h($t['next'][2]) . '</a> ' . h($t['next'][3]) . '</p>';
   if (!empty($t['sister'])) $try .= '<p class="try-it"><span class="badge badge-belief">More Bible lessons</span> <a href="' . SISTER_URL . '">Every Stone Speaks</a>, our sister site: ' . h($t['sister']) . '</p>';
@@ -285,6 +362,8 @@ foreach ($slugsT as $k => $slug) {
     'title' => $t['title'],
     'desc' => h($t['desc']),
     'class' => 'teachers guide',
+    'og' => $t['og'] ?? null,         // a share picture of its own (public/assets/og/); without one, page() takes a building's
+    'ogAlt' => $t['ogAlt'] ?? null,
     'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li aria-current="page">{$h1}</li></ol></nav>
@@ -293,16 +372,17 @@ foreach ($slugsT as $k => $slug) {
   <p class="tag">{$kind}</p>
   <h1>{$h1}</h1>
   <dl class="facts guide-meta"><div><dt>Grades</dt><dd>{$grades}</dd></div><div><dt>Time</dt><dd>{$time}</dd></div><div><dt>Subjects</dt><dd>{$subjects}</dd></div></dl>
-  <p class="share-note">Free to print and share for teaching, in a classroom or a homeschool. Please credit The Atlas of Cities.</p>
   <div class="quick-answer" id="answer"><h2>Quick answer</h2><p>{$quick}</p></div>
+  {$tiles}
   {$try}
+  <p class="share-note">Free to print and share for teaching, in a classroom or a homeschool. Please credit The Atlas of Cities.</p>
 </section>
 <div class="wrap b-layout">
-  <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, .b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p, .b-body > .read:not(#pages):not(.sources-box) li" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>
+  <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, .b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p, .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>
   <article class="b-body">
     {$body}
     <section class="read" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions students and teachers ask</h2>{$faq}</section>
-    <section class="read" id="pages" aria-labelledby="pages-h"><h2 id="pages-h">Building pages to use with this guide</h2><ul class="places places-3">{$cards}</ul></section>
+    {$pagesBox}
     <section class="read sources-box" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>The facts in this guide are based on these sources:</p><ul class="sources">{$srcs}</ul></section>
   </article>
 </div>

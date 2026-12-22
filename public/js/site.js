@@ -251,10 +251,10 @@
     });
     document.querySelector('.pp-total strong').textContent = sum;
     var clear = document.querySelector('.pp-clear');
-    var saved = ['atlas.passport', 'atlas.badges', 'atlas.done', 'atlas.quiz', 'atlas.hunt', 'atlas.memory', 'atlas.challenges', 'atlas.challenge', 'atlas.city', 'atlas.sort', 'atlas.shadows', 'atlas.zoom', 'atlas.odd', 'atlas.puzzle', 'atlas.cardmemory', 'atlas.pet'];
+    var saved = ['atlas.passport', 'atlas.badges', 'atlas.done', 'atlas.quiz', 'atlas.hunt', 'atlas.memory', 'atlas.challenges', 'atlas.challenge', 'atlas.city', 'atlas.cities', 'atlas.sort', 'atlas.shadows', 'atlas.zoom', 'atlas.odd', 'atlas.puzzle', 'atlas.cardmemory', 'atlas.pet'];
     clear.hidden = !saved.some(function (k) { return store.get(k, null) !== null; });
     clear.addEventListener('click', function () {
-      if (!window.confirm('Clear your stamps, badges, scores and saved city on this device? This cannot be undone.')) return;
+      if (!window.confirm('Clear your stamps, badges, scores and saved cities on this device? This cannot be undone.')) return;
       saved.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       location.reload();
     });

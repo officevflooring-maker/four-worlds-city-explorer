@@ -114,6 +114,9 @@
 .b-name input:not(:placeholder-shown):not(:focus) { border-color: transparent; background: rgb(255 255 255 / .45); text-overflow: ellipsis; }
 .b-name input:hover, .b-name input:focus { border-color: var(--brand); background: #fff; }
 .b-name input:focus { outline: none; border-style: solid; }
+/* How many cities this browser keeps: opens the list of them */
+.b-mybtn { position: absolute; right: .6rem; top: .6rem; z-index: 3; height: 2.4rem; padding: 0 .4rem 0 .8rem; font-size: .9rem; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+.b-mybtn span { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; margin-left: .25rem; padding: 0 .3rem; border-radius: 99px; background: #e8eefa; color: var(--brand); font-size: .85rem; }
 .b-zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; display: grid; gap: .3rem; }
 .b-zoom .ctrl { width: 2.4rem; min-width: 0; height: 2.4rem; font-size: 1.35rem; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
 .b-zoom .ctrl:last-child { order: -1; }
@@ -188,6 +191,32 @@
 .chal small { font-size: .82rem; color: var(--muted); }
 .chal[aria-pressed="true"] { border-color: var(--gold); background: var(--cream); }
 .chal.done::after { content: "\2713"; position: absolute; left: 4px; top: 4px; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #2f7d34; color: #fff; font-size: .8rem; font-weight: 800; }
+
+/* My cities: a picture of every city this browser keeps */
+.b-mine { box-sizing: border-box; width: min(900px, 100% - 24px); max-height: min(88dvh, 760px); padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 20px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 70px rgb(0 0 0 / .4); }
+.b-mine:not([open]) { display: none; }
+.b-mine::backdrop { background: rgb(16 24 40 / .55); }
+.mine-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: .7rem .8rem .6rem 1.1rem; background: var(--bg); }
+.mine-top h2 { margin: 0; font-size: 1.4rem; }
+.mine-top .ctrl { width: 2.5rem; font-size: 1.5rem; }
+.mine-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: .7rem; margin: 0; padding: .2rem 1.1rem .4rem; }
+.mine-list li { position: relative; }
+.mine-open, .mine-new { display: grid; width: 100%; height: 100%; padding: .4rem .7rem .6rem; border: 2px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); font: 500 .85rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.mine-open:hover, .mine-new:hover { border-color: var(--brand); }
+.mine-open:focus-visible, .mine-new:focus-visible, .mine-del:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mine-pic { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; object-position: 50% 100%; border-radius: 10px; background: linear-gradient(#e8eff7, #f7f5f0); }
+.mine-open strong { overflow: hidden; margin-top: .4rem; font: 700 1.08rem/1.25 var(--serif); text-overflow: ellipsis; white-space: nowrap; }
+.mine-open small { padding-right: 4.2rem; font-size: .84rem; color: var(--muted); }
+.mine-open em { display: none; position: absolute; left: .8rem; top: .5rem; padding: .25rem .6rem; border-radius: 99px; background: var(--gold); color: var(--night); font: 700 .74rem/1.2 var(--sans); }
+.mine.now .mine-open { border-color: var(--gold); background: var(--cream); }
+.mine.now em { display: block; }
+.mine-del { position: absolute; right: .45rem; bottom: .16rem; min-height: 2rem; padding: 0 .55rem; border: 0; border-radius: 99px; background: none; color: #a4332a; font: 700 .82rem/1 var(--sans); cursor: pointer; }
+.mine-del:hover { background: #fbe9e6; }
+.mine.gone .mine-open { opacity: .4; border-style: dashed; cursor: default; }
+.mine.gone .mine-del { background: var(--brand); color: #fff; }
+.mine-new { place-content: center; justify-items: center; min-height: 150px; border-style: dashed; border-color: #b3ab9b; background: none; font: 700 1.05rem/1.3 var(--serif); }
+.mine-new b { font: 400 2.8rem/1 var(--sans); color: var(--brand); }
+.mine-note { margin: 0; padding: .3rem 1.1rem 1.1rem; color: var(--muted); font-size: .88rem; }
 
 /* Full screen: the builder covers the page */
 html.b-locked { overflow: hidden; }
@@ -275,6 +304,12 @@ html.b-locked { overflow: hidden; }
   .b-done { left: .35rem; bottom: .35rem; padding: .2rem .6rem .2rem .4rem; font-size: .8rem; }
   .b-name { left: .4rem; top: .4rem; }
   .b-name input { width: 10.2rem; padding: .25rem .5rem; font-size: 1.05rem; }
+  .b-mybtn { right: .4rem; top: .4rem; height: 2.3rem; padding-left: .7rem; font-size: .86rem; }
+  .mine-top { padding-left: .8rem; }
+  .mine-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding-inline: .8rem; }
+  .mine-open { padding: .35rem .5rem 2.3rem; }
+  .mine-open small { padding: 0; }
+  .mine-note { padding-inline: .8rem; }
   /* Ten needs in one line: the drawing alone, with its name once pressed (in the list of pieces) */
   .need-btn { min-height: 34px; justify-content: center; }
   .need-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -292,7 +327,7 @@ html.b-locked { overflow: hidden; }
 
 /* Printed: one page to hand in, with the city, the needs it meets and three questions */
 @media print {
-  .builder-page .crumbs, .builder-head, .b-bar, .b-palette, .b-actions, .b-info, .b-hint, .b-zoom, .b-chal, .b-goals, .need-bar, .b-done, .builder-page main > .section, .builder-page .setting-note { display: none !important; }
+  .builder-page .crumbs, .builder-head, .b-bar, .b-palette, .b-actions, .b-info, .b-hint, .b-zoom, .b-mybtn, .b-mine, .b-chal, .b-goals, .need-bar, .b-done, .builder-page main > .section, .builder-page .setting-note { display: none !important; }
   .builder, .builder.b-full { position: static; display: flex; flex-direction: column; gap: 0; width: 100%; padding: 0; }
   .b-sheet-top { display: flex; gap: 1rem; margin-bottom: .5cm; font-size: 11pt; }
   .b-sheet-top span { flex: 2; border-bottom: 1px solid #555; }

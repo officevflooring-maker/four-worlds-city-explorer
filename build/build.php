@@ -116,7 +116,7 @@ function page($path, $o) {
     '/library/' => 'modern/public-library', '/play/card-memory/' => 'egypt/obelisk', '/play/hero-cards/' => 'roman/gladiator-school',
     '/play/word-search/' => 'egypt/scribe-school', '/shop/' => 'roman/shop', '/support/' => 'egypt/market', '/teachers/' => 'modern/school',
     '/teachers/glossary/' => 'egypt/great-library', '/teachers/homeschool/' => 'modern/single-family-house', '/teachers/question-bank/' => 'roman/school',
-    '/teachers/worksheets/' => 'roman/records-office', '/teachers/worksheets/plan-a-city/' => 'modern/town-hall'];
+    '/teachers/worksheets/' => 'roman/records-office', '/teachers/worksheets/plan-a-city/' => 'modern/town-hall', '/teachers/worksheets/city-needs-poster/' => 'what-does-a-city-need'];
   if (!isset($o['og']) && isset($ogFor[$path]) && is_file(PUB . "/assets/og/$ogFor[$path].jpg")) $o['og'] = $ogFor[$path];
   if (!isset($o['og']) && preg_match('~^/teachers/worksheets/([a-z]+)-(?:vocabulary|word-search)/$~', $path, $wm) && is_file(PUB . "/assets/og/$wm[1].jpg")) $o['og'] = $wm[1];
   if (!isset($o['og']) && $path !== '/' && preg_match_all('~/assets/(?:worlds|thumbs)/([a-z]+)/([a-z0-9-]+?)(?:-(?:240|480|960|1600))?\.webp~', $o['body'] ?? '', $m, PREG_SET_ORDER)) {
@@ -407,7 +407,7 @@ page('/about/', [
   <p>This site has no accounts, comments, chat or ads. It sets no cookies and loads nothing from other websites. We only count page opens and button clicks, as plain numbers with nothing about you (see below). Our web host may keep standard server logs.</p>
   <p id="email-list">The one form is the email list on the <a href="/free/">free sampler</a> page, for parents, teachers and other grown-ups. Joining is optional: the sampler downloads without it. If you join, we keep your email address, the day you joined and the page you joined on, and nothing else. We use it only to write a few times a year with new free pages, new packs and shop news, and we never share or sell it. When we choose an email service to send these emails, we will name it here. You can <a href="/free/remove/">leave the list</a> at any time, and your address is deleted; that page also removes an address a child entered by mistake. To stop robots filling the list, Cloudflare, our web host, briefly limits how many tries one connection can make. We don't store IP addresses.</p>
   <p id="counting">We do count how often each page is opened, which website a visit came from, and how often a Buy or download button is clicked, so we know what is useful. The count is a plain number kept on our own server. It stores no cookie, no IP address and nothing about you or your device, and it is not shared with anyone.</p>
-  <p>Passport stamps, quiz scores and the city you build are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
+  <p>Passport stamps, quiz scores and the cities you build are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
   <p>Things in <a href="/shop/">the shop</a> are paid for {$aboutPay}</p>
 
   <h2 id="accessibility">Accessibility</h2>
@@ -699,7 +699,7 @@ foreach (TEACH_GROUPS as [$label, $slugs]) foreach ($slugs as $s) $llm .= '- [' 
 $llm .= "\n## Guided tours\n\n";
 foreach ($TOURS as $slug => $t) $llm .= '- [' . $t['h1'] . '](' . url("/tours/$slug/") . '): ' . $t['desc'] . "\n";
 $llm .= "\n## Classroom tools and games\n\n"
-  . '- [Printable worksheets](' . url('/teachers/worksheets/') . "): vocabulary, word searches, a compare chart and a city planner, with answer keys.\n"
+  . '- [Printable worksheets](' . url('/teachers/worksheets/') . "): vocabulary, word searches, matching sheets, a compare chart, a city planner and a poster of what a city needs, with answer keys.\n"
   . '- [Glossary](' . url('/teachers/glossary/') . "): every key word from the building pages, with a simple meaning.\n"
   . '- [Question bank](' . url('/teachers/question-bank/') . "): questions for warm-ups, discussions and writing.\n"
   . '- [Compare the worlds](' . url('/compare/') . "): how each city meets the same needs.\n"
@@ -724,9 +724,9 @@ foreach (NOT_PIECES as $flat) if (!isset(PIN_FLAT_SWAP[$flat]) && !in_array($fla
 $pins = [];
 foreach (TEACH_GROUPS as [, $slugs]) foreach ($slugs as $s) {
   $t = $TEACH[$s];
-  // the guide's first building, passing over flat textures (NOT_PIECES: the crossing, the water) and the pile of
+  // the guide's own choice ('pin'), or its first building, passing over flat textures (NOT_PIECES: the crossing, the water) and the pile of
   // materials. Owner, Nov 29, 2026: "do not use flat texture pictures for pins".
-  $first = array_values(array_filter($t['links'], fn($l) => !in_array($l, NOT_PIECES) && !preg_match('~/building-materials$~', $l)))[0];
+  $first = $t['pin'] ?? array_values(array_filter($t['links'], fn($l) => !in_array($l, NOT_PIECES) && !preg_match('~/building-materials$~', $l)))[0];
   [$pw, $ps] = explode('/', $first);
   $pins[] = ['file' => "lesson-$s", 'big' => $t['h1'], 'small' => 'Free ' . strtolower($t['kind']) . ' · Grades ' . $t['grades'], 'world' => $pw, 'pic' => $ps,
     'title' => $t['title'], 'desc' => $t['desc'] . ' Free to print and share, with no sign-up.', 'link' => url("/teachers/$s/"), 'board' => 'Free Lessons for Teachers and Homeschool'];

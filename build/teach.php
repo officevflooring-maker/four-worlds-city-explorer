@@ -23,6 +23,8 @@ $TEACH_SOURCES = [
   'cdc-water'     => 'US Centers for Disease Control and Prevention, "Water Treatment"',
   'epa-water'     => 'US Environmental Protection Agency, drinking water and wastewater overviews',
   'who-jmp'       => 'WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene',
+  'epa-septic'    => 'US Environmental Protection Agency, "About Septic Systems"',
+  'usfa'          => 'US Fire Administration, "National Fire Department Registry Summary" (2024)',
   'un-wup'        => 'United Nations, "World Urbanization Prospects: The 2018 Revision"',
   'apa'           => 'American Planning Association, "What Is Planning?" and "City by Design" resources for young people',
   'bls-planners'  => 'US Bureau of Labor Statistics, Occupational Outlook Handbook, "Urban and Regional Planners"',
@@ -65,6 +67,34 @@ $TEACH_SOURCES = [
   'nt-bodiam'     => 'National Trust, "History of Bodiam Castle"',
   'eh-wharram'    => 'English Heritage, "History of Wharram Percy Deserted Medieval Village"',
   'assize-bread'  => 'The Assize of Bread and Ale (England, about 1266)',
+];
+
+// The ten things every city needs, for the guide /teachers/what-does-a-city-need/ (build/teachpages.php), its matching
+// worksheet and its poster (build/classroom.php; the poster picture is drawn by tools/make-need-poster.sh from the same words).
+// Each: [name, short name, what it does, buildings, picture for its tile, the same need long ago, today and in space].
+// A picture's own words go after a bar where the building's name does not say what it has to do with the need.
+// The City Builder's own ten needs are $NEEDS in build/play.php: they differ a little, and the guide says so.
+$CITY_NEEDS = [
+  'water'  => ['Clean water and sewers', 'Clean water', 'Pipes bring clean water in and carry dirty water out. Treatment plants clean it on the way in, and again on the way out.',
+    'Water tower, treatment plant, pumping station', 'roman/public-fountain', ['roman/aqueduct', 'modern/water-system', 'future/water-recycler']],
+  'energy' => ['Energy', 'Energy', 'Electricity and heat run the lights, the elevators, the hospital and the water pumps.',
+    'Power plant, substation, solar farm', 'future/power-tower', ['medieval/windmill', 'modern/skyscraper|Skyscraper elevators', 'future/power-tower']],
+  'move'   => ['Ways to get around', 'Transport', 'Streets, sidewalks, bike lanes, buses and trains take people to work and school, and bring in everything the shops sell.',
+    'Bus station, train station, bridge', 'modern/taxi', ['roman/ox-cart', 'modern/taxi', 'future/drone-taxi']],
+  'homes'  => ['Homes', 'Homes', 'Houses and apartments for big families, small families and people who live alone.',
+    'House, apartment building', 'modern/apartment-building', ['roman/apartment-block', 'modern/apartment-building', 'future/printed-habitat']],
+  'food'   => ['Food', 'Food', 'Most of it grows outside the city. Trucks, warehouses, markets and shops bring it to the table.',
+    'Grocery store, market, bakery, warehouse', 'modern/corner-store', ['egypt/market', 'modern/corner-store', 'future/indoor-farm']],
+  'health' => ['Health care', 'Health care', 'Nurses and doctors treat people who are sick, and give vaccines so that fewer people get sick.',
+    'Hospital, clinic, pharmacy', 'modern/health-clinic', ['medieval/herb-garden|Herbs for medicine', 'modern/health-clinic', 'future/medical-bay']],
+  'safety' => ['Safety', 'Safety', 'Firefighters, police officers and ambulance crews come when something goes wrong, day or night.',
+    'Fire station, police station', 'modern/fire-lookout', ['medieval/watchtower', 'modern/fire-lookout', 'future/storm-shelter']],
+  'learn'  => ['Schools and libraries', 'Schools', 'Children learn to read, count and ask good questions. Libraries are for everyone, at any age.',
+    'School, library, college', 'modern/school', ['egypt/scribe-school', 'modern/school', 'future/science-lab']],
+  'lead'   => ['Leaders and laws', 'Leaders', 'A mayor and a council decide things like where the next road goes and how to pay for it. People vote, and can speak up at meetings.',
+    'Town hall, courthouse', 'modern/town-hall', ['roman/curia', 'modern/town-hall', 'future/civic-dome']],
+  'meet'   => ['Parks and places to meet', 'Parks', 'Room to play, rest and see your neighbors. Trees also cool hot streets in summer.',
+    'Park, square, community center', 'modern/park-pond', ['roman/forum', 'modern/park-pond', 'future/public-plaza']],
 ];
 
 $TEACH = [
@@ -350,41 +380,50 @@ $TEACH = [
 ],
 
 'what-does-a-city-need' => [
-  'title' => 'What Does a City Need? 10 Things Every City Needs',
-  'h1' => 'What does a city need? 10 things every city needs',
-  'desc' => 'The 10 things every city needs, explained for students: water, energy, transport, homes, food, health care, safety, schools, leaders and public space.',
+  'title' => 'What Does a City Need to Function? 10 Things, With Pictures',
+  'h1' => 'What does a city need to function? 10 things every city needs',
+  'desc' => 'Every city and town needs 10 things, from clean water to parks. See the buildings that do each job, print the free worksheet and poster, or build a city.',
   'kind' => 'Explainer', 'grades' => '3-9', 'time' => '1 class period', 'subjects' => 'Social studies, science',
-  'quick' => 'Every city needs 10 things: clean water and sewers, energy, ways to move people and goods, homes, food, health care, schools, safety services, a way to make decisions, and public spaces. Most of these systems, called infrastructure, are hidden until they stop working.',
+  'quick' => 'Every city needs 10 things to function: clean water and sewers, energy, transport, homes, food, health care, safety, schools, leaders, and parks where people can meet. The pipes, wires and roads that tie them together are called infrastructure.',
+  'tiles' => true,
+  'og' => 'what-does-a-city-need',
+  'ogAlt' => 'Ten things every city needs, each with a picture: water, energy, transport, homes, food, health care, safety, schools, leaders and parks',
   'sections' => [
-    ['The 10 things every city needs', [], ['ordered' => true, 'list' => [
-      'Water in, waste out: treatment plants, pipes and sewers.',
-      'Energy: electricity and heat for homes, schools and hospitals.',
-      'Transportation: streets, sidewalks, bike lanes, buses and trains.',
-      'Homes: for people of every income and household size.',
-      'Food: shops, markets and the trucks and warehouses that supply them.',
-      'Health care: clinics and hospitals.',
-      'Safety: fire and police services.',
-      'Learning: schools and libraries.',
-      'Decisions: local government, laws and a way for residents to be heard.',
-      'Public space: parks and squares where people meet.',
+    ['The 10 things every city needs', [
+      'The needs have hardly changed in 2,000 years, but the buildings have. Tap a picture to see how each one works.',
+    ], ['needs' => true]],
+    ['What does a town need?', [
+      'The same ten things, in smaller sizes. A small town may share a hospital or a high school with the towns around it. In the United States, most fire departments rely mainly on volunteers, and more than one home in five uses a septic tank or a small shared system instead of a city sewer.',
+    ]],
+    ['Build a city that has all 10', [
+      'In the free city builder, students place buildings from seven worlds on a map, and a checklist shows what the city still needs. Its ten are a little different: work and nature count on their own, and energy and transport are left out. Ask your class which list they would use.',
+    ], ['cards' => [
+      ['/play/city-builder/', 'Free game', 'Build your own city', 'Start with an empty map, on a computer, tablet or phone.', 'modern/town-hall'],
+      ['/play/city-builder/#challenge=small-village', 'Challenge', 'A small village', 'Meet every need with eight buildings or fewer.', 'modern/single-family-house'],
+      ['/play/city-builder/#challenge=mars-base', 'Challenge', 'A base on Mars', 'Meet every need with Robotic Future pieces only.', 'future/pressurized-rover'],
     ]]],
-    ['Try it: build a city that has all 10', [
-      'In the free online city builder, students place buildings from seven worlds on a small city map, and a checklist shows which needs the city meets: water, homes, food, health, learning, leaders, places to meet, work and shops, safety and nature. It is a kid-sized version of the list above, so it works as a warm-up or an exit task.',
-    ]],
-    ['Sorting activity', [
-      'Print the list of buildings from one world on this site. In groups, students sort each building into the categories above. Some fit in more than one; let them argue it out. Then ask: which category has the fewest buildings? What would happen if it disappeared?',
-    ]],
-    ['The same needs, every era', [
-      'Ancient Rome, a modern town, a green city that grows with the forest and a settlement on Mars all need the same basics. Only the technology changes. On Mars, even air must be made and recycled.',
-    ]],
+    ['Print it for your class', [], ['cards' => [
+      ['/teachers/worksheets/city-needs-matching/', 'Worksheet', 'Match the city needs', 'Ten places, ten needs and an answer key.', 'egypt/scribe-school'],
+      ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'posters/city-needs'],
+      ['/teachers/worksheets/plan-a-city/', 'Worksheet', 'Plan a city', 'Draw a city on a grid and list what you will build.', 'modern/tower-crane'],
+    ]]],
+    ['Talk about it', [], ['list' => [
+      'Which of the ten could your street do without for a day? For a week?',
+      'After a big storm, which one would you fix first? Why?',
+      'Pick one world on this site and sort its buildings under the ten needs. Which need has the fewest?',
+      'What would you add to the list?',
+    ]]],
   ],
   'faq' => [
+    ['What buildings does every city need?', 'At least a water treatment plant, homes, a grocery store or market, a clinic or hospital, a fire station, a school and a town hall. Bigger cities add power plants, train stations, colleges, courthouses and museums.'],
+    ['What is the most important thing a city needs?', 'Clean water is often called the most essential, because without it disease spreads quickly. But a city needs all its systems working together: without power, for example, the water pumps stop.'],
+    ['Does a city need jobs?', 'Yes, and every need on the list creates them: plumbers, electricians, bus drivers, builders, cooks, nurses, firefighters, teachers, judges and gardeners. Shops, offices and factories add more.'],
     ['What is infrastructure?', 'The basic systems a community needs to function, such as roads, water pipes, power lines and communication networks.'],
-    ['What are 10 things every city needs?', 'Clean water and sewers, energy, transportation, homes, food, health care, safety services, schools, a way to make decisions (local government) and public spaces such as parks.'],
-    ['What is the most important thing a city needs?', 'Clean water is often called the most essential, because without it disease spreads quickly. But a city needs all its systems working together.'],
+    ['Did ancient cities need the same things?', 'Yes. Ancient Rome had aqueducts for water, apartment blocks for homes, a Senate house for its leaders and the Forum to meet in. Even a base on Mars would need all ten, plus air to breathe.'],
   ],
-  'links' => ['modern/water-system', 'modern/streets-crosswalks', 'modern/health-clinic', 'modern/town-hall', 'future/habitat-cluster', 'roman/forum'],
-  'sources' => ['un-wup', 'cdc-water', 'apa'],
+  'links' => [],   // the need cards link to thirty buildings already
+  'pin' => 'modern/town-hall',
+  'sources' => ['un-wup', 'cdc-water', 'apa', 'epa-heat', 'epa-septic', 'usfa'],
 ],
 
 'urban-planning-for-students' => [

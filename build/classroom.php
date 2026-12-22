@@ -103,9 +103,9 @@ foreach ($COMPARE as [$ckey, $label, $question, $cells]) {
 $SHEETS[] = ['compare-four-cities-chart', 'Compare', 'Compare seven cities', 'Compare seven cities: printable chart with answer key',
   'A free printable chart comparing how seven city worlds, from ancient Egypt to Mars, provide water, places to gather, safe travel, goods and nature.',
   '4-9', '30 to 40 minutes',
-  $nameLine . '<h2>How does each city meet its needs?</h2><p class="sheet-do">Use the <b>Compare the worlds</b> page. In each box, write how that world meets the need.</p><table class="chart"><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table>'
+  $nameLine . '<h2>How does each city meet its needs?</h2><p class="sheet-do">Use the <b>Compare the worlds</b> page. In each box, write how that world meets the need.</p><div class="chart-wrap"><table class="chart"><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table></div>'
     . '<p class="sheet-do">Which world meets the needs best, in your opinion? Why?</p><div class="lines"></div>',
-  '<h2>Answer key: example answers</h2><p>These are the examples on the Compare page. Accept any answer the student can explain.</p><table class="chart chart-key"><thead><tr>' . $head . '</tr></thead><tbody>' . $keyRows . '</tbody></table>'];
+  '<h2>Answer key: example answers</h2><p>These are the examples on the Compare page. Accept any answer the student can explain.</p><div class="chart-wrap"><table class="chart chart-key"><thead><tr>' . $head . '</tr></thead><tbody>' . $keyRows . '</tbody></table></div>'];
 
 // Same job, two worlds: draw lines between matching buildings.
 foreach ([['roman', 'modern', 'rome-and-today-matching', 'Rome and today', 'Rome and today: same job matching worksheet'],
@@ -141,14 +141,44 @@ $SHEETS[] = ['plan-a-city', 'Planning', 'Plan a city', 'Plan a city: printable c
     . '<p class="sheet-tip">Try it online: build your plan with the city builder at ' . h(url('/play/city-builder/')) . '</p>',
   ''];
 
+// What a city needs: ten places from all the worlds, one for each need of the guide ($CITY_NEEDS in teach.php), and a poster.
+const NEED_PLACES = ['water' => 'roman/aqueduct', 'energy' => 'future/power-tower', 'move' => 'medieval/covered-wagon', 'homes' => 'roman/apartment-block', 'food' => 'medieval/bakery',
+  'health' => 'modern/health-clinic', 'safety' => 'modern/fire-lookout', 'learn' => 'egypt/scribe-school', 'lead' => 'modern/town-hall', 'meet' => 'modern/park-pond'];
+$order = seeded_shuffle(array_keys($CITY_NEEDS), crc32('city-needs-matching'));
+$left = '';
+$right = '';
+$key = '';
+foreach ($order as $pos => $id) {
+  [$nw, $ns] = explode('/', NEED_PLACES[$id]);
+  $right .= '<li>' . thumb_img(thumb($nw, $ns), '', '') . '<span><b>' . SHEET_LETTERS[$pos] . '.</b> ' . h(trim(preg_replace('/\s*\(.*?\)/', '', $WORLD_DATA[$nw]['pages'][$ns]['name']))) . '</span></li>';
+}
+foreach ($CITY_NEEDS as $id => [$name, , $what]) {
+  [$nw, $ns] = explode('/', NEED_PLACES[$id]);
+  $left .= '<li><span class="blank"></span> ' . h($name) . '</li>';
+  $key .= '<li><b>' . SHEET_LETTERS[array_search($id, $order)] . '</b> ' . h($name) . ': ' . h($WORLD_DATA[$nw]['pages'][$ns]['name']) . ' <span class="key-from">(' . h($WORLDS[$nw]['name']) . ')</span></li>';
+}
+$SHEETS[] = ['city-needs-matching', 'City needs', 'Match the city needs', 'What does a city need? Matching worksheet with answer key',
+  'A free printable worksheet: match ten places, from a Roman aqueduct to a modern park, to the ten things every city needs. With an answer key.',
+  '2-6', '15 minutes',
+  $nameLine . '<h2>What does a city need?</h2><p class="sheet-do">Each place gives a city one thing it needs. Write its letter next to the need.</p>'
+    . '<ul class="need-places">' . $right . '</ul><ol class="vocab-words need-words">' . $left . '</ol>'
+    . '<p class="sheet-do">Which need is met closest to your home? What is the building called?</p><div class="lines"></div>',
+  '<h2>Answer key: what does a city need?</h2><ol class="key-list">' . $key . '</ol><p>Accept another answer if the student can explain it. A city park has a pond, for example, so it could count as water.</p>'];
+$SHEETS[] = ['city-needs-poster', 'City needs', '10 things every city needs: poster', '10 Things Every City Needs: Free Printable Poster',
+  'A free one-page poster of the ten things every city needs, from clean water to parks, with a picture and the buildings to look for. Print it for the classroom wall.',
+  '2-8', 'one page',
+  '<img class="sheet-poster" src="/assets/posters/city-needs-2040.webp" srcset="/assets/posters/city-needs-1020.webp 1020w, /assets/posters/city-needs-2040.webp 2040w" sizes="(min-width: 900px) 790px, 90vw" width="1020" height="1320" alt="Poster: 10 things every city needs. '
+    . h(implode(', ', array_map(fn($k, $c) => ($k + 1) . ' ' . lcfirst($c[0]), array_keys(array_values($CITY_NEEDS)), array_values($CITY_NEEDS)))) . '">',
+  ''];
+
 $sheetCards = '';
 $kinds = [];
 foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades]) $kinds[$kind][] = '<li class="guide-card"><a href="/teachers/worksheets/' . $slug . '/"><span class="tag">' . h($kind) . ' · Grades ' . h($grades) . '</span><span class="guide-title">' . h($h1) . '</span><span class="what">' . h($desc) . '</span></a></li>';
-foreach ($kinds as $kind => $cards) $sheetCards .= '<section class="cat" aria-labelledby="k-' . strtolower($kind) . '"><h2 id="k-' . strtolower($kind) . '">' . h($kind === 'Vocabulary' ? 'Vocabulary matching' : ($kind === 'Word search' ? 'Word searches' : ($kind === 'Compare' ? 'Compare chart' : ($kind === 'Matching' ? 'Same job matching' : 'Plan a city')))) . '</h2><ul class="guide-grid">' . implode('', $cards) . '</ul></section>';
+foreach ($kinds as $kind => $cards) $sheetCards .= '<section class="cat" aria-labelledby="k-' . strtolower(strtr($kind, ' ', '-')) . '"><h2 id="k-' . strtolower(strtr($kind, ' ', '-')) . '">' . h($kind === 'Vocabulary' ? 'Vocabulary matching' : ($kind === 'Word search' ? 'Word searches' : ($kind === 'Compare' ? 'Compare chart' : ($kind === 'Matching' ? 'Same job matching' : ($kind === 'Planning' ? 'Plan a city' : 'What a city needs'))))) . '</h2><ul class="guide-grid">' . implode('', $cards) . '</ul></section>';
 $sheetCount = count($SHEETS);
 page('/teachers/worksheets/', [
   'title' => 'Free printable city worksheets with answer keys',
-  'desc' => h("$sheetCount free printable worksheets for classrooms: vocabulary matching, word searches, a compare chart, same job matching and a city planning sheet, with answer keys."),
+  'desc' => h("$sheetCount free printable worksheets for classrooms: vocabulary matching, word searches, a compare chart, matching, a city planning sheet and a poster, with answer keys."),
   'class' => 'teachers',
   'body' => <<<HTML
 <div class="wrap">
@@ -156,13 +186,18 @@ page('/teachers/worksheets/', [
 </div>
 <section class="wrap section page-head">
   <h1>Printable worksheets</h1>
-  <p class="lead">{$sheetCount} free worksheets that go with the seven city worlds, each with an answer key. Open one, then print it. They're free to print and share for teaching.</p>
+  <p class="lead">{$sheetCount} free printables that go with the seven city worlds. The worksheets have answer keys. Open one, then print it. They're free to print and share for teaching.</p>
   <div>{$sheetCards}</div>
 </section>
 HTML,
   'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/'], ['Worksheets', '/teachers/worksheets/']])],
 ]);
 foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $answers]) {
+  // The guides this sheet goes with (GUIDE_SHEETS in teachpages.php).
+  $guides = array_slice(array_keys(array_filter(GUIDE_SHEETS, fn($list) => in_array($slug, $list))), 0, 3);
+  $goesWith = $guides ? '<p>Goes with: ' . implode(' · ', array_map(fn($g) => '<a href="/teachers/' . $g . '/">' . h($TEACH[$g]['h1']) . '</a>', $guides)) . '</p>' : '';
+  $noun = str_ends_with($slug, '-poster') ? 'poster' : 'worksheet';
+  $credit = $noun === 'poster' ? '' : '<p class="sheet-credit">The Atlas of Cities · free to print and share for teaching</p>';   // a poster has it in the picture
   $keyBtn = $answers ? ' <button type="button" class="btn btn-quiet js-print-sheet" data-key="1">Print with answer key</button>' : '';
   $keyBox = $answers ? '<details class="sheet-key-box"><summary>Show the answer key</summary><article class="sheet sheet-key">' . $answers . '</article></details>' : '';
   $h1H = h($h1);
@@ -176,17 +211,18 @@ foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li><a href="/teachers/worksheets/">Worksheets</a></li><li aria-current="page">{$h1H}</li></ol></nav>
 </div>
 <section class="wrap sheet-head">
-  <p class="tag">Printable worksheet · Grades {$grades} · {$time}</p>
+  <p class="tag">Printable {$noun} · Grades {$grades} · {$time}</p>
   <h1>{$h1H}</h1>
   <p class="lead">{$descH}</p>
-  <p class="sheet-btns"><button type="button" class="btn js-print-sheet" data-key="0" hidden>Print worksheet</button>{$keyBtn}</p>
+  <p class="sheet-btns"><button type="button" class="btn js-print-sheet" data-key="0" hidden>Print {$noun}</button>{$keyBtn}</p>
 </section>
 <div class="wrap sheet-wrap">
-  <article class="sheet">{$sheet}<p class="sheet-credit">The Atlas of Cities · free to print and share for teaching</p></article>
+  <article class="sheet">{$sheet}{$credit}</article>
   {$keyBox}
 </div>
 <section class="wrap section" aria-labelledby="more-h">
   <h2 id="more-h">More worksheets</h2>
+  {$goesWith}
   <p><a class="btn btn-quiet" href="/teachers/worksheets/">All worksheets</a> <a class="btn btn-quiet" href="/teachers/glossary/">Glossary</a> <a class="btn btn-quiet" href="/teachers/question-bank/">Question bank</a></p>
 </section>
 HTML,

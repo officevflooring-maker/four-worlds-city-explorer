@@ -1,12 +1,12 @@
 // City builder (/play/city-builder/): place buildings, people and vehicles from all seven worlds on a city of 36, 64
-// or 100 squares, see which needs the city meets, name it, then save a picture, copy a link or print it. The city is
-// kept in the page address (#city=...) and in this browser only; nothing is sent anywhere.
+// or 100 squares, see which needs the city meets, name it, then save a picture, copy a link or print it. Every city is
+// kept in this browser only (My cities), and the one on the map in the page address (#city=...); nothing is sent anywhere.
 (function () {
   'use strict';
   var root = document.querySelector('[data-builder]');
   if (!root) return;
 
-  var Y0 = 12, KEY = 'atlas.city';
+  var Y0 = 12, KEY = 'atlas.city', LIST = 'atlas.cities';   // KEY: the city on the map; LIST: all of them
   var LETTER = { g: 'egypt', r: 'roman', k: 'medieval', m: 'modern', e: 'green', f: 'future', h: 'heaven' };
   var CODE = {};
   Object.keys(LETTER).forEach(function (l) { CODE[LETTER[l]] = l; });
@@ -67,7 +67,8 @@
   // ---------- The city ----------
   var blank = function (n) { var a = []; for (var k = 0; k < n * n; k++) a.push({ g: null, b: null, p: null, t: 0 }); return a; };
   var N = 6;
-  var state = { base: 'modern', n: 6, roads: !!store.get('atlas.roads', false), cells: blank(6) };
+  var fresh = function (base, n, roads) { return { base: base, n: n, roads: roads, cells: blank(n) }; };   // it gets an id with its first piece
+  var state = fresh('modern', 6, !!store.get('atlas.roads', false));
   var name = '';
   var tool = 'look', turn = 0;       // turn: the way the next person or vehicle faces
   var sel = null, moving = false;    // sel: {k, slot}, the piece tapped with Look
@@ -110,10 +111,10 @@
   // ---------- Saving: a short code such as "m6;raqueduct.r~water+rolive-tree.mtaxi!2" ----------
   // World letter, squares per side, r for roads; then the squares, each with its pieces, and !1 to !3 for a turned one.
   // Links from before December 2026 have no size: they are 6 x 6.
-  var encode = function () {
-    var parts = state.cells.map(function (c) { return [c.g, c.b, c.p && c.p + (c.t ? '!' + c.t : '')].filter(Boolean).join('+'); });
+  var encode = function (st, called) {
+    var parts = st.cells.map(function (c) { return [c.g, c.b, c.p && c.p + (c.t ? '!' + c.t : '')].filter(Boolean).join('+'); });
     while (parts.length && !parts[parts.length - 1]) parts.pop();
-    return CODE[state.base] + state.n + (state.roads ? 'r' : '') + ';' + parts.join('.') + (name ? '&name=' + encodeURIComponent(name) : '');
+    return CODE[st.base] + st.n + (st.roads ? 'r' : '') + ';' + parts.join('.') + (called ? '&name=' + encodeURIComponent(called) : '');
   };
   var plain = function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } };
   var cleanName = function (s) { return s.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); };
@@ -121,7 +122,7 @@
     var m = /^([grkmefh])(6|8|10)?(r?);([^&]*)(?:&name=([^&]*))?/.exec(s || '');
     if (!m) return null;
     var n = Number(m[2]) || 6;
-    var st = { base: LETTER[m[1]], n: n, roads: m[2] ? !!m[3] : !!store.get('atlas.roads', false), cells: blank(n) };
+    var st = fresh(LETTER[m[1]], n, m[2] ? !!m[3] : !!store.get('atlas.roads', false));
     plain(m[4]).split('.').slice(0, n * n).forEach(function (cell, k) {
       cell.split(/[+ ]/).forEach(function (code) {
         var x = /^([a-z0-9~-]+)(?:!(\d))?$/.exec(code), p = x && pieces[x[1]];
@@ -132,13 +133,29 @@
     });
     return { state: st, name: cleanName(plain(m[5] || '')) };
   };
+  var read = function (code) { return decode(code) || decode(plain(code)); };
+
+  // My cities: every city with something in it stays in the list, the last one changed first. A city gets its id with its
+  // first change, so someone else's city becomes a copy of your own once you change it.
+  var cities = function () { var l = store.get(LIST, []); return Array.isArray(l) ? l.filter(function (x) { return x && x.id && read(x.code); }) : []; };
+  var newId = function () { return Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); };
+  var setName = function (s) { name = nameEl.value = s; };
+  var mineBtn = $('.b-mybtn'), mineDlg = $('.b-mine');
+  var drawCount = function (n) { mineBtn.hidden = !n || !mineDlg.showModal; mineBtn.querySelector('span').textContent = n; };
   var save = function () {
-    var code = encode();
+    var code = encode(state, name), empty = cityEmpty();
+    if (!state.id && !empty) state.id = newId();
+    var list = cities().filter(function (x) { return x.id !== state.id; });
+    if (!empty) list.unshift({ id: state.id, code: code, auto: state.auto ? 1 : 0 });
+    store.set(LIST, list);
     store.set(KEY, code);
     try { history.replaceState(null, '', '#city=' + code); } catch (e) {}
+    drawCount(list.length);
   };
   var drawUndo = function () { undoBtn.disabled = !past.length; redoBtn.disabled = !next.length; };
-  var remember = function () { past.push(JSON.stringify(state)); if (past.length > 80) past.shift(); next = []; drawUndo(); };
+  var snap = function () { state.name = name; return JSON.stringify(state); };
+  // Before every change: keeps the city as it is for Undo. auto: a random city nobody has changed yet.
+  var remember = function () { if (!state.id) state.id = newId(); past.push(snap()); if (past.length > 80) past.shift(); next = []; state.auto = 0; drawUndo(); };
 
   // ---------- Drawing ----------
   var cells = [], tileEls = {}, ghost = null, hi = false, hot = null;
@@ -222,13 +239,18 @@
     drawTile(k, 'p', pop === 'p');
     cell.setAttribute('aria-label', label(k));
   };
-  var metCount = 0, doneEl = $('.b-done');
-  var drawHint = function () { hint.hidden = !(tool === 'look' && cityEmpty()); };
-  var drawNeeds = function () {
-    var met = {}, n = 0;
-    state.cells.forEach(function (c) {
+  var metCount = 0, doneEl = $('.b-done'), opening = false;   // opening: a city being opened wins no badge or challenge
+  // The needs a city meets, each with the first piece that meets it.
+  var meets = function (st) {
+    var met = {};
+    st.cells.forEach(function (c) {
       [c.b, c.g].forEach(function (code) { if (code) pieces[code].needs.forEach(function (x) { met[x] = met[x] || pieces[code]; }); });
     });
+    return met;
+  };
+  var drawHint = function () { hint.hidden = !(tool === 'look' && cityEmpty()); };
+  var drawNeeds = function () {
+    var met = meets(state), n = 0;
     needEls.forEach(function (li) {
       var p = met[li.dataset.need], by = li.querySelector('.need-by');
       li.classList.toggle('met', !!p);
@@ -243,7 +265,7 @@
     doneEl.hidden = n < needEls.length;
     doneEl.textContent = n < needEls.length ? '' : 'All ' + n + ' needs met!';
     metCount = n;
-    if (n === needEls.length) setDone('planner');
+    if (n === needEls.length && !opening) setDone('planner');
     drawChallenge();
     drawHint();
   };
@@ -320,7 +342,7 @@
       ok = ok && r[0];
     });
     goalsEl.classList.toggle('won', ok);
-    if (ok && !chalDone[chal]) {
+    if (ok && !opening && !chalDone[chal]) {
       chalDone[chal] = 1;
       store.set('atlas.challenges', chalDone);
       setDone('challenge');
@@ -718,15 +740,17 @@
 
   // ---------- Actions ----------
   // A random city from the world of the chosen ground: one building for each need first, then more, with trees, a pond,
-  // and a few people and vehicles where nothing in front hides them. During a challenge it is only a start: four needs
-  // are left out for the player to find.
+  // and a few people and vehicles where nothing in front hides them. It is only a start: four needs are left out for the
+  // player to find. A city built by hand stays in My cities; a second random city takes the place of the first.
   var randomCity = function () {
     var w = state.base, L = CODE[w], total = N * N, used = {};
     var mine = Object.keys(pieces).map(function (c) { return pieces[c]; }).filter(function (p) { return p.world === w; });
     var some = function (k) { return shuffle(mine.filter(function (p) { return p.kind === k; })); };
-    var left = chal ? shuffle(['homes', 'food', 'health', 'learn', 'lead', 'work', 'safety']).slice(0, 4) : [];
+    var left = shuffle(['homes', 'food', 'health', 'learn', 'lead', 'work', 'safety']).slice(0, 4), again = state.auto || cityEmpty();
     var buildings = some('b').filter(function (p) { return !p.needs.some(function (x) { return left.indexOf(x) > -1; }); }), tree = some('t')[0];
     remember();
+    if (!again) { state = fresh(w, N, state.roads); state.id = newId(); setName(''); }
+    state.auto = 1;
     state.cells = blank(N);
     // The pond: two or three squares near the front, where buildings don't hide it.
     var a = N - 1 - Math.floor(Math.random() * 2), b = 1 + Math.floor(Math.random() * (N - 3)), flip = Math.random() < .5;
@@ -758,7 +782,7 @@
     if (tool !== 'look') setTool('look');
     drawAll(); save();
     showWorld(w);
-    say(chal ? 'A start for your challenge. Some needs are still missing: can you find them?' : 'A random city in ' + WORLD[w] + '. Change anything you like.');
+    say('A random city in ' + WORLD[w] + '. ' + (needEls.length - metCount) + ' needs are still missing: can you find them?');
   };
   var resize = function (n) {
     if (n === state.n) return;
@@ -782,20 +806,26 @@
       im.src = src;
     });
   };
-  // Draws the city on a canvas with the same geometry as the CSS map, and saves it as a PNG file.
-  var picture = function () {
-    say('Making your picture\u2026');
+  // Draws a city on a canvas W pixels wide, with the same geometry as the CSS map. sharp: with the bigger pictures.
+  var paint = function (st, W, sharp) {
     // Units are the map's (1 = 1% of its width), with a margin on each side; the empty sky is cut off below.
-    var W = 1600, M = 3, k = W / (100 + 2 * M), PAD = 8, H = Math.round((66 + PAD) * k), roads = state.roads;
-    var base = bases[state.base];
+    var N = st.n, M = 3, k = W / (100 + 2 * M), PAD = 8, H = Math.round((66 + PAD) * k), roads = st.roads;
+    var base = bases[st.base], srcOf = function (p, t) { var s = picOf(p, t); return sharp ? big(s) : s; };
     var srcs = roads ? [base.tex, base.road] : [base.tex];
     var want = function (s) { if (srcs.indexOf(s) < 0) srcs.push(s); };
-    state.cells.forEach(function (c) {
+    st.cells.forEach(function (c) {
       if (c.g) want(pieces[c.g].src);
-      if (c.b) want(big(pieces[c.b].src));
-      if (c.p) want(big(picOf(pieces[c.p], c.t)));
+      if (c.b) want(srcOf(pieces[c.b], 0));
+      if (c.p) want(srcOf(pieces[c.p], c.t));
     });
-    Promise.all(srcs.map(loadImg)).then(function (imgs) {
+    // The colors of this world's road and curb, as the style sheet has them.
+    var probe = document.createElement('div');
+    probe.hidden = true;
+    probe.className = 'builder-city world-' + st.base;
+    root.appendChild(probe);
+    var cs = getComputedStyle(probe), road = cs.getPropertyValue('--road').trim() || '#6b6e73', curb = cs.getPropertyValue('--curb').trim() || '#d9d6cf';
+    probe.remove();
+    return Promise.all(srcs.map(loadImg)).then(function (imgs) {
       var im = {};
       srcs.forEach(function (s, n) { im[s] = imgs[n]; });
       var cv = document.createElement('canvas');
@@ -804,8 +834,6 @@
       var sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#e8eff7'); sky.addColorStop(1, '#f7f5f0');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      var cs = getComputedStyle(city);
-      var road = cs.getPropertyValue('--road').trim() || '#6b6e73', curb = cs.getPropertyValue('--curb').trim() || '#d9d6cf';
       var L = 70.71 * k, cell = L / N, rw = roads ? cell * 0.32 : 0;
       var pattern = function (img, x, y) {
         if (!img) return '#cfc8ba';
@@ -828,7 +856,7 @@
         ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
         for (var g = 0; g <= N; g++) { ctx.fillRect(g * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, g * cell - rw / 2, L + rw, rw); }
       }
-      state.cells.forEach(function (c, n) {
+      st.cells.forEach(function (c, n) {
         if (!c.g) return;
         var x = (n % N) * cell + rw / 2, y = Math.floor(n / N) * cell + rw / 2;
         ctx.fillStyle = pattern(im[pieces[c.g].src], x, y);
@@ -837,11 +865,11 @@
       ctx.restore();
       // Buildings, people and vehicles, from the back row to the front.
       var order = [], topY = (PAD + Y0 - 1) * k;
-      state.cells.forEach(function (c, n) { if (c.b || c.p) order.push(n); });
+      st.cells.forEach(function (c, n) { if (c.b || c.p) order.push(n); });
       order.sort(function (a, b) { return (a % N + Math.floor(a / N)) - (b % N + Math.floor(b / N)) || a - b; });
       order.forEach(function (n) {
-        var c = state.cells[n], i = n % N, j = Math.floor(n / N), p, img, s, w, h, x, y;
-        if (c.b && (img = im[big(pieces[c.b].src)])) {
+        var c = st.cells[n], i = n % N, j = Math.floor(n / N), p, img, s, w, h, x, y;
+        if (c.b && (img = im[srcOf(pieces[c.b], 0)])) {
           s = pieces[c.b].kind === 't' ? (roads ? 0.62 : 0.7) : (roads ? 0.7 : 0.8);
           w = s * 96 / N * k; h = w * img.naturalHeight / img.naturalWidth;
           x = (M + 50 + (i - j) * 50 / N - s * 48 / N) * k;
@@ -849,7 +877,7 @@
           ctx.drawImage(img, x, y, w, h);
           topY = Math.min(topY, y);
         }
-        if (c.p && (img = im[big(picOf(pieces[c.p], c.t))])) {
+        if (c.p && (img = im[srcOf(pieces[c.p], c.t)])) {
           p = pieces[c.p];
           w = p.w * 6 / N * k; h = w * img.naturalHeight / img.naturalWidth;
           x = (M + 50 + (i - j) * 50 / N) * k;
@@ -865,8 +893,15 @@
       var cut = Math.max(0, Math.floor(topY - 3 * k));
       var out = document.createElement('canvas');
       out.width = W; out.height = H - cut;
-      var o = out.getContext('2d');
-      o.drawImage(cv, 0, -cut);
+      out.getContext('2d').drawImage(cv, 0, -cut);
+      return out;
+    });
+  };
+  // Saves the city on the map as a PNG file.
+  var picture = function () {
+    say('Making your picture\u2026');
+    paint(state, 1600, true).then(function (out) {
+      var o = out.getContext('2d'), W = out.width, k = W / 106;
       o.fillStyle = '#17202b';
       o.font = 'bold ' + Math.round(2.6 * k) + 'px Georgia, serif';
       o.fillText(name || 'My city', 2.2 * k, out.height - 2.2 * k);
@@ -889,20 +924,22 @@
     });
   };
   var copyLink = function () {
-    save();
-    var link = location.href;
+    var link = location.origin + location.pathname + '#city=' + encode(state, name);
     var fallback = function () { window.prompt('Copy this link to share your city:', link); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(function () { say('Link copied. Anyone who opens it sees your city.'); }, fallback);
     } else fallback();
   };
-  // A step is the city as it was; the one kept when a shared link opens also has its name.
+  // A step is the city as it was. Undo of New city or Random city goes back to the city before, with its name, and takes
+  // the new one off the list (Redo puts it back).
   var step = function (from, to, text) {
     if (!from.length) return;
-    var s = JSON.parse(from.pop()), named = s.name !== undefined;
-    if (named) state.name = name;
-    to.push(JSON.stringify(state));
-    if (named) { name = nameEl.value = s.name; delete s.name; }
+    var s = JSON.parse(from.pop());
+    to.push(snap());
+    if (s.id !== state.id) {
+      setName(s.name);
+      if (from === past) store.set(LIST, cities().filter(function (x) { return x.id !== state.id; }));
+    }
     state = s;
     drawAll(); save(); checkSharp();
     say(text);
@@ -942,17 +979,73 @@
     checkSharp();
   };
 
+  // My cities: a picture of each one, to open or delete. A deleted city can come back until the list closes.
+  var openCity = function (x) {
+    var d = read(x.code);
+    state = d.state;
+    state.id = x.id;
+    state.auto = x.auto;
+    setName(d.name);
+    past = [];
+    next = [];
+    opening = true;
+    drawAll(); save();
+    opening = false;
+    showWorld(state.base);
+    checkSharp();
+    say((name || 'Your city') + ' is on the map. Keep building!');
+  };
+  var newCity = function () {
+    if (cityEmpty()) { say('This city is still empty. Pick a piece, then tap a square.'); return; }
+    remember();
+    state = fresh(state.base, state.n, state.roads);
+    setName('');
+    drawAll(); save();
+    say('A new city. Your last one is in My cities.');
+  };
+  var mineTpl = $('.mine-tpl');
+  var drawMine = function () {
+    all('.mine').forEach(function (li) { li.remove(); });
+    var todo = Promise.resolve();
+    cities().forEach(function (x) {
+      var d = read(x.code), li = mineTpl.content.firstElementChild.cloneNode(true), called = d.name || 'My city', del = li.querySelector('.mine-del'), at = null;
+      var open = li.querySelector('.mine-open'), n = Object.keys(meets(d.state)).length;
+      li.classList.toggle('now', x.id === state.id);
+      li.querySelector('strong').textContent = called;
+      li.querySelector('small').textContent = n + ' of ' + needEls.length + ' needs met';
+      del.setAttribute('aria-label', 'Delete ' + called);
+      open.addEventListener('click', function () { mineDlg.close(); openCity(x); });
+      del.addEventListener('click', function () {
+        var list = cities();
+        if (at === null) {
+          at = list.map(function (y) { return y.id; }).indexOf(x.id);
+          store.set(LIST, list.filter(function (y) { return y.id !== x.id; }));
+          if (x.id === state.id) { state = fresh(state.base, state.n, state.roads); setName(''); past = []; next = []; drawAll(); save(); say('Pick a piece, then tap a square on the map.'); }
+        } else {
+          list.splice(Math.max(0, at), 0, x);
+          store.set(LIST, list);
+          at = null;
+        }
+        open.disabled = at !== null;
+        li.classList.toggle('gone', at !== null);
+        li.classList.remove('now');
+        del.textContent = at !== null ? 'Bring back' : 'Delete';
+        del.setAttribute('aria-label', del.textContent + ' ' + called);
+        drawCount(cities().length);
+      });
+      $('.mine-list').appendChild(li);
+      // One after another, so a long list stays quick to open.
+      todo = todo.then(function () { return paint(d.state, 400, false); }).then(function (cv) { cv.className = 'mine-pic'; li.querySelector('.mine-pic').replaceWith(cv); });
+    });
+  };
+
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var actions = {
     undo: function () { step(past, next, 'Undone.'); },
     redo: function () { step(next, past, 'Done again.'); },
-    clear: function () {
-      if (cityEmpty()) { say('The city is already empty.'); return; }
-      remember();
-      state.cells = blank(N);
-      drawAll(); save();
-      say('Cleared. Press Undo to bring it back.');
-    },
+    fresh: function () { if (mineDlg.open) mineDlg.close(); newCity(); },
+    mine: function () { drawMine(); mineDlg.showModal(); },
+    closemine: function () { mineDlg.close(); },
     random: randomCity,
     roads: function () {
       remember();
@@ -971,6 +1064,7 @@
     print: function () { window.print(); }
   };
   var more = $('.b-more');
+  mineDlg.addEventListener('click', function (e) { if (e.target === mineDlg) mineDlg.close(); });   // a tap beside it
   root.addEventListener('click', function (e) {
     var hit = function (s) { return e.target.closest(s); }, b;
     if ((b = hit('.piece'))) { if (!skipPiece) setTool(tool === b.dataset.code ? 'look' : b.dataset.code); return; }
@@ -1012,27 +1106,31 @@
     if (hit('.b-more')) { more.setAttribute('aria-expanded', String(root.classList.toggle('opts-open'))); return; }
     if ((b = hit('[data-act]')) && actions[b.dataset.act]) actions[b.dataset.act]();
   });
-  nameEl.addEventListener('input', function () { name = cleanName(nameEl.value); save(); });
+  nameEl.addEventListener('input', function () { name = cleanName(nameEl.value); state.auto = 0; save(); });
   nameEl.addEventListener('change', function () { nameEl.value = name; });
   nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameEl.blur(); });
   window.addEventListener('resize', checkSharp);
 
-  // ---------- Start: a shared link first, then the city saved in this browser ----------
-  var read = function (code) { return decode(code) || decode(plain(code)); };
+  // ---------- Start: a shared link first, then the city last on the map in this browser ----------
   var fromLink = function () { var h = /#city=(.*)$/.exec(location.hash); return h ? h[1] : ''; };
   var load = function () {
-    var linked = fromLink(), saved = store.get(KEY, ''), mine = read(saved), shared = linked !== saved && read(linked), d = shared || mine;
+    var tidy = function (d) { return d ? encode(d.state, d.name) : ''; };
+    var link = read(fromLink()), last = read(store.get(KEY, '')), d = link || last, code = tidy(d), list = cities();
+    // Before My cities (December 2026) this browser kept one city: it becomes the first on the list.
+    if (last && store.get(LIST, null) === null && !last.state.cells.every(isEmpty)) store.set(LIST, list = [{ id: newId(), code: tidy(last) }]);
+    var own = list.filter(function (x) { return tidy(read(x.code)) === code; })[0];
     past = [];
     next = [];
-    if (d) { state = d.state; name = nameEl.value = d.name; }
-    // Someone else's city opens over your own: Undo brings yours back.
-    var keep = shared && mine && !mine.state.cells.every(isEmpty);
-    if (keep) { mine.state.name = mine.name; past.push(JSON.stringify(mine.state)); }
+    if (d) { state = d.state; state.id = own && own.id; state.auto = own && own.auto; setName(d.name); }
+    opening = true;
     drawAll();
+    opening = false;
     showWorld(state.base);
     checkSharp();
-    if (shared && !cityEmpty()) say((name ? 'Welcome to ' + name + '. ' : 'Here is a shared city. ') + 'Change anything you like.' + (keep ? ' Press Undo to go back to your own city.' : ''));
-    else if (!cityEmpty()) say('Welcome back. Your city is just as you left it.');
+    drawCount(list.length);
+    if (cityEmpty()) return;
+    if (own || !link) say('Welcome back. Your city is just as you left it.');
+    else say((name ? 'Welcome to ' + name + '. ' : 'Here is a shared city. ') + 'Change anything: it becomes your own copy.');
   };
   load();
   // From a building page (#pick=CODE): show that piece's world and pick it, ready to place.
@@ -1049,5 +1147,5 @@
     palBox.scrollLeft += r.left - box.left - 40;
   };
   fromPage();
-  window.addEventListener('hashchange', function () { var linked = fromLink(); if (linked && linked !== encode()) load(); fromPage(); });
+  window.addEventListener('hashchange', function () { var linked = fromLink(); if (linked && linked !== encode(state, name)) load(); fromPage(); });
 })();
