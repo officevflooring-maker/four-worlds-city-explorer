@@ -17,7 +17,7 @@ No accounts, cookies, ads or third-party requests. The one form is the free samp
 - `tools/copy-artwork.sh` exports every supplied illustration for the Artwork page (`public/assets/artwork/`).
 - `tools/make-thumbs.sh` makes the small preview images in `public/assets/thumbs/` (search results, city builder, quiz, passport) from the web-sized building images, people, vehicles and ground textures.
 - `bash tools/make-need-poster.sh` draws the wall poster and the share picture of the guide "What does a city need?" from `$CITY_NEEDS` in `build/teach.php` (page made by `tools/need-poster.php`, printed with Chrome). Run it again when a need or its picture changes.
-- `bash tools/make-classroom-pictures.sh` takes the small picture of every printable (`public/assets/sheets/`) and has the City Builder draw its example cities (`public/assets/cities/`), then makes the share pictures of the City Builder, its challenges, "Design a city project" and the biomimicry guide. Build first, run it, then build again.
+- `bash tools/make-classroom-pictures.sh` takes the small picture of every printable (`public/assets/sheets/`) and has the City Builder draw its example cities and the city at the top of the home page (`HOME_CITY` in `build/cities.php`; all in `public/assets/cities/`), then makes the share pictures of the City Builder, its challenges, "Design a city project" and the biomimicry guide. Build first, run it, then build again.
 - `python tools/challenge-qr.py` draws the QR code of every City Builder challenge (`public/assets/qr/`) for the printed challenge cards, and reads each one back. Run it after adding a challenge.
 - `python tools/nature-art.py` draws the pictures of the biomimicry guide and its two printables (`public/assets/nature/`) as small SVG files.
 - `node tools/browser.mjs steps.json` opens pages in a hidden Chrome at any screen size, clicks, types, prints and takes pictures; how to write the steps is at the top of the file.
@@ -45,7 +45,7 @@ The site is live at https://atlasofcities.org. After each change:
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero city, stats, world cards, games, vehicles through time, people, tours, compare, teachers, artwork, shop (`build/home.php`) |
+| `/` | Home: a city made of all seven worlds with their names on it, numbers, world cards, City Builder and games, teachers and printables, tours, vehicles through time, people, compare, artwork, shop (`build/home.php`; its styles are the last part of `site.css`) |
 | `/worlds/{world}/` | City map (6 x 6 with streets, people and vehicles; zoom, pan, full screen, group highlighting) and a directory of its places (`build/worldpages.php`) |
 | `/worlds/{world}/{place}/` | One page per place: what it was for, how it worked, photos of real sites, artwork notes, questions, sources |
 | `/worlds/{world}/{vehicle}/` | Three or four vehicle pages per world (`build/vehicles.php`), with front and back views |
@@ -144,7 +144,7 @@ The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`,
 
 Picture frames: `python tools/art-bounds.py` records where each world picture's drawing sits in its transparent square (`build/art-bounds.json`), so `crop_img()` can show a place page's picture cut to its drawing. Run it after adding or retaking pictures.
 
-Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (and a 256 px size of the ground textures, for the city builder), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
+Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (a 480 px size of the horizons, and a 256 px size of the ground textures for the city builder and the home page), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
 
 The sitemap gives each page the day its content last changed (`build/lastmod.json`, kept by the build).
 

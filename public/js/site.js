@@ -428,13 +428,6 @@
     toggle.addEventListener('change', function () { city.classList.toggle('show-labels', toggle.checked); });
   }
 
-  // People on phones: the row stops fading once it is scrolled to its end.
-  document.querySelectorAll('.crowd').forEach(function (row) {
-    var edge = function () { row.classList.toggle('at-end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); };
-    row.addEventListener('scroll', edge, { passive: true });
-    edge();
-  });
-
   // City map: zoom, drag to pan, full screen, highlight a group, and an info strip.
   document.querySelectorAll('[data-map]').forEach(function (shell) {
     var view = shell.querySelector('.map-view');

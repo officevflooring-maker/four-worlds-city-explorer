@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# A small size of every building, vehicle and tree picture, for places that show them small (the home page's city,
+# A small size of every building, vehicle and tree picture, for places that show them small (the home page,
 # the world maps on phones): {name}-240.webp, half as wide as {name}-480.webp. build.php's img() offers it to
 # browsers next to the larger sizes, and they pick the smallest one that is sharp enough.
 # Usage: bash tools/make-small.sh   (needs ffmpeg with libwebp; skips pictures that already have their small size)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 n=0
+# The horizons come 960 and 1600 px wide; the world cards on the home page show them much smaller.
+for big in "$ROOT"/public/assets/worlds/*/horizon-960.webp; do
+  small="${big%-960.webp}-480.webp"
+  [ -f "$small" ] && [ "$small" -nt "$big" ] && continue
+  ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgba,scale=480:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
+  n=$((n + 1))
+done
 for big in "$ROOT"/public/assets/worlds/*/*-480.webp; do
+  case "$big" in */horizon-480.webp) continue ;; esac
   small="${big%-480.webp}-240.webp"
   # a retaken picture gets a new small size too
   [ -f "$small" ] && [ "$small" -nt "$big" ] && continue

@@ -1,6 +1,6 @@
 {
     "/": [
-        "36ce95e516a4e46c4e04df2163a06984",
+        "39c667e5bbad9f612832e7ae75f3be66",
         "2026-12-22"
     ],
     "/404.html": [
@@ -112,8 +112,8 @@
         "2026-11-11"
     ],
     "/play/map-hunt/": [
-        "359ac2708e05b363d0676198d4336895",
-        "2026-11-11"
+        "d643185d8ade8bac971a57a552dadafe",
+        "2026-12-22"
     ],
     "/play/memory/": [
         "f1fcac95acb0da4dd27431cda0eb3f31",
@@ -480,7 +480,7 @@
         "2026-12-05"
     ],
     "/worlds/egypt/": [
-        "1b1594c5041024ed837bd3e467a2485c",
+        "b5275f89d76e8eb86e1ed6a880db31ae",
         "2026-12-22"
     ],
     "/worlds/egypt/archery-range/": [
@@ -652,7 +652,7 @@
         "2026-12-17"
     ],
     "/worlds/future/": [
-        "cdf7f7b0750645036cbc9ed6a6517b58",
+        "c3dbcb14bb9a2ab2c854dd1ccbddf2d9",
         "2026-12-22"
     ],
     "/worlds/future/airlock-hangar/": [
@@ -812,7 +812,7 @@
         "2026-11-19"
     ],
     "/worlds/green/": [
-        "dc03e3122ea46cd7c4cbb0ff89b5131b",
+        "aacb821ba6b64becdcbe5aef69b38e99",
         "2026-12-22"
     ],
     "/worlds/green/building-materials/": [
@@ -972,7 +972,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/": [
-        "1c1dbcc89ffca624630e69e1093dd9d5",
+        "f3c86e539005fdd79dc8659add50795a",
         "2026-12-22"
     ],
     "/worlds/heaven/angel-statue/": [
@@ -1124,7 +1124,7 @@
         "2026-11-21"
     ],
     "/worlds/medieval/": [
-        "747d37d7b7429884c42a6c75e3149bcd",
+        "43b0d33eb961cca3486e9a26a0288429",
         "2026-12-22"
     ],
     "/worlds/medieval/abbey/": [
@@ -1284,7 +1284,7 @@
         "2026-12-22"
     ],
     "/worlds/modern/": [
-        "c4e9a2ae4dc42d9d7f41fdc8f3ff9042",
+        "445f4c34d62cc6a080a7f1eb413a9d1f",
         "2026-12-22"
     ],
     "/worlds/modern/apartment-building/": [
@@ -1452,7 +1452,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "d4a164a1034beec3d88b5caf51511f3e",
+        "8a364684a6246507f54b362a466fbbf5",
         "2026-12-22"
     ],
     "/worlds/roman/amphitheater/": [
