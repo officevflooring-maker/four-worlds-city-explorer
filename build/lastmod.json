@@ -1,6 +1,6 @@
 {
     "/": [
-        "fdf8a34ae5956ccdb50cdc97fb7e3a41",
+        "34b1fa81ece794b099dfc650d92394a9",
         "2026-12-22"
     ],
     "/404.html": [
@@ -132,11 +132,11 @@
         "2026-12-22"
     ],
     "/play/quiz/": [
-        "eca7acbd1aa4696ee6c9dff198a40715",
+        "a61ce159874093fb178cd38de1f3682f",
         "2026-12-22"
     ],
     "/play/shadows/": [
-        "7183e3000cea4a35a2e385b0cf691d88",
+        "bbf427d0cc34061a8383c11cb152c18a",
         "2026-12-22"
     ],
     "/play/word-search/": [
@@ -160,7 +160,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "b8d63fe0298a67c5e0ba0e0f4efa1485",
+        "051a4580aa62313b0505a76d50437de2",
         "2026-12-22"
     ],
     "/shop/": [
@@ -588,8 +588,8 @@
         "2026-12-22"
     ],
     "/worlds/egypt/people/": [
-        "7cd31c19e94efbed8e9a09844ca6b2b5",
-        "2026-12-07"
+        "cac4e0b1bf0a64a2f71c38561e300e53",
+        "2026-12-22"
     ],
     "/worlds/egypt/pharaohs-palace/": [
         "5a9f8925ce771cb23122bba62e859959",
@@ -652,7 +652,7 @@
         "2026-12-22"
     ],
     "/worlds/future/": [
-        "10cb047660e505639016e504380f263d",
+        "c8f7ae1638e4767364badc3e4ce74047",
         "2026-12-22"
     ],
     "/worlds/future/airlock-hangar/": [
@@ -716,7 +716,7 @@
         "2026-12-22"
     ],
     "/worlds/future/launch-pad/": [
-        "e11648169e5c80343e44a5377c301466",
+        "b367f8a5dc3d7570e51e47f6e8fd0156",
         "2026-12-22"
     ],
     "/worlds/future/lunar-base/": [
@@ -740,15 +740,15 @@
         "2026-12-22"
     ],
     "/worlds/future/people/": [
-        "efb58efa58d0d42a47315b66122a5e4a",
-        "2026-12-07"
+        "f2c224103e58562959852bbe59c69fad",
+        "2026-12-22"
     ],
     "/worlds/future/power-tower/": [
         "33be2e0af3eacdc27a5281e2101dbdca",
         "2026-12-22"
     ],
     "/worlds/future/pressurized-rover/": [
-        "f977daec3cce221821de965b3bbb9da0",
+        "77127b00be3d6ea2038cdef0f85e302a",
         "2026-12-22"
     ],
     "/worlds/future/printed-habitat/": [
@@ -792,7 +792,7 @@
         "2026-12-22"
     ],
     "/worlds/future/spaceport/": [
-        "64e31e75a485597a040c19994d83a20a",
+        "eb874a097eb997a7f232e17c7b54365f",
         "2026-12-22"
     ],
     "/worlds/future/storm-shelter/": [
@@ -916,8 +916,8 @@
         "2026-12-22"
     ],
     "/worlds/green/people/": [
-        "c3d7b36feea960ceefc00c772ef93c06",
-        "2026-12-07"
+        "ee47af4eb216d4caff8a09afb39d62a5",
+        "2026-12-22"
     ],
     "/worlds/green/spire-house/": [
         "cda4e00caa45f54da8fa6ed29a944bd6",
@@ -1012,7 +1012,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/garden-of-light/": [
-        "af6067a44084fb97f2acaa169a70cba1",
+        "f3172d2e18b26e3cfc18524d8d5a8f9d",
         "2026-12-22"
     ],
     "/worlds/heaven/garden-villa/": [
@@ -1060,7 +1060,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/marble-cottage/": [
-        "07200b305142e8d71150ba0a2744c4e7",
+        "8d68e323810d1322483e515e2443fe87",
         "2026-12-22"
     ],
     "/worlds/heaven/palace-of-light/": [
@@ -1072,8 +1072,8 @@
         "2026-12-22"
     ],
     "/worlds/heaven/people/": [
-        "e7a17369ad07afca492b0479d26d42f4",
-        "2026-12-07"
+        "ee9647ae38edd38c08e375a8d5bdc9fc",
+        "2026-12-22"
     ],
     "/worlds/heaven/prayer-chapel/": [
         "84308b5c14de4396822985ae2d965587",
@@ -1120,7 +1120,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/welcome-hall/": [
-        "fdf053b968530efcd36292d067be2c3c",
+        "5d18ad2be52b7cf57b338a0a89e039e3",
         "2026-12-22"
     ],
     "/worlds/medieval/": [
@@ -1232,8 +1232,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/people/": [
-        "602bd8c59c22423ea9f7d54d1bf3d347",
-        "2026-12-07"
+        "5744ab8980d633befeaa5adf1aea1d80",
+        "2026-12-22"
     ],
     "/worlds/medieval/royal-castle/": [
         "d6a78c98fedbbd8592f1fe1d568046e4",
@@ -1364,8 +1364,8 @@
         "2026-12-22"
     ],
     "/worlds/modern/people/": [
-        "5c81f9395363d306d71e49e012337274",
-        "2026-12-07"
+        "22cde120eba71883ccd409a78f52722a",
+        "2026-12-22"
     ],
     "/worlds/modern/pickup-truck/": [
         "a2b356e5a15181ec88a92a62f01507b5",
@@ -1560,7 +1560,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/people/": [
-        "c1d2bf4e1b1b6cb0d81fcc52c115950d",
+        "66da11c9bf5e86bd15397b364fcb1398",
         "2026-12-22"
     ],
     "/worlds/roman/public-baths/": [

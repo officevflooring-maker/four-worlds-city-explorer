@@ -440,7 +440,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 
 /* Photo credits */
 .credit-list { list-style: none; padding: 0; }
-/* What a legionary wore (Roman people page): 3 across, 2 on tablets, 1 on small phones; each photo whole on a mat, so tall and wide pieces both fit */
+/* What a legionary wore (Roman people page): 3 across, 2 on tablets and phones; each photo whole on a mat, so tall and wide pieces both fit */
 .gear-grid { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 @media (min-width: 900px) { .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .gear-grid h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
@@ -448,7 +448,11 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .gear-grid .photo img { aspect-ratio: 4 / 3; object-fit: contain; background: #ece6da; }
 .gear-grid figcaption { font-size: .88rem; }
 .gear-note { margin: 1.4rem 0 0; max-width: 70ch; }
-@media (max-width: 420px) { .gear-grid { grid-template-columns: 1fr; } }
+@media (max-width: 559px) {
+  .gear-grid { gap: 1rem .7rem; }
+  .gear-grid figcaption { font-size: .8rem; line-height: 1.35; }
+  .gear-grid .credit { font-size: .7rem; }
+}
 .credit-row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .credit-row img { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; }
 .credit-row p { margin: 0 0 .2rem; font-size: .93rem; }
@@ -764,14 +768,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .stop-say { font-size: 1.08rem; }
 .b-toc .plain-ol { padding-left: 0; list-style: none; }
 
-/* ---------- People pages ---------- */
-.people { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 1.1rem; }
-.person { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1.1rem .8rem .6rem; scroll-margin-top: 80px; }
-.person:target { outline: 3px solid var(--accent); }
-.person-art { background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--accent) 20%, #fff), transparent 70%); border-radius: 50%; }
-.person-text h2 { font-size: 1.3rem; margin-bottom: .1rem; }
-.person-text p { margin-bottom: .5rem; }
-.person-where { font-size: .93rem; }
 .rear-view { margin: 0; }
 .rear-view figcaption { font-size: .9rem; color: var(--muted); text-align: center; }
 
@@ -782,7 +778,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .stop-art { max-width: 260px; margin-inline: auto; }
 }
 @media (max-width: 560px) {
-  .person { grid-template-columns: 96px minmax(0, 1fr); }
   .guide-bubble { grid-template-columns: 90px minmax(0, 1fr); }
 }
 @media print { .stops::before, .tour-grid, .map-tools, .map-info { display: none; } .stop { break-inside: avoid; } }
@@ -1812,11 +1807,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 @media (max-width: 960px) { .wm-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .wm-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } .wm-pic { height: 116px; } .wm-pic img { height: 106px; } }
 /* people on the map and on tour */
-.person-more { margin: .4rem 0 0; font-size: .92rem; font-weight: 600; }
 .play-line { margin: .8rem 0 0; }
-/* Egypt and Heaven people pictures leave more room above the head (PEOPLE_SCALE in build/people.php), so they are
-   drawn a little bigger. */
-.person.world-egypt .person-art img, .person.world-heaven .person-art img { transform: scale(1.12); transform-origin: 50% 100%; }
 
 /* ---------- Under every game: how to play, what you learn, more games ---------- */
 .game-about { border-top: 1px solid var(--line); }

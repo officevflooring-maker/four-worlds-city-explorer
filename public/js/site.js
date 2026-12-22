@@ -566,28 +566,32 @@
     });
   });
 
-  // Listen (place pages): reads the page aloud with a voice that runs on this device, so no text leaves it.
-  // Browsers without such a voice keep the button hidden.
-  var listen = document.querySelector('[data-listen]');
-  if (listen && window.speechSynthesis && window.SpeechSynthesisUtterance) {
+  // Listen (place pages, tours, people): reads the page aloud with a voice that runs on this device, so no text leaves it.
+  // Browsers without such a voice keep the buttons hidden.
+  var listens = document.querySelectorAll('[data-listen]');
+  if (listens.length && window.speechSynthesis && window.SpeechSynthesisUtterance) {
     var synth = window.speechSynthesis;
     var voice = function () {
       var en = synth.getVoices().filter(function (v) { return v.localService && /^en([-_]|$)/i.test(v.lang); });
       return en.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] || en[0] || null;
     };
-    var offer = function () { if (voice()) listen.hidden = false; };
+    var offer = function () { if (voice()) listens.forEach(function (b) { b.hidden = false; }); };
     offer();
     synth.addEventListener && synth.addEventListener('voiceschanged', offer);
-    var reading = null, label = listen.textContent;
+    var reading = null, on = null, label = '';   // on: the button that was pressed
     var stop = function () {
       reading = null;
       synth.cancel();
       document.querySelectorAll('.reading').forEach(function (e) { e.classList.remove('reading'); });
-      listen.textContent = label;
-      listen.setAttribute('aria-pressed', 'false');
+      if (on) { on.textContent = label; on.setAttribute('aria-pressed', 'false'); }
+      on = null;
     };
-    listen.addEventListener('click', function () {
-      if (reading) { stop(); return; }
+    listens.forEach(function (listen) { listen.addEventListener('click', function () {
+      var again = on === listen;
+      stop();
+      if (again) return;
+      on = listen;
+      label = listen.textContent;
       // What to read: the button can say (a tour reads its stops); otherwise the title, the summary, then each part
       // of the page (not the sources or the lesson links).
       var sel = listen.getAttribute('data-listen'), parts = [];
@@ -608,15 +612,14 @@
         var u = new SpeechSynthesisUtterance(text);
         u.voice = voice(); u.lang = u.voice ? u.voice.lang : 'en-US'; u.rate = .95;
         u.onend = function () { next(i + 1); };
-        u.onerror = function () { stop(); };
+        u.onerror = function () { if (reading === run) stop(); };   // also comes, late, for a reading that another button ended
         e.classList.add('reading');
         synth.speak(u);
       };
-      synth.cancel();
       listen.textContent = 'Stop';
       listen.setAttribute('aria-pressed', 'true');
       next(0);
-    });
+    }); });
     window.addEventListener('pagehide', stop);
   }
 

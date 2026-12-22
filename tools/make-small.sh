@@ -36,6 +36,13 @@ for big in "$ROOT"/public/assets/worlds/*/ground-*.webp; do
   ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgb24,scale=256:256:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
   n=$((n + 1))
 done
+# The photos of a legionary's gear, small on the Roman people page.
+for big in "$ROOT"/public/assets/photos/roman/legionary-*-800.webp; do
+  small="${big%-800.webp}-480.webp"
+  [ -f "$small" ] && [ "$small" -nt "$big" ] && continue
+  ffmpeg -nostdin -loglevel error -y -i "$big" -vf "scale=iw*3/5:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
+  n=$((n + 1))
+done
 # Two pictures of each story, for the small cards that lead to it.
 for big in "$ROOT"/public/assets/stories/*/1-[13]-600.webp; do
   small="${big%-600.webp}-240.webp"

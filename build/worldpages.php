@@ -28,11 +28,13 @@ function photo_figure($w, $p, $cls = '', $sizes = '(min-width: 900px) 760px, 100
   $credit = 'Photo: ' . photo_author($p) . ', ' . $p['license'] . ', via Wikimedia Commons';
   $f800 = "/assets/photos/$w/{$p['img']}-800.webp";
   $f1600 = "/assets/photos/$w/{$p['img']}-1600.webp";
+  $f480 = "/assets/photos/$w/{$p['img']}-480.webp";   // only for photos that are always shown small (tools/make-small.sh)
+  $small = is_file(PUB . $f480) ? "$f480 480w, " : '';
   [$pw, $ph] = getimagesize(PUB . $f800);
   // beside the text of a place's page every photo has the same frame: square and tall ones stand in it whole, wide ones keep their shape
   $cls = trim('photo ' . $cls . ($pw < $ph * 1.2 ? ' photo-tall' : ($pw > $ph * 1.75 ? ' photo-wide' : '')));
   return '<figure class="' . $cls . '"><button type="button" class="lb" data-full="' . $f1600 . '" data-title="' . h($cap) . '" data-credit="' . h($credit) . '" data-download="' . "$w-{$p['img']}.webp" . '" aria-label="View full size: ' . h($cap) . '">'
-    . '<img src="' . $f800 . '" srcset="' . $f800 . ' 800w, ' . $f1600 . ' 1600w" sizes="' . $sizes . '" width="' . $pw . '" height="' . $ph . '" alt="' . h($cap) . '" loading="lazy" decoding="async"></button>'
+    . '<img src="' . $f800 . '" srcset="' . $small . $f800 . ' 800w, ' . $f1600 . ' 1600w" sizes="' . $sizes . '" width="' . $pw . '" height="' . $ph . '" alt="' . h($cap) . '" loading="lazy" decoding="async"></button>'
     . '<figcaption>' . h($cap) . ' <span class="credit">' . h($credit) . '</span></figcaption></figure>';
 }
 
@@ -617,65 +619,154 @@ HTML,
   if ($story) story_page($w, $pages);
 }
 
-// People of each world: /worlds/{world}/people/ (content in build/people.php).
+// ---------- People of each world: /worlds/{world}/people/ (content in build/people.php) ----------
+// Everyone stands in one picture; one of them is open under it, drawn big, with a label for what they wear and carry. The picture
+// is also a game ("Who am I?"), and two buttons print everyone on one page. Styles: public/css/people.css; script: public/js/people.js.
+
+// Two people of each world, side by side on one strip of ground: the home page, and the people pages for the other worlds.
+const PEOPLE_PAIRS = ['egypt' => ['people-2', 'people-6'], 'roman' => ['people-1', 'people-6'], 'medieval' => ['people-2', 'worker-1'], 'modern' => ['people-5', 'worker-1'],
+  'green' => ['people-3', 'worker-2'], 'future' => ['people-5', 'people-6'], 'heaven' => ['people-2', 'people-3']];
+function people_crowd($skip = '') {
+  global $WORLDS, $PEOPLE;
+  $crowd = '';
+  foreach (PEOPLE_PAIRS as $w => $two) {
+    if ($w === $skip) continue;
+    $pair = '';
+    foreach ($two as $f) $pair .= img($w, $f, art_alt($w, $f), '84px', 'loading="lazy"');   // 256 pixels are enough, also on the sharpest phones
+    $crowd .= '<li class="world-' . $w . '"><a href="/worlds/' . $w . '/people/"><span class="pair">' . $pair . '</span><span class="p-name">' . h($WORLDS[$w]['short']) . ' people</span><span class="what">' . count($PEOPLE[$w]) . ' to meet</span></a></li>';
+  }
+  return $crowd;
+}
+
+// The labels around a person. Each has a spot on the picture (--x, --y) and its words at the side (--t), moved up or down where
+// two would touch; a line joins the two (--d is how far down it runs). All in hundredths of the picture's height.
+// On a phone a label too long for its side breaks into two halves (br.br), so its line still reaches it.
+function person_tips($w, $tips) {
+  $k = PEOPLE_SCALE[$w] ?? 1;
+  $halves = function ($text, $room) {
+    $n = strlen($text);
+    $cut = 0;
+    if ($n > $room) for ($i = 1; $i < $n; $i++) if ($text[$i] === ' ' && (!$cut || abs($n - 2 * $i) < abs($n - 2 * $cut))) $cut = $i;
+    return $cut ? h(substr($text, 0, $cut)) . ' <br class="br">' . h(substr($text, $cut + 1)) : h($text);
+  };
+  $out = '';
+  foreach (['l', 'r'] as $side) {
+    $list = [];
+    foreach ($tips as [$word, $note, $x, $y, $s]) if ($s === $side) $list[] = [$word, $note, 50 + ($x - 50) * $k, 100 - (100 - $y) * $k, 100 - (100 - $y) * $k];
+    usort($list, fn($a, $b) => $a[3] <=> $b[3]);
+    for ($go = 0; $go < 80; $go++) for ($i = 1; $i < count($list); $i++) {
+      $miss = 17 - ($list[$i][4] - $list[$i - 1][4]);
+      if ($miss > 0) { $list[$i - 1][4] -= $miss / 2; $list[$i][4] += $miss / 2; }
+    }
+    $off = $list ? max(0, 6 - $list[0][4]) - max(0, end($list)[4] - 94) : 0;
+    foreach ($list as [$word, $note, $x, $y, $t]) {
+      $t += $off;
+      $d = round($y - $t, 1);
+      if (abs($d) < 1) { $t = $y; $d = 0; }
+      $down = ($d > 0) === ($side === 'l');   // the line falls or climbs, read from left to right
+      $line = $d ? '<svg viewBox="0 0 9 9" preserveAspectRatio="none"><path d="' . ($down ? 'M0 0L9 9' : 'M0 9L9 0') . '"/></svg>' : '';
+      $room = min(104, 132 - 2.9 * ($side === 'l' ? 50 - $x : $x - 50));   // pixels on a 360-pixel phone
+      $out .= '<li class="tip tip-' . $side . ($d ? '' : ' flat') . '" style="--x:' . round($x, 1) . ';--t:' . round($t, 1) . ';--d:' . $d . '"><span><b>' . $halves($word, $room / 7.6) . '</b>' . ($note === '' ? '' : ' <small>' . $halves($note, $room / 5.6) . '</small>') . '</span><i aria-hidden="true">' . $line . '</i></li>';
+    }
+  }
+  return '<ul class="tips" aria-label="What they wear and carry">' . $out . '</ul>';
+}
+
 function people_page($w) {
   global $WORLDS, $WORLD_DATA, $PEOPLE, $PEOPLE_INTRO, $PEOPLE_GEAR;
-  [$title, $intro, $tag] = $PEOPLE_INTRO[$w];
+  [$title, $intro, $tag, $pageTitle, $desc] = $PEOPLE_INTRO[$w];
+  $label = $WORLDS[$w]['name'];
   // What a legionary wore (Rome only): six photos, then a line on Ephesians 6 with a link to our sister site's lesson.
   $gear = '';
   if (!empty($PEOPLE_GEAR[$w])) {
     $tiles = '';
-    foreach ($PEOPLE_GEAR[$w] as $p) $tiles .= '<li><h3>' . h($p['name']) . '</h3>' . photo_figure($w, $p, 'gear-photo', '(min-width: 900px) 360px, (min-width: 560px) 45vw, 100vw') . '</li>';
+    foreach ($PEOPLE_GEAR[$w] as $p) $tiles .= '<li><h3>' . h($p['name']) . '</h3>' . photo_figure($w, $p, 'gear-photo', '(min-width: 900px) 360px, 48vw') . '</li>';
     $gear = '<section class="wrap section gear" id="legionary-gear" aria-labelledby="gear-h"><h2 id="gear-h">What a legionary wore</h2>'
       . '<p class="lead">From head to toe, mostly real pieces kept in museums. Click a photo to see it full size.</p><ul class="gear-grid">' . $tiles . '</ul>'
       . '<p class="gear-note">The apostle Paul lived in this Roman world. In his letter to the Ephesians he used a soldier\'s belt, breastplate, shoes, shield, helmet and sword as a picture of what God gives His people (Ephesians 6:14-17). Our sister site has <a href="' . SISTER_URL . 'armor-of-god/">the armor of God for kids</a>.</p></section>';
   }
-  $label = $WORLDS[$w]['name'];
   [$bcls, $btxt] = SECTION_TAGS[$tag];
   [$tourSlug, $tour] = world_tour($w);
-  $cards = '';
-  $list = [];
-  foreach ($PEOPLE[$w] as $file => [$name, $role, $text, $places]) {
+  $count = count($PEOPLE[$w]);
+  $line = $ones = '';
+  $list = $bank = [];
+  foreach ($PEOPLE[$w] as $file => [$name, $role, $text, $places, $clue, $tips]) {
     $list[] = ['@type' => 'ListItem', 'position' => count($list) + 1, 'name' => $name, 'url' => url("/worlds/$w/people/#$file")];
+    foreach ($tips as [$word]) $bank[$word] = ($bank[$word] ?? 0) + 1;
+    $size = PEOPLE_SIZE["$w/$file"] ?? 1;
+    $line .= '<li><a href="#' . $file . '" data-clue="' . h($clue) . '"><span class="pp-pic"' . ($size === 1 ? '' : ' style="--s:' . $size . '"') . '>' . img($w, $file, '', '(min-width: 700px) 190px, 84px') . '</span><b>' . preg_replace('/\S+-\S+/', '<span>$0</span>', h($name)) . '</b></a></li>';
     // Everyone walks on the world's map; one of them also leads its guided tour.
-    $more = '<a href="/worlds/' . $w . '/#find-' . $file . '">Find them on the map</a>';
-    if ($tour && $tour['guide'] === $file) $more .= ' · <a href="/tours/' . $tourSlug . '/">Join their tour: ' . h($tour['h1']) . '</a>';
-    $links = [];
+    $more = '<a class="btn btn-sm" href="/worlds/' . $w . '/#find-' . $file . '">Find them on the map</a>';
+    if ($tour && $tour['guide'] === $file) $more .= ' <a class="btn btn-quiet btn-sm" href="/tours/' . $tourSlug . '/">Join their tour</a>';
+    if ($gear && $file === 'people-6') $more .= ' <a class="btn btn-quiet btn-sm" href="#legionary-gear">See the real gear</a>';
+    $links = '';
     foreach ($places as $p) {
       if (!isset($WORLD_DATA[$w]['pages'][$p])) { fwrite(STDERR, "unknown people link $w/$file: $p\n"); continue; }
-      $links[] = '<a href="/worlds/' . $w . '/' . $p . '/">' . h($WORLD_DATA[$w]['pages'][$p]['name']) . '</a>';
+      $links .= '<li><a href="/worlds/' . $w . '/' . $p . '/"><span class="pp-spot">' . crop_img($w, $p, '', 84, 20, 'loading="lazy"') . '</span>' . h($WORLD_DATA[$w]['pages'][$p]['name']) . '</a></li>';
     }
-    $full = "/assets/artwork/$w/$file.webp";
-    $cards .= '<li class="person world-' . $w . '" id="' . $file . '"><button type="button" class="lb person-art" data-full="' . $full . '" data-title="' . h("$label: $name") . '" data-credit="Illustration: The Atlas of Cities, free to use under CC BY 4.0" data-download="atlas-of-cities-' . "$w-$file" . '.webp" aria-label="View full size: ' . h($name) . '">'
-      . img($w, $file, $name, '(min-width: 900px) 200px, 40vw', 'loading="lazy"') . '</button>'
-      . '<div class="person-text"><h2>' . h($name) . '</h2><p class="tag">' . h($role) . '</p><p>' . h($text) . '</p>'
-      . '<p class="person-where"><strong>Where to find them:</strong> ' . implode(', ', $links) . '</p><p class="person-more">' . $more . '</p></div></li>';
+    $ones .= '<li class="pp-one" id="' . $file . '"><div class="pp-fig"><button type="button" class="lb" data-full="/assets/artwork/' . "$w/$file" . '.webp" data-title="' . h("$label: $name") . '" data-credit="Illustration: The Atlas of Cities, free to use under CC BY 4.0" data-download="atlas-of-cities-' . "$w-$file" . '.webp" aria-label="View full size: ' . h($name) . '">'
+      . img($w, $file, $name . ', ' . lcfirst($role) . " ($label)", '(min-width: 900px) 410px, 300px', 'loading="lazy"') . '</button>' . person_tips($w, $tips) . '</div>'
+      . '<div class="pp-text"><p class="tag">' . h($role) . '</p><h2>' . h($name) . '</h2><p class="pp-read">' . h($text) . '</p>'
+      . '<p class="pp-where">Where to find them</p><ul class="pp-places">' . $links . '</ul><p class="pp-go">' . $more . '</p></div></li>';
   }
-  $tourBtn = $tour ? '<a class="btn btn-quiet" href="/tours/' . $tourSlug . '/">Take the tour: ' . h($tour['h1']) . '</a>' : '<a class="btn btn-quiet" href="/tours/">Take a guided tour</a>';
-  $others = '';
-  foreach (WORLD_ORDER as $o) if ($o !== $w && !empty($PEOPLE[$o])) $others .= '<li><a class="world-link world-' . $o . '" href="/worlds/' . $o . '/people/">' . h($WORLDS[$o]['short']) . ' people</a></li>';
+  // on the sheet with blanks: every word once, with how often it is needed
+  ksort($bank, SORT_FLAG_CASE | SORT_STRING);
+  $words = implode('', array_map(fn($t, $n) => '<li>' . h($t) . ($n > 1 ? " ($n)" : '') . '</li>', array_keys($bank), $bank));
+  $files = array_keys($PEOPLE[$w]);
+  $mini = fn($n) => implode('', array_map(fn($f) => img($w, $f, '', '30px', 'loading="lazy"'), array_slice($files, 0, $n)));
+  $do = '<li><button type="button" data-paper="poster" hidden><span class="pp-sheet">' . $mini(4) . '</span><span><b>Print the poster</b> Everyone on one page, with labels</span></button></li>'
+    . '<li><button type="button" data-paper="blank" hidden><span class="pp-sheet pp-sheet-b">' . $mini(2) . '</span><span><b>Print it to fill in</b> Blank labels and a word bank</span></button></li>';
+  if ($tour) $do .= '<li><a href="/tours/' . $tourSlug . '/"><span class="pp-do-pic">' . person_img($tour['world'], $tour['guide'], '80px') . '</span><span><b>Take the tour</b> ' . h($tour['h1']) . '</span></a></li>';
+  $do .= '<li><a href="/worlds/' . $w . '/"><span class="pp-do-pic pp-do-map">' . crop_img($w, $WORLDS[$w]['card'], '', 80, 19, 'loading="lazy"') . '</span><span><b>See the whole city</b> Everyone walks on its map</span></a></li>';
+  // the next world's people, for "try another" at the end of the game
+  $order = array_values(array_filter(WORLD_ORDER, fn($o) => !empty($PEOPLE[$o])));
+  $nextW = $order[(array_search($w, $order) + 1) % count($order)];
+  $nextName = h($WORLDS[$nextW]['name']);
+  $horizon = img($w, 'horizon', '', '(min-width: 760px) 960px, 320px');   // a soft background: a smaller picture will do
+  $others = people_crowd($w);
   $titleH = h($title); $introH = h($intro);
+  $address = preg_replace('~^https?://~', '', url("/worlds/$w/people/"));
   page("/worlds/$w/people/", [
-    'title' => $title . ': who lives in the city',
-    'desc' => h($PEOPLE_INTRO[$w][3] ?? fit_desc($intro)),
-    'og' => $w,
+    'title' => $pageTitle,
+    'desc' => h($desc),
+    'og' => is_file(PUB . "/assets/og/$w/people.jpg") ? "$w/people" : $w,
     'class' => "world world-$w people-page",
     'lightbox' => true,
+    'css' => ['people'],
+    'js' => ['people'],
     'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/worlds/{$w}/">{$label}</a></li><li aria-current="page">People</li></ol></nav>
 </div>
-<section class="wrap section page-head">
-  <p class="tag">{$label} · People</p>
-  <h1>{$titleH}</h1>
-  <p class="lead"><span class="badge {$bcls}">{$btxt}</span> {$introH}</p>
-  <ul class="people">{$cards}</ul>
+<section class="wrap pp" data-world="{$w}">
+  <div class="pp-stage" id="who" style="--n:{$count}">
+    <div class="pp-land" aria-hidden="true">{$horizon}</div>
+    <div class="pp-say">
+      <div><h1>{$titleH}</h1><p class="lead"><span class="badge {$bcls}">{$btxt}</span> {$introH}</p></div>
+      <button type="button" class="btn pp-start" hidden>Play: Who am I? <small></small></button>
+    </div>
+    <div class="pp-game" hidden>
+      <div class="pp-bub">
+        <p class="pp-n"></p>
+        <p class="pp-clue" tabindex="-1"></p>
+        <p class="pp-res" aria-live="polite"></p>
+        <p class="pp-btns"><button type="button" class="btn btn-sm pp-on">Next</button> <a class="btn btn-quiet btn-sm pp-other" href="/worlds/{$nextW}/people/#who">Try {$nextName}</a> <button type="button" class="btn btn-quiet btn-sm" data-listen=".pp-clue" hidden>Listen</button> <button type="button" class="btn btn-quiet btn-sm pp-stop">Stop</button></p>
+      </div>
+    </div>
+    <ul class="pp-line">{$line}</ul>
+  </div>
+  <div class="pp-paper"><p class="pp-h">{$titleH}</p><p class="pp-me">Name</p></div>
+  <div class="pp-open">
+    <p class="pp-bar" hidden><button type="button" class="ctrl" data-listen=".pp-one.on :is(h2, .pp-read)" hidden>Listen</button> <button type="button" class="ctrl" data-turn="-1" aria-label="Previous person">&lsaquo;</button> <span class="pp-at"></span> <button type="button" class="ctrl" data-turn="1" aria-label="Next person">&rsaquo;</button></p>
+    <ol class="pp-all">{$ones}</ol>
+  </div>
+  <div class="pp-paper"><ul class="pp-bank" aria-label="Word bank">{$words}</ul><p class="pp-from">From The Atlas of Cities, {$address}. Free to copy for your class.</p></div>
+  <ul class="pp-do">{$do}</ul>
 </section>
 {$gear}
-<section class="wrap section next" aria-labelledby="next-h">
-  <h2 id="next-h">Keep exploring</h2>
-  <p><a class="btn" href="/worlds/{$w}/">Back to the {$label} map</a> {$tourBtn}</p>
-  <ul class="world-links">{$others}</ul>
+<section class="wrap section pp-others" aria-labelledby="next-h">
+  <h2 id="next-h">People of the other worlds</h2>
+  <ul class="crowd">{$others}</ul>
 </section>
 HTML,
     'ld' => [crumbs([['Home', '/'], [$label, "/worlds/$w/"], ['People', "/worlds/$w/people/"]]),

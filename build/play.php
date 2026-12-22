@@ -75,14 +75,15 @@ $SEARCH = [];
 foreach (WORLD_ORDER as $w) {
   $W = $WORLDS[$w];
   $SEARCH[] = [$W['name'], "/worlds/$w/", 'World', $w, thumb($w, $W['card']), $W['lead'], $W['short'] . ' ' . $W['type'] . ' map'];
-  if (!empty($PEOPLE[$w])) $SEARCH[] = [$PEOPLE_INTRO[$w][0], "/worlds/$w/people/", 'People', $w, thumb($w, 'people-1'), 'Meet the people who live and work in the city.', 'people jobs who lives'];
+  if (!empty($PEOPLE[$w])) $SEARCH[] = [$PEOPLE_INTRO[$w][0], "/worlds/$w/people/", 'People', $w, thumb($w, 'people-1'), 'See what they wore and where they worked, with labels, a game and a poster to print.', 'people jobs who lives clothes clothing wear costume character who am I poster labels'];
   if (!empty($WORLD_DATA[$w]['story'])) { $S = $WORLD_DATA[$w]['story']; $SEARCH[] = [$S['title'], "/worlds/$w/story/", 'Story', $w, thumb($w, array_key_first($WORLD_DATA[$w]['pages'])), $S['lead'], 'gospel bible jesus story parts']; }
   foreach ($WORLD_DATA[$w]['pages'] as $slug => $r) {
     $kw = $WORLD_DATA[$w]['cats'][$r['cat']][0] . ' ' . ($r['latin'] ?? '') . ' ' . implode(' ', array_keys($r['words']));
     $SEARCH[] = [$r['name'], "/worlds/$w/$slug/", empty($r['vehicle']) ? 'Place' : 'Vehicle', $w, thumb($w, $slug), $r['summary'], $kw];
   }
-  foreach ($PEOPLE[$w] ?? [] as $file => [$pname, $role, $text]) {
-    $SEARCH[] = [$pname, "/worlds/$w/people/#$file", 'Person', $w, thumb($w, $file), $role, $text];
+  foreach ($PEOPLE[$w] ?? [] as $file => [$pname, $role, $text, , , $tips]) {
+    $worn = implode(' ', array_map(fn($t) => trim("$t[0] $t[1]"), $tips));   // so "scutum" or "amphora" finds them
+    $SEARCH[] = [$pname, "/worlds/$w/people/#$file", 'Person', $w, thumb($w, $file), $role, "$text $worn"];
   }
 }
 foreach ($TOURS as $slug => $t) {

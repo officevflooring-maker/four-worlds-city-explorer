@@ -97,13 +97,8 @@ foreach ($parade as [$w, $v, $era]) {
     . img($w, $v, art_alt($w, $v), '150px', 'loading="lazy"') . '<span class="veh-name">' . h($WORLD_DATA[$w]['pages'][$v]['name']) . '</span><span class="what">' . h($WORLDS[$w]['name']) . '</span></a></li>';
 }
 
-// People: two from each world, standing together.
-$crowd = '';
-foreach (['egypt' => ['people-2', 'people-6'], 'roman' => ['people-1', 'people-6'], 'medieval' => ['people-2', 'worker-1'], 'modern' => ['people-5', 'worker-1'], 'green' => ['people-3', 'worker-2'], 'future' => ['people-5', 'people-6'], 'heaven' => ['people-2', 'people-3']] as $w => $two) {
-  $pair = '';
-  foreach ($two as $f) $pair .= img($w, $f, art_alt($w, $f), '90px', 'loading="lazy"');
-  $crowd .= '<li class="world-' . $w . '"><a href="/worlds/' . $w . '/people/"><span class="pair">' . $pair . '</span><span class="p-name">' . h($WORLDS[$w]['short']) . ' people</span><span class="what">' . count($PEOPLE[$w]) . ' to meet</span></a></li>';
-}
+// People: two from each world, standing together (worldpages.php).
+$crowd = people_crowd();
 
 // Compare: water in every world.
 $water = '';
