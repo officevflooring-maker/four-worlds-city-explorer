@@ -47,6 +47,7 @@ foreach ([
   ['/teachers/glossary/', 'Reference', "Glossary of $wordCount city words", 'Every key word from the building pages, with a simple meaning.'],
   ['/teachers/question-bank/', 'Discussion', 'Question bank', "$questionCount questions for warm-ups, discussions and writing, with a question of the day."],
   ['/play/', 'Games', 'Games for class', 'City builder, five quizzes, map hunts, memory match and word search.'],
+  ['/play/passport/', 'Students', 'City passport', 'A stamp for every place they open, stars for its words, and a page to print and hand in.'],
 ] as [$href, $tag, $title, $text]) $tools .= '<li class="guide-card tool-card"><a href="' . $href . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
 $hubList = [];
 foreach (array_keys($TEACH) as $k => $slug) $hubList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $TEACH[$slug]['h1'], 'url' => url("/teachers/$slug/")];
@@ -107,7 +108,7 @@ foreach ([
   ['Tuesday: take the tour', 'One of the city\'s people walks you through it, with a question at every stop, and Listen reads it aloud. <a href="/tours/">Guided tours</a>'],
   ['Wednesday: a lesson', 'Pick a guide below for the city\'s big idea, like how the pyramids were built or how a town gets clean water.'],
   ['Thursday: print', 'The city\'s vocabulary sheet and word search, with answer keys. <a href="/teachers/worksheets/">Worksheets</a>'],
-  ['Friday: play', 'A quiz, a map hunt or the city builder, then count the week\'s passport stamps. <a href="/play/">Games</a>'],
+  ['Friday: play', 'A quiz, a map hunt or the city builder, then count the week\'s stamps in the <a href="/play/passport/">passport</a>, or print it. <a href="/play/">Games</a>'],
 ] as [$day, $what]) $weekItems .= '<li><b>' . h($day) . '</b>' . $what . '</li>';
 $subjectBlocks = '';
 $hsList = [];

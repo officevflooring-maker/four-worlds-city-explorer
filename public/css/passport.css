@@ -1,0 +1,230 @@
+/* The passport page (/play/passport/), loaded on that page only. Its script is public/js/passport.js; .pp-note, .pp-mini and
+   the new-badge note, which other pages show, are in site.css. */
+.passport-page { --cover: #23396b; --page: #fdf8ea; --page-line: #e6d9b8; }
+
+/* The open passport: you, your pet and the rings of the seven worlds on the left page, one world's places on the right one */
+.pp-book { display: grid; grid-template-columns: 408px minmax(0, 1fr); margin-top: .9rem; border: 8px solid var(--cover); border-radius: 22px; background: var(--page) repeating-radial-gradient(circle at 12% 110%, rgb(35 57 107 / .045) 0 1px, transparent 1px 11px); box-shadow: 0 12px 28px rgb(20 32 57 / .22); }
+.pp-id { position: sticky; top: 60px; z-index: 1; align-self: start; padding: .9rem 1.1rem 1rem; }
+.pp-id, .pp-book::after { grid-area: 1 / 1; }
+.pp-book::after { content: ""; align-self: end; justify-self: center; width: 250px; aspect-ratio: 1; margin-bottom: 26px; background: url(/assets/brand/atlas-emblem-200.webp) center / contain no-repeat; filter: grayscale(1) sepia(.5); opacity: .13; }   /* the seal on the paper, where the left page is empty */
+.pp-id h1 { margin: 0; font-size: 2.15rem; color: var(--brand); }
+.pp-lead { margin: 0 0 .55rem; line-height: 1.35; }
+.pp-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: .5rem 0 .2rem; font-weight: 600; }
+.pp-total strong { font: 700 1.6rem/1.1 var(--serif); color: var(--brand); }
+.pp-stars::before { content: "\2605"; margin-right: .25rem; color: #d98f00; font-size: 1.2rem; }
+.pp-bar { display: block; overflow: hidden; height: 10px; border-radius: 999px; background: #eadfc4; }
+.pp-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .5s; }
+
+/* The pet: six to pick from, then the one picked, as the photo in the passport. It grows with the stamps. */
+.pet-ask { margin: 0 0 .3rem; font-weight: 600; }
+.pet-opts { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; }
+.pet-opt { display: flex; flex-direction: column; align-items: center; gap: .1rem; width: 100%; height: 100%; padding: .2rem 0 .3rem; border: 1px solid var(--page-line); border-radius: 12px; background: rgb(255 255 255 / .8); font: 700 .76rem/1.1 var(--serif); color: var(--ink); cursor: pointer; }
+.pet-opt img { width: 52px; height: 52px; object-fit: contain; transition: transform .2s; }
+.pet-opt:hover { border-color: var(--gold); }
+.pet-opt:hover img { transform: translateY(-4px) rotate(-3deg) scale(1.12); }
+.pet-home { display: flex; align-items: center; gap: 1rem; }
+.pet-pic { display: grid; place-items: end center; flex: none; width: 128px; height: 124px; padding: 6px 8px 8px; border: 1px solid var(--page-line); border-radius: 12px; background: #fff radial-gradient(44% 9% at 50% 91%, #ecdcb0 97%, transparent); box-shadow: 0 2px 8px rgb(70 50 10 / .14); cursor: pointer; }
+.pet-pic img { width: 112px; height: 110px; object-fit: contain; object-position: 50% 100%; }
+.pet-pic.happy img { animation: pet-hop .6s ease-out; }
+@keyframes pet-hop { 30% { transform: translateY(-16%) rotate(-4deg); } 60% { transform: translateY(0) rotate(2deg); } }
+.pet-pic:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pet-about { flex: 1; min-width: 0; }
+.pet-about p { margin: 0 0 .35rem; line-height: 1.3; }
+.pet-about .pet-name { font: 700 1.3rem/1.2 var(--serif); }
+.pet-about .pp-bar { margin-bottom: .55rem; }
+.pet-about .pp-bar span { background: var(--gold); }
+
+/* The worlds: a ring that fills up as you collect. The ring you pick opens that world on the right page. */
+.pp-visas { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .15rem; margin: .7rem -.4rem 0; padding: 0; }
+.pp-visas a { display: flex; flex-direction: column; align-items: center; gap: .1rem; height: 100%; padding: .4rem .1rem .35rem; border-radius: 14px; color: var(--ink); line-height: 1.15; text-align: center; text-decoration: none; }
+.pv-ring { position: relative; display: grid; place-items: center; width: 72px; aspect-ratio: 1; margin-bottom: .2rem; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--accent) 22%, #fff) 0); transition: transform .2s; }
+.pv-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+.pv-ring img, .pv-ring svg { position: relative; width: 74%; height: auto; }
+.pp-visas a:hover .pv-ring { transform: rotate(-5deg) scale(1.05); }
+.pv-name { font: 700 .95rem/1.1 var(--serif); color: var(--accent); }
+.pv-n { color: var(--muted); font-size: .84rem; font-weight: 600; }
+.pp-visas a[aria-current] { background: color-mix(in srgb, var(--accent) 13%, #fff); box-shadow: inset 0 0 0 2px var(--accent); }
+.pp-visas .complete .pv-ring::after { content: "\2605"; position: absolute; top: -4px; right: -4px; display: grid; place-items: center; width: 30px; height: 30px; border: 3px solid #fff; border-radius: 50%; background: var(--gold); color: #5d3b00; font-size: 1rem; line-height: 1; }
+.pv-badges { --accent: #8f5e00; }
+.pv-badges .pv-ring { background: conic-gradient(var(--gold) calc(var(--p, 0) * 1%), #f8e7c3 0); }
+
+/* One world's places */
+.pp-all { min-width: 0; border-left: 1px solid rgb(70 50 10 / .22); border-radius: 0 14px 14px 0; background: linear-gradient(90deg, rgb(70 50 10 / .17), rgb(70 50 10 / .05) 16px, transparent 38px); box-shadow: -18px 0 18px -18px rgb(70 50 10 / .35); }
+.pp-world { padding: 1rem 1.1rem 1.1rem 1.4rem; }
+@media screen {
+  .pp-all.one > .pp-world:not(.on) { display: none; }
+}
+@media screen and (scripting: enabled) {   /* the script is on its way: only the first world, or the one asked for */
+  .pp-all:not(.one, :has(:target)) > .pp-world:not(:first-child),
+  .pp-all:not(.one):has(:target) > .pp-world:not(:has(:target)) { display: none; }
+}
+.pp-head { display: flex; align-items: center; gap: .5rem 1rem; margin-bottom: .8rem; }
+.pp-tt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
+.pp-head h2 { margin: 0; color: var(--accent); }
+.pp-head h2:focus { outline: none; }
+.pp-head h2:focus-visible { outline: 3px solid var(--focus); }
+.pp-line { margin: 0; color: var(--muted); font-weight: 600; }
+.complete .pp-line::after { content: " \2605"; color: #d98f00; font-size: 1.2rem; }
+.pp-go { display: flex; align-items: center; gap: .5rem; margin: 0 0 0 auto; }
+.pp-go .btn { flex: none; }
+.pp-next { display: flex; align-items: center; gap: .6rem; padding: .2rem 1.1rem .2rem .5rem; border: 2px solid var(--accent); border-radius: 999px; background: var(--accent); color: #fff; font-size: .92rem; line-height: 1.2; text-decoration: none; }
+.pp-next:hover { filter: brightness(1.08); }
+.pp-next img { width: 42px; height: 42px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; }
+.pp-next b { display: block; font: 700 1.08rem/1.2 var(--serif); }
+
+/* The places: seven in a row on a laptop, four on a phone. The last tile turns the page, and fills what is left of its row. */
+.pp-grid { --cols: 7; --gap: .5rem; list-style: none; display: flex; flex-wrap: wrap; gap: .6rem var(--gap); margin: 0; padding: 0; }
+.pp-grid > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - .02px); min-width: 0; }
+.pp-grid > .pp-turn { flex-grow: 1; }
+.pp-grid a { display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%; padding: .25rem .1rem .3rem; border-radius: 14px; color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+.pp-art { --r: -6deg; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; width: min(84px, 100%); min-height: 0; aspect-ratio: 1; border: 2px dashed #c9bd9f; border-radius: 50%; background: rgb(255 255 255 / .55); transition: border-color .2s, transform .2s; }
+.pp-art img { width: 76%; height: 76%; object-fit: contain; filter: grayscale(1); opacity: .5; transition: filter .2s, opacity .2s; }
+.pp-name { text-wrap: balance; overflow-wrap: anywhere; }
+.pp-grid a:hover { color: var(--accent); }
+.pp-grid a:hover .pp-art { border-color: var(--accent); transform: scale(1.05); }
+.pp-grid a:hover img, .pp-grid .next img { filter: none; opacity: 1; }
+.pp-grid .got a { color: var(--ink); }
+.pp-grid .got .pp-art { border: 5px double var(--accent); background: color-mix(in srgb, var(--accent) 9%, #fff); transform: rotate(var(--r)); }
+.pp-grid .got img { filter: none; opacity: 1; }
+.pp-grid li:nth-child(5n+2) .pp-art { --r: 4deg; }
+.pp-grid li:nth-child(5n+3) .pp-art { --r: -3deg; }
+.pp-grid li:nth-child(5n+4) .pp-art { --r: 8deg; }
+.pp-grid li:nth-child(5n) .pp-art { --r: 2deg; }
+.pp-grid .next .pp-art { border: 3px solid var(--accent); }
+.pp-grid .next a { color: var(--accent); }
+.pp-st { position: relative; display: flex; margin-top: -1.15rem; padding: 0 .3rem; border: 1px solid color-mix(in srgb, var(--accent) 40%, #fff); border-radius: 999px; background: #fff; font-size: .9rem; line-height: 1.3; }
+.pp-st b, .pp-st i { font-style: normal; }
+.pp-st b { color: #d98f00; }
+.pp-st i { color: #d5cfc1; }
+.pp-all.one .got .pp-art { animation: pp-in .28s ease-out calc(min(var(--i), 24) * 22ms) backwards; }
+@keyframes pp-in { from { opacity: 0; transform: rotate(var(--r)) scale(1.5); } }
+.pp-turn a { justify-content: center; background: color-mix(in srgb, var(--accent) 9%, #fff); color: var(--accent); }
+.pp-turn .pp-art, .pp-turn a:hover .pp-art { width: min(64px, 100%); border: 0; }
+.pp-turn .pp-art img { width: 100%; height: 100%; filter: none; opacity: 1; }
+.pp-turn b { display: block; font: 700 1rem/1.15 var(--serif); }
+
+/* Badges: tap one, and the line under them tells how to win it */
+.pp-badges { padding-top: 1.6rem; }
+.pp-badges .pp-head { margin-bottom: .6rem; }
+.pp-badges h2 { color: var(--ink); }
+.badges { list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; }
+.medal { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 100%; height: 100%; padding: .55rem .2rem .5rem; border: 2px solid transparent; border-radius: 16px; background: none; color: var(--muted); font: 700 .95rem/1.15 var(--serif); text-align: center; cursor: pointer; }
+.medal:hover { background: #fff; }
+.medal[aria-pressed="true"] { border-color: var(--brand); background: #fff; }
+.medal-art { display: grid; place-items: center; flex: none; width: 76px; height: 76px; overflow: hidden; border: 4px solid #d8d1c3; border-radius: 50%; background: #f1ede5; }
+.medal-art img { width: 62px; height: auto; filter: grayscale(1); opacity: .45; }
+.got > .medal-art { border-color: var(--gold); background: radial-gradient(circle, #fff, #fbefd2); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f0d48f; }
+.got > .medal-art img { filter: none; opacity: 1; }
+.medal.got { color: var(--ink); }
+.badge-info { display: flex; align-items: center; gap: .9rem; min-height: 72px; margin-top: .6rem; padding: .5rem 1rem .5rem .6rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 4px 14px rgb(20 32 57 / .09); }
+.badge-info .medal-art { width: 56px; height: 56px; }
+.badge-info .medal-art img { width: 46px; }
+.badge-info p { flex: 1; margin: 0; line-height: 1.35; }
+.badge-info b { display: inline-block; margin-right: .4rem; font: 700 1.15rem/1.2 var(--serif); }
+.badge-info .btn { flex: none; }
+
+.pp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; padding-block: 1.4rem 2rem; }
+.pp-foot p { margin: 0; color: var(--muted); }
+.pp-foot p:first-child { flex: 1 1 340px; }
+.pp-foot p:last-child { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pp-paper { display: none; }
+
+@media (max-width: 1179px) {
+  .pp-book { grid-template-columns: 380px minmax(0, 1fr); }
+  .pp-tt { display: block; }
+  .pp-tt h2 { line-height: 1.1; }
+  .pp-grid { --cols: 5; }
+}
+@media (max-width: 979px) {   /* one page above the other */
+  .pp-book::after { display: none; }
+  .pp-id { grid-area: auto; }
+  .pp-book { grid-template-columns: minmax(0, 1fr); }
+  .pp-id { position: static; }
+  .pp-visas { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .pp-all { border-top: 1px dashed rgb(70 50 10 / .35); border-left: 0; border-radius: 0; background: linear-gradient(rgb(70 50 10 / .13), rgb(70 50 10 / .03) 14px, transparent 30px); box-shadow: none; }
+  .pp-world { padding: 1.1rem 1rem 1rem; }
+  .pp-grid { --cols: 8; }
+  .medal { font-size: .82rem; }
+  .medal-art { width: 60px; height: 60px; border-width: 3px; }
+  .medal-art img { width: 48px; }
+}
+@media (max-width: 760px) {
+  .pp-grid { --cols: 6; }
+  .badges { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .medal { font-size: .92rem; }
+  .medal-art { width: 72px; height: 72px; }
+  .medal-art img { width: 58px; }
+}
+@media (max-width: 620px) { .pp-visas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .pp-book { border-width: 6px; border-radius: 18px; }
+  .pp-id { padding: .7rem .8rem .7rem; }
+  .pp-id h1 { font-size: 1.75rem; }
+  .pp-lead { margin-bottom: .5rem; font-size: .98rem; }
+  .pp-total strong { font-size: 1.5rem; }
+  .pet-opt { min-height: 48px; padding: .15rem 0; }
+  .pet-opt img { width: 44px; height: 44px; }
+  .pet-opt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pet-pic { width: 112px; height: 116px; }
+  .pet-pic img { width: 96px; height: 100px; }
+  .pv-ring { width: 68px; }
+  .pv-name { font-size: .88rem; }
+  .pv-n { font-size: .8rem; }
+  .pp-world { padding: .9rem .5rem .7rem; }
+  .pp-head { display: block; margin-bottom: .7rem; padding-inline: .3rem; }
+  .pp-tt { display: flex; }
+  .pp-go { margin: .35rem 0 0; }
+  .pp-next { flex: 1; gap: .45rem; padding-right: .5rem; }
+  .pp-grid { --cols: 4; --gap: .3rem; }
+  .pp-grid a { font-size: .8rem; }
+  .pp-art { width: min(74px, 100%); }
+  .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; }
+  .medal { padding: .4rem .1rem; border-radius: 12px; font-size: .85rem; }
+  .medal-art { width: 64px; height: 64px; border-width: 3px; }
+  .medal-art img { width: 52px; }
+  .pp-badges:not([hidden]) { display: flex; flex-direction: column; }
+  .badge-info { position: sticky; top: .4rem; z-index: 2; order: 1; flex-wrap: wrap; gap: .4rem .7rem; margin: 0 0 .5rem; }
+  .badges { order: 2; }
+  .badge-info p { flex: 1 1 200px; font-size: .95rem; }
+  .badge-info b { display: block; }
+}
+@media (max-width: 400px) {
+  .pp-total { font-size: .95rem; }
+  .pp-total strong { font-size: 1.35rem; }
+  .pp-go .btn { padding-inline: .7rem; }
+}
+@media (pointer: coarse) {
+  .pet-change { display: inline-block; padding: .6rem 0; }
+  .pet-about .pp-bar, .pet-about p:last-child { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-pic.happy img, .pp-all.one .got .pp-art { animation: none; }
+}
+
+/* On paper: a passport to hand in, on one or two sheets: a line for the name, the counts, the badges won, and the places seen */
+@media print {
+  .pp-paper { display: flex; gap: 2rem; margin: 0 0 .5rem; font-weight: 600; }
+  .pp-paper span { flex: 1; border-bottom: 1px solid #888; }
+  .pp-lead, .pet-pick, .pet-change, .pp-go, .pp-turn, .badge-info, .pp-foot, .game-about, .pp-badges li:has(.medal:not(.got)), .pp-world:not(.has), .pp-grid li:not(.got), .pp-art, .pp-st { display: none !important; }
+  .passport-page .wrap { width: 100%; }
+  .pp-book { display: block; margin: 0; border: 0; background: none; box-shadow: none; }
+  .pp-id { position: static; display: grid; grid-template: auto auto auto 1fr / minmax(0, 4fr) minmax(0, 6fr); gap: 0 1.2rem; padding: .7rem .9rem; border: 2px solid var(--cover); border-radius: 14px; break-inside: avoid; }
+  .pp-id h1 { margin-bottom: .4rem; font-size: 22pt; }
+  .pp-visas { grid-area: 1 / 2 / 5 / 3; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+  .pp-visas a[aria-current], .pet-pic { background: none; box-shadow: none; }
+  .pp-tt { display: flex; }
+  .pv-ring, .pv-ring::before, .pp-bar, .pp-bar span, .got > .medal-art { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pp-badges { padding-top: .6rem; break-inside: avoid; }
+  .badges { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .2rem; }
+  .medal { padding: .2rem 0; border: 0; font-size: 8pt; }
+  .medal-art { width: 50px; height: 50px; }
+  .medal-art img { width: 40px; }
+  .pp-all { border: 0; background: none; box-shadow: none; }
+  .pp-world { margin-top: .45rem; padding: .25rem 0 0; border-top: 2px solid var(--accent); break-inside: avoid; }
+  .pp-head { margin-bottom: 0; }
+  .pp-head h2 { font-size: 13pt; }
+  .pp-line { font-size: 10pt; }
+  .pp-grid { display: block; }
+  .pp-grid > li, .pp-grid a { display: inline; padding: 0; font-size: 10pt; }
+  .pp-grid .got ~ .got::before { content: " \00b7  "; }
+}

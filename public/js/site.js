@@ -238,30 +238,9 @@
     p.append(bar(n, totals[w]), n + ' of ' + totals[w] + ' visited');
     card.querySelector('.wcard-go').before(p);
   });
-  var ppAll = document.querySelector('.pp-all');
-  if (ppAll) {
-    var sum = 0;
-    ppAll.querySelectorAll('.pp-world').forEach(function (sec) {
-      var items = sec.querySelectorAll('[data-pp]').length, g = sec.querySelectorAll('[data-pp].got').length;
-      sum += g;
-      sec.querySelector('.pp-n').textContent = g;
-      sec.querySelector('.pp-count').textContent = g;
-      sec.querySelector('.pp-bar span').style.width = (g / items * 100) + '%';
-      sec.classList.toggle('complete', g === items);
-    });
-    document.querySelector('.pp-total strong').textContent = sum;
-    var clear = document.querySelector('.pp-clear');
-    var saved = ['atlas.passport', 'atlas.badges', 'atlas.done', 'atlas.quiz', 'atlas.hunt', 'atlas.memory', 'atlas.challenges', 'atlas.challenge', 'atlas.city', 'atlas.cities', 'atlas.sort', 'atlas.shadows', 'atlas.zoom', 'atlas.odd', 'atlas.puzzle', 'atlas.cardmemory', 'atlas.checks', 'atlas.pet'];
-    clear.hidden = !saved.some(function (k) { return store.get(k, null) !== null; });
-    clear.addEventListener('click', function () {
-      if (!window.confirm('Clear your stamps, badges, scores and saved cities on this device? This cannot be undone.')) return;
-      saved.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-      location.reload();
-    });
-  }
 
   // ---------- Passport pet: one of the Life RPG game's pets, picked on the passport page ----------
-  // It's a baby until 20 stamps, young until 60, then grown. A tap gives a happy hop. Kept in this browser only.
+  // It's a baby until 20 stamps, young until 60, then grown. Kept in this browser only.
   var PETS = { dog: 'puppy', cat: 'kitten', lamb: 'lamb', horse: 'pony', robodog: 'robo pup', fox: 'desert fox' };
   var GROW = [['baby', 'Baby', 0], ['young', 'Young', 20], ['grown', 'Grown', 60]];
   var pet = store.get('atlas.pet', null);
@@ -275,27 +254,6 @@
     ppNote.prepend(pi);
     ppNote.classList.add('has-pet');
     if (ppNew && a && n === GROW[a][2]) ppNote.insertBefore(document.createTextNode('Your ' + PETS[pet.kind] + ' grew up! It is ' + GROW[a][1].toLowerCase() + ' now. '), ppNote.lastChild);
-  }
-  var petBox = document.querySelector('.pp-pet');
-  if (petBox) {
-    petBox.hidden = false;
-    var pick = petBox.querySelector('.pet-pick'), home = petBox.querySelector('.pet-home'), pic = petBox.querySelector('.pet-pic');
-    var drawPet = function () {
-      pick.hidden = !!pet; home.hidden = !pet;
-      if (!pet) return;
-      var n = stampCount(), a = petAge(n), next = GROW[a + 1], img = pic.querySelector('img');
-      img.src = petSrc(pet.kind, a, 512);
-      pic.setAttribute('aria-label', 'Pat your ' + PETS[pet.kind]);
-      petBox.querySelector('.pet-name').textContent = GROW[a][1] + ' ' + PETS[pet.kind];
-      petBox.querySelector('.pet-next').textContent = next ? (next[2] - n) + (next[2] - n === 1 ? ' more stamp' : ' more stamps') + ' until it is ' + next[1].toLowerCase() + '.' : 'All grown up! Thank you for exploring.';
-      petBox.querySelector('.pp-bar span').style.width = (next ? (n - GROW[a][2]) / (next[2] - GROW[a][2]) * 100 : 100) + '%';
-    };
-    petBox.querySelectorAll('.pet-opt').forEach(function (b) {
-      b.addEventListener('click', function () { pet = { kind: b.getAttribute('data-pet') }; store.set('atlas.pet', pet); drawPet(); pic.focus(); });
-    });
-    pic.addEventListener('click', function () { pic.classList.remove('happy'); void pic.offsetWidth; pic.classList.add('happy'); });
-    petBox.querySelector('.pet-change').addEventListener('click', function () { pet = null; drawPet(); petBox.querySelector('.pet-opt').focus(); });
-    drawPet();
   }
 
   // ---------- Badges: earned by exploring and playing (passport page), with a note when one is new ----------
@@ -335,19 +293,6 @@
     ['planner', 'challenge', 'quiz', 'hunt', 'memory', 'words', 'sort', 'shadows', 'zoom', 'odd', 'puzzle'].forEach(function (k) { if (done[k]) got[k] = 1; });
     return got;
   };
-  var drawBadges = function (got) {
-    var box = document.querySelector('[data-badges]');
-    if (!box) return;
-    box.innerHTML = '';
-    BADGES.forEach(function (b) {
-      var li = make('li', 'medal' + (got[b[0]] ? ' got' : ''));
-      var art = make('span', 'medal-art'), im = make('img');
-      im.src = '/assets/thumbs/' + b[3] + '.webp?v=' + THUMBS_V; im.alt = ''; im.loading = 'lazy';
-      art.appendChild(im);
-      li.append(art, make('span', 'medal-name', b[1]), make('span', 'medal-how', got[b[0]] ? 'Earned!' : b[2]));
-      box.appendChild(li);
-    });
-  };
   var toastList = [], toastTimer = 0;
   var showToast = function (list) {
     var old = document.querySelector('.toast');
@@ -381,9 +326,13 @@
       // a badge earned by opening the page waits a moment, so it doesn't cover the page as it opens
       if (onLoad) setTimeout(function () { showToast(fresh); }, 3500); else showToast(fresh);
     }
-    drawBadges(got);
   };
   window.atlasBadges(true);
+  // The passport page's own script (public/js/passport.js) shows all of this.
+  window.atlasPassport = {
+    store: store, make: make, names: NAMES, totals: totals, visited: visited, stamps: function () { stamps = store.get(PP, {}) || {}; return stamps; },
+    badges: BADGES, earned: earned, thumbsV: THUMBS_V, pets: PETS, grow: GROW, petAge: petAge, petSrc: petSrc, stampCount: stampCount
+  };
 
   // Question bank: a question of the day (the same for everyone on a given day), and another on request.
   var qotd = document.querySelector('.qotd');

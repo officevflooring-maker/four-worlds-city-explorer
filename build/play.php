@@ -824,69 +824,84 @@ HTML,
 ]);
 
 // ---------- Passport ----------
+// An open passport: on the left page the pet, the count, and the seven worlds and the badges as rings that fill up; on the right
+// page the places of one world. The badges are under it. Without scripts every world is open, and the rings are links to them.
+// Browser side: public/js/passport.js and public/css/passport.css.
 $pp = '';
+$ppVisas = '';
 $ppTotal = 0;
-foreach (WORLD_ORDER as $w) {
+foreach (WORLD_ORDER as $i => $w) {
   $li = '';
   foreach ($WORLD_DATA[$w]['pages'] as $slug => $r) {
-    $li .= '<li data-pp="' . "$w/$slug" . '"><a href="/worlds/' . $w . '/' . $slug . '/"><span class="pp-art">' . thumb_img(thumb($w, $slug)) . '</span><span class="pp-name">' . h($r['name']) . '</span></a></li>';
+    $q = $GLOBALS['CHECKS']["$w/$slug"];   // nearly every word quiz has three stars; the others say how many
+    $li .= '<li data-pp="' . "$w/$slug" . '"' . ($q === 3 ? '' : ' data-q="' . $q . '"') . '><a href="/worlds/' . $w . '/' . $slug . '/"><span class="pp-art">' . thumb_img(thumb($w, $slug)) . '</span><span class="pp-name">' . h($r['name']) . '</span></a></li>';
   }
   $n = count($WORLD_DATA[$w]['pages']);
   $ppTotal += $n;
+  $face = fn($w, $attrs = 'loading="lazy"') => thumb_img(thumb($w, $WORLDS[$w]['card']), '', $attrs);
+  $ppVisas .= '<li class="world-' . $w . '"><a href="#pp-' . $w . '" data-pick="' . $w . '"><span class="pv-ring">' . $face($w, '') . '</span><span class="pv-name">' . h($WORLDS[$w]['short']) . '</span> <span class="pv-n"><b>0</b> of ' . $n . '</span></a></li>';
+  $turn = WORLD_ORDER[($i + 1) % count(WORLD_ORDER)];
   $pp .= '<section class="pp-world world-' . $w . '" data-world="' . $w . '" aria-labelledby="pp-' . $w . '">'
-    . '<div class="pp-head"><p class="pp-stamp" aria-hidden="true"><span class="pp-n">0</span><span class="pp-of">of ' . $n . '</span></p>'
-    . '<div><h2 id="pp-' . $w . '"><a href="/worlds/' . $w . '/">' . h($WORLDS[$w]['name']) . '</a></h2><p class="pp-line"><span class="pp-count">0</span> of ' . $n . ' places visited</p><div class="pp-bar" aria-hidden="true"><span></span></div></div></div>'
-    . '<ul class="pp-grid">' . $li . '</ul></section>';
+    . '<div class="pp-head"><div class="pp-tt"><h2 id="pp-' . $w . '">' . h($WORLDS[$w]['name']) . '</h2><p class="pp-line"><span class="pp-count">0</span> of ' . $n . ' stamps</p></div>'
+    . '<p class="pp-go"><a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/">Open the map</a></p></div>'
+    . '<ul class="pp-grid">' . $li . '<li class="pp-turn world-' . $turn . '"><a href="#pp-' . $turn . '"><span class="pp-art">' . $face($turn) . '</span><span class="pp-name">Next page <b>' . h($WORLDS[$turn]['name']) . '</b></span></a></li></ul></section>';
 }
 // The passport pet: the Life RPG game's six pets (tools/copy-pets.sh). One is picked here, and it grows from a baby
-// to young to grown as stamps are collected (public/js/site.js). Hidden until the script shows it.
+// to young to grown as stamps are collected. Hidden until the script shows it.
 $ppPets = '';
 foreach (PETS as $k => $name) {
   $ppPets .= '<li><button type="button" class="pet-opt" data-pet="' . $k . '"><img src="/assets/pets/' . $k . '-baby-256.webp" width="256" height="'
     . getimagesize(PUB . "/assets/pets/$k-baby-256.webp")[1] . '" alt="" loading="lazy" decoding="async"><span>' . h($name) . '</span></button></li>';
 }
-$ppExtras = game_extras('', 'Every place or vehicle page you open adds a stamp to your passport. Badges come from exploring every world and from playing the games.',
-  'Nothing is sent anywhere: your stamps and badges are kept only in this browser, on this device.', 'How it works', 'Private by design');
+$ppStar = '<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M15 27 9 45l9-3 5 5 4-14M33 27l6 18-9-3-5 5-4-14" fill="#23396b"/><circle cx="24" cy="19" r="17" fill="#f0b13c" stroke="#b87a10" stroke-width="2"/><path d="m24 8 3.3 7 7.7.9-5.7 5.2 1.5 7.6L24 25l-6.8 3.7 1.5-7.6L13 15.9l7.7-.9z" fill="#fff"/></svg>';
+$ppExtras = game_extras('', 'Open any place or vehicle and it gets a stamp. Its word quiz has three stars to win. Badges come from exploring the worlds and from playing the games.',
+  'Set a goal, such as ten stamps in Ancient Rome, or one in every world. When they reach it, students can print their passport and hand it in.', 'How it works', 'In class');
 page('/play/passport/', [
   'title' => 'Your city passport: collect a stamp for every place',
-  'desc' => h("Collect a stamp for each of the $ppTotal places and vehicles you visit in seven city worlds, and earn badges. Stamps stay on your own device."),
+  'desc' => h("Collect a stamp for each of the $ppTotal places and vehicles in seven city worlds, win stars and badges, and raise a pet. Everything stays on your own device."),
   'class' => 'play passport-page',
+  'css' => ['passport'],
+  'js' => ['passport'],
   'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">Passport</li></ol></nav>
+  <p class="pp-paper" aria-hidden="true"><span>Name</span><span>Date</span></p>
 </div>
-<section class="wrap section page-head">
-  <h1>Your city passport</h1>
-  <p class="lead">Every place you open gets a stamp. Gray ones are still waiting for you.</p>
-  <p class="pp-total"><strong>0</strong> of {$ppTotal} stamps collected</p>
-</section>
-<section class="wrap pp-pet" aria-labelledby="pet-h" hidden>
-  <h2 id="pet-h">Your passport pet</h2>
-  <div class="pet-pick">
-    <p class="pp-line">Choose a pet. It starts as a baby and grows up as you collect stamps.</p>
-    <ul class="pet-opts">{$ppPets}</ul>
-  </div>
-  <div class="pet-home" hidden>
-    <button type="button" class="pet-pic" aria-label="Pat your pet"><img alt="" width="256" height="256"></button>
-    <div class="pet-about">
-      <p class="pet-name"></p>
-      <p class="pet-next"></p>
-      <div class="pp-bar" aria-hidden="true"><span></span></div>
-      <p><button type="button" class="btn btn-quiet pet-change">Choose a different pet</button></p>
+<section class="wrap pp-book" aria-labelledby="pp-h">
+  <div class="pp-id">
+    <h1 id="pp-h">Your city passport</h1>
+    <p class="pp-lead">Every place you open gets a stamp.</p>
+    <div class="pp-pet" role="group" aria-label="Your passport pet" hidden>
+      <div class="pet-pick">
+        <p class="pet-ask">Pick a pet. It grows with your stamps.</p>
+        <ul class="pet-opts">{$ppPets}</ul>
+      </div>
+      <div class="pet-home" hidden>
+        <button type="button" class="pet-pic" aria-label="Pat your pet"></button>
+        <div class="pet-about">
+          <p class="pet-name"></p>
+          <p class="pet-next"></p>
+          <div class="pp-bar" aria-hidden="true"><span></span></div>
+          <p><button type="button" class="linkish pet-change">Change pet</button></p>
+        </div>
+      </div>
     </div>
+    <p class="pp-total"><span><strong>0</strong> of {$ppTotal} stamps</span> <span class="pp-stars" hidden><strong>0</strong> of <span></span> stars</span></p>
+    <div class="pp-bar" aria-hidden="true"><span></span></div>
+    <ul class="pp-visas">{$ppVisas}<li class="pv-badges" hidden><a href="#badges-h"><span class="pv-ring">{$ppStar}</span><span class="pv-name">Badges</span> <span class="pv-n"><b>0</b> of 20</span></a></li></ul>
   </div>
+  <div class="pp-all">{$pp}</div>
 </section>
-<section class="wrap pp-badges" aria-labelledby="badges-h">
-  <h2 id="badges-h">Badges</h2>
-  <p class="pp-line">Earn badges by exploring and playing the games.</p>
-  <ul class="badges" data-badges></ul>
+<section class="wrap pp-badges" aria-labelledby="badges-h" hidden>
+  <div class="pp-head"><div class="pp-tt"><h2 id="badges-h">Badges</h2><p class="pp-line"><span class="pp-count">0</span> of 20</p></div></div>
+  <ul class="badges"></ul>
+  <div class="badge-info"></div>
 </section>
-<div class="wrap pp-all">{$pp}</div>
-<section class="wrap section pp-foot">
-  <p>Stamps, badges, scores and your saved cities stay only in this browser, on this device. Nobody else can see them.</p>
-  <p><button type="button" class="btn btn-quiet pp-clear" hidden>Clear all my saved progress</button></p>
+<section class="wrap pp-foot" aria-label="Your saved progress">
+  <p>Stamps, stars, badges, scores and your saved cities stay only in this browser, on this device. Nobody else can see them.</p>
+  <p><button type="button" class="btn pp-print" hidden>Print my passport</button> <button type="button" class="btn btn-quiet pp-clear" hidden>Clear all my saved progress</button></p>
 </section>
-<noscript><style>.pp-grid img { filter: none; opacity: 1; }</style><p class="wrap setting-note">Passport stamps need JavaScript, but every place is still listed here.</p></noscript>
+<noscript><style>.pp-grid img { filter: none !important; opacity: 1 !important; }</style><p class="wrap setting-note">Passport stamps need JavaScript, but every place is still listed here.</p></noscript>
 {$ppExtras}
 HTML,
   'ld' => [crumbs([['Home', '/'], ['Play and create', '/play/'], ['Passport', '/play/passport/']])],

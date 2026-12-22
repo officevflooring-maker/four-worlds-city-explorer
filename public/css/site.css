@@ -992,37 +992,17 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .q-review a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; }
 .q-review img { width: 42px; height: 42px; object-fit: contain; }
 
-/* ---------- Passport ---------- */
-.pp-total { font-size: 1.15rem; font-weight: 600; }
-.pp-total strong { font: 700 2rem/1 var(--serif); color: var(--brand); }
-.pp-world { padding-block: 1.5rem; border-top: 1px solid var(--line); }
-.pp-head { display: flex; align-items: center; gap: 1.3rem; margin-bottom: 1rem; }
-.pp-head h2 { margin: 0; }
-.pp-head h2 a { color: var(--accent); text-decoration: none; }
-.pp-stamp { display: grid; place-content: center; flex: none; width: 96px; height: 96px; margin: 0; border: 5px double var(--accent); border-radius: 50%; background: color-mix(in srgb, var(--accent) 8%, #fff); color: var(--accent); line-height: 1; text-align: center; transform: rotate(-8deg); }
-.pp-n { font: 700 2.1rem/1 var(--serif); }
-.pp-of { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.pp-world.complete .pp-stamp { background: var(--accent); color: #fff; }
-.pp-line { margin: .25rem 0 .45rem; color: var(--muted); font-weight: 600; }
-.pp-bar, .pp-mini { display: block; overflow: hidden; width: min(380px, 100%); height: 10px; border-radius: 999px; background: #ebe4d6; }
-.pp-bar span, .pp-mini span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .5s; }
-.pp-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; margin: 0; padding: 0; }
-.pp-grid a { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%; padding: .5rem .4rem .6rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--muted); font-size: .85rem; font-weight: 600; text-align: center; text-decoration: none; }
-.pp-grid a:hover { border-color: var(--accent); color: var(--ink); }
-.pp-art { display: grid; place-items: center; width: 84px; height: 84px; }
-.pp-grid img { width: auto; max-height: 84px; filter: grayscale(1); opacity: .35; transition: filter .3s, opacity .3s; }
-.pp-grid a:hover img { opacity: .7; }
-.pp-grid .got a { border-color: color-mix(in srgb, var(--accent) 45%, #fff); background: color-mix(in srgb, var(--accent) 6%, #fff); color: var(--ink); }
-.pp-grid .got img { filter: none; opacity: 1; }
+/* ---------- Passport stamps on other pages (the passport itself: passport.css) ---------- */
+.pp-mini { display: block; overflow: hidden; width: min(380px, 100%); height: 10px; border-radius: 999px; background: #ebe4d6; }
+.pp-mini span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .5s; }
 .place-link a { position: relative; }
-.pp-grid .got a::after, .place.got > a::after { content: "\2713"; position: absolute; top: .45rem; right: .45rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 2px solid #fff; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 800; box-shadow: 0 2px 6px rgb(0 0 0 / .25); transform: rotate(-12deg); }
+.place.got > a::after { content: "\2713"; position: absolute; top: .45rem; right: .45rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 2px solid #fff; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 800; box-shadow: 0 2px 6px rgb(0 0 0 / .25); transform: rotate(-12deg); }
 .pp-note { margin: 1rem 0 0; padding: .55rem .9rem; border: 1px dashed color-mix(in srgb, var(--accent) 55%, #fff); border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, #fff); font-size: .95rem; font-weight: 600; }
 .pp-check { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; margin-right: .15rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .75rem; }
 .pp-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--muted); font-weight: 600; }
 .pp-progress .pp-mini { width: 140px; }
 .wcard-pp { display: flex; align-items: center; gap: .5rem; margin: -.3rem 0 .7rem; color: var(--accent); font-size: .85rem; font-weight: 700; }
 .wcard-pp .pp-mini { width: 90px; height: 8px; }
-.pp-foot p { color: var(--muted); }
 
 @media (max-width: 760px) {
   .play-cards, .qmodes { grid-template-columns: minmax(0, 1fr); }
@@ -1033,9 +1013,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .qmode-art img { width: 92px; height: auto; }
   .qmode-title { padding-top: .8rem; }
   .qmode .what, .qbest { padding-bottom: .2rem; }
-  .pp-head { gap: .9rem; }
-  .pp-stamp { width: 78px; height: 78px; }
-  .pp-n { font-size: 1.7rem; }
 }
 @media (max-width: 560px) {
   .quiz-play { padding: .6rem .7rem .7rem; }
@@ -1053,9 +1030,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .q-options:not(:has(.wrong)) .q-opt.right { grid-column: 1 / -1; }
   .game-foot .btn { padding: .55rem 1.1rem; font-size: .95rem; }
   .game-foot .mem-status, .game-foot .cm-status { flex-basis: 100%; }
-  .pp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
-  .pp-art { width: 64px; height: 64px; }
-  .pp-grid img { max-height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .play-card a:hover, .qmode:hover { transform: none; }
@@ -1239,39 +1213,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 }
 @media (max-width: 560px) { .ws-grid { gap: 2px; padding: 5px; border-radius: 12px; } .ws-row { gap: 2px; } }
 
-/* ---------- Passport badges and the new-badge note ---------- */
-.pp-badges { padding-bottom: 1rem; }
-/* The passport pet (public/js/site.js): six to pick from, then the one picked, growing with the stamps */
-.pp-pet { padding-bottom: 1rem; }
-.pet-opts { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; margin: .6rem 0 0; padding: 0; }
-.pet-opt { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 100%; padding: .7rem .5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); font: 700 1rem/1.2 var(--serif); color: var(--ink); cursor: pointer; }
-.pet-opt img { width: 96px; height: 96px; max-width: 100%; object-fit: contain; transition: transform .2s; }
-@media (max-width: 600px) { .pet-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.pet-opt:hover { border-color: var(--gold); }
-.pet-opt:hover img { transform: translateY(-4px) rotate(-3deg); }
-.pet-home { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: .6rem; padding: 1rem 1.2rem; border: 2px solid #e7c977; border-radius: 20px; background: radial-gradient(circle at 20% 60%, #fffaf0, #fff); }
-.pet-pic { display: grid; place-items: end center; width: 190px; height: 190px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 50% 85%, #f3e7c8 0 38%, transparent 39%); cursor: pointer; }
-.pet-pic img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-.pet-pic.happy img { animation: pet-hop .6s ease-out; }
-@keyframes pet-hop { 30% { transform: translateY(-18%) rotate(-4deg); } 60% { transform: translateY(0) rotate(2deg); } }
-.pet-pic:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-.pet-about { flex: 1 1 220px; }
-.pet-about p { margin: 0 0 .4rem; }
-.pet-name { font: 700 1.4rem/1.2 var(--serif); }
-.pet-about .pp-bar { max-width: 320px; margin-bottom: .8rem; }
+/* ---------- The pet in the stamp note, and the new-badge note ---------- */
 .pp-note.has-pet { display: flow-root; }
 .pp-pet-pic { float: left; width: 46px; height: 46px; margin: -.2rem .6rem -.2rem 0; object-fit: contain; }
-.badges { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; margin: .6rem 0 0; padding: 0; }
-.medal { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .8rem .6rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-align: center; }
-.medal-art { display: grid; place-items: center; width: 84px; height: 84px; overflow: hidden; border: 4px solid #d8d1c3; border-radius: 50%; background: #f1ede5; }
-.medal-art img { width: 70px; height: auto; filter: grayscale(1); opacity: .4; }
-.medal-name { font: 700 1rem/1.2 var(--serif); color: var(--muted); }
-.medal-how { color: var(--muted); font-size: .82rem; }
-.medal.got { border-color: #e7c977; background: linear-gradient(180deg, #fffaf0, #fff); }
-.medal.got .medal-art { border-color: var(--gold); background: radial-gradient(circle, #fff, #fbefd2); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #f0d48f; }
-.medal.got .medal-art img { filter: none; opacity: 1; }
-.medal.got .medal-name { color: var(--ink); }
-.medal.got .medal-how { color: #8a5a00; font-weight: 700; }
 .toast { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: .7rem; max-width: min(360px, calc(100% - 32px)); padding: .7rem .8rem; border: 2px solid var(--gold); border-radius: 16px; background: var(--paper); box-shadow: 0 14px 34px rgb(20 32 57 / .3); animation: toast-in .4s ease-out; }
 .toast img { flex: none; width: 52px; height: 52px; object-fit: contain; }
 .toast p { margin: 0; font-weight: 700; }
@@ -1282,6 +1226,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 
 /* ---------- Teachers: classroom tools, worksheets, glossary, question bank ---------- */
 .tools { padding-bottom: .5rem; }
+.tools .guide-grid > li { flex-basis: 200px; }   /* five in a row on a laptop */
 .tool-card a { border-top-color: var(--gold); }
 /* A printable as a card: the top of its page peeks out of a colored pocket. */
 .sheet-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; padding: 0; }
@@ -1445,7 +1390,6 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 }
 @media (prefers-reduced-motion: reduce) {
   .mem-inner, .cm-inner { transition: none; }
-  .pet-pic.happy img, .pet-opt img { animation: none; transition: none; }
   .toast { animation: none; }
   .city .tile.hunt-no img { animation: none; }
   .play-card a:hover .pa-lens img { transform: scale(1.18); }
@@ -2407,6 +2351,8 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .wcard-text .tag { font-size: .68rem; line-height: 1.3; letter-spacing: .03em; }
   .wcard-text h3 { margin: 0; font-size: 1.15rem; }
   .wcard-text .what, .wcard-links, .go-x { display: none; }
+  .wcard-pp { display: block; margin: .2rem 0 .3rem; font-size: .82rem; line-height: 1.3; }
+  .wcard-pp .pp-mini { display: block; width: auto; height: 6px; margin: 0 0 .25rem; }
   .wcard-go { margin-top: auto; }
 }
 @media (max-width: 560px) {

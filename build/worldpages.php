@@ -461,6 +461,7 @@ HTML,
       $ask = stripos($d, $t) === false ? ' data-more="' . h(implode('|', other_words($w, $slug, $t, $d))) . '"' : '';
       $words .= "<div$ask><dt>" . h($t) . '</dt><dd>' . h($d) . '</dd></div>';
     }
+    $GLOBALS['CHECKS']["$w/$slug"] = substr_count($words, ' data-more=');   // stars to win in the word quiz, for the passport (play.php)
     $srcs = '';
     foreach ($r['sources'] as $s) {
       if (!isset($D['sources'][$s])) { fwrite(STDERR, "unknown source $w/$slug: $s\n"); continue; }
