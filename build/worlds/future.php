@@ -912,8 +912,9 @@ $FUTURE = [
 ];
 
 $WORLD_DATA['future'] = [
-  'title'    => 'Robotic Future: 34 buildings for living on the Moon and Mars',
+  'title'    => 'Robotic Future: 34 Buildings for Living on the Moon and Mars',
   'desc'     => 'Explore a possible future city on the Moon and Mars: 34 buildings, the real space technology behind each, and how it would be powered and built.',
+  'h2'       => '%d buildings for the Moon and Mars',   // over the list of its pages; %d is the number of places
   'intro'    => 'One possible future: a settlement on the Moon or Mars. Each building explains how it could work, the real space technology that exists today, and how it would be powered, built and kept running.',
   'note'     => 'This is speculative design, not a prediction. Each page marks what is real today and what is still a possible future.',
   'aka'      => 'Topic',

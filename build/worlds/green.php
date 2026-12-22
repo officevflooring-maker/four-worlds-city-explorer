@@ -1007,8 +1007,9 @@ $GREEN = [
 ];
 
 $WORLD_DATA['green'] = [
-  'title'    => 'Green World: nature-inspired buildings, real nature technology',
+  'title'    => 'Green World: 35 Nature-Inspired Buildings, Real Science',
   'desc'     => 'Explore a nature-inspired city where each of 35 buildings pairs a design idea with real nature-based technology, from root bridges to seed vaults.',
+  'h2'       => '%d nature-inspired buildings and places',   // over the list of its pages; %d is the number of places
   'intro'    => 'A city that grows with the forest. Its buildings are design ideas drawn from nature, and each page shows the real science and nature-based technology that could make parts of it possible.',
   'note'     => 'This world is drawn from real nature and does not describe any real culture. Each page marks what is a design idea, what is real today and what is still being researched. A few pages also share Bible verses about the Creator: the Bible says that all things were made through Jesus (John 1:3).',
   'aka'      => 'Real-world idea',

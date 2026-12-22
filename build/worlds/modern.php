@@ -1029,9 +1029,10 @@ $MODERN = [
 ];
 
 $WORLD_DATA['modern'] = [
-  'title'    => 'Modern Town: 36 buildings and how a town works',
-  'desc'     => 'Explore an illustrated modern town: 36 buildings and systems, from libraries and clinics to water treatment, and why every town needs them.',
-  'intro'    => 'An imagined modern town with real buildings. Open any of its 36 buildings and systems to learn why towns need them, how they are built and how they serve the people who live there.',
+  'title'    => 'Modern Town: 36 Town Buildings and What Each One Does',
+  'desc'     => 'The buildings in a modern town, in pictures: homes, shops, a school, a town hall, a clinic and more. See what each of the 36 does and why a town needs it.',
+  'h2'       => '%d town buildings and places',   // over the list of its pages; %d is the number of places
+  'intro'    => 'A modern town is a place where people live and work close together and share services like clean water, schools and safe streets. This one is imagined, but its buildings are the kinds real towns have. Open any of the 36 to learn why towns need it and how it works.',
   'note'     => 'This town is imagined, not a specific real place. The facts on each page are about real buildings and systems and list their sources.',
   'aka'      => 'Topic',
   'defaultTag' => 'real',

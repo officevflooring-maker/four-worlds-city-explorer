@@ -171,14 +171,76 @@ $SHEETS[] = ['city-needs-poster', 'City needs', '10 things every city needs: pos
     . h(implode(', ', array_map(fn($k, $c) => ($k + 1) . ' ' . lcfirst($c[0]), array_keys(array_values($CITY_NEEDS)), array_values($CITY_NEEDS)))) . '">',
   ''];
 
-$sheetCards = '';
-$kinds = [];
-foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades]) $kinds[$kind][] = '<li class="guide-card"><a href="/teachers/worksheets/' . $slug . '/"><span class="tag">' . h($kind) . ' · Grades ' . h($grades) . '</span><span class="guide-title">' . h($h1) . '</span><span class="what">' . h($desc) . '</span></a></li>';
-foreach ($kinds as $kind => $cards) $sheetCards .= '<section class="cat" aria-labelledby="k-' . strtolower(strtr($kind, ' ', '-')) . '"><h2 id="k-' . strtolower(strtr($kind, ' ', '-')) . '">' . h($kind === 'Vocabulary' ? 'Vocabulary matching' : ($kind === 'Word search' ? 'Word searches' : ($kind === 'Compare' ? 'Compare chart' : ($kind === 'Matching' ? 'Same job matching' : ($kind === 'Planning' ? 'Plan a city' : 'What a city needs'))))) . '</h2><ul class="guide-grid">' . implode('', $cards) . '</ul></section>';
+// The design a city project: cards to cut out and a rubric, from the lists in teach.php.
+$jobsH = '';
+foreach ($CITY_JOBS as [$name, $what, $ask, $pic]) $jobsH .= '<li>' . thumb_img(thumb(...explode('/', $pic)), '', '') . '<b>' . h($name) . '</b><span>' . h($what) . '</span><em>Ask: ' . h($ask) . '</em></li>';
+$surprisesH = '';
+foreach ($CITY_SURPRISES as [$name, $what, $pic]) $surprisesH .= '<li>' . thumb_img(thumb(...explode('/', $pic)), '', '') . '<b>' . h($name) . '</b><span>' . h($what) . '</span></li>';
+$SHEETS[] = ['city-project-cards', 'City project', 'City project cards', 'City project cards: team jobs and surprises to print',
+  'Free printable cards for a design a city project: four team jobs and six surprises, from a flood to a new factory. Print the page and cut them out.',
+  '5-9', 'one page',
+  '<h2>Design a city: project cards</h2><p class="sheet-do">Cut out the cards. Everyone on the team takes a job. When your map is ready, draw a surprise and change your city.</p>'
+    . '<h3>Team jobs</h3><ul class="cut-cards cut-jobs">' . $jobsH . '</ul><h3>Surprises</h3><ul class="cut-cards">' . $surprisesH . '</ul>',
+  ''];
+$rubricH = '<tr><th scope="col"><span class="sr-only">Look at</span></th>';
+foreach (RUBRIC_POINTS as $pt) $rubricH .= '<th scope="col"><b>' . $pt[0] . '</b> ' . h(substr($pt, 2)) . '</th>';
+$rubricH .= '<th scope="col">Points</th></tr></thead><tbody>';
+foreach ($CITY_RUBRIC as $row) $rubricH .= '<tr><th scope="row">' . h($row[0]) . '</th>' . implode('', array_map(fn($c) => '<td>' . h($c) . '</td>', array_slice($row, 1))) . '<td></td></tr>';
+$SHEETS[] = ['city-project-rubric', 'City project', 'City project rubric', 'City project rubric: free one-page printable',
+  'A free one-page rubric for a design a city project: the map, the needs, the reasons, fairness and the presentation, with four levels each and room for comments.',
+  '5-9', 'one page',
+  '<div class="sheet-name"><span>Team: </span><span>City: </span></div><h2>Design a city: rubric</h2><p class="sheet-do">Circle one box in each row. Write the points at the end of the row, then add them up.</p>'
+    . '<table class="rubric"><thead>' . $rubricH . '<tr><th scope="row" colspan="5">Total, out of ' . 4 * count($CITY_RUBRIC) . '</th><td></td></tr></tbody></table>'
+    . '<p class="sheet-do">What this team did best</p><div class="lines"></div><p class="sheet-do">One thing to try next time</p><div class="lines"></div>',
+  ''];
+
+// The page of printables. First the sheets about planning and comparing cities, in this order and each with a line of its
+// own; then the word sheets and the word searches, one of each for every world.
+const HUB_SHEETS = [
+  'plan-a-city' => 'Draw a city on a grid and list what you build.',
+  'city-project-cards' => 'Four team jobs and six surprises to cut out.',
+  'city-project-rubric' => 'Five things to look at, 20 points in all.',
+  'city-needs-poster' => 'A picture for every need, for the wall.',
+  'city-needs-matching' => 'Match ten places to the need each one meets.',
+  'compare-four-cities-chart' => 'How each world gets water, travels and more.',
+  'rome-and-today-matching' => 'Buildings with the same job, then and now.',
+  'earth-and-mars-matching' => 'Buildings with the same job on two planets.',
+];
+$sheetBy = array_column($SHEETS, null, 0);
+// A printable as a card: a picture of its page, its name and, when there is one, its line.
+function sheet_card($slug, $name = '') {
+  global $sheetBy, $WORLDS;
+  [, , $h1, , , $grades] = $sheetBy[$slug];
+  $line = HUB_SHEETS[$slug] ?? '';
+  $w = strtok($slug, '-');
+  return '<li class="sheet-card' . (isset($WORLDS[$w]) ? " world-$w" : '') . '"><a href="/teachers/worksheets/' . $slug . '/"><span class="sheet-art">' . sheet_pic($slug) . '</span>'
+    . ($line ? '<span class="tag">Grades ' . h($grades) . '</span>' : '') . '<span class="sheet-t">' . h($name ?: $h1) . '</span>' . ($line ? '<span class="what">' . h($line) . '</span>' : '') . '</a></li>';
+}
+foreach (array_keys($sheetBy) as $s) if (!isset(HUB_SHEETS[$s]) && !preg_match('/-(vocabulary|word-search)$/', $s)) fwrite(STDERR, "printable not on the worksheets page: $s\n");
+$sheetCards = '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', array_keys(HUB_SHEETS))) . '</ul></section>';
+foreach ([['vocabulary', 'Key words', 'Match ten words to their meanings. Grades 3 to 8, with an answer key.'],
+          ['word-search', 'Word searches', 'Find ten words and read what each one means. Grades 2 to 6, with an answer key.']] as [$kind, $h2, $line])
+  $sheetCards .= '<section class="cat" aria-labelledby="k-' . $kind . '"><h2 id="k-' . $kind . '">' . $h2 . '</h2><p>' . $line . '</p><ul class="sheet-grid sheet-grid-7">'
+    . implode('', array_map(fn($w) => sheet_card("$w-$kind", $WORLDS[$w]['name']), WORLD_ORDER)) . '</ul></section>';
+// Four more to look at under each printable: a world's other sheet first, then the ones after it on the page.
+function more_sheets($slug) {
+  global $WORLDS;
+  $hub = array_keys(HUB_SHEETS);
+  $w = strtok($slug, '-');
+  if (isset($WORLDS[$w])) {
+    $kind = substr($slug, strlen($w) + 1);
+    $next = WORLD_ORDER[(array_search($w, WORLD_ORDER) + 1) % count(WORLD_ORDER)];
+    $list = ["$w-" . ($kind === 'vocabulary' ? 'word-search' : 'vocabulary'), "$next-$kind", 'plan-a-city', 'city-needs-poster'];
+  } else {
+    $k = array_search($slug, $hub);
+    $list = array_map(fn($n) => $hub[($k + $n) % count($hub)], [1, 2, 3, 4]);
+  }
+  return '<ul class="sheet-grid">' . implode('', array_map('sheet_card', $list)) . '</ul>';
+}
 $sheetCount = count($SHEETS);
 page('/teachers/worksheets/', [
   'title' => 'Free printable city worksheets with answer keys',
-  'desc' => h("$sheetCount free printable worksheets for classrooms: vocabulary matching, word searches, a compare chart, matching, a city planning sheet and a poster, with answer keys."),
+  'desc' => h("$sheetCount free printables for classrooms and homeschool: a city planning sheet, project cards, a rubric, a poster, matching, key words and word searches, with answer keys."),
   'class' => 'teachers',
   'body' => <<<HTML
 <div class="wrap">
@@ -186,7 +248,7 @@ page('/teachers/worksheets/', [
 </div>
 <section class="wrap section page-head">
   <h1>Printable worksheets</h1>
-  <p class="lead">{$sheetCount} free printables that go with the seven city worlds. The worksheets have answer keys. Open one, then print it. They're free to print and share for teaching.</p>
+  <p class="lead">{$sheetCount} free printables that go with the seven city worlds. Each one fits on a page, and the puzzles have answer keys.</p>
   <div>{$sheetCards}</div>
 </section>
 HTML,
@@ -196,7 +258,8 @@ foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $
   // The guides this sheet goes with (GUIDE_SHEETS in teachpages.php).
   $guides = array_slice(array_keys(array_filter(GUIDE_SHEETS, fn($list) => in_array($slug, $list))), 0, 3);
   $goesWith = $guides ? '<p>Goes with: ' . implode(' · ', array_map(fn($g) => '<a href="/teachers/' . $g . '/">' . h($TEACH[$g]['h1']) . '</a>', $guides)) . '</p>' : '';
-  $noun = str_ends_with($slug, '-poster') ? 'poster' : 'worksheet';
+  $more = more_sheets($slug);
+  $noun = ['poster' => 'poster', 'cards' => 'cards', 'rubric' => 'rubric'][substr(strrchr($slug, '-'), 1)] ?? 'worksheet';
   $credit = $noun === 'poster' ? '' : '<p class="sheet-credit">The Atlas of Cities · free to print and share for teaching</p>';   // a poster has it in the picture
   $keyBtn = $answers ? ' <button type="button" class="btn btn-quiet js-print-sheet" data-key="1">Print with answer key</button>' : '';
   $keyBox = $answers ? '<details class="sheet-key-box"><summary>Show the answer key</summary><article class="sheet sheet-key">' . $answers . '</article></details>' : '';
@@ -221,8 +284,9 @@ foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $
   {$keyBox}
 </div>
 <section class="wrap section" aria-labelledby="more-h">
-  <h2 id="more-h">More worksheets</h2>
+  <h2 id="more-h">More printables</h2>
   {$goesWith}
+  {$more}
   <p><a class="btn btn-quiet" href="/teachers/worksheets/">All worksheets</a> <a class="btn btn-quiet" href="/teachers/glossary/">Glossary</a> <a class="btn btn-quiet" href="/teachers/question-bank/">Question bank</a></p>
 </section>
 HTML,

@@ -27,6 +27,7 @@ $TEACH_SOURCES = [
   'usfa'          => 'US Fire Administration, "National Fire Department Registry Summary" (2024)',
   'un-wup'        => 'United Nations, "World Urbanization Prospects: The 2018 Revision"',
   'apa'           => 'American Planning Association, "What Is Planning?" and "City by Design" resources for young people',
+  'apa-lbcs'      => 'American Planning Association, "Land-Based Classification Standards": color codes for land uses on maps',
   'bls-planners'  => 'US Bureau of Labor Statistics, Occupational Outlook Handbook, "Urban and Regional Planners"',
   'uli'           => 'Urban Land Institute, "UrbanPlan" program for high schools',
   'pbs-e2'        => 'PBS, "e2 design" teacher guide, "Re-design your community" project',
@@ -97,55 +98,91 @@ $CITY_NEEDS = [
     'Park, square, community center', 'modern/park-pond', ['roman/forum', 'modern/park-pond', 'future/public-plaza']],
 ];
 
+// The design a city project: its example city, days, team jobs, surprises and rubric. The guide shows them, and two of its
+// printables (city-project-cards and city-project-rubric in classroom.php) are made from them.
+// The example is a City Builder link; tools/make-classroom-pictures.sh makes its pictures.
+const EXAMPLE_CITY = 'm8;mskyscraper.moffice-building.mresidential-tower.mstreet-tree.mapartment-building.mmixed-use-building.mwarehouse.mtower-crane.mclock-tower.m~plaza+mtown-hall.m~plaza+mplaza-fountain.m~plaza+mpublic-library.mcorner-store.mschool.msports-field.mstreet-tree.mhealth-clinic.m~plaza+mpeople-2.m~plaza+mpublic-art.m~plaza+mpeople-1.mcultural-center.mrecreation-center.mplayground.mfire-lookout.mapartment-building.mstreet-tree.mpark-pond.mstreet-tree+mpeople-4.mscience-center.mplace-of-worship.molder-home.msingle-family-house.mcommunity-center.msuburban-house.mstreet-tree.msingle-family-house.molder-home.mstreet-tree+mpeople-6.msuburban-house.mstreet-tree.m~water.m~water.m~water+gsailing-boat.m~water.m~water.m~water.m~water.m~water.kwindmill.korchard.mcommunity-garden.msuburban-house+mfamily-car.molder-home.mstreet-tree.msingle-family-house.mlighthouse.rfarmhouse.mcommunity-garden.mstreet-tree+mpeople-3.msingle-family-house.mstreet-tree+mpeople-5.msuburban-house+mpickup-truck.mstreet-tree.msingle-family-house&name=Riverside';
+// [what the day is about, what to do, picture, link, link text]
+$PROJECT_DAYS = [
+  ['What does a city need?', 'List everything people need in a city. Then check the list against the ten needs.', 'modern/public-library', '/teachers/what-does-a-city-need/', 'See the ten needs'],
+  ['Study an example', 'Each team explores one world and finds five buildings, and the need each one meets.', 'roman/forum', '/compare/', 'Compare seven worlds'],
+  ['Choose a site', 'Draw the river, the hills and the low ground that could flood. Add a scale and an arrow for north.', 'green/waterfall-tower', '/teachers/worksheets/plan-a-city/', 'Print the grid'],
+  ['Place what people need most', 'Water, homes, food, health care, schools and streets go on the map first.', 'modern/apartment-building', '/play/city-builder/', 'Try a layout online'],
+  ['Make it a good place to live', 'Add parks, a library and a square to meet in. Check how far people have to walk.', 'modern/plaza-fountain', '', ''],
+  ['Test it', 'Draw a surprise card, like a flood or a power cut. What has to change?', 'modern/fire-lookout', '/teachers/worksheets/city-project-cards/', 'Print the cards'],
+  ['Present to the city council', 'The class is the council. Each member asks every team one question.', 'modern/town-hall', '/teachers/worksheets/city-project-rubric/', 'Print the rubric'],
+  ['Look back (optional)', 'What would you change now that you have seen the other cities?', 'modern/school', '', ''],
+];
+// [job, what this person does, the question they keep asking, picture]
+$CITY_JOBS = [
+  ['City planner', 'Draws the map and decides what goes where.', 'Can people walk to it?', 'modern/people-2'],
+  ['Engineer', 'Plans the water, power, streets and bridges.', 'What if it breaks?', 'modern/worker-2'],
+  ['Environment officer', 'Looks after trees, water, air and waste.', 'Where does the rain go?', 'green/people-5'],
+  ['Community advocate', 'Speaks for the people who live there.', 'Who is left out?', 'modern/people-1'],
+];
+// [surprise, what happens, picture]
+$CITY_SURPRISES = [
+  ['A flood', 'The river rises 6 feet (2 meters). Which buildings get wet?', 'egypt/sailing-boat'],
+  ['A heat wave', 'It is 104 °F (40 °C) for a week. Where can people cool down?', 'egypt/palm-grove'],
+  ['A power cut', 'There is no electricity for three days. What still works?', 'future/power-tower'],
+  ['A fire', 'A fire starts at the edge of town. How does help get there?', 'modern/fire-lookout'],
+  ['A new factory', 'It brings 500 jobs. Where will the workers live?', 'modern/warehouse'],
+  ['Twice as many people', 'The city doubles in ten years. What do you build first?', 'modern/apartment-building'],
+];
+// Each row: what we look at, then what 4, 3, 2 and 1 points look like.
+$CITY_RUBRIC = [
+  ['Map', 'Clear, drawn to scale, every place labeled, with a key', 'Clear and labeled, with a key', 'Some labels or the key are missing', 'Hard to read'],
+  ['Needs', 'All ten needs are met, close to where people live', 'All ten needs are met', 'Six to nine needs are met', 'Five needs or fewer are met'],
+  ['Reasons', 'Every big choice is explained, and so is what the team gave up', 'Most big choices are explained', 'A few choices are explained', 'Choices are not explained yet'],
+  ['Fair for everyone', 'Children, older people and people who use wheelchairs can reach everything', 'Most people can reach what they need', 'Some places can only be reached by car', 'Some homes are far from what people need'],
+  ['Presentation', 'Everyone speaks, and the answers come from the plan', 'Everyone speaks, and most questions get an answer', 'One or two people do most of the talking', 'Hard to follow'],
+];
+const RUBRIC_POINTS = ['4 Excellent', '3 Good', '2 Getting there', '1 Just started'];
+
 $TEACH = [
 
 // ===================== Projects and lessons =====================
 'design-a-city-project' => [
-  'title' => 'Design a City Project for Middle School: A Step-by-Step Guide',
-  'h1' => 'Design a city: a project-based unit for grades 5 to 9',
-  'desc' => 'A free, step-by-step design a city project for middle school: students plan a city that meets real needs, with roles, a timeline and a rubric.',
+  'title' => 'Design a City Project: Day-by-Day Plan, Rubric, Printables',
+  'h1' => 'Design a city project for grades 5 to 9',
+  'desc' => 'A free design a city project for middle school: a plan for each day, team jobs, a grid to draw on, surprise cards and a one-page rubric. On paper or online.',
   'kind' => 'Project', 'grades' => '5-9', 'time' => '5 to 8 class periods', 'subjects' => 'Social studies, geography, math, civics',
-  'quick' => 'Students work in teams to plan a city that provides water, homes, jobs, transportation, public spaces and room for nature. They study seven example cities on this site, choose a site, draw a map, justify their choices and present to a "city council" of classmates.',
+  'quick' => 'Teams of three or four plan a city where people can live well. They study an example, draw a map with water, homes, food, jobs, streets and parks, test it with a flood or a power cut, then present it to a "city council" of classmates.',
+  // [picture (public/assets/cities/), alt text, caption, link, link text]
+  'hero' => ['riverside', 'A small city drawn as a map: tall buildings and a town square at the back, houses and trees around them, and a river with a sailing boat, a farm and a windmill at the front.',
+    'Riverside, an example made in the free City Builder. It meets all ten needs.', '/play/city-builder/#city=' . EXAMPLE_CITY, 'Open it and change it'],
   'sections' => [
-    ['Why this project works', [
-      'A design a city project lets students apply geography, math, civics and science to one big question: what does a place need so that people can live well there? There is no single right answer, so students must explain trade-offs, which is where the deepest learning happens.',
-      'Real planners face the same questions. Programs such as the Urban Land Institute\'s UrbanPlan for high schools and PBS\'s "Re-design your community" project show how well students respond to authentic planning challenges.',
+    ['The plan, day by day', ['days' => true]],
+    ['Team jobs', ['Give every student a job. In a team of three, one person takes two.'], ['jobs' => true], ['btn' => ['/teachers/worksheets/city-project-cards/', 'Print the job and surprise cards']]],
+    ['Three ways to build it', ['cards' => [
+      ['/teachers/worksheets/plan-a-city/', 'On paper', 'Draw it', 'Grid paper, a ruler and colored pencils. One square can stand for 100 meters.', 'sheets/plan-a-city'],
+      ['', 'In 3D', 'Build a model', 'Small boxes, paper tubes and bottle caps on a cardboard base. Draw the streets before you glue.', 'modern/building-materials'],
+      ['/play/city-builder/', 'Online', 'Use the City Builder', 'Free, with no account. A checklist shows what the city still needs.', 'cities/riverside'],
+    ]], [
+      'Color the map by use, as city planners do, and add a key. Yellow for homes, red for shops, blue for schools and public buildings and green for parks is easy to read.',
     ]],
-    ['Before you start', [], ['list' => [
-      'Form teams of three or four and give each student a role: planner, engineer, environmental officer, community advocate.',
-      'Give each team a large sheet of paper or a shared digital map, rulers and colored pencils.',
-      'Decide the constraints: a river, a hill, a fixed budget of "building points", or a population target.',
-      'Show students this site\'s seven worlds as examples of very different answers to the same needs.',
+    ['Rubric', ['Five things to look at, four points each, 20 points in all.'], ['table' => 'city-rubric'], ['btn' => ['/teachers/worksheets/city-project-rubric/', 'Print the rubric']]],
+    ['Math and science in the project', [], ['list' => [
+      'Scale: a square 100 meters wide covers 10,000 square meters, or one hectare.',
+      'Walking time: at 5 kilometers an hour, one kilometer takes 12 minutes.',
+      'Homes: how much land do 100 families need in houses, and how much in apartments?',
+      'Rain: which ground soaks it up, and where does the rest go?',
     ]]],
-    ['Day-by-day plan', [], ['list' => [
-      'Day 1 - What does a city need? Brainstorm, then explore the Compare page: water, gathering places, safe travel and nature.',
-      'Day 2 - Study an example. Each team explores one world on this site and lists five buildings and the needs they meet.',
-      'Day 3 - Choose a site and draw the base map: water source, high and low ground, where flooding happens.',
-      'Day 4 - Place the essentials: water supply, homes, schools, health care, food, jobs and streets. Use a scale.',
-      'Day 5 - Add the good stuff: parks, public squares, libraries, places to gather. Check walking distances.',
-      'Day 6 - Stress test: a heatwave, a flood, a power cut or a population boom. What changes?',
-      'Day 7 - Present to the "city council" (the class). Council members ask one question each.',
-      'Day 8 (optional) - Reflection: what would you change after hearing other teams?',
-    ]]],
-    ['Math and science connections', [
-      'Use scale drawings and area: if one square is 100 meters, how much land do the homes take? Compare apartments and houses for the same number of people. Calculate walking times at about 5 kilometers per hour. Ask how many people one water tower or one school can serve.',
+    ['Why it works', [
+      'There is no single right answer, so students have to explain what they chose and what they gave up. Real planners do that every day. The Urban Land Institute\'s UrbanPlan program for high schools and PBS\'s "Re-design your community" project are built on the same idea.',
     ]],
-    ['Assessment ideas', [], ['list' => [
-      'Map (25%): clear, labeled, to scale, with a key.',
-      'Needs met (25%): water, homes, food, health, learning, transportation and nature are all provided for.',
-      'Reasoning (25%): each major choice is explained, including trade-offs.',
-      'Fairness and access (15%): can everyone, including people who cannot drive or who use wheelchairs, reach what they need?',
-      'Presentation (10%): clear, shared among the team, answers questions.',
-    ]]],
   ],
   'faq' => [
-    ['What grade is a design a city project best for?', 'It works well from grade 5 to grade 9. Younger students can focus on needs and maps; older students can add budgets, zoning, population growth and climate risks.'],
-    ['How long does a design a city project take?', 'Plan for 5 to 8 class periods. A shorter version can fit in two periods by giving students a ready-made site and a list of buildings to place.'],
-    ['Can students do this project digitally?', 'Yes. Teams can use a shared slide deck, a drawing app or even a city-building game, but paper maps make it easier to discuss and change ideas together.'],
+    ['What should a design a city project include?', 'A labeled map with a scale and a key, the ten things every city needs, a reason for each big choice, and a plan for at least one emergency.'],
+    ['How do you make a city for a school project at home?', 'Start with grid paper or a piece of cardboard. Draw the river and the streets first, add homes, then put a school, a shop, a clinic and a park close to them. Small boxes make good buildings.'],
+    ['What grade is a design a city project best for?', 'It works well from grade 5 to grade 9. Younger students can focus on needs and maps. Older students can add budgets, zoning, population growth and climate risks.'],
+    ['How long does it take?', 'Plan for 5 to 8 class periods. For a two-day version, give teams the grid and the list of ten needs, build on the first day and present on the second.'],
+    ['Can students do it online?', 'Yes. The City Builder on this site is free and needs no account. Students can save a picture of their city, print it or share it with a link.'],
     ['What standards does it support?', 'It supports geography, civics and economics inquiry in the C3 Framework, and engineering design practices in the Next Generation Science Standards (MS-ETS1), when students define criteria and test their designs.'],
   ],
-  'links' => ['modern/streets-crosswalks', 'modern/water-system', 'modern/park-pond', 'roman/forum', 'green/garden-court', 'future/habitat-cluster'],
-  'sources' => ['uli', 'pbs-e2', 'apa', 'c3', 'ngss'],
+  'links' => ['modern/town-hall', 'modern/apartment-building', 'modern/park-pond', 'roman/forum', 'green/garden-court', 'future/habitat-cluster'],
+  'og' => 'design-a-city-project', 'ogAlt' => 'Design a city project: a small city with a river, drawn as a map',
+  'sources' => ['uli', 'pbs-e2', 'apa', 'apa-lbcs', 'c3', 'ngss'],
 ],
 
 'build-a-roman-aqueduct' => [
@@ -404,7 +441,7 @@ $TEACH = [
     ]]],
     ['Print it for your class', [], ['cards' => [
       ['/teachers/worksheets/city-needs-matching/', 'Worksheet', 'Match the city needs', 'Ten places, ten needs and an answer key.', 'egypt/scribe-school'],
-      ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'posters/city-needs'],
+      ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'sheets/city-needs-poster'],
       ['/teachers/worksheets/plan-a-city/', 'Worksheet', 'Plan a city', 'Draw a city on a grid and list what you will build.', 'modern/tower-crane'],
     ]]],
     ['Talk about it', [], ['list' => [

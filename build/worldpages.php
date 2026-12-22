@@ -248,6 +248,8 @@ function full_world($w) {
   $groundTex = tex($w, $W['ground']);
   $roadTex = tex($w, 'ground-crossroads');
   $introH = h($D['intro']);
+  // Over the list: the words people search for ("36 town buildings and places, plus 4 vehicles"), or the story and its parts.
+  $listH = h($story ? $story['title'] . ", in $count parts" : sprintf($D['h2'], $count - $vehicleCount) . ($vehicleCount ? ", plus $vehicleCount vehicles" : ''));
   $noteH = h($D['note']);
   $sister = sister_box($D);
   $aside = empty($D['aside']) ? '' : '<aside class="panel aside-note" aria-labelledby="aside-h"><h3 id="aside-h">' . h($D['aside'][0]) . '</h3><p>' . h($D['aside'][1]) . '</p></aside>';
@@ -304,7 +306,7 @@ function full_world($w) {
 </section>
 
 <section class="wrap section" aria-labelledby="dir-h">
-  <h2 id="dir-h">All {$count} places and vehicles</h2>
+  <h2 id="dir-h">{$listH}</h2>
   {$storyStart}
   <nav aria-label="Building groups"><ul class="jump">{$jump}</ul></nav>
   {$dir}

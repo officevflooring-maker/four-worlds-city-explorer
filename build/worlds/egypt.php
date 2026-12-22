@@ -920,8 +920,9 @@ $EGYPT = [
 ];
 
 $WORLD_DATA['egypt'] = [
-  'title'    => 'Ancient Egypt: 37 places and how they worked',
-  'desc'     => 'Explore an illustrated city of ancient Egypt: 37 places from the pyramids to a scribe school, how each one worked, and photos of the real sites.',
+  'title'    => 'Ancient Egypt: 37 Buildings and Places, With Pictures',
+  'desc'     => 'What did an ancient Egyptian city look like? See 37 buildings and places, from pyramids to a scribe school, how each one worked, and photos of the real sites.',
+  'h2'       => '%d ancient Egyptian buildings and places',   // over the list of its pages; %d is the number of places
   'intro'    => 'Ancient Egypt grew up along the Nile and lasted about 3,000 years. Explore 37 of its places: what each one was for, how it worked and where you can still see real examples today.',
   'note'     => 'The buildings are illustrations, not exact reconstructions. Each page separates what history tells us from what the artist imagined, and lists its sources.',
   'aka'      => 'Ancient Egyptian',

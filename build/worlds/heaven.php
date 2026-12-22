@@ -917,7 +917,7 @@ $HEAVEN = [
 ];
 
 $WORLD_DATA['heaven'] = [
-  'title'    => 'Heavenly City: the story of Jesus in 35 places',
+  'title'    => 'Heavenly City: The Story of Jesus in 35 Parts',
   'desc'     => 'Explore the awaited city of gold and light and follow the story of Jesus, as the Bible tells it, in 35 parts, with photos of the real places.',
   'intro'    => 'The awaited city of gold and light, painted from the Bible\'s words, where the story of Jesus unfolds as you explore. Each of its 35 places tells one part of the Gospel, as the Bible tells it, from the first garden to the city of God.',
   'note'     => 'The Bible promises a holy city, the new Jerusalem, that God\'s people await (Revelation 21:2). These paintings show it as an artist pictures it from the Bible\'s words. Its story is the Gospel, the good news of Jesus, told in the Bible\'s own words with chapter and verse, so you can read it for yourself.',

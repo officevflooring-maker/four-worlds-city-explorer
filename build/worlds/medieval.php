@@ -856,8 +856,8 @@ $MEDIEVAL = [
       'Castles, churches and bridges were built of stone, cut from quarries and shaped by skilled masons. They set the blocks in mortar made from lime, sand and water, which slowly hardened. Many masons cut a small personal mark into the stones they shaped, and these marks can still be found on old buildings.',
       'Great churches took a very long time. Cologne Cathedral in Germany was begun in 1248, stopped for centuries, and was only finished in 1880, following the original plans.',
     ]],
-    ['Timber and roofs', [
-      'Oak was the main building timber in much of northern Europe: strong, long-lasting and good for frames and roof beams. Ordinary houses were roofed with thatch, while better buildings used clay tiles, stone slates or, on churches, sheets of lead.',
+    ['Timber, walls and roofs', [
+      'Oak was the main building timber in much of northern Europe: strong, long-lasting and good for frames and roof beams. The walls of many houses were wattle and daub: woven sticks covered with clay, dung and straw. Ordinary houses were roofed with thatch, while better buildings used clay tiles, stone slates or, on churches, sheets of lead.',
     ]],
   ],
   'art' => 'The stacked stone blocks, beams, thatch bundle and bucket of tools are the artist\'s picture of a medieval building site.',
@@ -870,8 +870,9 @@ $MEDIEVAL = [
 ];
 
 $WORLD_DATA['medieval'] = [
-  'title'    => 'Medieval Kingdom: 34 places and how they worked',
-  'desc'     => 'Explore an illustrated medieval town: 34 places from a royal castle and an abbey to a guild hall and a windmill, how each worked, and photos of real medieval sites.',
+  'title'    => 'Medieval Kingdom: 34 Places in a Medieval Town, Explained',
+  'desc'     => 'The places in a medieval kingdom, in pictures: a royal castle, an abbey, a guild hall, a bakery, a windmill and 29 more. See how each one worked, with photos.',
+  'h2'       => '%d places in a medieval town',   // over the list of its pages; %d is the number of places
   'intro'    => 'For about a thousand years, from around AD 500 to 1500, Europe was a land of castles, abbeys, market towns and farming villages. Explore 34 places in a medieval town: what each one was for, how it worked and where you can still see real examples today.',
   'note'     => 'The buildings are illustrations in a bright storybook style, not exact reconstructions. Each page separates what history tells us from what the artist imagined, and lists its sources.',
   'aka'      => 'Also called',

@@ -1,7 +1,7 @@
 {
     "/": [
-        "b1012f853ad14fd80ca4853328d681ff",
-        "2026-12-17"
+        "ac0e23d9f720e2ad3f3f278cc574fc43",
+        "2026-12-22"
     ],
     "/404.html": [
         "292dad65dbe4f4f3d3f2617acbb32e8a",
@@ -160,7 +160,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "0e196e2376340ea43139ba37236f0680",
+        "90e88d9cf4a6f6f641fb3895d529ae84",
         "2026-12-22"
     ],
     "/shop/": [
@@ -212,55 +212,55 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "b713567f461570f7eda6a036538969e6",
+        "c5a797b3660bfb7dbd9e4b07601c7f90",
         "2026-12-22"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
-        "9ae8236b50f9249b9883e461d20fe7d2",
+        "b8497950f5b83682f3f91f28b1c0274b",
         "2026-12-22"
     ],
     "/teachers/biomimicry-examples-for-students/": [
-        "3f9a97de1518c116a93264d0c3d0b33d",
+        "3c5b25688dcd003ad1bd676672035c74",
         "2026-12-22"
     ],
     "/teachers/build-a-roman-aqueduct/": [
-        "2f285e179d2e9f0b506db5803a3f7969",
+        "508770fe2c1154390e93fcf4d1364d62",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
-        "44cbe120a3a519c5dd46397eeee2fa73",
+        "badbe659c934cce7352165bc12212d51",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
-        "99f6fa0675cdac61dfbb61611fea6d61",
+        "e07cab7220454f90dfac3f6e4579519f",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
-        "b9792b71b3ff008b93cf08029fa7c66c",
+        "479ed81d9b806b768dc0eb4baa1922a8",
         "2026-12-22"
     ],
     "/teachers/design-a-city-project/": [
-        "1851bc9b236a21a3ac930b13f5cc9ddf",
+        "ed591a7d8046c8da3bd88039b2c26bb2",
         "2026-12-22"
     ],
     "/teachers/design-a-mars-colony-project/": [
-        "0db7a6fb79e672a777b0a476c1dfdfda",
+        "8c9f11ea0ed6afa0b0febfb4cf156a86",
         "2026-12-22"
     ],
     "/teachers/discussion-questions-what-makes-a-good-city/": [
-        "4541dd9fb887c7db261c7ae00a1f64ac",
+        "31241ebe8c82f83f7ce21ed42fd918d5",
         "2026-12-22"
     ],
     "/teachers/explore-your-town-scavenger-hunt/": [
-        "79cb1f356d0a244c30ac81ff7c835a84",
+        "91892b8ef9625021fec251fdd4f05972",
         "2026-12-22"
     ],
     "/teachers/fantasy-city-worldbuilding/": [
-        "51e8cad836c20295cba011995d0e2928",
+        "8f25b2805d0d131ea9bacee9f858e23b",
         "2026-12-22"
     ],
     "/teachers/free-images-for-classroom/": [
-        "a1d485e78935eef2993204f3a83241ce",
+        "c466be86374199158397565908561db5",
         "2026-12-22"
     ],
     "/teachers/glossary/": [
@@ -268,39 +268,39 @@
         "2026-12-17"
     ],
     "/teachers/homeschool/": [
-        "0a6ba81b0aa96cfc01223e1fc73ff46f",
+        "8b1dc8f1d3c6a8a9e452920b6e928fdc",
         "2026-12-22"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
-        "8d466e761b311291203b49fc8abd1ef2",
+        "101cb9b736d2eb0805ce32359d728d41",
         "2026-12-22"
     ],
     "/teachers/how-did-castles-work/": [
-        "5d46497502513ce8fb6acecc110485ec",
+        "b9a317e7dcbbd19d2206538e6d04684a",
         "2026-12-22"
     ],
     "/teachers/how-did-roman-aqueducts-work/": [
-        "03f4579d46ed40532cfe2fe1afb1bfee",
+        "fe1693afe5045fe0afb630e3a400f691",
         "2026-12-22"
     ],
     "/teachers/how-do-cities-get-clean-water/": [
-        "445795525787fc5ebffbc4253326ecce",
+        "f134c6c35c75ddcd08acb0dc67aa86cf",
         "2026-12-22"
     ],
     "/teachers/how-local-government-works/": [
-        "e9a542c6d33994daca4c5e1bd56e4d20",
+        "7f734e6584f1207dcfbb1671eebbebf2",
         "2026-12-22"
     ],
     "/teachers/how-were-the-pyramids-built/": [
-        "3690fd60f0b95021150c56cc0992081c",
+        "6c044577584ef2ad69ad61d246a4a276",
         "2026-12-22"
     ],
     "/teachers/life-on-the-space-station/": [
-        "a2e92a13d00a2f3933dda6e8713533be",
+        "2a2fe98b470f09ca63da47ed74ac333c",
         "2026-12-22"
     ],
     "/teachers/medieval-market-day-lesson/": [
-        "3e8127f022fd4d86fb7c5e1bd57457e0",
+        "0735933ae298de32b7624ad9a0e9a8e2",
         "2026-12-22"
     ],
     "/teachers/question-bank/": [
@@ -308,111 +308,119 @@
         "2026-11-11"
     ],
     "/teachers/roman-engineering-lesson/": [
-        "6bef6a6c4fef5748b186270b6464d70e",
+        "d489247d5104cdec2b093bfb2ec53961",
         "2026-12-22"
     ],
     "/teachers/solarpunk-explained/": [
-        "68d5eb3f0b74cd7d899c94e93cacbabb",
+        "5150b183c19b6c787f8b10de66d2447b",
         "2026-12-22"
     ],
     "/teachers/story-of-jesus-bible-lesson/": [
-        "d086026e5d2acfcf32c18b0585e46a82",
+        "571a1cc3d646b08ab68f07fe8e0056a9",
         "2026-12-22"
     ],
     "/teachers/sustainable-city-project-ideas/": [
-        "9a68f7f6987115da26a407ed6845cf1b",
+        "7f50988740eb2e3200887d67fb215c61",
         "2026-12-22"
     ],
     "/teachers/urban-planning-for-students/": [
-        "31250df16821eea930db6bee98c2d0bc",
+        "4d07d91e2a784b17e0306dbbbe25c0eb",
         "2026-12-22"
     ],
     "/teachers/what-does-a-city-need/": [
-        "3649532bbbd215aae643a7f6b8320444",
+        "1ef2e93da67e8dc648d306c708b23584",
         "2026-12-22"
     ],
     "/teachers/worksheets/": [
-        "f34d8644fc1326089f3c717f2cb633b0",
+        "4517770e63119f61b36d45fb09a532da",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-needs-matching/": [
-        "9be7753b15208576e25e961a59c99be6",
+        "3703574d5ef0f0520b652525c778807e",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-needs-poster/": [
-        "bfa17c514091b4145fda76c6a77bab4d",
+        "15b81403eba6b211b79c8b822894f606",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/city-project-cards/": [
+        "8b28a23fd66efbd711237262abfea92f",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/city-project-rubric/": [
+        "4fb1771cd8b79aa4966802a824c38aa7",
         "2026-12-22"
     ],
     "/teachers/worksheets/compare-four-cities-chart/": [
-        "88a53ceb8eb78dd696809610aaa0a87c",
+        "c2f080ff722bad04a10bdd8b64088011",
         "2026-12-22"
     ],
     "/teachers/worksheets/earth-and-mars-matching/": [
-        "43cb4800702cc6f6b22c8748a93973cc",
+        "c862836dae918a4ba23c2806bc5e8a5d",
         "2026-12-22"
     ],
     "/teachers/worksheets/egypt-vocabulary/": [
-        "e87e58824a2f3767d94c12b56898c6ad",
+        "adf5da96d39c39911b70c2ba840e6a31",
         "2026-12-22"
     ],
     "/teachers/worksheets/egypt-word-search/": [
-        "49234441d4e70f9ac60812a8e38bacd9",
+        "fac516217837334abf47a19693fc4230",
         "2026-12-22"
     ],
     "/teachers/worksheets/future-vocabulary/": [
-        "ae13c7c7c647080651721b42d00f097d",
+        "5c5c4b456aab8b9f108cd1cb74073abb",
         "2026-12-22"
     ],
     "/teachers/worksheets/future-word-search/": [
-        "2513884b1d7aeebde03aa9fe1334ea10",
+        "f893bff6def6d25a0ea1b01084efc0d3",
         "2026-12-22"
     ],
     "/teachers/worksheets/green-vocabulary/": [
-        "5b0f19cac1ee9eb0ca1c348614982405",
+        "9fbd44b02752d723e847766826e35172",
         "2026-12-22"
     ],
     "/teachers/worksheets/green-word-search/": [
-        "2a0a04ef957b4d10289afe014fbfc7a7",
+        "30f876cba1a4e343d402d61c80a8a4f4",
         "2026-12-22"
     ],
     "/teachers/worksheets/heaven-vocabulary/": [
-        "0216f50e495baf07b2aedab0c9a3ce6f",
+        "0c93c3b61cda14c7f5ed013797e598ac",
         "2026-12-22"
     ],
     "/teachers/worksheets/heaven-word-search/": [
-        "c50e4f9033e21fdfcd599c551654ab4f",
+        "58aeb97ec04c006b2abd04cccdc5e2b7",
         "2026-12-22"
     ],
     "/teachers/worksheets/medieval-vocabulary/": [
-        "e8881e1c611d7e1c1295392ffd4440b5",
+        "0965c2c63ac820d9d0d6557fd1ed800d",
         "2026-12-22"
     ],
     "/teachers/worksheets/medieval-word-search/": [
-        "58121d147a37648154dec27e766742be",
+        "fc176e4b332d2883dedfa005d4a7ac74",
         "2026-12-22"
     ],
     "/teachers/worksheets/modern-vocabulary/": [
-        "596544445bb48d277112c28bc1497741",
+        "e14f8d05997eaebb71171547eda059b6",
         "2026-12-22"
     ],
     "/teachers/worksheets/modern-word-search/": [
-        "8345541da7527299d7111f6149593a18",
+        "7e9babbf86e87b9603839596ad0b4d10",
         "2026-12-22"
     ],
     "/teachers/worksheets/plan-a-city/": [
-        "0029949f5b2f7d02f885d3d875131935",
+        "a3869c11a83ec61eff75ee79e7b5b59b",
         "2026-12-22"
     ],
     "/teachers/worksheets/roman-vocabulary/": [
-        "a7c1a4de1ce1c8f8ca0dca77f7c2a5f7",
+        "bae17e87331e7d29a7ab6b722b02800f",
         "2026-12-22"
     ],
     "/teachers/worksheets/roman-word-search/": [
-        "7578f6f687b2dd6fab54994b5e782ed4",
+        "f3b55c9fa693025ee4d502d8b0216cfc",
         "2026-12-22"
     ],
     "/teachers/worksheets/rome-and-today-matching/": [
-        "5055607d175c2a0a1ddb38684a376d6c",
+        "6d8669569bab93e4646ef7938513f10d",
         "2026-12-22"
     ],
     "/tours/": [
@@ -456,8 +464,8 @@
         "2026-12-05"
     ],
     "/worlds/egypt/": [
-        "98bd509980a5455d8abc2bd04811df37",
-        "2026-11-21"
+        "1b1594c5041024ed837bd3e467a2485c",
+        "2026-12-22"
     ],
     "/worlds/egypt/archery-range/": [
         "156674a49fa8675ca65e0343cd71c183",
@@ -548,8 +556,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/obelisk/": [
-        "634c1a79776bef6936b2800be24c1c0f",
-        "2026-12-17"
+        "88e51c6b0a4c8d6a3fc2285455fd61b9",
+        "2026-12-22"
     ],
     "/worlds/egypt/ox-cart/": [
         "84e733b32d58591705fe9c47c4576a3b",
@@ -568,8 +576,8 @@
         "2026-12-07"
     ],
     "/worlds/egypt/pharaohs-palace/": [
-        "e24aa26659811f87e1ac2a4e12b0984e",
-        "2026-11-19"
+        "4b7a4ee4a64b1af539f0bfa94b2f275e",
+        "2026-12-22"
     ],
     "/worlds/egypt/porch-house/": [
         "53149cf37ba1b90adbc52e4b1dae7bd4",
@@ -596,8 +604,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/scribe-school/": [
-        "aebd4074dbcb478db841cd5b4b00c686",
-        "2026-12-17"
+        "5473945587f6190521fdb1bc3ed4cad7",
+        "2026-12-22"
     ],
     "/worlds/egypt/sphinx/": [
         "a94f8781949e9b07aa0f26c04c5efea6",
@@ -628,8 +636,8 @@
         "2026-12-17"
     ],
     "/worlds/future/": [
-        "4005c4bc34ca04eba8355d4351ee57a0",
-        "2026-11-21"
+        "cdf7f7b0750645036cbc9ed6a6517b58",
+        "2026-12-22"
     ],
     "/worlds/future/airlock-hangar/": [
         "cc07ef148307ee09d511ffbd9dcb6de0",
@@ -672,7 +680,7 @@
         "2026-11-21"
     ],
     "/worlds/future/habitat-cluster/": [
-        "1445cc2ea2f15be6706a519e87bb47d9",
+        "8b201d4fa4deb3e97dafb3036ab12a5d",
         "2026-12-22"
     ],
     "/worlds/future/hover-car/": [
@@ -788,8 +796,8 @@
         "2026-11-19"
     ],
     "/worlds/green/": [
-        "a39c8e44a4a732f6b303eb5e6703dc37",
-        "2026-11-21"
+        "a54cb1ec96e957fe41c8853c19369cda",
+        "2026-12-22"
     ],
     "/worlds/green/building-materials/": [
         "86477513a0d3bc461b2a0aace965b542",
@@ -840,8 +848,8 @@
         "2026-11-21"
     ],
     "/worlds/green/garden-court/": [
-        "7b2fa5a18e581f0d8a0ba496f8b3ecc5",
-        "2026-11-19"
+        "247f8e8cfaeda5369519ffd7240e6f86",
+        "2026-12-22"
     ],
     "/worlds/green/gathering-circle/": [
         "a0538a46ca650fafec897773641d255f",
@@ -948,8 +956,8 @@
         "2026-11-19"
     ],
     "/worlds/heaven/": [
-        "7ca0dac53901c434f64eff2e686d24ff",
-        "2026-11-21"
+        "1c1dbcc89ffca624630e69e1093dd9d5",
+        "2026-12-22"
     ],
     "/worlds/heaven/angel-statue/": [
         "ea93e66a613912130d7277d55b5cbb00",
@@ -1100,8 +1108,8 @@
         "2026-11-21"
     ],
     "/worlds/medieval/": [
-        "9c45e122fe549887c177152f6a9af3f1",
-        "2026-11-21"
+        "747d37d7b7429884c42a6c75e3149bcd",
+        "2026-12-22"
     ],
     "/worlds/medieval/abbey/": [
         "2e8711c69f0974a4ef335fdf7d89514f",
@@ -1112,8 +1120,8 @@
         "2026-11-19"
     ],
     "/worlds/medieval/bakery/": [
-        "62b642239fc782548ccab7ccecadf266",
-        "2026-12-17"
+        "cfdf282ecb0da8fd9629563b51652ff2",
+        "2026-12-22"
     ],
     "/worlds/medieval/bell-tower/": [
         "1227f7aab8b34fe77054a6b21be90681",
@@ -1124,15 +1132,15 @@
         "2026-11-19"
     ],
     "/worlds/medieval/building-materials/": [
-        "cf027e57c73ba1640e94516532948aaa",
-        "2026-12-17"
+        "5fb4a4021bbd7b18f2bc372db6b9ece5",
+        "2026-12-22"
     ],
     "/worlds/medieval/chapel/": [
         "c678526a974f999a629c755816e91ecd",
         "2026-11-21"
     ],
     "/worlds/medieval/covered-wagon/": [
-        "ac53e158eb146e9dfd237d05ad9baacc",
+        "742e6deef7dc68089012dd7cf9ed0ed9",
         "2026-12-22"
     ],
     "/worlds/medieval/crane/": [
@@ -1144,8 +1152,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/farmstead/": [
-        "5d2c7578ea6121113285596b3c60a434",
-        "2026-11-19"
+        "bb514b953906dfc7f11f25c3de097db9",
+        "2026-12-22"
     ],
     "/worlds/medieval/feast-hall/": [
         "500bc76132a16a503cf462fe721f3555",
@@ -1160,8 +1168,8 @@
         "2026-11-21"
     ],
     "/worlds/medieval/guild-hall/": [
-        "2955e5d84ac9a26e6f466a1f6033f306",
-        "2026-11-19"
+        "ff59175e80f98fccf5a7a9acb5ad8c9b",
+        "2026-12-22"
     ],
     "/worlds/medieval/hay-cart/": [
         "a523dd563e41657fab5d9993f48c9035",
@@ -1196,8 +1204,8 @@
         "2026-11-19"
     ],
     "/worlds/medieval/merchants-house/": [
-        "488abcc4f895b32274c80b271a8136ed",
-        "2026-12-17"
+        "10b4ee0d09dd0441cc9d472c48d80615",
+        "2026-12-22"
     ],
     "/worlds/medieval/orchard/": [
         "18e3cf4313699522bdc5ae4dd3a88439",
@@ -1236,8 +1244,8 @@
         "2026-12-17"
     ],
     "/worlds/medieval/training-yard/": [
-        "9aa07c67da5e24d7aae36902bca26a9d",
-        "2026-11-19"
+        "d3be737c16857a10f2e2f5de8eb4acf5",
+        "2026-12-22"
     ],
     "/worlds/medieval/university/": [
         "b6053c519b1b31b64b8dfcd1bd798e13",
@@ -1256,16 +1264,16 @@
         "2026-12-17"
     ],
     "/worlds/medieval/windmill/": [
-        "9eb7b3f4ae7988e8c5c71547d0df4034",
-        "2026-11-21"
+        "a329141acfcca5d1fa1af37a30fddcdf",
+        "2026-12-22"
     ],
     "/worlds/modern/": [
-        "206a8b398c0dddfc50ffcfa4d858ff8e",
-        "2026-11-21"
+        "c4e9a2ae4dc42d9d7f41fdc8f3ff9042",
+        "2026-12-22"
     ],
     "/worlds/modern/apartment-building/": [
-        "e064ced77f6d250a4986ac0bb1e91cdd",
-        "2026-11-19"
+        "d3ff057beeea29e59e80dc66de18c391",
+        "2026-12-22"
     ],
     "/worlds/modern/building-materials/": [
         "baf6bb20691ec130868f8173208a8135",
@@ -1292,8 +1300,8 @@
         "2026-11-19"
     ],
     "/worlds/modern/cultural-center/": [
-        "2b8e952b8c89bb367f1834a46de51f20",
-        "2026-11-19"
+        "f84e27f187dbc1ededad9de7e8ea6a56",
+        "2026-12-22"
     ],
     "/worlds/modern/delivery-van/": [
         "b8827fdee0168dc15be1c17c12bd7339",
@@ -1336,8 +1344,8 @@
         "2026-11-19"
     ],
     "/worlds/modern/park-pond/": [
-        "82d68bf739e078f473bc105e41fffbbe",
-        "2026-11-21"
+        "9cb75f367ecc803b41deaabf08d602e3",
+        "2026-12-22"
     ],
     "/worlds/modern/people/": [
         "5c81f9395363d306d71e49e012337274",
@@ -1372,8 +1380,8 @@
         "2026-12-17"
     ],
     "/worlds/modern/residential-tower/": [
-        "d518c07f8f9e1ddad8b22dfc7327abda",
-        "2026-12-17"
+        "366e61f8f747e40b69b1267190157816",
+        "2026-12-22"
     ],
     "/worlds/modern/school/": [
         "e7c8b6c3cb3c53ce65163800747211a5",
@@ -1400,7 +1408,7 @@
         "2026-12-17"
     ],
     "/worlds/modern/streets-crosswalks/": [
-        "017ccb61b90d237380116f96380d0c48",
+        "7b72bdabe44198949fa187e5b69c183e",
         "2026-12-22"
     ],
     "/worlds/modern/suburban-house/": [
@@ -1416,7 +1424,7 @@
         "2026-11-19"
     ],
     "/worlds/modern/town-hall/": [
-        "2464c5eafb7ea794fd49b09c1b8801d3",
+        "2e343b8de641279f4b5db2df01418446",
         "2026-12-22"
     ],
     "/worlds/modern/warehouse/": [
@@ -1424,12 +1432,12 @@
         "2026-12-17"
     ],
     "/worlds/modern/water-system/": [
-        "23b7a0ea82da1d35a71f4dfc6189f8cf",
+        "d8742a786552cb12c297b5c19ac66d1e",
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "5dae2b6e8df576a454c06a24de8e7d27",
-        "2026-11-21"
+        "d4a164a1034beec3d88b5caf51511f3e",
+        "2026-12-22"
     ],
     "/worlds/roman/amphitheater/": [
         "31e28f83cbbda53d84107a3ccde404c9",
@@ -1452,7 +1460,7 @@
         "2026-11-19"
     ],
     "/worlds/roman/chariot/": [
-        "cc7e26763e22da2439d2c15c17c86063",
+        "245532423ea631fbcbeb82a587431277",
         "2026-12-22"
     ],
     "/worlds/roman/circus/": [
@@ -1484,7 +1492,7 @@
         "2026-11-21"
     ],
     "/worlds/roman/forum/": [
-        "ba1a04d95cf19432d8715f6e496c6d13",
+        "1df472519af659f12d3f1a3399516b51",
         "2026-12-22"
     ],
     "/worlds/roman/garden/": [
@@ -1516,7 +1524,7 @@
         "2026-12-17"
     ],
     "/worlds/roman/litter/": [
-        "839acd76eced9cea1ff05c0da0e9b9b2",
+        "cbea6733924a44d840700f37536adb88",
         "2026-12-22"
     ],
     "/worlds/roman/mausoleum/": [
@@ -1544,8 +1552,8 @@
         "2026-11-21"
     ],
     "/worlds/roman/public-fountain/": [
-        "67db748fc31d9337437c3990651e353d",
-        "2026-11-21"
+        "241bb2f7f89b9b30aceccc78b39be7fa",
+        "2026-12-22"
     ],
     "/worlds/roman/records-office/": [
         "232447f79bf6ba9ef72431eab2e58d3b",
@@ -1556,8 +1564,8 @@
         "2026-12-17"
     ],
     "/worlds/roman/shop/": [
-        "29052e000e71d5dd000921c9ac737eae",
-        "2026-12-17"
+        "5a3634f3146a3d42c07786d7ad7cbe8f",
+        "2026-12-22"
     ],
     "/worlds/roman/street-food/": [
         "068048877331e94bd9bf3ad302188aca",

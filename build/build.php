@@ -116,7 +116,7 @@ function page($path, $o) {
     '/library/' => 'modern/public-library', '/play/card-memory/' => 'egypt/obelisk', '/play/hero-cards/' => 'roman/gladiator-school',
     '/play/word-search/' => 'egypt/scribe-school', '/shop/' => 'roman/shop', '/support/' => 'egypt/market', '/teachers/' => 'modern/school',
     '/teachers/glossary/' => 'egypt/great-library', '/teachers/homeschool/' => 'modern/single-family-house', '/teachers/question-bank/' => 'roman/school',
-    '/teachers/worksheets/' => 'roman/records-office', '/teachers/worksheets/plan-a-city/' => 'modern/town-hall', '/teachers/worksheets/city-needs-poster/' => 'what-does-a-city-need'];
+    '/teachers/worksheets/' => 'roman/records-office', '/teachers/worksheets/plan-a-city/' => 'design-a-city-project', '/teachers/worksheets/city-project-cards/' => 'design-a-city-project', '/teachers/worksheets/city-project-rubric/' => 'design-a-city-project', '/teachers/worksheets/city-needs-poster/' => 'what-does-a-city-need'];
   if (!isset($o['og']) && isset($ogFor[$path]) && is_file(PUB . "/assets/og/$ogFor[$path].jpg")) $o['og'] = $ogFor[$path];
   if (!isset($o['og']) && preg_match('~^/teachers/worksheets/([a-z]+)-(?:vocabulary|word-search)/$~', $path, $wm) && is_file(PUB . "/assets/og/$wm[1].jpg")) $o['og'] = $wm[1];
   if (!isset($o['og']) && $path !== '/' && preg_match_all('~/assets/(?:worlds|thumbs)/([a-z]+)/([a-z0-9-]+?)(?:-(?:240|480|960|1600))?\.webp~', $o['body'] ?? '', $m, PREG_SET_ORDER)) {
@@ -699,7 +699,7 @@ foreach (TEACH_GROUPS as [$label, $slugs]) foreach ($slugs as $s) $llm .= '- [' 
 $llm .= "\n## Guided tours\n\n";
 foreach ($TOURS as $slug => $t) $llm .= '- [' . $t['h1'] . '](' . url("/tours/$slug/") . '): ' . $t['desc'] . "\n";
 $llm .= "\n## Classroom tools and games\n\n"
-  . '- [Printable worksheets](' . url('/teachers/worksheets/') . "): vocabulary, word searches, matching sheets, a compare chart, a city planner and a poster of what a city needs, with answer keys.\n"
+  . '- [Printable worksheets](' . url('/teachers/worksheets/') . "): vocabulary, word searches, matching sheets, a compare chart, a city planner, city project cards, a project rubric and a poster of what a city needs, with answer keys.\n"
   . '- [Glossary](' . url('/teachers/glossary/') . "): every key word from the building pages, with a simple meaning.\n"
   . '- [Question bank](' . url('/teachers/question-bank/') . "): questions for warm-ups, discussions and writing.\n"
   . '- [Compare the worlds](' . url('/compare/') . "): how each city meets the same needs.\n"
