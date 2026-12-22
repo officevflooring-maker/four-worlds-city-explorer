@@ -194,18 +194,69 @@ $SHEETS[] = ['city-project-rubric', 'City project', 'City project rubric', 'City
     . '<p class="sheet-do">What this team did best</p><div class="lines"></div><p class="sheet-do">One thing to try next time</p><div class="lines"></div>',
   ''];
 
+// The City Builder's challenges to cut out, each with a QR code that opens it (public/assets/qr/, tools/challenge-qr.py).
+$chalSheet = '';
+foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
+  [$cw, $cn] = explode('/', $cp);
+  if (!is_file(PUB . "/assets/qr/$id.svg")) fwrite(STDERR, "no QR code for the challenge $id: run tools/challenge-qr.py\n");
+  $chalSheet .= '<li>' . img($cw, $cn, '', '84px') . '<p><b>' . h($ct) . '</b> ' . h($cd) . '</p><img class="qr" src="/assets/qr/' . $id . '.svg" width="120" height="120" alt="QR code that opens this challenge"></li>';
+}
+$SHEETS[] = ['city-builder-challenge-cards', 'City Builder', 'City Builder challenge cards', 'City Builder challenge cards with QR codes',
+  'Ten free city building challenge cards to print and cut out, from a Roman town to a base on Mars. Each has a QR code that opens it in the free City Builder.',
+  '2-8', 'One class period',
+  '<h2>City Builder challenges</h2><p class="sheet-do">Cut out the cards. Pick one, scan its code and build.</p><ul class="cut-cards chal-cut">' . $chalSheet . '</ul>'
+    . '<p class="sheet-tip">No camera? Go to atlasofcities.org/play/city-builder and pick the challenge under the map.</p>',
+  ''];
+
+// Biomimicry: eight plants and animals to match with what they inspired, and a sheet to design something of your own
+// ($NATURE, NATURE_MATCH and NATURE_IDEAS in teach.php; nature_img() in teachpages.php).
+$natureBy = array_column(array_merge(...array_values($NATURE)), null, 0);
+$order = seeded_shuffle(NATURE_MATCH, crc32('biomimicry-matching'));
+$left = '';
+$right = '';
+$key = '';
+foreach (NATURE_MATCH as $n => $art) {
+  [, $nature, $made, $does] = $natureBy[$art];
+  $left .= '<li>' . nature_img($art, 'a', '', false) . '<span><b>' . ($n + 1) . '.</b> ' . h($nature) . '</span></li>';
+  $key .= '<li><b>' . ($n + 1) . ' &rarr; ' . SHEET_LETTERS[array_search($art, $order)] . '</b>: ' . h($nature) . ' and ' . h($made) . '. ' . h($does) . '</li>';
+}
+foreach ($order as $pos => $art) $right .= '<li>' . nature_img($art, 'b', '', false) . '<span><b>' . SHEET_LETTERS[$pos] . '.</b> ' . h($natureBy[$art][2]) . '</span></li>';
+$SHEETS[] = ['biomimicry-matching', 'Biomimicry', 'Nature and inventions', 'Biomimicry worksheet: match nature to the invention',
+  'A free printable biomimicry worksheet: match eight plants and animals, from a burr to a humpback whale, to the inventions they inspired. With an answer key.',
+  '3-8', '15 minutes',
+  $nameLine . '<h2>Nature had the idea first</h2><p class="sheet-do">Draw a line from each plant or animal to the thing it inspired.</p>'
+    . '<div class="match match-nature"><div><h3>Nature</h3><ul class="match-list">' . $left . '</ul></div><div><h3>What people made</h3><ul class="match-list">' . $right . '</ul></div></div>'
+    . '<p class="sheet-do">Pick one pair. What did people copy?</p><div class="lines"></div>',
+  '<h2>Answer key: nature and inventions</h2><ol class="key-list">' . $key . '</ol>'];
+$ideas = '';
+foreach (NATURE_IDEAS as [$art, $good]) $ideas .= '<li>' . nature_img($art, 'a', '', false) . '<b>' . h($good) . '</b><span>' . h($natureBy[$art][1]) . '</span></li>';
+$SHEETS[] = ['biomimicry-design-sheet', 'Biomimicry', 'Design it like nature', 'Biomimicry project sheet: design it like nature',
+  'A free one-page biomimicry project sheet: name a problem, find a plant or animal that solves it, draw your design, test it three times and make it better.',
+  '4-12', '1 class period',
+  $nameLine . '<h2>Design it like nature</h2><ul class="idea-strip">' . $ideas . '</ul>'
+    . '<div class="design-top"><div><h3>1. The problem I want to solve</h3><div class="lines"></div></div><div><h3>2. The plant or animal that solves it, and how</h3><div class="lines"></div></div></div>'
+    . '<h3>3. My design. Draw it and label the parts.</h3><div class="draw-box"></div>'
+    . '<h3>4. My tests</h3><table class="plan-needs test-table"><thead><tr><th scope="col">Test</th><th scope="col">What I changed</th><th scope="col">What happened</th></tr></thead><tbody>'
+    . implode('', array_map(fn($n) => '<tr><th scope="row">' . $n . '</th><td></td><td></td></tr>', [1, 2, 3])) . '</tbody></table>'
+    . '<h3>5. What I would do next</h3><div class="lines"></div>',
+  ''];
+
 // The page of printables. First the sheets about planning and comparing cities, in this order and each with a line of its
 // own; then the word sheets and the word searches, one of each for every world.
 const HUB_SHEETS = [
   'plan-a-city' => 'Draw a city on a grid and list what you build.',
   'city-project-cards' => 'Four team jobs and six surprises to cut out.',
   'city-project-rubric' => 'Five things to look at, 20 points in all.',
+  'city-builder-challenge-cards' => 'Ten challenges to cut out. Scan one to play it.',
   'city-needs-poster' => 'A picture for every need, for the wall.',
   'city-needs-matching' => 'Match ten places to the need each one meets.',
   'compare-four-cities-chart' => 'How each world gets water, travels and more.',
   'rome-and-today-matching' => 'Buildings with the same job, then and now.',
   'earth-and-mars-matching' => 'Buildings with the same job on two planets.',
+  'biomimicry-matching' => 'Match eight plants and animals to what they inspired.',
+  'biomimicry-design-sheet' => 'From a problem to a tested design, on one page.',
 ];
+const HUB_NATURE = ['biomimicry-matching', 'biomimicry-design-sheet'];   // these have a heading of their own
 $sheetBy = array_column($SHEETS, null, 0);
 // A printable as a card: a picture of its page, its name and, when there is one, its line.
 function sheet_card($slug, $name = '') {
@@ -217,7 +268,8 @@ function sheet_card($slug, $name = '') {
     . ($line ? '<span class="tag">Grades ' . h($grades) . '</span>' : '') . '<span class="sheet-t">' . h($name ?: $h1) . '</span>' . ($line ? '<span class="what">' . h($line) . '</span>' : '') . '</a></li>';
 }
 foreach (array_keys($sheetBy) as $s) if (!isset(HUB_SHEETS[$s]) && !preg_match('/-(vocabulary|word-search)$/', $s)) fwrite(STDERR, "printable not on the worksheets page: $s\n");
-$sheetCards = '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', array_keys(HUB_SHEETS))) . '</ul></section>';
+$sheetCards = '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', array_diff(array_keys(HUB_SHEETS), HUB_NATURE))) . '</ul></section>'
+  . '<section class="cat" aria-labelledby="k-nature"><h2 id="k-nature">Learn from nature</h2><ul class="sheet-grid">' . implode('', array_map('sheet_card', HUB_NATURE)) . '</ul></section>';
 foreach ([['vocabulary', 'Key words', 'Match ten words to their meanings. Grades 3 to 8, with an answer key.'],
           ['word-search', 'Word searches', 'Find ten words and read what each one means. Grades 2 to 6, with an answer key.']] as [$kind, $h2, $line])
   $sheetCards .= '<section class="cat" aria-labelledby="k-' . $kind . '"><h2 id="k-' . $kind . '">' . $h2 . '</h2><p>' . $line . '</p><ul class="sheet-grid sheet-grid-7">'
@@ -240,7 +292,7 @@ function more_sheets($slug) {
 $sheetCount = count($SHEETS);
 page('/teachers/worksheets/', [
   'title' => 'Free printable city worksheets with answer keys',
-  'desc' => h("$sheetCount free printables for classrooms and homeschool: a city planning sheet, project cards, a rubric, a poster, matching, key words and word searches, with answer keys."),
+  'desc' => h("$sheetCount free printables for classrooms and homeschool: a city planning sheet, project cards, a poster, biomimicry, matching, key words and word searches, with answer keys."),
   'class' => 'teachers',
   'body' => <<<HTML
 <div class="wrap">

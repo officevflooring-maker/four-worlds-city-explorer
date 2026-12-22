@@ -526,6 +526,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .job h3 { margin: 0 0 .3rem; font-size: 1.08rem; }
 .job p { margin: 0 0 .4rem; font-size: .95rem; line-height: 1.45; }
 .job .job-ask { margin: 0; color: var(--accent); font-weight: 600; }
+.day .job-ask { color: var(--accent); font-weight: 600; }
+.chal-open { margin-top: .6rem; }
+.day-link.chal-open a { padding: .45rem .95rem; }
 .trio .place-art .sheet-pic { max-height: 110px; box-shadow: 0 2px 7px rgb(20 32 57 / .2); }
 .trio + p { margin-top: 1rem; }
 /* "Print it": a small picture of each printable that goes with the guide. */
@@ -542,8 +545,60 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .job { padding: .7rem .6rem; }
   .print-row ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .8rem; }
 }
+/* The biomimicry examples: all of them as small pictures, then a card for each with the drawing next to its sentence. */
+.nature-tiles { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; padding: 0; }
+.nature-tiles a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: .4rem .4rem .5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: .92rem; line-height: 1.2; text-decoration: none; }
+.nature-tiles a:hover { border-color: var(--brand); box-shadow: 0 6px 16px rgb(0 0 0 / .09); }
+.nature-tiles img { display: block; width: 100%; height: auto; }
+.nature-tiles b { color: var(--accent); }
+.nature-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.nature-card, .nature-test { padding: .8rem .9rem .9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); scroll-margin-top: 80px; }
+.nature-card:target { border-color: var(--gold); box-shadow: 0 0 0 3px var(--cream-line); }
+.nature-card h3, .nature-test h3 { margin: 0 0 .6rem; font-size: 1.12rem; line-height: 1.25; }
+.nature-card h3 b, .nature-test h3 b { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; margin-right: .2rem; border-radius: 50%; background: var(--brand); color: #fff; font: 700 .82rem/1 var(--sans); }
+.nature-card .to { font-size: 0; }   /* read aloud as "to", shown as an arrow */
+.nature-card .to::before { content: "\2192"; color: var(--accent); font-size: 1.15rem; }
+.nature-card > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: .8rem; }
+.nature-card > div + div { margin-top: .5rem; }
+.nature-card img, .nature-test img { width: 100%; height: auto; }
+.nature-card p, .nature-test p { margin: 0; font-size: .97rem; line-height: 1.45; }
+.nature-test { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: .8rem; }
+.nature-test h3 { margin-bottom: .35rem; }
+.nature-test p + p { margin-top: .3rem; }
+.trio .place-art img[src*="/nature/"] { width: 100%; max-width: 300px; height: auto; }
+/* The example cities of the City Builder: the picture fills the top of its card, two in a row on a phone. */
+.cities .place-link { overflow: hidden; }
+.cities .place-link > a { display: flex; flex-direction: column; padding: 0 .9rem .8rem; }
+.cities .place-art { align-self: stretch; margin: 0 -.9rem .7rem; padding: 0; border-radius: 0; background: none; }
+.cities .place-art img { display: block; width: 100%; max-width: none; height: auto; max-height: none; }
+@media screen and (max-width: 699px) {
+  .cities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .cities .place-link > a { padding: 0 .6rem .6rem; }
+  .cities .place-art { margin: 0 -.6rem .5rem; }
+  .cities .what { display: none; }
+}
+@media screen and (max-width: 760px) {
+  .nature-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+  .nature-tiles a { padding: .25rem .25rem .4rem; font-size: .75rem; text-align: center; }
+  .nature-tiles b { display: none; }
+  .nature-cards { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .nature-card, .nature-test { padding: .7rem .8rem .8rem; }
+  .nature-card > div, .nature-test { grid-template-columns: 84px minmax(0, 1fr); gap: .7rem; }
+  .nature-card h3, .nature-test h3 { margin-bottom: .45rem; }
+  .nature-card > div + div { margin-top: .4rem; }
+  .trio.keep .place-link > * { display: flex; flex-direction: column; }
+  .trio.keep .place-art { margin-bottom: .5rem; }
+}
+@media screen and (max-width: 359px) {
+  .print-row ul { grid-template-columns: minmax(0, 1fr); }
+  .nature-tiles a { padding: .2rem .1rem .4rem; font-size: .7rem; }
+}
 @media print {
-  .need-tiles, .trio, .print-row, .day-link, .read-btn { display: none; }
+  .need-tiles, .nature-tiles, .trio:not(.keep), .print-row, .day-link, .read-btn { display: none; }
+  .nature-card, .nature-test { break-inside: avoid; padding: .45rem .6rem; }
+  .nature-card h3, .nature-test h3 { margin-bottom: .3rem; font-size: .95rem; }
+  .nature-card > div, .nature-test { grid-template-columns: 74px minmax(0, 1fr); gap: .5rem; }
+  .nature-card p, .nature-test p { font-size: .8rem; line-height: 1.35; }
   .guide-hero img { max-height: 3.6in; width: auto; margin: 0 auto; }
   .guide-hero figcaption a { display: none; }
   .day, .job { break-inside: avoid; }
@@ -1231,6 +1286,21 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .need-places li { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .5rem .3rem; border: 1px solid #ccc; border-radius: 10px; font-size: .92rem; line-height: 1.2; text-align: center; }
 .need-places img { width: 108px; height: 108px; object-fit: contain; }
 .need-words { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: .7rem 1.5rem; margin-bottom: 1.6rem; }
+.match-nature { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem; }   /* room for the lines */
+.match-nature .match-list { gap: .35rem; }
+.match-nature .match-list li { padding: .25rem .5rem .25rem .25rem; font-weight: 600; line-height: 1.25; }
+.match-nature .match-list img { width: 92px; height: 70px; }
+.match-nature ~ .lines { height: 3.6rem; }
+.match-nature > div:last-child .match-list li { flex-direction: row; justify-content: flex-start; }
+.idea-strip { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: .5rem 0 .9rem; padding: 0; text-align: center; font-size: .82rem; line-height: 1.25; }
+.idea-strip img { width: 100%; height: auto; }
+.idea-strip b, .idea-strip span { display: block; }
+.idea-strip span { color: #555; }
+.design-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.draw-box { height: 21rem; margin-bottom: .8rem; border: 2px solid #999; border-radius: 10px; }
+.test-table thead th:first-child { width: 10%; }
+.test-table tbody th { width: 10%; }
+.test-table ~ .lines { height: 3.6rem; }
 .sheet-poster { width: 100%; height: auto; }
 .cut-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; padding: 0; }
 .cut-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1238,6 +1308,12 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .cut-cards img { width: 118px; height: 118px; object-fit: contain; }
 .cut-cards b { font: 700 1.1rem/1.2 var(--serif); }
 .cut-cards em { color: #23396b; font-style: normal; font-weight: 700; }
+.chal-cut { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chal-cut li { display: grid; grid-template-columns: 78px minmax(0, 1fr) 128px; align-items: center; gap: .4rem; padding: .7rem .4rem .7rem .6rem; text-align: left; }
+.chal-cut img { width: 78px; height: 110px; }
+.chal-cut .qr { width: 128px; height: 128px; }
+.chal-cut p { margin: 0; font-size: .9rem; line-height: 1.35; }
+.chal-cut b { display: block; margin-bottom: .2rem; }
 .rubric { width: 100%; border-collapse: collapse; table-layout: fixed; margin: .6rem 0 1.2rem; font-size: .92rem; line-height: 1.35; }
 .rubric th, .rubric td { border: 1px solid #999; padding: .5rem; text-align: left; vertical-align: top; }
 .rubric thead th { background: #f4f1ea; }
@@ -1284,7 +1360,13 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .need-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need-words { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
   .cut-cards, .cut-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match-nature { gap: 1rem; }
+  .idea-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .design-top { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .cut-cards img { width: 90px; height: 90px; }
+  .chal-cut { grid-template-columns: minmax(0, 1fr); }
+  .chal-cut img { width: 78px; }
+  .chal-cut .qr { width: 128px; height: 128px; }
   .sheet:has(.rubric) { overflow-x: auto; }
   .rubric { width: 640px; }
   .sheet { padding: 1.2rem 1rem; }
@@ -1322,6 +1404,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .plan-grid td { width: 2.9rem; height: 2.9rem; border-width: 4px; }
   .plan-needs th, .plan-needs td { height: auto; padding: .28rem .5rem; }
   .plan-needs + .sheet-do + .lines { height: 3.6rem; }
+  .test-table td { height: 2.1rem; }
+  .design-top .lines { height: 5.4rem; }
+  .draw-box { height: 16.5rem; }
   .chart td { height: 5.8rem; }
   .chart-key td { height: auto; padding: .25rem; font-size: .72rem; line-height: 1.35; }
   .sheet-poster { width: 7.4in; margin: 0 auto; }

@@ -339,21 +339,7 @@ foreach (WORLD_ORDER as $n => $w) {
 $needsH = '';
 foreach ($NEEDS as $id => [$label]) $needsH .= '<li class="need" data-need="' . $id . '"><button type="button" class="need-btn" aria-pressed="false">' . need_icon($id) . '<span class="need-name">' . h($label) . '</span><span class="need-by" aria-hidden="true"></span></button></li>';
 $needCount = count($NEEDS);
-// Challenges for the city builder: [title, text, goals, picture]. Goals: ['needs', n] needs met, ['only', world]
-// every piece from one world, ['every', n] buildings from each world, ['max', n] buildings at most,
-// ['nature', n] squares with trees, grass or green places, ['water', n] squares of water.
-const CHALLENGES = [
-  'roman-town'   => ['A Roman town', 'Use only pieces from Ancient Rome and meet all ten needs.', [['only', 'roman'], ['needs', 10]], 'roman/forum'],
-  'mars-base'    => ['A base on Mars', 'Use only Robotic Future pieces and meet all ten needs.', [['only', 'future'], ['needs', 10]], 'future/pressurized-rover'],
-  'nile-town'    => ['A town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs.', [['only', 'egypt'], ['needs', 10]], 'egypt/pyramid'],
-  'castle-town'  => ['A castle town', 'Use only Medieval Kingdom pieces and meet all ten needs.', [['only', 'medieval'], ['needs', 10]], 'medieval/royal-castle'],
-  'heaven-city'  => ['A heavenly city', 'Use only Heavenly City pieces and meet all ten needs.', [['only', 'heaven'], ['needs', 10]], 'heaven/pearl-gate'],
-  'small-village'=> ['A small village', 'Meet all ten needs with eight buildings or fewer. Trees and ground do not count.', [['needs', 10], ['max', 8]], 'modern/single-family-house'],
-  'green-city'   => ['A green city', 'Meet all ten needs and give nature at least ten squares.', [['needs', 10], ['nature', 10]], 'modern/community-garden'],
-  'waterfront'   => ['A waterfront city', 'Add at least four squares of water and meet all ten needs.', [['water', 4], ['needs', 10]], 'roman/lighthouse'],
-  'time-travel'  => ['Time travel town', 'Use at least two buildings from every world and meet all ten needs.', [['every', 2], ['needs', 10]], 'roman/chariot'],
-  'forest-city'  => ['A green forest city', 'Use only Green World pieces. Which need is hardest? Try to meet nine.', [['only', 'green'], ['needs', 9]], 'green/treetop-village'],
-];
+// The challenges (CHALLENGES in cities.php): the cards under the map and their goals for builder.js.
 $chalCards = '';
 foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
   [$cw, $cn] = explode('/', $cp);
@@ -361,6 +347,7 @@ foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
 }
 $chalData = json_encode(array_map(fn($c) => ['t' => $c[0], 'd' => $c[1], 'g' => $c[2]], CHALLENGES), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 $chalCount = count(CHALLENGES);
+$cityCards = city_cards('');
 $pieceRound = floor($pieceCount / 10) * 10;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
@@ -373,7 +360,7 @@ $cbFaq = [
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Your city can have 36, 64 or 100 squares."],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
@@ -382,6 +369,7 @@ page('/play/city-builder/', [
   'title' => 'Build your own city online: free city builder, no sign-up',
   'desc' => h("Build a city online, free: place houses, castles, people and cars from seven worlds, name your city, and give it all $needCount things a city needs. No sign-up."),
   'class' => 'play builder-page',
+  'og' => 'city-builder', 'ogAlt' => 'Three cities made in the free City Builder: a castle town, a Roman town and a Mars base',
   'css' => ['builder'],
   'js' => ['builder'],
   'body' => <<<HTML
@@ -494,6 +482,11 @@ page('/play/city-builder/', [
 </div>
 <script type="application/json" id="challenge-data">{$chalData}</script>
 <noscript><p class="wrap setting-note">The city builder needs JavaScript. You can still explore every building from the <a href="/">home page</a>.</p></noscript>
+<section class="wrap section b-cities" aria-labelledby="cities-h">
+  <h2 id="cities-h">Cities to start from</h2>
+  <p>Open one and change anything you like. The city you were building stays in My cities.</p>
+  {$cityCards}
+</section>
 <section class="wrap section b-think" aria-labelledby="think-h">
   <h2 id="think-h">Think about it</h2>
   <ul class="plain-points">
@@ -501,7 +494,7 @@ page('/play/city-builder/', [
     <li>Which world's buildings did you use most? Why?</li>
     <li>What would happen if one need was missing for a week?</li>
   </ul>
-  <p><a href="/teachers/what-does-a-city-need/">What does a city need? The 10 things</a> · <a href="/teachers/design-a-city-project/">Design a city project for class</a></p>
+  <p>For teachers: <a href="/teachers/city-builder-challenges/">ten challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
 </section>
 <section class="wrap section" aria-labelledby="cbfaq-h">
   <h2 id="cbfaq-h">Questions about the city builder</h2>

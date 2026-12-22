@@ -57,7 +57,7 @@ for (const j of cfg.jobs) {
   if (feats.length) await p.send('Emulation.setEmulatedMedia', { features: feats });
   if (j.init) await p.send('Page.addScriptToEvaluateOnNewDocument', { source: j.init });
   const loaded = p.once('Page.loadEventFired');
-  await p.send('Page.navigate', { url: (j.path.startsWith('http') ? '' : cfg.base) + j.path });
+  await p.send('Page.navigate', { url: (/^(https?|file):/.test(j.path) ? '' : cfg.base) + j.path });
   await loaded; await sleep(j.settle ?? 700);
   const run = async (js) => {
     const r = await p.send('Runtime.evaluate', { expression: js, awaitPromise: true, returnByValue: true, userGesture: true });

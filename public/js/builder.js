@@ -1134,10 +1134,16 @@
   };
   load();
   // From a building page (#pick=CODE): show that piece's world and pick it, ready to place.
-  // From a teacher's link (#challenge=ID): start that challenge.
+  // From a teacher's link or QR code (#challenge=ID): start that challenge with a new city, unless it is already under way.
+  // The city that was on the map stays in My cities.
   var fromPage = function () {
     var m = /#pick=([a-z0-9~-]+)/.exec(location.hash), p = m && pieces[m[1]], c = /#challenge=([a-z-]+)/.exec(location.hash);
-    if (c && CHAL[c[1]]) setChallenge(c[1]);
+    if (c && CHAL[c[1]]) {
+      var kept = chal !== c[1] && !cityEmpty();
+      if (kept) newCity();
+      setChallenge(c[1]);
+      if (kept) say('Challenge: ' + CHAL[chal].d + ' Your last city is in My cities.');
+    }
     if (!p) return;
     showWorld(p.world);
     setTool(p.code);
@@ -1147,5 +1153,9 @@
     palBox.scrollLeft += r.left - box.left - 40;
   };
   fromPage();
+  // The example cities further down the page (#city=CODE) open on the map.
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href^="#city="]')) root.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  });
   window.addEventListener('hashchange', function () { var linked = fromLink(); if (linked && linked !== encode(state, name)) load(); fromPage(); });
 })();

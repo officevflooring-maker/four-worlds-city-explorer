@@ -4,7 +4,7 @@
 // Content lives in build/teach.php. Included from build.php after the world pages.
 
 const TEACH_GROUPS = [
-  ['Projects and lessons', ['design-a-city-project', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
+  ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
   ['Ancient Egypt explained', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt']],
   ['Ancient Rome explained', ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work']],
   ['The Middle Ages explained', ['how-did-castles-work', 'daily-life-in-a-medieval-town']],
@@ -46,7 +46,7 @@ foreach ([
   ['/teachers/worksheets/', 'Printables', 'Printable worksheets', 'Vocabulary, word searches, matching, a compare chart, a city planner and a poster, with answer keys.'],
   ['/teachers/glossary/', 'Reference', "Glossary of $wordCount city words", 'Every key word from the building pages, with a simple meaning.'],
   ['/teachers/question-bank/', 'Discussion', 'Question bank', "$questionCount questions for warm-ups, discussions and writing, with a question of the day."],
-  ['/play/', 'Games', 'Games for class', 'City builder challenges, five quizzes, map hunts, memory match and word search.'],
+  ['/play/', 'Games', 'Games for class', 'City builder, five quizzes, map hunts, memory match and word search.'],
 ] as [$href, $tag, $title, $text]) $tools .= '<li class="guide-card tool-card"><a href="' . $href . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
 $hubList = [];
 foreach (array_keys($TEACH) as $k => $slug) $hubList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $TEACH[$slug]['h1'], 'url' => url("/teachers/$slug/")];
@@ -97,7 +97,7 @@ const HOMESCHOOL_SUBJECTS = [
   ['History', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt', 'daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'how-did-castles-work', 'daily-life-in-a-medieval-town']],
   ['Bible', ['story-of-jesus-bible-lesson']],
   ['Science and engineering', ['build-a-roman-aqueduct', 'how-do-cities-get-clean-water', 'how-could-humans-live-on-mars', 'biomimicry-examples-for-students']],
-  ['Civics and community', ['what-does-a-city-need', 'how-local-government-works', 'explore-your-town-scavenger-hunt', 'design-a-city-project']],
+  ['Civics and community', ['what-does-a-city-need', 'how-local-government-works', 'explore-your-town-scavenger-hunt', 'design-a-city-project', 'city-builder-challenges']],
   ['Writing and art', ['fantasy-city-worldbuilding', 'free-images-for-classroom']],
 ];
 $cityLinks = implode(', ', array_map(fn($w) => '<a href="/worlds/' . $w . '/">' . h($WORLDS[$w]['name']) . '</a>', WORLD_ORDER));
@@ -210,9 +210,11 @@ function iso_time($t) {
 // Online activities that go with a guide: [link, name, one line].
 const TEACH_PLAY = [
   'sustainable-city-project-ideas' => ['/play/city-builder/', 'Build your own city', 'Mix nature, homes and work, then check what the city still needs.'],
-  'design-a-mars-colony-project' => ['/play/city-builder/', 'Build your own city', 'Build a Moon or Mars settlement from the Robotic Future buildings.'],
+  'design-a-mars-colony-project' => ['/play/city-builder/#challenge=mars-base', 'Build a base on Mars', 'Use only Robotic Future pieces and meet all ten needs of a city.'],
   'fantasy-city-worldbuilding' => ['/play/city-builder/', 'Build your own city', 'Lay out a green city, or mix all seven worlds into a new one.'],
-  'how-did-castles-work' => ['/play/city-builder/', 'Build your own city', 'Try the castle town challenge: a town of Medieval Kingdom buildings that meets all ten needs.'],
+  'how-did-castles-work' => ['/play/city-builder/#challenge=castle-town', 'Build a castle town', 'Use only Medieval Kingdom pieces and meet all ten needs of a city.'],
+  'daily-life-in-ancient-rome' => ['/play/city-builder/#challenge=roman-town', 'Build a Roman town', 'Use only pieces from Ancient Rome and meet all ten needs of a city.'],
+  'daily-life-in-ancient-egypt' => ['/play/city-builder/#challenge=nile-town', 'Build a town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs of a city.'],
   'medieval-market-day-lesson' => ['/tours/medieval-market-town/', 'A medieval market town', 'A guided tour of the town, with a question at every stop, to start the lesson.'],
   'ancient-rome-vs-modern-cities' => ['/play/quiz/', 'City quiz', 'The "Same job, different world" quiz matches Roman buildings with modern ones.'],
   'discussion-questions-what-makes-a-good-city' => ['/play/city-builder/', 'Build your own city', 'Build a city first, then use these questions to talk about it.'],
@@ -226,6 +228,7 @@ const GREEN_SHEETS = ['green-vocabulary', 'green-word-search'];
 const FUTURE_SHEETS = ['future-vocabulary', 'future-word-search'];
 const GUIDE_SHEETS = [
   'design-a-city-project' => ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-needs-poster'],
+  'city-builder-challenges' => ['city-builder-challenge-cards', 'plan-a-city', 'city-needs-poster'],
   'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => ROMAN_SHEETS, 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
   'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => EGYPT_SHEETS,
@@ -235,7 +238,7 @@ const GUIDE_SHEETS = [
   'urban-planning-for-students' => ['plan-a-city', 'city-project-cards', 'city-needs-poster'],
   'explore-your-town-scavenger-hunt' => ['city-needs-poster', 'modern-word-search'],
   'sustainable-city-project-ideas' => ['plan-a-city', 'city-project-cards', 'city-project-rubric'],
-  'biomimicry-examples-for-students' => GREEN_SHEETS, 'solarpunk-explained' => GREEN_SHEETS,
+  'biomimicry-examples-for-students' => ['biomimicry-matching', 'biomimicry-design-sheet', ...GREEN_SHEETS], 'solarpunk-explained' => GREEN_SHEETS,
   'design-a-mars-colony-project' => ['plan-a-city', 'future-vocabulary', 'earth-and-mars-matching'],
   'how-could-humans-live-on-mars' => ['future-vocabulary', 'future-word-search', 'earth-and-mars-matching'], 'life-on-the-space-station' => FUTURE_SHEETS,
   'story-of-jesus-bible-lesson' => ['heaven-vocabulary', 'heaven-word-search'],
@@ -245,7 +248,8 @@ const GUIDE_SHEETS = [
 function sheet_label($slug) {
   global $WORLDS;
   static $names = ['plan-a-city' => 'Plan a city', 'city-project-cards' => 'Job and surprise cards', 'city-project-rubric' => 'Project rubric', 'city-needs-matching' => 'Match the city needs', 'city-needs-poster' => 'City needs poster',
-    'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities'];
+    'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities',
+    'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature'];
   return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
 }
 // A small picture of a printable, the way it comes out of the printer (tools/make-classroom-pictures.sh makes them).
@@ -273,6 +277,60 @@ function project_jobs() {
     $out .= '<section class="job">' . img($w, $s, '', '110px', 'loading="lazy"') . '<h3>' . h($name) . '</h3><p>' . h($what) . '</p><p class="job-ask">Asks: <q>' . h($ask) . '</q></p></section>';
   }
   return '<div class="jobs">' . $out . '</div>';
+}
+// The City Builder's challenges and example cities (cities.php). A challenge opens from its link; public/js/site.js shows
+// the Copy link button where the browser can copy.
+function challenge_cards($ids) {
+  $out = '';
+  foreach ($ids as $id) {
+    [$name, $text, , $pic, $level, $ask] = CHALLENGES[$id];
+    [$w, $s] = explode('/', $pic);
+    $link = '/play/city-builder/#challenge=' . $id;
+    $out .= '<section class="day" id="' . $id . '">' . img($w, $s, '', '84px', 'loading="lazy"') . '<div><h3><span class="tag">' . h($level) . '</span> ' . h($name) . '</h3><p>' . h($text) . '</p><p class="job-ask">Talk about it: ' . h($ask) . '</p>'
+      . '<p class="day-link chal-open"><a class="btn btn-sm" href="' . $link . '" aria-label="Open the challenge: ' . h($name) . '">Open</a> <button type="button" class="btn btn-sm btn-quiet" data-copy="' . h(url($link)) . '" aria-label="Copy the link to the challenge: ' . h($name) . '" hidden>Copy link</button></p></div></section>';
+  }
+  return '<div class="days">' . $out . '</div>';
+}
+// $page: '' on the City Builder's own page.
+function city_cards($page = '/play/city-builder/') {
+  $out = '';
+  foreach (EXAMPLE_CITIES as $slug => [$name, $kind, $line, $alt, $code])
+    $out .= '<li class="place place-link"><a href="' . h("$page#city=$code") . '"><span class="place-art"><img src="/assets/cities/' . $slug . '-800.webp" srcset="/assets/cities/' . $slug . '-480.webp 480w, /assets/cities/' . $slug . '-800.webp 800w" sizes="(min-width: 700px) 360px, 90vw" width="800" height="450" alt="' . h($alt) . '" decoding="async" loading="lazy"></span>'
+      . '<span class="tag">' . h($kind) . '</span><span class="place-name">' . h($name) . '</span><span class="what">' . h($line) . '</span></a></li>';
+  return '<ul class="places places-3 trio cities">' . $out . '</ul>';
+}
+// The biomimicry examples ($NATURE and $NATURE_TESTS in teach.php). Each drawing comes as a pair, as the plant or animal
+// alone ('a') and as the invention alone ('b'): public/assets/nature/, made by tools/nature-art.py.
+function nature_img($name, $side = '', $alt = '', $lazy = true) {
+  $file = '/assets/nature/' . $name . ($side ? "-$side" : '') . '.svg';
+  if (!is_file(PUB . $file)) fwrite(STDERR, "no drawing $name: run tools/nature-art.py\n");
+  return '<img src="' . $file . '" width="' . ($side ? 158 : 340) . '" height="120" alt="' . h($alt) . '" decoding="async"' . ($lazy ? ' loading="lazy"' : '') . '>';
+}
+function nature_tiles() {
+  global $NATURE;
+  $out = '';
+  $n = 0;
+  foreach ($NATURE as $group) foreach ($group as [$art, $nature])
+    $out .= '<li><a href="#ex-' . $art . '"><picture><source media="(min-width: 761px)" srcset="/assets/nature/' . $art . '.svg" width="340" height="120">' . nature_img($art, 'a', '', false) . '</picture><span><b>' . ++$n . '</b> ' . h($nature) . '</span></a></li>';
+  return '<ol class="nature-tiles">' . $out . '</ol>';
+}
+function nature_cards($group) {
+  global $NATURE;
+  $out = '';
+  $n = 0;
+  foreach ($NATURE as $id => $list) foreach ($list as [$art, $nature, $made, $does, $copied]) {
+    $n++;
+    if ($id === $group) $out .= '<section class="nature-card" id="ex-' . $art . '"><h3><b>' . $n . '</b> ' . h($nature) . ' <span class="to">to</span> ' . h($made) . '</h3>'
+      . '<div>' . nature_img($art, 'a', $nature) . '<p>' . h($does) . '</p></div><div>' . nature_img($art, 'b', $made) . '<p>' . h($copied) . '</p></div></section>';
+  }
+  return '<div class="nature-cards">' . $out . '</div>';
+}
+function nature_tests() {
+  global $NATURE_TESTS;
+  $out = '';
+  foreach ($NATURE_TESTS as $n => [$name, $art, $need, $do, $measure])
+    $out .= '<section class="nature-test">' . nature_img($art, 'a') . '<div><h3><b>' . ($n + 1) . '</b> ' . h($name) . '</h3><p><strong>You need:</strong> ' . h($need) . '</p><p><strong>Do:</strong> ' . h($do) . '</p><p><strong>Measure:</strong> ' . h($measure) . '</p></div></section>';
+  return '<div class="nature-cards">' . $out . '</div>';
 }
 // What a city needs ($CITY_NEEDS in teach.php): ten small pictures at the top of the guide, each a link to its need below.
 function need_tiles() {
@@ -334,15 +392,25 @@ foreach ($slugsT as $k => $slug) {
         $body .= project_days();
       } elseif (isset($part['jobs'])) {
         $body .= project_jobs();
+      } elseif (isset($part['challenges'])) {
+        $body .= challenge_cards($part['challenges']);
+      } elseif (isset($part['cities'])) {
+        $body .= city_cards();
+      } elseif (isset($part['nature'])) {
+        $body .= nature_cards($part['nature']);
+      } elseif (isset($part['tests'])) {
+        $body .= nature_tests();
       } elseif (isset($part['btn'])) {
         $body .= '<p class="read-btn"><a class="btn btn-quiet" href="' . $part['btn'][0] . '">' . h($part['btn'][1]) . '</a></p>';
       } elseif (isset($part['cards'])) {
-        // ['cards' => [[link or '', kind, title, one line, picture: 'world/name', 'sheets/printable' or 'cities/name'], ...]]
-        $body .= '<ul class="places places-3 trio">';
+        // ['cards' => [[link or '', kind, title, one line, picture: 'world/name', 'sheets/printable', 'cities/name' or
+        // 'nature/drawing'], ...]]; 'keep' => true prints them too.
+        $body .= '<ul class="places places-3 trio' . (empty($part['keep']) ? '' : ' keep') . '">';
         foreach ($part['cards'] as [$href, $tag, $title, $text, $pic]) {
           [$cw, $cs] = explode('/', $pic);
           $picH = match ($cw) {
             'sheets' => sheet_pic($cs),
+            'nature' => nature_img($cs),
             'cities' => '<img src="/assets/cities/' . $cs . '-800.webp" width="800" height="450" alt="" decoding="async" loading="lazy">',
             default => img($cw, $cs, '', '90px', 'loading="lazy"'),
           };
@@ -362,7 +430,7 @@ foreach ($slugsT as $k => $slug) {
     $faq .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
     $faqLd[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
   }
-  $toc .= '<li><a href="#faq">Questions</a></li>' . ($t['links'] ? '<li><a href="#pages">Building pages to use</a></li>' : '') . '<li><a href="#sources">Sources</a></li>';
+  $toc .= '<li><a href="#faq">Questions</a></li>' . ($t['links'] ? '<li><a href="#pages">Building pages to use</a></li>' : '') . ($t['sources'] ? '<li><a href="#sources">Sources</a></li>' : '');
   $cards = '';
   foreach ($t['links'] as $key) {
     [$w, $s] = explode('/', $key);
@@ -375,6 +443,7 @@ foreach ($slugsT as $k => $slug) {
     if (!isset($TEACH_SOURCES[$s])) { fwrite(STDERR, "unknown teacher source $slug: $s\n"); continue; }
     $srcs .= '<li>' . h($TEACH_SOURCES[$s]) . '</li>';
   }
+  $srcBox = $srcs ? '<section class="read sources-box" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>The facts in this guide are based on these sources:</p><ul class="sources">' . $srcs . '</ul></section>' : '';
   // Related guides: the others in the same hub group, then neighbors in the list.
   $related = [];
   foreach (TEACH_GROUPS as [, $g]) if (in_array($slug, $g)) foreach ($g as $o) if ($o !== $slug) $related[] = $o;
@@ -387,7 +456,7 @@ foreach ($slugsT as $k => $slug) {
   $grades = h($t['grades']);
   $time = h($t['time']);
   $subjects = h($t['subjects']);
-  $tiles = empty($t['tiles']) ? '' : need_tiles();
+  $tiles = !empty($t['tiles']) ? need_tiles() : (!empty($t['natureTiles']) ? nature_tiles() : '');
   if (!empty($t['hero'])) {
     // A wide picture under the answer: [picture in /assets/cities/, alt text, caption, link, link text].
     [$pic, $alt, $cap, $href, $label] = $t['hero'];
@@ -426,7 +495,7 @@ foreach ($slugsT as $k => $slug) {
     {$body}
     <section class="read" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions students and teachers ask</h2>{$faq}</section>
     {$pagesBox}
-    <section class="read sources-box" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>The facts in this guide are based on these sources:</p><ul class="sources">{$srcs}</ul></section>
+    {$srcBox}
   </article>
 </div>
 <section class="wrap section" aria-labelledby="more-h">

@@ -581,7 +581,7 @@ $GREEN = [
   'facts' => ['Designed as' => 'A monument marking animal paths', 'Real-world idea' => 'Wildlife crossings', 'Real example' => 'Banff National Park, Canada', 'Result there' => 'Collisions down by more than 80%'],
   'sections' => [
     ['What it could do', GREEN_DESIGN, [
-      'Picture a great stag carved in white stone, marking the paths where animals have always walked. The city\x27s roads would bend around these paths, or pass beneath them, so that animals could always travel freely.',
+      'Picture a great stag carved in white stone, marking the paths where animals have always walked. The city\'s roads would bend around these paths, or pass beneath them, so that animals could always travel freely.',
     ]],
     ['Roads cut nature in two', GREEN_REAL, [
       'Roads split forests and meadows into separate pieces. Animals trying to cross are hit by vehicles, which is dangerous for drivers too. Animals that cannot cross may be cut off from food, water and mates.',
@@ -976,7 +976,7 @@ $GREEN = [
 
 'building-materials' => [
   'name' => 'Nature\'s materials', 'latin' => 'biomimicry', 'cat' => 'make', 'src' => 'build/materials.png',
-  'summary' => 'Stone, timber and glass for the city\x27s builders, and the real inventions engineers have copied from nature.',
+  'summary' => 'Stone, timber and glass for the city\'s builders, and the real inventions engineers have copied from nature.',
   'facts' => ['Designed as' => 'Materials gathered from the forest', 'Real-world idea' => 'Biomimicry', 'Famous copies' => 'Velcro, self-cleaning surfaces, bullet-train nose', 'Key book' => 'Janine Benyus, "Biomimicry" (1997)'],
   'sections' => [
     ['What it could do', GREEN_DESIGN, [

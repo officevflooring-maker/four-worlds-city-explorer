@@ -1,6 +1,6 @@
 {
     "/": [
-        "ac0e23d9f720e2ad3f3f278cc574fc43",
+        "36ce95e516a4e46c4e04df2163a06984",
         "2026-12-22"
     ],
     "/404.html": [
@@ -104,7 +104,7 @@
         "2026-11-11"
     ],
     "/play/city-builder/": [
-        "aa27d4da70192700d035024953dbe947",
+        "e5253c48393d9f3632eab05904bc3f19",
         "2026-12-22"
     ],
     "/play/hero-cards/": [
@@ -132,12 +132,12 @@
         "2026-11-11"
     ],
     "/play/quiz/": [
-        "4a3faf157e1bc686e81beb544a20d7a0",
-        "2026-11-11"
+        "e26efe3de52a7bf2474d98ab00cd46d4",
+        "2026-12-22"
     ],
     "/play/shadows/": [
-        "3fb2aaae7927dca2442fa88cad12b186",
-        "2026-11-11"
+        "6138a0e2894a3f8250f1f4a02fd347a6",
+        "2026-12-22"
     ],
     "/play/word-search/": [
         "75844b0e8c314d4ddf8dad64d0085c72",
@@ -148,8 +148,8 @@
         "2026-11-11"
     ],
     "/play/zoom/": [
-        "896cb56500892bd23a11b7cd8800e176",
-        "2026-11-11"
+        "a8037b647c07309e1c0193bebbd481d6",
+        "2026-12-22"
     ],
     "/playset/": [
         "f100a9f9c9a6dd33d8aa6173ce13c228",
@@ -160,7 +160,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "90e88d9cf4a6f6f641fb3895d529ae84",
+        "1a722786fe37cebea0d8376ac2a90ea4",
         "2026-12-22"
     ],
     "/shop/": [
@@ -212,19 +212,23 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "c5a797b3660bfb7dbd9e4b07601c7f90",
+        "93ae9d0ce82dff783fa320fde4df4b9a",
         "2026-12-22"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
-        "b8497950f5b83682f3f91f28b1c0274b",
+        "e4de53c7a152e9d330e5f2b8c768c16e",
         "2026-12-22"
     ],
     "/teachers/biomimicry-examples-for-students/": [
-        "3c5b25688dcd003ad1bd676672035c74",
+        "ddf79428b6def1b01262b125b6d01226",
         "2026-12-22"
     ],
     "/teachers/build-a-roman-aqueduct/": [
-        "508770fe2c1154390e93fcf4d1364d62",
+        "e1445cf056b1e506ca63b2826e742d72",
+        "2026-12-22"
+    ],
+    "/teachers/city-builder-challenges/": [
+        "9dd8b5896e6016ae2ff05dba5f4b2181",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
@@ -232,19 +236,19 @@
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
-        "e07cab7220454f90dfac3f6e4579519f",
+        "436ed45632df89d397955c952e41b717",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
-        "479ed81d9b806b768dc0eb4baa1922a8",
+        "235858e4aeb2d175853acd716ceb05fe",
         "2026-12-22"
     ],
     "/teachers/design-a-city-project/": [
-        "ed591a7d8046c8da3bd88039b2c26bb2",
+        "484430972d4aeed427d93e746397bbe8",
         "2026-12-22"
     ],
     "/teachers/design-a-mars-colony-project/": [
-        "8c9f11ea0ed6afa0b0febfb4cf156a86",
+        "c55224cdb901576061fd3025424ba46b",
         "2026-12-22"
     ],
     "/teachers/discussion-questions-what-makes-a-good-city/": [
@@ -268,7 +272,7 @@
         "2026-12-17"
     ],
     "/teachers/homeschool/": [
-        "8b1dc8f1d3c6a8a9e452920b6e928fdc",
+        "795cb4b77329af1e688382d69c1f9af5",
         "2026-12-22"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
@@ -276,7 +280,7 @@
         "2026-12-22"
     ],
     "/teachers/how-did-castles-work/": [
-        "b9a317e7dcbbd19d2206538e6d04684a",
+        "bd78f4298f4e6506015ccdc737debf8e",
         "2026-12-22"
     ],
     "/teachers/how-did-roman-aqueducts-work/": [
@@ -288,7 +292,7 @@
         "2026-12-22"
     ],
     "/teachers/how-local-government-works/": [
-        "7f734e6584f1207dcfbb1671eebbebf2",
+        "6028e893fe19394d8ebf84327dd70503",
         "2026-12-22"
     ],
     "/teachers/how-were-the-pyramids-built/": [
@@ -300,7 +304,7 @@
         "2026-12-22"
     ],
     "/teachers/medieval-market-day-lesson/": [
-        "0735933ae298de32b7624ad9a0e9a8e2",
+        "11ca6da7f306291906cebfa89902ad0a",
         "2026-12-22"
     ],
     "/teachers/question-bank/": [
@@ -308,19 +312,19 @@
         "2026-11-11"
     ],
     "/teachers/roman-engineering-lesson/": [
-        "d489247d5104cdec2b093bfb2ec53961",
+        "3cf3c5e3dc431cb056aa29fe44ea34ed",
         "2026-12-22"
     ],
     "/teachers/solarpunk-explained/": [
-        "5150b183c19b6c787f8b10de66d2447b",
+        "2e201012c1f7e143106426c81ffb002c",
         "2026-12-22"
     ],
     "/teachers/story-of-jesus-bible-lesson/": [
-        "571a1cc3d646b08ab68f07fe8e0056a9",
+        "24721b08683f26fe27b85d6e47aa359f",
         "2026-12-22"
     ],
     "/teachers/sustainable-city-project-ideas/": [
-        "7f50988740eb2e3200887d67fb215c61",
+        "6c30477702656e9175a2a67220c59fb7",
         "2026-12-22"
     ],
     "/teachers/urban-planning-for-students/": [
@@ -328,35 +332,47 @@
         "2026-12-22"
     ],
     "/teachers/what-does-a-city-need/": [
-        "1ef2e93da67e8dc648d306c708b23584",
+        "a82740adfcfcf3e958b51f49964e1bdb",
         "2026-12-22"
     ],
     "/teachers/worksheets/": [
-        "4517770e63119f61b36d45fb09a532da",
+        "3dbe074e42e7ba683000ecd8ea98d606",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/biomimicry-design-sheet/": [
+        "1df433b66462bbc3d861f5c82dae9852",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/biomimicry-matching/": [
+        "87ad222971767824d8ea3b5deb561133",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/city-builder-challenge-cards/": [
+        "2d39c840938795f14389c73b3e1a2edd",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-needs-matching/": [
-        "3703574d5ef0f0520b652525c778807e",
+        "022fd700b684f01ed4ad9cd3ef178629",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-needs-poster/": [
-        "15b81403eba6b211b79c8b822894f606",
+        "521e9663b49f5764a593c9b48b9e05f8",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-project-cards/": [
-        "8b28a23fd66efbd711237262abfea92f",
+        "3d0e53665e903471f9b5624c26e6e77f",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-project-rubric/": [
-        "4fb1771cd8b79aa4966802a824c38aa7",
+        "f119323af24e36c236709151f2fa823d",
         "2026-12-22"
     ],
     "/teachers/worksheets/compare-four-cities-chart/": [
-        "c2f080ff722bad04a10bdd8b64088011",
+        "f06429793996189aff5a1f5ac8d46fb4",
         "2026-12-22"
     ],
     "/teachers/worksheets/earth-and-mars-matching/": [
-        "c862836dae918a4ba23c2806bc5e8a5d",
+        "078363797e20a59bf371bae6e7b306f1",
         "2026-12-22"
     ],
     "/teachers/worksheets/egypt-vocabulary/": [
@@ -408,7 +424,7 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/plan-a-city/": [
-        "a3869c11a83ec61eff75ee79e7b5b59b",
+        "b10a35a850ce83c2a88c20b0fc5022fa",
         "2026-12-22"
     ],
     "/teachers/worksheets/roman-vocabulary/": [
@@ -420,7 +436,7 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/rome-and-today-matching/": [
-        "6d8669569bab93e4646ef7938513f10d",
+        "dbf257a9652c87dff5094b3655a18a29",
         "2026-12-22"
     ],
     "/tours/": [
@@ -476,8 +492,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/building-materials/": [
-        "618aacb295fc9564cc291dc9d90bc70b",
-        "2026-12-17"
+        "c23961170906f80dad62e59addc73df0",
+        "2026-12-22"
     ],
     "/worlds/egypt/camel/": [
         "437008f938a6b8a8d728aaf4d3d79861",
@@ -644,8 +660,8 @@
         "2026-11-19"
     ],
     "/worlds/future/building-materials/": [
-        "4dc4e47e7b57c7e6700f12ab93fe21b6",
-        "2026-12-17"
+        "e5d9584ebdfd0a56af6d7688e1d69e9b",
+        "2026-12-22"
     ],
     "/worlds/future/cargo-pod/": [
         "0a027931e7ecfd0a3df08679cb79858f",
@@ -796,12 +812,12 @@
         "2026-11-19"
     ],
     "/worlds/green/": [
-        "a54cb1ec96e957fe41c8853c19369cda",
+        "dc03e3122ea46cd7c4cbb0ff89b5131b",
         "2026-12-22"
     ],
     "/worlds/green/building-materials/": [
-        "86477513a0d3bc461b2a0aace965b542",
-        "2026-12-17"
+        "a1b8e47d1a0261ca145c8d30f92d4fdf",
+        "2026-12-22"
     ],
     "/worlds/green/canopy-market/": [
         "c816e2a8a8282941b1348188161e0fd7",
@@ -828,8 +844,8 @@
         "2026-11-19"
     ],
     "/worlds/green/firefly-tower/": [
-        "cb2ab9d0fa3107ec2981554a511f0e59",
-        "2026-12-17"
+        "eb4d0105604ed84334a3e6f26cc0dc28",
+        "2026-12-22"
     ],
     "/worlds/green/flower-cart/": [
         "6cf110fd150afb26c5a2a59c74a2ff6f",
@@ -860,12 +876,12 @@
         "2026-11-19"
     ],
     "/worlds/green/great-tree-hall/": [
-        "66f2f7d8a67e6656ac1da759a7c51136",
-        "2026-11-19"
+        "541b77a5e444823df02a88ae20f66ffe",
+        "2026-12-22"
     ],
     "/worlds/green/green-roof-cottage/": [
-        "6d7728cb2cc557af55c70d4ec1993d2a",
-        "2026-11-21"
+        "5a404cc04bcabf568448879046ddffc0",
+        "2026-12-22"
     ],
     "/worlds/green/hillside-home/": [
         "d7efed7f2bb34983f03505fe4919207e",
@@ -876,20 +892,20 @@
         "2026-11-19"
     ],
     "/worlds/green/living-crane/": [
-        "abdabecf9050a32e25ebade42aa64549",
-        "2026-11-19"
+        "7943afae1f2dc0d4e27346a053a15585",
+        "2026-12-22"
     ],
     "/worlds/green/market-hall/": [
         "6e734ff10258f30e2c3af81626cf884c",
         "2026-11-19"
     ],
     "/worlds/green/mushroom-carriage/": [
-        "38225f5d229ad81ef426690b76306318",
+        "35d6f785e7f7d9b33317bd6fd3a316c3",
         "2026-12-22"
     ],
     "/worlds/green/mushroom-cottage/": [
-        "14d14520ff6e3bef961a5ebf2b4d5aa8",
-        "2026-12-17"
+        "79567914b3718187b7c4089de273f14c",
+        "2026-12-22"
     ],
     "/worlds/green/natural-cottage/": [
         "d6151f758febfb477a253bdb1336551d",
@@ -904,20 +920,20 @@
         "2026-12-07"
     ],
     "/worlds/green/spire-house/": [
-        "9eadab108552ac74e89cf2acb2934e1e",
-        "2026-12-17"
+        "da4e6454945a519dc61ad953f46304d4",
+        "2026-12-22"
     ],
     "/worlds/green/spring-circle/": [
         "c97993d88f64037b3993fd711c98c0a1",
         "2026-11-19"
     ],
     "/worlds/green/stag-monument/": [
-        "550f880d8583e7f414b9b1e0c47ace35",
-        "2026-11-19"
+        "1b98827acd2ef9979b7877cf28a58fd5",
+        "2026-12-22"
     ],
     "/worlds/green/timber-house/": [
-        "7e57c4cd7f6cde3cead00d2264285cb6",
-        "2026-11-19"
+        "70f5cc111a7d07d81a957978034b9af6",
+        "2026-12-22"
     ],
     "/worlds/green/tree-library/": [
         "fe21abb2108fdfb55359f2c35ed2d5de",
@@ -952,8 +968,8 @@
         "2026-11-21"
     ],
     "/worlds/green/woodworking-workshop/": [
-        "f09e8342cb8c667f45737c407582fb89",
-        "2026-11-19"
+        "dcf6b2462eafed6f39cc83006741e41b",
+        "2026-12-22"
     ],
     "/worlds/heaven/": [
         "1c1dbcc89ffca624630e69e1093dd9d5",
@@ -972,8 +988,8 @@
         "2026-12-17"
     ],
     "/worlds/heaven/building-materials/": [
-        "e28a9b1577a545990de50ae9077596b8",
-        "2026-11-19"
+        "3f5c7a41f1135e6e38b3eac2ad599a1b",
+        "2026-12-22"
     ],
     "/worlds/heaven/cloud-carriage/": [
         "dc626b2a342c413eb41432359a56df4d",
@@ -1132,7 +1148,7 @@
         "2026-11-19"
     ],
     "/worlds/medieval/building-materials/": [
-        "5fb4a4021bbd7b18f2bc372db6b9ece5",
+        "e1b451d649fb044214f3776d263df99e",
         "2026-12-22"
     ],
     "/worlds/medieval/chapel/": [
@@ -1276,8 +1292,8 @@
         "2026-12-22"
     ],
     "/worlds/modern/building-materials/": [
-        "baf6bb20691ec130868f8173208a8135",
-        "2026-12-17"
+        "2e270a3ecbc0c4fca515139605012a8d",
+        "2026-12-22"
     ],
     "/worlds/modern/capitol/": [
         "957420c7e9dfb21eaeb03e46e74e9dc4",
@@ -1456,8 +1472,8 @@
         "2026-12-17"
     ],
     "/worlds/roman/building-materials/": [
-        "8930e2a4b012f733378eb1c894307a56",
-        "2026-11-19"
+        "7e6d788fd62a4301fa876a06ad3a05f5",
+        "2026-12-22"
     ],
     "/worlds/roman/chariot/": [
         "245532423ea631fbcbeb82a587431277",

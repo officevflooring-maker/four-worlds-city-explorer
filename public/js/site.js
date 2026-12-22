@@ -560,6 +560,18 @@
     window.addEventListener('hashchange', find);
   });
 
+  // Copy buttons: data-copy is the text to copy. They show only where the browser can do it.
+  if (navigator.clipboard && navigator.clipboard.writeText) document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = label; }, 2500);
+      }, function () {});
+    });
+  });
+
   // Listen (place pages): reads the page aloud with a voice that runs on this device, so no text leaves it.
   // Browsers without such a voice keep the button hidden.
   var listen = document.querySelector('[data-listen]');

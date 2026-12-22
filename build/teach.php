@@ -1,11 +1,13 @@
 <?php
-// Teachers & Schools: 26 guides, lessons and explainers built around the questions teachers,
+// Teachers & Schools: 27 guides, lessons and explainers built around the questions teachers,
 // students and families search for. Each guide has a quick answer, sections, an FAQ (also
 // published as FAQPage structured data), links into the building pages and plain-text sources.
 //
 // 'kind'  : Lesson, Project, Explainer or Guide (shown as a label)
 // 'grades': suggested US grade range;  'time': classroom time;  'subjects': subject areas
 // 'links' : building pages this guide uses, as 'world/slug'
+
+require_once __DIR__ . '/cities.php';   // the City Builder's challenges and example cities
 
 // Illustrations on the Artwork page, for the free images guide.
 $ART_COUNT = count(glob(__DIR__ . '/../public/assets/artwork/*/*-thumb.webp'));
@@ -39,6 +41,14 @@ $TEACH_SOURCES = [
   'mestral'       => 'Lemelson-MIT Program, "George de Mestral: Velcro"',
   'nasm-wright'   => 'Smithsonian National Air and Space Museum, "The Wright Brothers: The Invention of the Aerial Age" (wing warping)',
   'mit-sunflower' => 'MIT News, "Sunflowers inspire more efficient solar power plant" (2012), on Noone, Torrilhon and Mitsos in Solar Energy',
+  'nakatsu'       => 'Japan for Sustainability, interview with Eiji Nakatsu on the 500 Series train (2005)',
+  'boxfish'       => 'Van Wassenbergh and others, "Boxfish swimming paradox resolved", Journal of the Royal Society Interface (2015)',
+  'shaw'          => 'Calderdale Museums, "Percy Shaw"',
+  'asme-termites' => 'ASME, "How Do Termite Mounds Regulate Temperature?"',
+  'mit-fog'       => 'MIT News, "Out of thick air" (2011), on harvesting fog',
+  'osu-mosquito'  => 'Ohio State News, "Looking to mosquitoes for a way to develop painless microneedles"',
+  'jlc-lotus'     => 'JLC, "Mimicking Nature, Sto Offers a Self-Cleaning Coating"',
+  'lotus-class'   => 'TeachEngineering, "Exploring the Lotus Effect" and "Using Nature as the Solution: Biomimicry in Engineering"',
   'epa-green'     => 'US Environmental Protection Agency, "Green Infrastructure"',
   'epa-heat'      => 'US Environmental Protection Agency, "Heat Island Effect"',
   'nasa-mars'     => 'NASA, Mars facts (atmosphere, gravity, temperature and day length)',
@@ -101,7 +111,7 @@ $CITY_NEEDS = [
 // The design a city project: its example city, days, team jobs, surprises and rubric. The guide shows them, and two of its
 // printables (city-project-cards and city-project-rubric in classroom.php) are made from them.
 // The example is a City Builder link; tools/make-classroom-pictures.sh makes its pictures.
-const EXAMPLE_CITY = 'm8;mskyscraper.moffice-building.mresidential-tower.mstreet-tree.mapartment-building.mmixed-use-building.mwarehouse.mtower-crane.mclock-tower.m~plaza+mtown-hall.m~plaza+mplaza-fountain.m~plaza+mpublic-library.mcorner-store.mschool.msports-field.mstreet-tree.mhealth-clinic.m~plaza+mpeople-2.m~plaza+mpublic-art.m~plaza+mpeople-1.mcultural-center.mrecreation-center.mplayground.mfire-lookout.mapartment-building.mstreet-tree.mpark-pond.mstreet-tree+mpeople-4.mscience-center.mplace-of-worship.molder-home.msingle-family-house.mcommunity-center.msuburban-house.mstreet-tree.msingle-family-house.molder-home.mstreet-tree+mpeople-6.msuburban-house.mstreet-tree.m~water.m~water.m~water+gsailing-boat.m~water.m~water.m~water.m~water.m~water.kwindmill.korchard.mcommunity-garden.msuburban-house+mfamily-car.molder-home.mstreet-tree.msingle-family-house.mlighthouse.rfarmhouse.mcommunity-garden.mstreet-tree+mpeople-3.msingle-family-house.mstreet-tree+mpeople-5.msuburban-house+mpickup-truck.mstreet-tree.msingle-family-house&name=Riverside';
+const EXAMPLE_CITY = EXAMPLE_CITIES['riverside'][4];
 // [what the day is about, what to do, picture, link, link text]
 $PROJECT_DAYS = [
   ['What does a city need?', 'List everything people need in a city. Then check the list against the ten needs.', 'modern/public-library', '/teachers/what-does-a-city-need/', 'See the ten needs'],
@@ -138,6 +148,52 @@ $CITY_RUBRIC = [
   ['Presentation', 'Everyone speaks, and the answers come from the plan', 'Everyone speaks, and most questions get an answer', 'One or two people do most of the talking', 'Hard to follow'],
 ];
 const RUBRIC_POINTS = ['4 Excellent', '3 Good', '2 Getting there', '1 Just started'];
+
+// "20 biomimicry examples for students": the examples in four groups. Each has two drawings of ours in
+// public/assets/nature/ (tools/nature-art.py makes them).
+// [drawing, plant or animal, what people made, what it does, how it was copied]
+$NATURE = [
+  'stick' => [
+    ['burr', 'Burdock burr', 'Velcro', 'Tiny hooks catch on animal fur, so the seeds travel.', 'Engineer George de Mestral copied the hooks in the 1940s, after burrs stuck to his dog.'],
+    ['gecko', 'Gecko', 'Sticky tape with no glue', 'Millions of tiny hairs on its toes let it climb walls and ceilings.', 'Dry tapes and robot grippers hold on, let go and leave nothing behind.'],
+    ['mussel', 'Mussel', 'Glue that works in water', 'Its threads hold on to wet rocks in crashing waves.', 'New glues stick under water and inside the body.'],
+    ['lotus', 'Lotus leaf', 'Self-cleaning paint', 'Tiny waxy bumps make water roll off, and the dirt goes with it.', 'Some house paints work the same way: rain washes the dirt off the wall.'],
+  ],
+  'move' => [
+    ['kingfisher', 'Kingfisher', 'Bullet train nose', 'Its long, pointed beak dives into water with hardly a splash.', 'Japan\'s 500 Series train (1997) got a nose shaped like the beak. It leaves tunnels more quietly, and it used 15% less electricity than the train before it.'],
+    ['owl', 'Owl', 'Quiet power arm for a train', 'Comb-like edges on its wing feathers make its flight almost silent.', 'The same train got tiny teeth on the arm that touches the power line, to cut the noise.'],
+    ['bird', 'Birds', 'Airplane controls', 'They twist their wingtips to turn and keep their balance.', 'The Wright brothers twisted the wings of the first airplane (1903) to steer it.'],
+    ['boxfish', 'Boxfish', 'Concept car', 'Its boxy body makes quick turns around a coral reef.', 'The Mercedes-Benz Bionic (2005) copied its shape to slip through the air. Later tests showed that the fish itself is built for turning, not for speed.'],
+    ['maple', 'Maple seed', 'Spinning drone', 'It spins like a helicopter blade as it falls.', 'Small drones with a single wing spin as they fly.'],
+    ['cat', 'Cat\'s eyes', 'Road reflectors', 'They shine back when light hits them in the dark.', 'Percy Shaw invented the road studs called cat\'s eyes in England in 1934. They shine in a car\'s headlights.'],
+  ],
+  'build' => [
+    ['termites', 'Termite mound', 'Building that stays cool', 'Air moves in and out through its tunnels and tiny holes, a bit like breathing.', 'The Eastgate Centre in Harare, Zimbabwe (1996), moves air through the building instead of using ordinary air conditioning.'],
+    ['web', 'Spider web', 'Windows birds can see', 'Some silk reflects ultraviolet light, which birds can see.', 'Window glass with ultraviolet lines, so birds don\'t fly into it.'],
+    ['comb', 'Honeycomb', 'Light, strong panels', 'Six-sided wax cells hold the most honey with the least wax.', 'Honeycomb panels inside airplanes and doors.'],
+    ['whale', 'Humpback whale', 'Bumpy fan blades', 'Bumps on the front edge of its flippers help it turn tightly.', 'Blades with bumpy edges for big fans, tested on wind turbines too.'],
+    ['sunflower', 'Sunflower', 'Solar power plant', 'Its seeds are packed in spirals with no space wasted.', 'An MIT study (2012) set a power plant\'s mirrors in the same spirals, so they need less land.'],
+    ['moth', 'Moth eye', 'Screens with no glare', 'Tiny bumps stop light bouncing off, so no shine gives the moth away.', 'Anti-glare coatings for screens and solar panels.'],
+  ],
+  'body' => [
+    ['shark', 'Shark skin', 'Surfaces germs can\'t settle on', 'It is covered in tiny tooth-like scales.', 'A pattern of tiny ridges makes it hard for germs to settle. Racing swimsuits copied the scales too.'],
+    ['mosquito', 'Mosquito', 'Gentler needles', 'Its thin, jagged mouthparts slide into skin with little pain.', 'Engineers are testing thin needles that hurt less.'],
+    ['beetle', 'Namib desert beetle', 'Water from fog', 'Fog turns into drops on its bumpy back and rolls down to its mouth.', 'Nets and surfaces that collect drinking water from fog.'],
+    ['morpho', 'Morpho butterfly', 'Color without dye', 'Its bright blue comes from tiny shapes in its wings, not from anything blue inside them.', 'Fabrics and screens that get their color the same way.'],
+  ],
+];
+// Six things to test: [name, drawing, what you need, what to do, what to measure]
+$NATURE_TESTS = [
+  ['Leaves that stay clean', 'lotus', 'A big kale or cabbage leaf, a lettuce leaf, water, a dropper and pepper.', 'Shake pepper on both leaves. Add drops of water, then tilt each leaf.', 'How far do you tilt each leaf before the drops roll? Which one ends up cleaner?'],
+  ['Hooks that hold', 'burr', 'Hook-and-loop tape, a paper cup, string, coins and a magnifier.', 'Look at both sides of the tape. Press them together, hang the cup from one side and add coins until it lets go.', 'How many coins does 1 inch of tape hold? And 2 inches?'],
+  ['A dive with no splash', 'kingfisher', 'Modeling clay, a deep tub of water, a ruler and a phone or tablet.', 'Make three noses from the same amount of clay: flat, round, and long like a beak. Drop each one from the same height.', 'Film the splash in slow motion. How high does each one go?'],
+  ['A box that breathes', 'termites', 'Two shoeboxes, a paper tube, two thermometers and a sunny window.', 'Cut a low opening in both boxes. Give one box a chimney. Put them both in the sun.', 'Read the thermometers every 5 minutes. Which box stays cooler?'],
+  ['Seeds that spin', 'maple', 'Paper, scissors, a paper clip and a timer.', 'Cut a paper helicopter with two wings and clip the bottom. Drop it from the same height each time.', 'How long does it fly with long wings? And with short ones?'],
+  ['The strongest tube', 'comb', 'Paper, tape and books.', 'Fold the same size of paper into tubes with three, four and six sides. Stand each one up and stack books on it.', 'How many books does each tube hold before it bends?'],
+];
+// The pairs on the matching worksheet (build/classroom.php), and the ideas on the design sheet: [drawing, what it is good at]
+const NATURE_MATCH = ['kingfisher', 'burr', 'termites', 'cat', 'lotus', 'whale', 'bird', 'comb'];
+const NATURE_IDEAS = [['termites', 'Stay cool'], ['gecko', 'Hold on tight'], ['lotus', 'Keep clean'], ['owl', 'Move quietly'], ['beetle', 'Save water'], ['comb', 'Strong but light']];
 
 $TEACH = [
 
@@ -185,6 +241,40 @@ $TEACH = [
   'sources' => ['uli', 'pbs-e2', 'apa', 'apa-lbcs', 'c3', 'ngss'],
 ],
 
+'city-builder-challenges' => [
+  'title' => '10 City Building Challenges for Students: Free Online Game',
+  'h1' => '10 city building challenges for students',
+  'desc' => 'Ten city building challenges for students, from a Roman town to a base on Mars. Share each one by link or QR code. Free online city builder, no accounts.',
+  'kind' => 'Online activity', 'grades' => '2-8', 'time' => 'One class period', 'subjects' => 'Social studies, city planning',
+  'quick' => 'Each challenge opens in our free City Builder with a goal, such as a Roman town or a base on Mars that meets all ten needs of a city. A checklist shows what is still missing. Share a challenge by link or QR code, and students can start building. They need no account.',
+  'og' => 'city-builder', 'ogAlt' => 'A castle town, a Roman town and a Mars base made in the free City Builder',
+  'pin' => 'medieval/royal-castle',
+  'hero' => ['three-cities', 'Three cities drawn as maps: a Roman town, a castle town and a Mars base.',
+    'Made in the free City Builder: Aurelia, Oakwell and Red Valley.', '/play/city-builder/', 'Build your own city'],
+  'next' => ['/teachers/design-a-city-project/', 'Longer project', 'Design a city project', 'takes a week: teams plan a city, build it and present it.'],
+  'sections' => [
+    ['Build a city from one world', ['challenges' => ['castle-town', 'roman-town', 'nile-town', 'mars-base', 'heaven-city', 'forest-city']]],
+    ['Mix all seven worlds', ['challenges' => ['green-city', 'waterfront', 'small-village', 'time-travel']]],
+    ['How to run it in class', ['ordered' => true, 'list' => [
+      'Pick one challenge. Share its link, or print the cards and let students scan the code.',
+      'Give students 15 to 20 minutes to build, alone or in pairs. The goals and the checklist change with every piece.',
+      'Stop once in the middle. Ask what is missing, and show the class that tapping a need lists every piece that meets it.',
+      'Students name their city. Then they print it, with three questions to answer, or copy its link and hand that in.',
+      'Look at a few cities together and talk about the question on the card.',
+    ]]],
+    ['Example cities', ['Open one on the big screen to show how the City Builder works. Students can change it too: it becomes their own copy.'], ['cities' => true]],
+  ],
+  'faq' => [
+    ['Is the City Builder free?', 'Yes. It is free, with no ads, and students do not need an account.'],
+    ['What do students need?', 'A computer, a tablet or a phone with a web browser. There is nothing to install.'],
+    ['How do students hand in their city?', 'They can print it, save a picture of it, or copy its link and paste it into an assignment. The link opens the same city on any device.'],
+    ['What if students share a device?', 'A challenge link starts a new city. The one before it is kept under My cities, in the same browser, so each student can come back to their own.'],
+    ['How long does a challenge take?', 'Plan on one class period: 15 to 20 minutes to build, then time to share and talk. The small village and time travel take the most thought.'],
+    ['What do students learn?', 'What every city needs, from water and homes to safety and nature, and how people met those needs in other times and places. They also learn to plan with limits, as city planners do.'],
+  ],
+  'links' => [],
+  'sources' => [],
+],
 'build-a-roman-aqueduct' => [
   'title' => 'Roman Aqueduct Model for Kids: Build One That Really Works',
   'h1' => 'Build a Roman aqueduct model: a STEM project for kids',
@@ -438,7 +528,7 @@ $TEACH = [
       ['/play/city-builder/', 'Free game', 'Build your own city', 'Start with an empty map, on a computer, tablet or phone.', 'modern/town-hall'],
       ['/play/city-builder/#challenge=small-village', 'Challenge', 'A small village', 'Meet every need with eight buildings or fewer.', 'modern/single-family-house'],
       ['/play/city-builder/#challenge=mars-base', 'Challenge', 'A base on Mars', 'Meet every need with Robotic Future pieces only.', 'future/pressurized-rover'],
-    ]]],
+    ]], ['btn' => ['/teachers/city-builder-challenges/', 'See all ten challenges']]],
     ['Print it for your class', [], ['cards' => [
       ['/teachers/worksheets/city-needs-matching/', 'Worksheet', 'Match the city needs', 'Ten places, ten needs and an answer key.', 'egypt/scribe-school'],
       ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'sheets/city-needs-poster'],
@@ -566,60 +656,55 @@ $TEACH = [
 ],
 
 'biomimicry-examples-for-students' => [
-  'title' => '20 Biomimicry Examples for Students: Inventions from Nature',
+  'title' => '20 Biomimicry Examples for Students: Pictures and Projects',
   'h1' => '20 biomimicry examples for students',
-  'desc' => '20 biomimicry examples for students in one table: the plant or animal, what it does and the invention it inspired, from Velcro to the bullet train.',
-  'kind' => 'Explainer', 'grades' => '4-12', 'time' => '1 class period', 'subjects' => 'Science, engineering, design',
-  'quick' => 'Biomimicry means solving human problems by learning from nature. Famous examples include Velcro (copied from burrs), self-cleaning paint (from lotus leaves), Japan\'s quieter bullet train (from a kingfisher\'s beak), the first airplane controls (from birds\' wings) and buildings cooled like termite mounds. The table below has 20 examples.',
+  'desc' => '20 biomimicry examples for students, with pictures: the plant or animal and what it inspired, from Velcro to a bullet train. Plus 6 science projects to try.',
+  'kind' => 'Examples and projects', 'grades' => '4-12', 'time' => '1 to 3 class periods', 'subjects' => 'Science, engineering, design',
+  'quick' => 'Biomimicry means solving human problems by copying ideas from nature. Velcro copies the hooks on a burr, a bullet train has a nose like a kingfisher\'s beak, and self-cleaning paint works like a lotus leaf. Here are 20 examples with pictures, then six science projects to test in class.',
+  'natureTiles' => true,
+  'og' => 'biomimicry-examples',
+  'ogAlt' => 'Drawings of six animals and plants, each with the invention it inspired',
   'sections' => [
-    ['20 examples of biomimicry', [
-      'Each row names a plant or animal, the trick it uses to survive and something people made after studying it. Some of these are in shops today; others are still being tested in labs.',
-    ], ['table' => [
-      ['Nature', 'What it does', 'What people made'],
-      ['Burdock burrs', 'Tiny hooks catch on animal fur, so the seeds travel.', 'Velcro: engineer George de Mestral copied the hooks after burrs stuck to his dog in the 1940s.'],
-      ['Lotus leaf', 'Tiny waxy bumps make water roll off and carry dirt away.', 'Self-cleaning paint and glass.'],
-      ['Kingfisher', 'Its long, pointed beak dives into water with hardly a splash.', 'The nose of Japan\'s 500 Series bullet train (1997), quieter when it leaves a tunnel.'],
-      ['Owl', 'Comb-like edges on its wing feathers make its flight almost silent.', 'A quieter pantograph (the arm that touches the power line) on the same train.'],
-      ['Termite mound', 'Tunnels and chimneys let warm air out and keep the nest cool.', 'The Eastgate Centre in Harare, Zimbabwe (1996), cooled with no ordinary air conditioning.'],
-      ['Humpback whale', 'Bumps on the front edge of its flippers help it turn tightly.', 'Bumpy-edged blades for fans and wind turbines.'],
-      ['Shark skin', 'It is covered in tiny tooth-like scales.', 'Surface patterns that make it hard for germs to settle, and racing swimsuits.'],
-      ['Gecko', 'Millions of tiny hairs on its toes let it climb walls and ceilings.', 'Dry sticky tapes and robot grippers that leave no glue behind.'],
-      ['Mussel', 'Its threads stick to wet rocks in crashing waves.', 'Glues that work under water and in the body.'],
-      ['Namib desert beetle', 'Bumps on its back collect drops of water from fog.', 'Surfaces designed to gather water from fog.'],
-      ['Birds', 'They twist their wingtips to turn and keep their balance.', 'The Wright brothers\' wing warping, which steered the first airplane in 1903.'],
-      ['Cat\'s eyes', 'They shine back in the dark when light hits them.', 'Road reflectors called cat\'s eyes (1934): inventor Percy Shaw said a cat\'s eyes gave him the idea.'],
-      ['Honeybee comb', 'Six-sided wax cells hold the most honey with the least wax.', 'Light, strong honeycomb panels in airplanes and doors.'],
-      ['Moth eye', 'Tiny bumps stop light reflecting, so no shine gives the moth away.', 'Anti-glare coatings for screens and solar panels.'],
-      ['Morpho butterfly', 'Its bright blue comes from tiny structures in its wings, not from color.', 'Colors made without dye, for fabrics and screens.'],
-      ['Mosquito', 'Its jagged mouthparts slide into skin with little pain.', 'Thinner, less painful needles.'],
-      ['Spider web', 'Some silk reflects ultraviolet light that birds can see.', 'Window glass with ultraviolet patterns, so birds don\'t fly into it.'],
-      ['Boxfish', 'Its boxy body slips smoothly through water.', 'The Mercedes-Benz Bionic concept car (2005).'],
-      ['Maple seed', 'It spins like a helicopter blade as it falls.', 'Small single-wing drones that spin as they fly.'],
-      ['Sunflower', 'Its seeds are packed in spirals with no space wasted.', 'Mirror layouts for solar power plants that use less land (a 2012 MIT study).'],
-    ]], [
-      'To turn it into a game, print the page and fold the last column back. Students read the first two columns and guess the invention.',
+    ['Things that stick, and things that don\'t', ['nature' => 'stick']],
+    ['Trains, planes and cars', ['nature' => 'move']],
+    ['Buildings and energy', ['nature' => 'build'], [
+      'In Meghalaya, India, people build with living trees. They guide the roots of fig trees across a river, and the bridge gets stronger as it grows.',
+      'The Green World on this site is a whole town that learned from nature: a tower that breathes like a termite mound, a hall grown from a living tree and cottages with plant roofs. Its building pages, below, show the real technology behind each one.',
     ]],
-    ['Biomimicry in buildings and cities', [
-      'Architects use biomimicry too. The Eastgate Centre copies a termite mound\'s airflow, and green roofs and rain gardens soak up rain the way a forest floor does. In Meghalaya, India, people go one step further: they guide the roots of living fig trees across rivers into bridges that grow stronger with age.',
-      'The Green World on this site imagines a whole town built this way: a tower that breathes like a termite mound, a hall grown from a living tree, cottages with plant roofs, and each building paired with a real nature-based technology. The building pages below show it.',
-    ]],
-    ['Classroom design challenge', [], ['list' => [
-      'Pick a problem: staying cool, keeping clean, saving water, moving quietly.',
-      'Ask "How does nature do this?" and research one plant or animal that solves it.',
-      'Sketch an invention or building feature based on it.',
-      'Build a simple model and test it.',
-      'Present: the problem, the organism, the design and the test results.',
+    ['Health, water and color', ['nature' => 'body']],
+    ['Three kinds of biomimicry', ['Designers often sort biomimicry by what gets copied.'], ['keep' => true, 'cards' => [
+      ['', 'Shape', 'Copy a shape', 'A train nose shaped like a kingfisher\'s beak.', 'nature/kingfisher'],
+      ['', 'Process', 'Copy how it works', 'Glue that sets under water, the way a mussel\'s does.', 'nature/mussel'],
+      ['', 'System', 'Copy a whole system', 'A street where rain soaks into a garden, the way it soaks into a forest floor.', 'nature/forest'],
     ]]],
+    ['6 biomimicry science projects for middle school', ['Each project tests a trick from the examples above, with things from the classroom or the kitchen.'], ['tests' => true]],
+    ['Design your own', ['Start with a problem. Then look for a plant or animal that has already solved it.'], ['table' => [
+      ['The problem', 'Look at', 'How nature does it'],
+      ['Stay cool', 'Elephant, termite mound', 'Big, thin ears give off heat. Tunnels keep the air moving.'],
+      ['Stay warm', 'Emperor penguin, sea otter', 'Penguins huddle and take turns in the middle. An otter\'s thick fur traps air.'],
+      ['Save water', 'Cactus, desert beetle', 'A cactus stem swells up to store rain. The beetle drinks fog.'],
+      ['Hold on tight', 'Gecko, mussel, burr', 'Tiny hairs, strong threads, little hooks.'],
+      ['Keep clean', 'Lotus leaf', 'Water rolls off its waxy bumps and takes the dirt along.'],
+      ['Move quietly', 'Owl', 'Comb-like edges on its feathers break up the air.'],
+      ['Be strong but light', 'Honeycomb, bird bone, bamboo', 'They are hollow, with thin walls or struts where they need them.'],
+      ['Travel far', 'Dandelion, maple seed', 'One floats under a tuft like a parachute. The other spins.'],
+    ]], ['ordered' => true, 'list' => [
+      'Pick a problem from the table, or one from your own school or street.',
+      'Find a plant or animal that solves it, and write down how.',
+      'Sketch an invention, or a part of a building, that works the same way.',
+      'Build a simple model and test it. Change one thing, then test it again.',
+      'Present the problem, the plant or animal, your design and what the tests showed.',
+    ]], ['btn' => ['/teachers/worksheets/biomimicry-design-sheet/', 'Print the design sheet']]],
   ],
   'faq' => [
     ['What is biomimicry in simple words?', 'Copying good ideas from plants and animals to solve human problems.'],
-    ['What is the most famous example of biomimicry?', 'Velcro is probably the best known. It was inspired by burrs that stuck to a dog\'s fur.'],
-    ['What are 20 examples of biomimicry?', 'Velcro (burrs), self-cleaning paint (lotus leaves), the bullet train nose (kingfisher), quiet train parts (owls), the Eastgate Centre (termite mounds), turbine blades (humpback whales), germ-resistant surfaces (shark skin), dry tape (geckos), underwater glue (mussels), fog catchers (desert beetles), airplane controls (birds), road reflectors (cat\'s eyes), honeycomb panels (bees), anti-glare coatings (moth eyes), dye-free color (morpho butterflies), gentler needles (mosquitoes), bird-safe glass (spider webs), a concept car (boxfish), spinning drones (maple seeds) and solar plant layouts (sunflowers).'],
-    ['What is an example of biomimicry in a building?', 'The Eastgate Centre in Harare, Zimbabwe, copies how termite mounds move air, so it stays cool with no ordinary air conditioning.'],
+    ['What is the most famous example of biomimicry?', 'Velcro is probably the best known. Its hooks copy the burrs that stuck to an engineer\'s dog.'],
+    ['What is an example of biomimicry in a building?', 'The Eastgate Centre in Harare, Zimbabwe. The idea came from termite mounds: air moves through the building and keeps it cool with no ordinary air conditioning. Scientists have since learned that a mound works more like a lung, bringing in fresh air.'],
+    ['Does copying nature always work?', 'No, so engineers test their ideas. A car copied the boxfish because its body looked smooth and fast. Later tests showed the fish has more drag than most fish, and that its shape is good for quick turns.'],
     ['Is biomimicry the same as using natural materials?', 'No. Biomimicry copies how nature solves a problem, like the shape of a beak or the bumps on a leaf. A building can be made of steel and glass and still use biomimicry.'],
   ],
   'links' => ['green/building-materials', 'green/spire-house', 'green/great-tree-hall', 'green/green-roof-cottage', 'green/mushroom-cottage', 'green/firefly-tower'],
-  'sources' => ['benyus', 'asknature', 'mestral', 'nasm-wright', 'mit-sunflower'],
+  'sources' => ['benyus', 'asknature', 'mestral', 'nakatsu', 'nasm-wright', 'boxfish', 'shaw', 'asme-termites', 'mit-sunflower', 'mit-fog', 'osu-mosquito', 'jlc-lotus', 'lotus-class'],
 ],
 
 'solarpunk-explained' => [
