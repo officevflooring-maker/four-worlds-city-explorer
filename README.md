@@ -22,6 +22,7 @@ No accounts, cookies, ads or third-party requests. The one form is the free samp
 - `python tools/nature-art.py` draws the pictures of the biomimicry guide and its two printables (`public/assets/nature/`) as small SVG files.
 - `node tools/browser.mjs steps.json` opens pages in a hidden Chrome at any screen size, clicks, types, prints and takes pictures; how to write the steps is at the top of the file.
 - `build/play.php` builds search (`/data/search.json` and the A to Z page), the play hub and the games: city builder (with challenges), quiz, map hunt, memory match, word search, shadow match, zoom detective, picture puzzle, odd one out, world sort and passport. Card memory and Hero Cards are in `build/cardmemory.php` and `build/herocards.php`. The city builder's challenges and example cities are in `build/cities.php`. The browser code is in `public/js/`: `site.js` (search, phone menu, the stamp note and the new-badge note), `passport.js` (the passport page, with its own style sheet, `public/css/passport.css`), `builder.js` (with its own style sheet, `public/css/builder.css`, loaded on that page only through the `css` key of `page()`), `quiz.js`, `hunt.js` (runs on the world maps), `memory.js`, `wordsearch.js`, `puzzle.js`, `sort.js`, `cardmemory.js` and `herocards.js`. `check.js` is the "Check yourself" word quiz on every place's page.
+- `build/teachpages.php` builds the lesson guides (content in `build/teach.php`) and holds the topics of the Teachers page (`TEACH_UNITS`) and the picture of every lesson's card (`LESSON_CARDS`). A new guide needs a line in both, or the build stops. `build/teachhub.php` builds the Teachers page and the homeschool page, with their own style sheet (`public/css/teachers.css`) and script (`public/js/teachers.js`).
 - `build/classroom.php` builds the teacher tools: printable worksheets with answer keys, the glossary and the question bank. Word search puzzles are made once in `build/play.php` and shared by the game and the worksheets.
 - `tools/copy-assets.sh` copies the selected artwork from the read-only source folders into `public/assets/worlds/{world}/` as web-sized WebP with transparency kept. The selection is listed in `tools/assets.txt`. Ancient Egypt, the Medieval Kingdom and the Heavenly City come from the Life RPG game's art folder (its full-size originals in `art/inbox/done/{world}/`, and its cut-out horizons). Source images are never changed.
 
@@ -54,7 +55,7 @@ The site is live at https://atlasofcities.org. After each change:
 | `/tours/`, `/tours/{tour}/` | Seven guided tours, one for each world, each led by a guide (`build/tours.php`) |
 | `/artwork/` | Every supplied illustration (453), by world: view full screen, save, print |
 | `/credits/` | Photo credits and licenses |
-| `/teachers/` | Teachers & Homeschool hub: 27 free guides, lessons and explainers (content in `build/teach.php`) |
+| `/teachers/` | Teachers & Homeschool: nine picture tabs, one topic open at a time (`/teachers/#rome` opens it), each with its guided tour, lessons, printables, map hunt, building challenge and story; the last tab lists all 27 lessons, by grade and by length. Printed, it is that list on one page |
 | `/teachers/homeschool/` | Free homeschool resources: how families can use the site |
 | `/teachers/{guide}/` | One guide each: quick answer, grades, time, steps, FAQ (FAQPage data), building pages to use, sources |
 | `/teachers/free-images-for-classroom/` | How to use and credit the site's CC BY art |
@@ -144,7 +145,7 @@ The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`,
 
 Picture frames: `python tools/art-bounds.py` records where each world picture's drawing sits in its transparent square (`build/art-bounds.json`), so `crop_img()` can show a place page's picture cut to its drawing. Run it after adding or retaking pictures.
 
-Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (480 and 240 px sizes of the few that only had big ones, a 480 px size of the horizons, and a 256 px size of the ground textures for the city builder and the home page), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
+Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (480 and 240 px sizes of the few that only had big ones, a 480 px size of the horizons, and a 256 px size of the ground textures for the city builder and the home page) and of two pictures of each story, which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
 
 The sitemap gives each page the day its content last changed (`build/lastmod.json`, kept by the build).
 

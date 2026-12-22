@@ -152,7 +152,8 @@ $STORIES = [
 // The story's panel as an <img>: 600 pixels wide for the page, 1200 for big screens.
 function story_img($w, $c, $p, $alt, $sizes = '(min-width: 1000px) 380px, (min-width: 640px) 46vw, 92vw', $attrs = 'loading="lazy"') {
   $a = "/assets/stories/$w/$c-$p";
-  return '<img src="' . $a . '-600.webp?v=' . asset_v("$a-600.webp") . '" srcset="' . $a . '-600.webp?v=' . asset_v("$a-600.webp") . ' 600w, ' . $a . '-1200.webp?v=' . asset_v("$a-1200.webp") . ' 1200w" sizes="' . $sizes . '" width="1200" height="900" alt="' . h($alt) . '" decoding="async" ' . $attrs . '>';
+  $small = is_file(PUB . "$a-240.webp") ? "$a-240.webp?v=" . asset_v("$a-240.webp") . ' 240w, ' : '';   // two of each story have a small size (tools/make-small.sh)
+  return '<img src="' . $a . '-600.webp?v=' . asset_v("$a-600.webp") . '" srcset="' . $small . $a . '-600.webp?v=' . asset_v("$a-600.webp") . ' 600w, ' . $a . '-1200.webp?v=' . asset_v("$a-1200.webp") . ' 1200w" sizes="' . $sizes . '" width="1200" height="900" alt="' . h($alt) . '" decoding="async" ' . $attrs . '>';
 }
 // A building page as a small picture link.
 function story_chip($w, $slug) {

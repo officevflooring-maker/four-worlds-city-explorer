@@ -1,8 +1,37 @@
 <?php
-// Teachers & Homeschool hub (/teachers/), the homeschool page (/teachers/homeschool/) and one page per guide
-// (/teachers/{slug}/).
-// Content lives in build/teach.php. Included from build.php after the world pages.
+// One page per lesson guide (/teachers/{slug}/), the topics they belong to, and the picture cards that lead to them. The
+// Teachers page and the homeschool page are in build/teachhub.php. Content lives in build/teach.php. Included from build.php after the tours.
 
+// Each topic: address (#id) => [name, name on its tab, world whose colors it takes ('' = the site's), picture on its tab, the
+// lessons, what goes with them]. What goes with them: a printable, 'hunt' (the world's map hunt), 'story' (its picture book)
+// or 'build:' and a challenge of the City Builder (cities.php).
+const TEACH_UNITS = [
+  'cities' => ['How cities work', 'How cities work', 'modern', 'modern/town-hall',
+    ['what-does-a-city-need', 'how-local-government-works', 'how-do-cities-get-clean-water', 'urban-planning-for-students', 'explore-your-town-scavenger-hunt'],
+    ['city-needs-poster', 'city-needs-matching', 'modern-vocabulary', 'modern-word-search', 'hunt', 'build:small-village', 'story']],
+  'design' => ['Design a city', 'Design a city', '', 'modern/tower-crane',
+    ['design-a-city-project', 'city-builder-challenges', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
+    ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:waterfront', 'build:time-travel']],
+  'egypt' => ['Ancient Egypt', 'Ancient Egypt', 'egypt', 'egypt/pyramid',
+    ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
+    ['egypt-vocabulary', 'egypt-word-search', 'hunt', 'build:nile-town', 'story']],
+  'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
+    ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
+    ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'hunt', 'build:roman-town', 'story']],
+  'middle-ages' => ['The Middle Ages', 'Middle Ages', 'medieval', 'medieval/royal-castle',
+    ['how-did-castles-work', 'daily-life-in-a-medieval-town', 'medieval-market-day-lesson'],
+    ['medieval-vocabulary', 'medieval-word-search', 'hunt', 'build:castle-town', 'story']],
+  'nature' => ['Nature and green cities', 'Green cities', 'green', 'green/treetop-village',
+    ['biomimicry-examples-for-students', 'sustainable-city-project-ideas', 'solarpunk-explained'],
+    ['biomimicry-matching', 'biomimicry-design-sheet', 'green-vocabulary', 'green-word-search', 'hunt', 'build:green-city', 'story']],
+  'space' => ['Mars and space', 'Mars and space', 'future', 'future/launch-pad',
+    ['how-could-humans-live-on-mars', 'design-a-mars-colony-project', 'life-on-the-space-station'],
+    ['future-vocabulary', 'future-word-search', 'earth-and-mars-matching', 'hunt', 'build:mars-base', 'story']],
+  'jesus' => ['The story of Jesus', 'Story of Jesus', 'heaven', 'heaven/tree-of-life',
+    ['story-of-jesus-bible-lesson'],
+    ['heaven-vocabulary', 'heaven-word-search', 'hunt', 'build:heaven-city', 'story']],
+];
+// The order of the lessons in llms.txt and on Pinterest (build.php), with older names for the groups.
 const TEACH_GROUPS = [
   ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
   ['Ancient Egypt explained', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt']],
@@ -15,189 +44,112 @@ const TEACH_GROUPS = [
   ['Creative writing and classroom tools', ['fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom']],
 ];
 
-function teach_card($slug) {
+// Every guide's card: [its short title, the kind of picture, the pictures in it]. The kinds: a world (its land and sky, and the
+// pictures that stand there from left to right, the main one with a *), 'two' worlds side by side, 'city' (a city of the
+// City Builder), 'needs' (six small places), 'ask' (people with a question), 'frames' (pictures in frames) and 'nature' (a
+// biomimicry drawing). "world/name" is a picture from another world.
+const LESSON_CARDS = [
+  'what-does-a-city-need' => ['What does a city need?', 'needs', 'roman/public-fountain', 'medieval/windmill', 'modern/apartment-building', 'modern/corner-store', 'modern/health-clinic', 'modern/park-pond'],
+  'how-local-government-works' => ['How does local government work?', 'modern', 'people-2', '*town-hall', 'people-1'],
+  'how-do-cities-get-clean-water' => ['How do cities get clean water?', 'modern', '*plaza-fountain', 'people-3'],
+  'urban-planning-for-students' => ['Urban planning for students', 'modern', '*mixed-use-building', 'tower-crane'],
+  'explore-your-town-scavenger-hunt' => ['Explore your town: a scavenger hunt', 'modern', 'people-6', '*clock-tower', 'people-3'],
+  'design-a-city-project' => ['Design a city project', 'city', 'riverside'],
+  'city-builder-challenges' => ['10 city building challenges', 'city', 'palm-bend'],
+  'fantasy-city-worldbuilding' => ['How to design a fantasy city', 'city', 'fern-hollow'],
+  'discussion-questions-what-makes-a-good-city' => ['What makes a good place to live?', 'ask', 'modern/people-5', 'roman/people-5', 'modern/people-3'],
+  'free-images-for-classroom' => ['Free images for the classroom', 'frames', 'egypt/pharaohs-palace', 'roman/amphitheater', 'green/blossom-tree'],
+  'how-were-the-pyramids-built' => ['How were the pyramids built?', 'egypt', '*pyramid', 'stone-sledge'],
+  'daily-life-in-ancient-egypt' => ['Daily life in ancient Egypt', 'egypt', 'people-1', '*market', 'people-3'],
+  'daily-life-in-ancient-rome' => ['Daily life in ancient Rome', 'roman', 'people-5', '*apartment-block', 'people-3'],
+  'how-did-roman-aqueducts-work' => ['How did Roman aqueducts work?', 'roman', '*aqueduct', 'public-fountain'],
+  'roman-engineering-lesson' => ['Roman engineering: arches, roads and domes', 'roman', 'crane', '*pantheon'],
+  'build-a-roman-aqueduct' => ['Build a Roman aqueduct', 'roman', 'worker-1', '*aqueduct'],
+  'ancient-rome-vs-modern-cities' => ['Ancient Rome vs modern cities', 'two', 'roman/forum', 'modern/skyscraper'],
+  'how-did-castles-work' => ['How did castles work?', 'medieval', '*royal-castle', 'people-2'],
+  'daily-life-in-a-medieval-town' => ['Daily life in the Middle Ages', 'medieval', 'people-1', '*bakery', 'people-3'],
+  'medieval-market-day-lesson' => ['Medieval market day', 'medieval', '*market-hall', 'donkey-cart'],
+  'biomimicry-examples-for-students' => ['20 biomimicry examples', 'nature', 'kingfisher'],
+  'sustainable-city-project-ideas' => ['Sustainable city project ideas', 'green', '*modern/community-garden', 'people-5'],
+  'solarpunk-explained' => ['What is solarpunk?', 'green', '*tree-tower-home', 'future/greenhouse-dome'],
+  'how-could-humans-live-on-mars' => ['How could humans live on Mars?', 'future', '*greenhouse-dome', 'people-1'],
+  'design-a-mars-colony-project' => ['Design a Mars colony', 'city', 'red-valley'],
+  'life-on-the-space-station' => ['Life on the Space Station', 'future', '*launch-pad', 'people-2'],
+  'story-of-jesus-bible-lesson' => ['The story of Jesus for kids', 'heaven', '*tree-of-life', 'people-3'],
+];
+
+// How wide the pictures on a card are (phones, then the rest), so phones load the small sizes.
+const CARD_MAIN = '(max-width: 640px) 80px, 104px';
+const CARD_SIDE = '(max-width: 640px) 56px, 70px';
+// The picture of a card (.la in site.css): decoration, so it has no words for screen readers.
+function card_art($kind, ...$pics) {
+  global $WORLDS;
+  $one = function ($p, $w, $sizes) {
+    [$pw, $name] = str_contains($p, '/') ? explode('/', $p) : [$w, $p];
+    return img($pw, $name, '', $sizes, 'loading="lazy"');
+  };
+  if (isset($WORLDS[$kind])) {
+    $out = '';
+    foreach ($pics as $p) {
+      $main = $p[0] === '*';
+      $out .= '<span class="' . ($main ? 'la-m' : 'la-x') . '">' . $one(ltrim($p, '*'), $kind, $main ? CARD_MAIN : CARD_SIDE) . '</span>';
+    }
+    return '<span class="la world-' . $kind . '">' . $out . '</span>';
+  }
+  if ($kind === 'two') return '<span class="la la-two">' . implode('', array_map(fn($p) => card_art(strtok($p, '/'), '*' . $p), $pics)) . '</span>';
+  if ($kind === 'city') return '<span class="la la-pic"><img src="/assets/cities/' . $pics[0] . '-480.webp" width="480" height="270" alt="" decoding="async" loading="lazy"></span>';
+  if ($kind === 'nature') return '<span class="la la-nature">' . nature_img($pics[0]) . '</span>';
+  return '<span class="la la-' . $kind . '">' . implode('', array_map(fn($p) => $one($p, '', CARD_SIDE), $pics)) . '</span>';
+}
+// A card with a picture: address, a word on the picture, title, one or two short facts.
+function pic_card($href, $kind, $title, $facts, $art) {
+  return '<li class="lc"><a href="' . $href . '">' . $art . '<span class="lc-text"><span class="lc-kind">' . h($kind) . '</span><span class="guide-title">' . h($title) . '</span>'
+    . '<span class="lc-facts">' . implode('', array_map(fn($f) => '<span>' . h($f) . '</span>', $facts)) . '</span></span></a></li>';
+}
+function lesson_facts($slug) {
   global $TEACH;
   $t = $TEACH[$slug];
-  return '<li class="guide-card"><a href="/teachers/' . $slug . '/"><span class="tag">' . h($t['kind']) . ' · Grades ' . h($t['grades']) . '</span>'
-    . '<span class="guide-title">' . h($t['h1']) . '</span><span class="what">' . h($t['desc']) . '</span></a></li>';
+  return [str_starts_with($t['grades'], 'Teachers') ? str_replace(', ', ', grades ', $t['grades']) : 'Grades ' . $t['grades'], $t['time']];
+}
+function lesson_card($slug) {
+  global $TEACH;
+  [$short, $kind] = LESSON_CARDS[$slug];
+  return pic_card("/teachers/$slug/", $TEACH[$slug]['kind'], $short, lesson_facts($slug), card_art($kind, ...array_slice(LESSON_CARDS[$slug], 2)));
 }
 
-// Every guide must appear in exactly one hub group.
+function story_card() {   // the Heavenly City's story page, which goes with the Bible lesson
+  global $WORLD_DATA;
+  $parts = count(array_filter($WORLD_DATA['heaven']['pages'], fn($r) => isset($r['part'])));
+  return pic_card('/worlds/heaven/story/', 'Story', 'Read the story of Jesus', ['All ages', "$parts parts"], card_art('heaven', '*pearl-gate'));
+}
+// The cards of a topic: the guided tour of its world, its lessons and what else there is to do. Each guide shows them too.
+function unit_cards($id) {
+  global $TOURS;
+  $w = TEACH_UNITS[$id][2];
+  $cards = [];
+  foreach ($TOURS as $s => $t) if ($t['world'] === $w) {
+    $stops = array_filter(array_column($t['stops'], 0), fn($p) => !in_array($p, NOT_PIECES));   // no flat street picture
+    $cards[$s] = pic_card("/tours/$s/", 'Guided tour', $t['h1'], ['Grades ' . $t['grades'], count($t['stops']) . ' stops, ' . $t['time']],
+      '<span class="la la-tour world-' . $w . '"><span class="la-m">' . img($w, basename(reset($stops)), '', CARD_MAIN, 'loading="lazy"') . '</span><span class="la-g">' . person_img($w, $t['guide'], '(max-width: 640px) 77px, 95px') . '</span></span>');
+  }
+  foreach (TEACH_UNITS[$id][4] as $s) $cards[$s] = lesson_card($s);
+  if ($id === 'design') $cards['builder'] = pic_card('/play/city-builder/', 'Game', 'Build your own city', ['10 needs to meet', 'Seven worlds to mix'], card_art('city', 'aurelia'));
+  if ($id === 'jesus') {
+    $cards['story'] = story_card();
+    $cards['sister'] = pic_card(SISTER_URL . 'lessons/', 'Our sister site', 'Bible lessons in order', ['Ages 5 to 12', 'Every Stone Speaks'], '<span class="la la-logo world-heaven"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="" decoding="async" loading="lazy"></span>');
+  }
+  return $cards;
+}
+
+// Every guide must be in exactly one topic and one group, and have a card.
+$unitOf = [];
+foreach (TEACH_UNITS as $id => $u) foreach ($u[4] as $slug) $unitOf[$slug][] = $id;
 $grouped = array_merge(...array_map(fn($g) => $g[1], TEACH_GROUPS));
-foreach (array_keys($TEACH) as $slug) if (!in_array($slug, $grouped)) fwrite(STDERR, "teacher guide not in a group: $slug\n");
-
-// ---------- Hub ----------
-$hubBody = '';
-$jump = '';
-foreach (TEACH_GROUPS as $n => [$label, $slugs]) {
-  $id = 'g' . ($n + 1);
-  $cards = '';
-  foreach ($slugs as $s) $cards .= teach_card($s);
-  $hubBody .= '<section class="cat" id="' . $id . '" aria-labelledby="' . $id . '-h"><h2 id="' . $id . '-h">' . h($label) . '</h2><ul class="guide-grid">' . $cards . '</ul></section>';
-  $jump .= '<li><a href="#' . $id . '">' . h($label) . '</a></li>';
+foreach (array_keys($TEACH) as $slug) {
+  if (!in_array($slug, $grouped)) fwrite(STDERR, "teacher guide not in a group: $slug\n");
+  if (count($unitOf[$slug] ?? []) !== 1) exit("build: $slug must be in exactly one topic of TEACH_UNITS (teachpages.php)\n");
+  if (!isset(LESSON_CARDS[$slug])) exit("build: give $slug a card in LESSON_CARDS (teachpages.php)\n");
 }
-$teachCount = count($TEACH);
-// Classroom tools (build/classroom.php and the games in build/play.php).
-$wordCount = 0;
-$questionCount = 0;
-foreach ($WORLD_DATA as $D) foreach ($D['pages'] as $r) { $wordCount += count($r['words']); $questionCount += count($r['questions']); }
-$tools = '';
-foreach ([
-  ['/teachers/worksheets/', 'Printables', 'Printable worksheets', 'Vocabulary, word searches, matching, a compare chart, a city planner and a poster, with answer keys.'],
-  ['/teachers/glossary/', 'Reference', "Glossary of $wordCount city words", 'Every key word from the building pages, with a simple meaning.'],
-  ['/teachers/question-bank/', 'Discussion', 'Question bank', "$questionCount questions for warm-ups, discussions and writing, with a question of the day."],
-  ['/play/', 'Games', 'Games for class', 'City builder, five quizzes, map hunts, memory match and word search.'],
-  ['/play/passport/', 'Students', 'City passport', 'A stamp for every place they open, stars for its words, and a page to print and hand in.'],
-] as [$href, $tag, $title, $text]) $tools .= '<li class="guide-card tool-card"><a href="' . $href . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
-$hubList = [];
-foreach (array_keys($TEACH) as $k => $slug) $hubList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $TEACH[$slug]['h1'], 'url' => url("/teachers/$slug/")];
-$promo = shop_cards('', ['bundle', 'classroom-pack', 'wordwall', 'bingo']);
-// The guided tours belong with the lessons (build/tours.php, loaded before this file).
-$teachTours = '';
-foreach (array_keys($TOURS) as $slug) $teachTours .= tour_card($slug);
-$tourCount = count($TOURS);
-page('/teachers/', [
-  'title' => 'Free Lessons for Teachers and Homeschool: Rome, Cities, Mars',
-  'desc' => h("$teachCount free lessons for public school, private school and homeschool: design a city, the pyramids, Roman aqueducts, castles, the story of Jesus, Mars and more."),
-  'class' => 'teachers',
-  'body' => <<<HTML
-<section class="wrap section page-head">
-  <p class="tag">Teachers &amp; Homeschool</p>
-  <h1>Free lessons for school and homeschool</h1>
-  <p class="lead">{$teachCount} ready-to-use guides for public and private school classrooms and homeschool families, built around the questions students ask most: how cities work, ancient Egypt and Rome, castles and the Middle Ages, the story of Jesus, nature and living in space. Each one links to illustrated building pages with photos and sources.</p>
-  <ul class="plain-points">
-    <li>Free, with no sign-up, ads or personal tracking.</li>
-    <li>Grade ranges, time needed and subject areas for every guide.</li>
-    <li>Free to print and share for teaching: use your browser's print button on any page.</li>
-    <li>All illustrations are free to reuse under CC BY 4.0.</li>
-  </ul>
-  <p class="try-it"><span class="badge badge-art">Homeschool</span> <a href="/teachers/homeschool/">Free homeschool resources</a>: a week with one city, lessons by subject, printables and games.</p>
-  <nav aria-label="Guide groups"><ul class="jump"><li><a href="#tools-h">Classroom tools</a></li><li><a href="#tours-h">Guided tours</a></li>{$jump}</ul></nav>
-</section>
-<section class="wrap tools" aria-labelledby="tools-h">
-  <h2 id="tools-h">Classroom tools</h2>
-  <ul class="guide-grid">{$tools}</ul>
-</section>
-<section class="wrap section" aria-labelledby="tours-h">
-  <h2 id="tours-h">Guided tours</h2>
-  <p>{$tourCount} short walks, one through each world, each with a friendly guide and a question at every stop. Use them on your own, as a family or with a class. <a href="/tours/">All guided tours</a></p>
-  <ul class="tour-grid">{$teachTours}</ul>
-</section>
-<div class="wrap">{$hubBody}</div>
-<section class="band shop-promo" aria-labelledby="promo-h"><div class="wrap"><div class="sec-head"><p class="tag">From the shop</p><h2 id="promo-h">Ready to print for your class</h2><p>Everything on this site stays free. For a whole unit in one file, or a game for Friday afternoon:</p></div>{$promo}<p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See everything in the shop</a></p></div></section>
-HTML,
-  'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/']]),
-    ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Teachers & Homeschool', 'url' => url('/teachers/'), 'inLanguage' => 'en',
-      'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => ['teacher', 'parent']], 'hasPart' => ['@type' => 'ItemList', 'itemListElement' => $hubList]]],
-]);
-
-// ---------- Homeschool ----------
-// Free homeschool resources (/teachers/homeschool/): a week with one city, the guides by subject, printables and
-// games, and the questions homeschool parents ask. It uses the hub's guide cards and classroom tools.
-const HOMESCHOOL_SUBJECTS = [
-  ['History', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt', 'daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'how-did-castles-work', 'daily-life-in-a-medieval-town']],
-  ['Bible', ['story-of-jesus-bible-lesson']],
-  ['Science and engineering', ['build-a-roman-aqueduct', 'how-do-cities-get-clean-water', 'how-could-humans-live-on-mars', 'biomimicry-examples-for-students']],
-  ['Civics and community', ['what-does-a-city-need', 'how-local-government-works', 'explore-your-town-scavenger-hunt', 'design-a-city-project', 'city-builder-challenges']],
-  ['Writing and art', ['fantasy-city-worldbuilding', 'free-images-for-classroom']],
-];
-$cityLinks = implode(', ', array_map(fn($w) => '<a href="/worlds/' . $w . '/">' . h($WORLDS[$w]['name']) . '</a>', WORLD_ORDER));
-$weekItems = '';
-foreach ([
-  ['Monday: explore', "Open one city and read three places your child picks: {$cityLinks}."],
-  ['Tuesday: take the tour', 'One of the city\'s people walks you through it, with a question at every stop, and Listen reads it aloud. <a href="/tours/">Guided tours</a>'],
-  ['Wednesday: a lesson', 'Pick a guide below for the city\'s big idea, like how the pyramids were built or how a town gets clean water.'],
-  ['Thursday: print', 'The city\'s vocabulary sheet and word search, with answer keys. <a href="/teachers/worksheets/">Worksheets</a>'],
-  ['Friday: play', 'A quiz, a map hunt or the city builder, then count the week\'s stamps in the <a href="/play/passport/">passport</a>, or print it. <a href="/play/">Games</a>'],
-] as [$day, $what]) $weekItems .= '<li><b>' . h($day) . '</b>' . $what . '</li>';
-$subjectBlocks = '';
-$hsList = [];
-foreach (HOMESCHOOL_SUBJECTS as [$label, $slugs]) {
-  $cards = '';
-  foreach ($slugs as $s) {
-    if (!isset($TEACH[$s])) { fwrite(STDERR, "homeschool page: unknown guide $s\n"); continue; }
-    $cards .= teach_card($s);
-    $hsList[] = ['@type' => 'ListItem', 'position' => count($hsList) + 1, 'name' => $TEACH[$s]['h1'], 'url' => url("/teachers/$s/")];
-  }
-  // the Heavenly City's story page goes with the Bible lesson
-  if ($label === 'Bible' && !empty($WORLD_DATA['heaven']['story'])) {
-    $S = $WORLD_DATA['heaven']['story'];
-    $cards .= '<li class="guide-card"><a href="/worlds/heaven/story/"><span class="tag">Story · All ages</span><span class="guide-title">' . h($S['title']) . '</span><span class="what">' . h($S['lead']) . '</span></a></li>';
-  }
-  $subjectBlocks .= '<section class="cat" aria-label="' . h($label) . '"><h3>' . h($label) . '</h3><ul class="guide-grid">' . $cards . '</ul></section>';
-}
-// More Bible lessons on our sister site, Every Stone Speaks (only pages that are live there).
-$sisterCards = '';
-foreach ([
-  ['lessons/', 'All lessons · Ages 5 to 12', 'Bible lessons in order', 'From creation to the new city: the walk in seven chapters, then where God lives, the "I am" sayings and Advent.'],
-  ['leaders/','Lesson plans · Ages 5 to 12', 'Seven Sunday school lessons', '40-minute lesson plans, each with a memory verse, a picture walk, an activity and a prayer. They work at the kitchen table too.'],
-  ['jesus/', 'Bible story · All ages', 'The life of Jesus', 'From the manger to the empty tomb, told with pictures of Roman buildings like the ones of His time.'],
-  ['i-am/', 'Bible lesson · Ages 5 to 12', 'The seven "I am" sayings of Jesus', 'The bread of life, the light of the world, the good shepherd and more, each with a picture, a verse and a question.'],
-  ['stories/', 'Picture stories · All ages', 'Where is Jesus in this story?', 'Seven stories told in three paintings each, with a Bible verse, a question and a prayer.'],
-  ['god-with-us/', 'Bible lesson · Ages 5 to 12', 'Where God lives with His people', 'The garden, the tent, the temple, Jesus, the church and the new city, with a guide for the parent or leader.'],
-  ['memory-verses/', 'Printable · Free', 'Bible memory verse cards', '12 verses from the Berean Standard Bible, each with a picture. Print, cut apart and learn one a week.'],
-  ['advent/', 'Advent · Families', 'Advent calendar for kids', '25 days of God\'s promises, from the first garden to the manger, each with a reading, a question and a prayer.'],
-  ['printables/', 'Printables', 'Printable Bible activities', 'Free memory verse cards, plus printable packs with lessons, games, puzzles and stories for home, co-op or Sunday school.'],
-] as [$path, $tag, $title, $text]) $sisterCards .= '<li class="guide-card"><a href="' . SISTER_URL . $path . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
-$sisterHome = SISTER_URL;
-$hsFaq = [
-  ['Is it free for homeschool families?', 'Yes. Every page, lesson guide, worksheet, tour and game is free, with no account. The shop sells optional printable games and packs, and everything else stays free.'],
-  ['What ages is it for?', 'Most of it suits ages 8 to 14 (grades 3 to 8). Each lesson guide lists its grades: the Bible lesson starts at kindergarten, and a few guides go up to grade 12.'],
-  ['Does my child need an account or an email?', 'No. Nothing asks for a name or an email. Passport stamps, game scores and the city your child builds stay in your own browser.'],
-  ['Can we use it in a co-op?', 'Yes. The lesson guides and worksheets are free to print and share for teaching, for one family or a whole group. Please credit The Atlas of Cities.'],
-  ['Is there Bible teaching?', 'Yes. The Heavenly City tells the story of Jesus as the Bible tells it, in 35 parts from place to place, with verses from the Berean Standard Bible. The Bible lesson guide turns it into a six-week plan. Our sister site, Every Stone Speaks, has more free Bible lessons for kids 5 to 12, built from the same pictures.'],
-  ['Does it work on a tablet or a Chromebook?', 'Yes. It runs in any web browser, on phones, tablets, Chromebooks and computers, with nothing to install.'],
-];
-$faqHtml = implode('', array_map(fn($f) => '<div class="faq-item"><h3>' . h($f[0]) . '</h3><p>' . h($f[1]) . '</p></div>', $hsFaq));
-$hsFaqLd = array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $hsFaq);
-page('/teachers/homeschool/', [
-  'title' => 'Free Homeschool Resources: History, Science and the Bible',
-  'desc' => h('Free homeschool resources with no sign-up: seven illustrated cities, lesson guides, printable worksheets, games and the story of Jesus, for ages 5 to 14.'),
-  'class' => 'teachers',
-  'body' => <<<HTML
-<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li aria-current="page">Homeschool</li></ol></nav>
-</div>
-<section class="wrap section page-head">
-  <p class="tag">Homeschool</p>
-  <h1>Free homeschool resources</h1>
-  <p class="lead">Seven illustrated cities to explore, from ancient Egypt, Rome and a medieval castle town to a modern town and a settlement on Mars, with lesson guides, printables and games. All free for homeschool families and co-ops, with no sign-up, ads or personal tracking.</p>
-  <ul class="plain-points">
-    <li>Most of it suits ages 8 to 14, and the Bible lesson starts at kindergarten.</li>
-    <li>Free to print and share, for one family or a whole co-op.</li>
-    <li>The Heavenly City tells the story of Jesus, as the Bible tells it.</li>
-  </ul>
-</section>
-<section class="wrap section" aria-labelledby="week-h">
-  <h2 id="week-h">A week with one city</h2>
-  <p>Spend a week in one city, about 30 to 45 minutes a day.</p>
-  <ol class="week-plan">{$weekItems}</ol>
-</section>
-<section class="wrap section" aria-labelledby="subj-h">
-  <h2 id="subj-h">Lessons by subject</h2>
-  {$subjectBlocks}
-</section>
-<section class="wrap section" aria-labelledby="hs-sister-h">
-  <h2 id="hs-sister-h">More Bible lessons</h2>
-  <p>Our sister site, <a href="{$sisterHome}">Every Stone Speaks</a>, uses pictures from all seven worlds for free Bible lessons for kids 5 to 12, where every building points to Jesus. No sign-up there either.</p>
-  <ul class="guide-grid">{$sisterCards}</ul>
-</section>
-<section class="wrap tools" aria-labelledby="hs-tools-h">
-  <h2 id="hs-tools-h">Printables and games</h2>
-  <ul class="guide-grid">{$tools}</ul>
-</section>
-<section class="wrap section" aria-labelledby="hs-faq-h">
-  <h2 id="hs-faq-h">Questions homeschool parents ask</h2>
-  {$faqHtml}
-  <p class="try-it"><span class="badge badge-art">Teachers</span> Teaching in a public or private school? The same guides list grade ranges and class periods: <a href="/teachers/">all teacher guides</a>.</p>
-</section>
-HTML,
-  'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/'], ['Homeschool', '/teachers/homeschool/']]),
-    ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Free homeschool resources', 'url' => url('/teachers/homeschool/'), 'inLanguage' => 'en',
-      'isAccessibleForFree' => true, 'about' => 'Homeschooling', 'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => 'parent'],
-      'hasPart' => ['@type' => 'ItemList', 'itemListElement' => $hsList]],
-    ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $hsFaqLd]],
-]);
 
 // ---------- One page per guide ----------
 // The time a guide takes, for search engines, as an ISO 8601 duration: the shortest time it says (a class period
@@ -445,12 +397,15 @@ foreach ($slugsT as $k => $slug) {
     $srcs .= '<li>' . h($TEACH_SOURCES[$s]) . '</li>';
   }
   $srcBox = $srcs ? '<section class="read sources-box" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>The facts in this guide are based on these sources:</p><ul class="sources">' . $srcs . '</ul></section>' : '';
-  // Related guides: the others in the same hub group, then neighbors in the list.
-  $related = [];
-  foreach (TEACH_GROUPS as [, $g]) if (in_array($slug, $g)) foreach ($g as $o) if ($o !== $slug) $related[] = $o;
-  foreach ([$slugsT[($k + 1) % count($slugsT)], $slugsT[($k + 2) % count($slugsT)]] as $o) if ($o !== $slug && !in_array($o, $related)) $related[] = $o;
-  $rel = '';
-  foreach (array_slice($related, 0, 3) as $o) $rel .= teach_card($o);
+  // What to do next: the tour, then the cards that follow this one in its topic; three or four, with the next lessons of the
+  // list where a topic has fewer.
+  $unit = $unitOf[$slug][0];
+  $topic = unit_cards($unit);
+  $at = array_search($slug, array_keys($topic));
+  $next = (TEACH_UNITS[$unit][2] ? array_slice($topic, 0, 1) : []) + array_slice($topic, $at + 1) + array_slice($topic, 0, $at);
+  for ($i = 1; count($next) < 3; $i++) $next += [$slugsT[($k + $i) % count($slugsT)] => lesson_card($slugsT[($k + $i) % count($slugsT)])];
+  $next = array_slice($next, 0, 4);
+  $rel = '<ul class="lcs" style="--n:' . count($next) . '">' . implode('', $next) . '</ul>';
   $h1 = h($t['h1']);
   $quick = h($t['quick']);
   $kind = h($t['kind']);
@@ -501,7 +456,7 @@ foreach ($slugsT as $k => $slug) {
 </div>
 <section class="wrap section" aria-labelledby="more-h">
   <h2 id="more-h">More for your classroom</h2>
-  <ul class="guide-grid">{$rel}</ul>
+  {$rel}
   <p><a class="btn btn-quiet" href="/teachers/">All teacher guides</a></p>
 </section>
 HTML,

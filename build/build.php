@@ -296,7 +296,7 @@ $GLOBALS['ppTotals'] = implode(' ', array_map(fn($w) => "$w:" . count($WORLD_DAT
 
 require __DIR__ . '/worldpages.php';
 require __DIR__ . '/shop.php';          // before the pages that point to the shop
-require __DIR__ . '/tours.php';         // before the Teachers page, which lists the tours
+require __DIR__ . '/tours.php';         // before the teacher guides and the home page, which list the tours
 require __DIR__ . '/stories.php';       // picture-book stories (uses world_tour() from worldpages.php)
 require __DIR__ . '/teachpages.php';
 // The world maps and their pages, after the tours they point to.
@@ -305,6 +305,7 @@ require __DIR__ . '/herocards.php';    // the cards, for the Play page's picture
 require __DIR__ . '/play.php';
 hc_page();                             // after play.php, whose game_extras() it uses
 require __DIR__ . '/classroom.php';
+require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------

@@ -1,0 +1,182 @@
+/* The Teachers page (/teachers/) and the homeschool page, loaded on those two pages only. The picture cards of the lessons
+   (.lcs, .lc, .la), which every guide shows too, are in site.css. Script: public/js/teachers.js. */
+
+/* The top: a line of words, and the guides of the seven worlds */
+.th-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem .9rem; }
+.th-head h1 { margin: 0 0 .3rem; font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.1rem); line-height: 1.12; }
+.th-head .lead { margin: 0 0 .25rem; font-size: 1.08rem; line-height: 1.45; }
+.th-free { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.th-guides { display: flex; flex: none; align-items: flex-end; margin: 0; }
+.th-guides img { width: auto; height: 104px; margin-left: -20px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .18)); }
+
+/* The topics: tabs like those of a folder, and the open folder under them */
+.tts { list-style: none; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; }
+.tt { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; height: 100%; padding: .4rem .2rem .55rem; border: 1px solid var(--line); border-top: 4px solid color-mix(in srgb, var(--accent) 45%, #fff); border-bottom: 0; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--accent) 7%, #fff); color: var(--ink); font: 700 .98rem/1.15 var(--serif); text-align: center; text-decoration: none; }
+.tt-pic { display: grid; place-items: end center; height: 66px; transition: transform .2s; }
+.tt-pic img { width: auto; height: 66px; }
+.tt:hover .tt-pic { transform: translateY(-3px) scale(1.05); }
+.tt[aria-current] { z-index: 1; border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.tt[aria-current]::after { content: ""; position: absolute; inset: auto 0 -2px; height: 4px; background: var(--paper); }
+.tt-all .tt-pic { grid-template-columns: repeat(2, 31px); place-items: center; place-content: center; gap: 2px; }
+.tt-all .tt-pic img { width: 31px; height: 31px; }
+.tu { margin-bottom: 1.2rem; padding: .9rem 1.1rem 1.1rem; border: 1px solid var(--accent); border-radius: 0 0 18px 18px; background: var(--paper); scroll-margin-top: 190px; }
+.tu-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.tu-head h2 { margin: 0; color: var(--accent); font-size: 1.6rem; }
+.tu-head h2:focus { outline: none; }
+.tu-head p { margin: 0; font-weight: 600; }
+.tu .lcs { margin: .6rem 0 .8rem; }
+@media screen {
+  .units.one > .tu:not(.on) { display: none; }
+}
+@media screen and (scripting: enabled) {   /* the script is on its way: only the first topic, or the one asked for */
+  .units:not(.one, :has(:target)) > .tu:not(:nth-child(2)),
+  .units:not(.one):has(:target) > .tu:not(:target) { display: none; }
+}
+@media (scripting: none) { .tu { border-radius: 18px; } }
+
+/* What goes with the lessons: printables, a map hunt, a building challenge and a story */
+.tu-sub { margin: 0 0 .4rem; font-size: 1.08rem; }
+.tu-more { list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .5rem; margin: 0; padding: .7rem .5rem; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, #fff); }
+.tu-more a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: .2rem .2rem .3rem; border-radius: 10px; color: var(--ink); text-align: center; text-decoration: none; }
+.tu-more a:hover .tm-t { text-decoration: underline; }
+.tm-pic { display: grid; place-items: center; height: 88px; margin-bottom: .35rem; transition: transform .2s; }
+.tu-more a:hover .tm-pic { transform: translateY(-3px) rotate(-1.5deg); }
+.tm-pic img { display: block; }
+.tm-sheet img { width: auto; height: 88px; border-radius: 3px; background: #fff; box-shadow: 0 3px 9px rgb(20 32 57 / .24); }
+.tm-story img { width: auto; height: 78px; border: 4px solid #fff; border-radius: 6px; box-shadow: 0 3px 9px rgb(20 32 57 / .28); }
+.tm-lens { position: relative; }
+.tm-lens::before { content: ""; position: absolute; left: calc(50% + 24px); top: calc(50% + 21px); width: 34px; height: 11px; border-radius: 6px; background: linear-gradient(#3a4f86, #23396b); transform: rotate(45deg); transform-origin: 0 50%; }
+.tm-lens img { position: relative; width: 78px; height: 78px; object-fit: cover; border: 6px solid #23396b; border-radius: 50%; background: radial-gradient(circle, #fff 45%, #eef3f8); }
+.tm-build { position: relative; }
+.tm-build::before { content: ""; position: absolute; left: 50%; bottom: -17px; width: 74px; height: 74px; background: #c9d6c2 url(/assets/worlds/modern/ground-grass-256.webp) 0 0 / 37px; transform: translateX(-50%) scaleY(.5) rotate(45deg); box-shadow: 0 0 0 4px #d9d6cf; }
+.tm-build img { position: relative; width: 82px; height: 82px; object-fit: contain; }
+.tm-t { font: 700 .98rem/1.2 var(--serif); }
+.tu-more .lc-kind { position: static; padding: 0; background: none; box-shadow: none; }
+
+/* All lessons: a line for each, and buttons to pick a grade or a length */
+.lfs { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .5rem 0 .7rem; }
+.lf { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.lf .chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: #fff; }
+.lrs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0 0; padding: 0; }
+.lrs a { display: flex; align-items: center; gap: .7rem; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.lrs a:hover { border-color: var(--accent); box-shadow: 0 4px 12px rgb(0 0 0 / .1); }
+.lrs .la { flex: none; align-self: stretch; width: 92px; height: auto; min-height: 66px; }
+.lrs .la-needs { grid-template-columns: repeat(2, auto); align-content: center; gap: 0 .2rem; }
+.lrs .la-needs img { height: 34px; }
+.lrs .la-needs img:nth-child(n+5), .lrs .la-frames img:not(:nth-child(2)), .lrs .la-ask img:not(:nth-child(2)) { display: none; }
+.lrs .la-nature { align-items: center; justify-content: flex-start; }
+.lrs .la-nature > img { width: 215px; max-width: none; height: auto; margin-left: -6px; padding: 0; }   /* the animal of the drawing */
+.lrs .la-ask img { height: 66px; margin: 0; }
+.lrs .la-m { height: 74px; }
+.lrs .la .la { flex: 1 1 0; width: auto; min-height: 0; }
+.lrs .la-two .la-m { height: 46px; margin-bottom: 5px; }
+.lrs .la-x { display: none; }
+.lr-text { padding: .45rem .6rem .5rem 0; }
+.lrs .guide-title { display: block; font-size: 1.02rem; line-height: 1.18; }
+
+/* The classroom tools, and three more places to go */
+.teachers .tools { padding-block: .6rem 2rem; }
+.tools > h2 { margin-bottom: .7rem; }
+.tool-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin: 0 0 .8rem; }
+.tool-tiles .pa { width: 142.857%; margin-bottom: -60px; transform: scale(.7); transform-origin: 0 0; }
+.tool-tiles .play-text { padding: .55rem .8rem .8rem; }
+.tool-tiles .play-title { font-size: 1.12rem; }
+.tool-tiles .what { font-size: .92rem; line-height: 1.35; }
+.tool-tiles .play-dot { display: none; }
+.tool-tiles .pa-print img { width: 118px; }
+.pa-gloss { display: grid; place-items: center; background: linear-gradient(160deg, #fff6e2, #f3e8d6); }
+.pa-word { display: grid; justify-items: center; width: 210px; padding: 10px 14px 14px; border-radius: 14px; background: #fff; box-shadow: 0 8px 18px rgb(0 0 0 / .14); transform: rotate(-3deg); }
+.pa-word img { width: 128px; height: auto; margin-bottom: 4px; }
+.pa-word b { color: var(--brand); font: 700 1.75rem/1.1 var(--serif); }
+.pa-word span { font-size: 1.15rem; }
+.pa-ask { background: linear-gradient(160deg, #e4ecf9, #f6efe2); }
+.pa-bubble { position: absolute; left: 6%; top: 18px; width: 56%; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / .14); font: 700 1.3rem/1.2 var(--serif); }
+.pa-bubble::after { content: ""; position: absolute; right: -14px; bottom: 26px; border: 12px solid transparent; border-right: 0; border-left: 18px solid #fff; }
+.pa-ask img { position: absolute; right: 0; bottom: 0; width: 44%; height: auto; }
+.pa-book { background: linear-gradient(160deg, #e4f0e4, #fbf3e0); }
+.pa-cover { position: absolute; left: 8%; top: 14px; display: grid; justify-items: center; align-content: center; gap: 6px; width: 128px; height: 172px; border-radius: 6px 14px 14px 6px; background: linear-gradient(90deg, #182a52 0 9px, #23396b 12px); box-shadow: 0 8px 18px rgb(20 32 57 / .32); color: var(--gold); transform: rotate(-5deg); }
+.pa-cover img { width: 84px; height: auto; }
+.pa-cover b { font: 700 1.2rem/1 var(--serif); }
+.pa-book .pa-stamp { position: absolute; right: 9%; top: 6px; width: 78px; height: 78px; background: #fff; }
+.pa-book .pa-stamp:nth-of-type(3) { right: 24%; top: 58px; }
+.pa-book .pa-stamp:nth-of-type(4) { right: 5%; top: 102px; }
+.also { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; }
+.also a { display: flex; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.also a:hover { box-shadow: 0 10px 24px rgb(0 0 0 / .14); }
+.also .la { flex: 0 0 42%; height: auto; min-height: 118px; }
+.also .lc-text { justify-content: center; padding: .7rem .9rem; font-size: .93rem; line-height: 1.35; }
+.also .guide-title { font-size: 1.2rem; }
+.la-guides { padding: 0; background: radial-gradient(circle at 50% 80%, #fff, #e6e0f2 75%); }
+.la-guides img { width: auto; height: 104px; margin-inline: -9px; }
+.teach-hub .shop-promo { margin-top: 0; }
+
+/* The homeschool page: two short subjects share a row */
+.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
+.subjects > .cat { grid-column: 1 / -1; }
+.subjects > .half { grid-column: auto; }
+
+@media (max-width: 1060px) {
+  .th-guides img { height: 78px; margin-left: -18px; }
+  .tts { gap: 4px; }
+  .tt { font-size: .86rem; }
+  .tt-pic, .tt-pic img { height: 52px; }
+  .tt-all .tt-pic { grid-template-columns: repeat(2, 25px); }
+  .tt-all .tt-pic img { width: 25px; height: 25px; }
+  .lrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lrs > li:last-child:nth-child(odd):not([hidden] ~ *) { grid-column: 1 / -1; }
+  /* three tools, then two */
+  .tool-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tool-tiles > li { grid-column: span 2; }
+  .tool-tiles > li:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 860px) {
+  .th-guides { display: none; }
+  .also a { flex-direction: column; }
+  .also .la { flex: none; min-height: 0; height: 118px; }
+  .tm-t { font-size: .88rem; }
+}
+@media (max-width: 640px) {
+  .th-head { padding-block: .9rem .8rem; }
+  .tts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .tt { gap: .1rem; padding: .3rem .2rem .45rem; border: 1px solid var(--line); border-top: 4px solid color-mix(in srgb, var(--accent) 45%, #fff); border-radius: 12px; font-size: .92rem; }
+  .tt[aria-current] { box-shadow: 0 0 0 1px var(--accent); }
+  .tt[aria-current]::after { content: none; }
+  .tu { margin: .7rem 0 1rem; padding: .7rem .75rem .8rem; border-radius: 16px; scroll-margin-top: 70px; }
+  .tu-head h2 { font-size: 1.4rem; }
+  .tu-head p { font-size: .95rem; }
+  /* what goes with it stands in a row to push sideways */
+  .tu-more { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% + .75rem) / 3.35 - .5rem); margin-inline: -.75rem; padding: .7rem .75rem; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; }
+  .tu-more > li { scroll-snap-align: center; }
+  .lfs { flex-direction: column; gap: .4rem; }
+  .lf { gap: .25rem; }
+  .lf .chip { padding-inline: .5rem; font-size: .84rem; }
+  .lrs { grid-template-columns: minmax(0, 1fr); }
+  .lrs > li { grid-column: auto !important; }
+  .tool-tiles, .also { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .tool-tiles > li:nth-child(n) { grid-column: auto; }
+  .tool-tiles a { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; }
+  .tool-tiles .pa { width: 300px; margin: 0 -168px -112px 0; transform: scale(.44); }
+  .tool-tiles .play-text, .also .lc-text { padding: .5rem .75rem; }
+  .also a { flex-direction: row; }
+  .also .la { flex: 0 0 132px; height: auto; min-height: 88px; }
+  .also .la-guides img { height: 76px; margin-inline: -14px; }
+  .subjects > .half { grid-column: 1 / -1; }
+  .teach-hub .shop-cards { flex-wrap: nowrap; gap: .8rem; padding-bottom: .6rem; overflow-x: auto; scroll-snap-type: x proximity; }
+  .teach-hub .shop-cards > li { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .tt:hover .tt-pic, .tu-more a:hover .tm-pic, .lc a:hover { transform: none; } }
+/* On paper: the list of all lessons */
+@media print {
+  .units > nav, .tu:not(#all), .lfs, .tools, .th-guides { display: none; }
+  .tu { border: 0; padding: 0; }
+  .lrs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; }
+  .lrs a { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; break-inside: avoid; }
+  .lrs .la { width: 64px; min-height: 0; height: 52px; }
+  .lrs .la img { height: 100%; }
+  .lrs .la-m { height: 50px; }
+  .lrs .la-two .la-m { height: 32px; }
+  .lrs .la-needs img { height: 25px; }
+  .lrs .la-frames img { height: 42px; border-width: 3px; }
+  .lrs .la-nature > img { width: 148px; height: auto; }
+  .lr-text { padding: .2rem 0; }
+}
