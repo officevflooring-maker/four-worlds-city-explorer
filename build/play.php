@@ -276,79 +276,113 @@ HTML,
 ]);
 
 // ---------- City builder ----------
+// Browser side: public/js/builder.js and public/css/builder.css. A piece is ground (g), a tree (t), a building (b), a person
+// (p) or a vehicle (v); its code is the world's letter and the picture's name.
+// One simple drawing per need, 24 x 24, for the checklist and the pieces that meet it.
+const NEED_ICONS = [
+  'water'  => 'M12 2.2c4.3 5.3 6.8 8.7 6.8 12a6.8 6.8 0 0 1-13.6 0c0-3.3 2.5-6.7 6.8-12z',
+  'homes'  => 'M12 3 2 11.6h2.8V20.5h5.4v-6h3.6v6h5.4v-8.9H22z',
+  'food'   => 'M12.3 7.3c.1-2.4 1.4-4.3 4-4.9.2 2.6-1.3 4.7-4 4.9zM12 8.7c-2.2-1.5-7.4-1.3-7.4 4.5 0 4.7 3.3 8.8 5.3 8.8.9 0 1.3-.5 2.1-.5s1.2.5 2.1.5c2 0 5.3-4.1 5.3-8.8 0-5.8-5.2-6-7.4-4.5z',
+  'health' => 'M9 2.8h6V9h6.2v6H15v6.2H9V15H2.8V9H9z',
+  'learn'  => 'M11.2 6.3C9 4.9 5.6 4.3 2 4.8v13.7c3.6-.5 7 .1 9.2 1.5zM12.8 6.3c2.2-1.4 5.6-2 9.2-1.5v13.7c-3.6-.5-7 .1-9.2 1.5z',
+  'lead'   => 'M12 2.5 2.3 7.7V10h19.4V7.7zM4.3 11.4h2.9V18H4.3zM10.5 11.4h3V18h-3zM16.8 11.4h2.9V18h-2.9zM2.3 19.3h19.4v2.2H2.3z',
+  'meet'   => 'M8.5 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM16.7 11.2a3 3 0 1 0 0-6.1 3 3 0 0 0 0 6.1zM1.8 20c0-4.3 2.7-7.3 6.7-7.3s6.7 3 6.7 7.3zM16.8 20c0-2.8-.8-5-2.3-6.6.7-.4 1.4-.6 2.2-.6 3.4 0 5.5 2.7 5.5 7.2z',
+  'work'   => 'M8.5 6V4.6C8.5 3.5 9.4 2.7 10.4 2.7h3.2c1 0 1.9.8 1.9 1.9V6h4.3c1 0 1.9.8 1.9 1.9v4.3H2.3V7.9C2.3 6.8 3.2 6 4.2 6zm2 0h3V4.7h-3zM2.3 13.7H10v1.6h4v-1.6h7.7v4.8c0 1-.9 1.9-1.9 1.9H4.2c-1 0-1.9-.9-1.9-1.9z',
+  'safety' => 'M12 2.2 3.9 5.3v6.3c0 5 3.4 8.8 8.1 10.3 4.7-1.5 8.1-5.3 8.1-10.3V5.3z',
+  'nature' => 'M12 1.8c-3.9 0-6.9 2.9-6.9 6.5 0 .5.1 1 .2 1.5-1.3.9-2.1 2.3-2.1 3.9 0 2.6 2.1 4.7 4.8 4.7h2.6v3.8h2.8v-3.8H16c2.7 0 4.8-2.1 4.8-4.7 0-1.6-.8-3-2.1-3.9.1-.5.2-1 .2-1.5 0-3.6-3-6.5-6.9-6.5z',
+];
+function need_icon($id) { return '<svg class="ni" aria-hidden="true"><use href="#n-' . $id . '"/></svg>'; }
+$needSprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">';
+foreach (NEED_ICONS as $id => $d) $needSprite .= '<symbol id="n-' . $id . '" viewBox="0 0 24 24"><path d="' . $d . '"/></symbol>';
+$needSprite .= '</svg>';
+// The smallest size of a picture: plenty for a square on the map (builder.js asks for a bigger one when zoomed in).
+function tiny_src($w, $name) {
+  return is_file(PUB . "/assets/worlds/$w/$name-240.webp") ? "/assets/worlds/$w/$name-240.webp" : small_src($w, $name);
+}
 $tabs = '';
 $panels = '';
+$grounds = '';
+$pieceCount = 0;
 foreach (WORLD_ORDER as $n => $w) {
   $L = WORLD_LETTER[$w];
   $D = $WORLD_DATA[$w];
   $li = '';
-  $piece = function ($code, $kind, $name, $src, $thumbImg, $url, $needs) use ($w) {
-    return '<li><button type="button" class="piece" aria-pressed="false" data-code="' . $code . '" data-kind="' . $kind . '" data-world="' . $w . '" data-src="' . $src . '"'
-      . ' data-name="' . h($name) . '" data-url="' . $url . '" data-needs="' . implode(' ', $needs) . '">' . $thumbImg . '<span>' . h($name) . '</span></button></li>';
+  $piece = function ($code, $kind, $name, $src, $pic, $needs = [], $more = '') use (&$pieceCount) {
+    $pieceCount++;
+    return '<li><button type="button" class="piece" data-code="' . $code . '" data-kind="' . $kind . '" data-src="' . $src . '"' . ($needs ? ' data-needs="' . implode(' ', $needs) . '"' : '') . $more . '>'
+      . $pic . '<span>' . h($name) . '</span></button></li>';
   };
+  $pic = fn($name) => thumb_img(thumb($w, $name), '', 'loading="lazy" draggable="false"');
   foreach (GROUND_PIECES as $g => [$glabel, $need]) {
-    $src = tex($w, "ground-$g");
-    $li .= $piece("$L~$g", 'g', $glabel, $src, '<span class="piece-tex" style="background-image:url(' . $src . ')"></span>', '', [$need]);
+    $li .= $piece("$L~$g", 'g', $glabel, "/assets/worlds/$w/ground-$g-256.webp", '<span class="piece-tex" style="background-image:url(/assets/thumbs/' . $w . '/ground-' . $g . '.webp)"></span>', [$need]);
   }
   $tree = $D['tree'];
-  $li .= $piece($L . $tree, 't', ucfirst(str_replace('-', ' ', $tree)), small_src($w, $tree), thumb_img(thumb($w, $tree)), '', ['nature']);
+  $li .= $piece($L . $tree, 't', ucfirst(str_replace('-', ' ', $tree)), tiny_src($w, $tree), $pic($tree), ['nature']);
+  $cars = '';
   foreach ($D['pages'] as $slug => $r) {
-    if (!empty($r['vehicle']) || in_array("$w/$slug", NOT_PIECES)) continue;
-    $li .= $piece($L . $slug, 'b', $r['name'], small_src($w, $slug), thumb_img(thumb($w, $slug)), "/worlds/$w/$slug/", needs_of("$w/$slug"));
+    if (in_array("$w/$slug", NOT_PIECES)) continue;
+    $pname = preg_replace('/ \([^)]*\)$/', '', $r['name']);   // "Snack bar (thermopolium)" is just "Snack bar" here
+    if (empty($r['vehicle'])) { $li .= $piece($L . $slug, 'b', $pname, tiny_src($w, $slug), $pic($slug), needs_of("$w/$slug")); continue; }
+    // A vehicle turns four ways: its front and back views, and both mirrored. data-fit: width on the map and where the wheels touch (VEHICLE_FIT).
+    $cars .= $piece($L . $slug, 'v', $pname, tiny_src($w, $slug), $pic($slug), [], ' data-rear="' . tiny_src($w, "rear-$slug") . '" data-fit="' . implode(' ', VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1]) . '"');
   }
-  $sel = $n === 0 ? 'true' : 'false';
-  $tabs .= '<button type="button" role="tab" class="pal-tab world-' . $w . '" id="pal-tab-' . $w . '" aria-controls="pal-' . $w . '" aria-selected="' . $sel . '"' . ($n ? ' tabindex="-1"' : '') . '>' . h($WORLDS[$w]['short']) . '</button>';
-  $panels .= '<div class="pal-panel world-' . $w . '" role="tabpanel" id="pal-' . $w . '" aria-labelledby="pal-tab-' . $w . '" data-world="' . $w . '"' . ($n ? ' hidden' : '') . '><ul class="pal-grid">' . $li . '</ul></div>';
-}
-$grounds = '';
-foreach (WORLD_ORDER as $w) {
-  $grounds .= '<button type="button" class="chip world-' . $w . '" data-base="' . $w . '" data-tex="' . tex($w, 'ground-grass') . '" data-road="' . tex($w, 'ground-crossroads') . '" aria-pressed="' . ($w === 'modern' ? 'true' : 'false') . '">' . h($WORLDS[$w]['short']) . '</button>';
-}
-$cellsH = '';
-for ($k = 0; $k < 36; $k++) {
-  $cellsH .= '<button type="button" class="bcell" style="--i:' . ($k % 6) . ';--j:' . intdiv($k, 6) . '" data-k="' . $k . '" tabindex="' . ($k ? -1 : 0) . '"><span class="bcell-g"></span></button>';
+  $folk = '';
+  foreach ($PEOPLE[$w] ?? [] as $file => [$pname]) {
+    $folk .= $piece($L . $file, 'p', $pname, "/assets/worlds/$w/$file-256.webp", $pic($file), [], ' data-fit="' . (4.8 * (PEOPLE_SCALE[$w] ?? 1)) . ' .98"');
+  }
+  $on = $w === 'modern';
+  $tabs .= '<button type="button" role="tab" class="pal-tab world-' . $w . '" id="pal-tab-' . $w . '" aria-controls="pal-' . $w . '" aria-selected="' . ($on ? 'true' : 'false') . '"' . ($on ? '' : ' tabindex="-1"') . '>'
+    . thumb_img(thumb($w, $WORLDS[$w]['card']), '', 'draggable="false"') . '<span>' . h($WORLDS[$w]['short']) . '</span></button>';
+  $panels .= '<div class="pal-panel world-' . $w . '" role="tabpanel" id="pal-' . $w . '" aria-labelledby="pal-tab-' . $w . '" data-world="' . $w . '"' . ($on ? '' : ' hidden') . '><p class="pal-h">' . h($WORLDS[$w]['name']) . '</p><ul class="pal-grid">' . $li . $cars . $folk . '</ul></div>';
+  $grounds .= '<button type="button" class="sw world-' . $w . '" data-base="' . $w . '" data-tex="/assets/worlds/' . $w . '/ground-grass-256.webp" data-road="/assets/worlds/' . $w . '/ground-crossroads-256.webp" aria-pressed="' . ($on ? 'true' : 'false') . '" aria-label="' . h($WORLDS[$w]['short']) . ' ground" title="' . h($WORLDS[$w]['short']) . '"><span style="background-image:url(/assets/thumbs/' . $w . '/ground-grass.webp)"></span></button>';
 }
 $needsH = '';
-foreach ($NEEDS as $id => [$label]) $needsH .= '<li class="need" data-need="' . $id . '">' . h($label) . '</li>';
+foreach ($NEEDS as $id => [$label]) $needsH .= '<li class="need" data-need="' . $id . '"><button type="button" class="need-btn" aria-pressed="false">' . need_icon($id) . '<span class="need-name">' . h($label) . '</span><span class="need-by" aria-hidden="true"></span></button></li>';
 $needCount = count($NEEDS);
-// Challenges for the city builder: [title, text, goals]. Goals: ['needs', n] needs met, ['only', world]
+// Challenges for the city builder: [title, text, goals, picture]. Goals: ['needs', n] needs met, ['only', world]
 // every piece from one world, ['every', n] buildings from each world, ['max', n] buildings at most,
 // ['nature', n] squares with trees, grass or green places, ['water', n] squares of water.
 const CHALLENGES = [
-  'roman-town'   => ['A Roman town', 'Use only pieces from Ancient Rome and meet all ten needs.', [['only', 'roman'], ['needs', 10]]],
-  'mars-base'    => ['A base on Mars', 'Use only Robotic Future pieces and meet all ten needs.', [['only', 'future'], ['needs', 10]]],
-  'nile-town'    => ['A town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs.', [['only', 'egypt'], ['needs', 10]]],
-  'castle-town'  => ['A castle town', 'Use only Medieval Kingdom pieces and meet all ten needs.', [['only', 'medieval'], ['needs', 10]]],
-  'heaven-city'  => ['A heavenly city', 'Use only Heavenly City pieces and meet all ten needs.', [['only', 'heaven'], ['needs', 10]]],
-  'small-village'=> ['A small village', 'Meet all ten needs with eight buildings or fewer. Trees and ground do not count.', [['needs', 10], ['max', 8]]],
-  'green-city'   => ['A green city', 'Meet all ten needs and give nature at least ten squares.', [['needs', 10], ['nature', 10]]],
-  'waterfront'   => ['A waterfront city', 'Add at least four squares of water and meet all ten needs.', [['water', 4], ['needs', 10]]],
-  'time-travel'  => ['Time travel town', 'Use at least two buildings from every world and meet all ten needs.', [['every', 2], ['needs', 10]]],
-  'forest-city'  => ['A green forest city', 'Use only Green World pieces. Which need is hardest? Try to meet nine.', [['only', 'green'], ['needs', 9]]],
+  'roman-town'   => ['A Roman town', 'Use only pieces from Ancient Rome and meet all ten needs.', [['only', 'roman'], ['needs', 10]], 'roman/forum'],
+  'mars-base'    => ['A base on Mars', 'Use only Robotic Future pieces and meet all ten needs.', [['only', 'future'], ['needs', 10]], 'future/pressurized-rover'],
+  'nile-town'    => ['A town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs.', [['only', 'egypt'], ['needs', 10]], 'egypt/pyramid'],
+  'castle-town'  => ['A castle town', 'Use only Medieval Kingdom pieces and meet all ten needs.', [['only', 'medieval'], ['needs', 10]], 'medieval/royal-castle'],
+  'heaven-city'  => ['A heavenly city', 'Use only Heavenly City pieces and meet all ten needs.', [['only', 'heaven'], ['needs', 10]], 'heaven/pearl-gate'],
+  'small-village'=> ['A small village', 'Meet all ten needs with eight buildings or fewer. Trees and ground do not count.', [['needs', 10], ['max', 8]], 'modern/single-family-house'],
+  'green-city'   => ['A green city', 'Meet all ten needs and give nature at least ten squares.', [['needs', 10], ['nature', 10]], 'modern/community-garden'],
+  'waterfront'   => ['A waterfront city', 'Add at least four squares of water and meet all ten needs.', [['water', 4], ['needs', 10]], 'roman/lighthouse'],
+  'time-travel'  => ['Time travel town', 'Use at least two buildings from every world and meet all ten needs.', [['every', 2], ['needs', 10]], 'roman/chariot'],
+  'forest-city'  => ['A green forest city', 'Use only Green World pieces. Which need is hardest? Try to meet nine.', [['only', 'green'], ['needs', 9]], 'green/treetop-village'],
 ];
-$chalChips = '';
-foreach (CHALLENGES as $id => [$ct]) $chalChips .= '<button type="button" class="chip chal-chip" data-chal="' . $id . '" aria-pressed="false">' . h($ct) . '</button>';
+$chalCards = '';
+foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
+  [$cw, $cn] = explode('/', $cp);
+  $chalCards .= '<li><button type="button" class="chal" data-chal="' . $id . '" aria-pressed="false">' . thumb_img(thumb($cw, $cn), '', 'loading="lazy" draggable="false"') . '<span><strong>' . h($ct) . '</strong><small>' . h($cd) . '</small></span></button></li>';
+}
 $chalData = json_encode(array_map(fn($c) => ['t' => $c[0], 'd' => $c[1], 'g' => $c[2]], CHALLENGES), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 $chalCount = count(CHALLENGES);
-$modernTex = tex('modern', 'ground-grass');
-$modernRoad = tex('modern', 'ground-crossroads');
-$cbExtras = game_extras('/play/city-builder/', 'Pick a building from any world, then tap a square on the map to build it. The list shows which needs your city meets. Try a challenge, then save a picture of your city or copy its link to share.',
+$pieceRound = floor($pieceCount / 10) * 10;
+$modernTex = '/assets/worlds/modern/ground-grass-256.webp';
+$modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
+$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
   ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
-  ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser.'],
+  ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
+  ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Your city can have 36, 64 or 100 squares."],
   ['How do I save my city?', 'Your city is kept in this browser, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
-  ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Each building shows which needs it meets.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. The guide What does a city need? goes with it."],
+  ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. The guide What does a city need? goes with it."],
 ];
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
 $cbFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $cbFaq)];
 page('/play/city-builder/', [
-  'title' => 'Build your own city: a free city builder for students',
-  'desc' => h("A free online city builder for kids: place buildings from seven illustrated worlds, from ancient Egypt to Mars, and give your city all $needCount things it needs."),
+  'title' => 'Build your own city online: free city builder, no sign-up',
+  'desc' => h("Build a city online, free: place houses, castles, people and cars from seven worlds, name your city, and give it all $needCount things a city needs. No sign-up."),
   'class' => 'play builder-page',
+  'css' => ['builder'],
   'js' => ['builder'],
   'body' => <<<HTML
 <div class="wrap">
@@ -356,50 +390,99 @@ page('/play/city-builder/', [
 </div>
 <section class="wrap builder-head">
   <h1>Build your own city</h1>
-  <p class="lead">Pick a building, then tap a square. Mix all seven worlds, meet every need, then try the challenges.</p>
+  <p class="lead">Mix seven worlds and meet every need.</p>
 </section>
-<div class="wrap builder" data-builder>
-  <div class="b-main">
-    <div class="b-bar">
-      <div class="b-tools" role="group" aria-label="Tools">
-        <button type="button" class="ctrl b-tool" data-tool="look" aria-pressed="true">Look</button>
-        <button type="button" class="ctrl b-tool" data-tool="erase" aria-pressed="false">Eraser</button>
-        <button type="button" class="ctrl" data-act="undo" disabled>Undo</button>
+{$needSprite}
+<div class="builder" data-builder>
+  <div class="b-sheet-top"><span>Name</span><span>Class</span><span>Date</span></div>
+  <div class="b-bar">
+    <div class="b-set" role="group" aria-label="Tools">
+      <button type="button" class="ctrl b-tool" data-tool="look" aria-pressed="true">Look</button>
+      <button type="button" class="ctrl b-tool" data-tool="erase" aria-pressed="false">Eraser</button>
+      <button type="button" class="ctrl b-ico" data-act="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 8.5 8.5 13M4.5 8.5H14a6 6 0 0 1 0 12H9"/></svg></button>
+      <button type="button" class="ctrl b-ico" data-act="redo" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 20 8.5 15.5 13M19.5 8.5H10a6 6 0 0 0 0 12h5"/></svg></button>
+    </div>
+    <div class="b-opts" id="b-opts">
+      <div class="b-set" role="group" aria-label="Ground for the whole city"><span class="b-label" aria-hidden="true">Ground</span>{$grounds}</div>
+      <div class="b-set b-size" role="group" aria-label="City size"><span class="b-label" aria-hidden="true">Size</span>
+        <button type="button" class="ctrl" data-size="6" aria-pressed="true" aria-label="6 by 6 squares">6×6</button>
+        <button type="button" class="ctrl" data-size="8" aria-pressed="false" aria-label="8 by 8 squares">8×8</button>
+        <button type="button" class="ctrl" data-size="10" aria-pressed="false" aria-label="10 by 10 squares">10×10</button>
+      </div>
+      <div class="b-set">
+        <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Roads</button>
         <button type="button" class="ctrl" data-act="random">Random city</button>
         <button type="button" class="ctrl" data-act="clear">Clear</button>
-        <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Roads</button>
-      </div>
-      <div class="b-ground" role="group" aria-label="Ground and streets"><span class="b-label">Ground</span>{$grounds}</div>
-    </div>
-    <div class="b-stage">
-      <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
-        <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build.">{$cellsH}</div></div>
-        <ul class="city-tiles" aria-hidden="true"></ul>
+        <button type="button" class="ctrl" data-act="challenges">Challenges</button>
       </div>
     </div>
-    <p class="b-status" aria-live="polite">Pick a building below, then tap a square on the map.</p>
+    <button type="button" class="ctrl b-more" aria-expanded="false" aria-controls="b-opts">More</button>
+    <button type="button" class="ctrl b-ico b-fullbtn" data-act="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   </div>
-  <section class="b-palette" aria-label="Buildings and ground">
-    <div class="pal-tabs" role="tablist" aria-label="World">{$tabs}</div>
-    {$panels}
-  </section>
-  <section class="b-needs" aria-labelledby="needs-h">
-    <h2 id="needs-h">What does your city need?</h2>
-    <p class="b-score"><strong>0</strong> of {$needCount} needs met</p>
-    <ul class="needs">{$needsH}</ul>
-    <p class="b-done" hidden>Your city has everything it needs. What would make it a great place to live?</p>
-    <p class="small"><a href="/teachers/what-does-a-city-need/">What does a city need? The 10 things</a></p>
+  <div class="b-side">
+    <section class="b-needs" aria-labelledby="needs-h">
+      <h2 id="needs-h">Needs <span class="b-score"><strong>0</strong> of {$needCount}</span></h2>
+      <p class="need-bar" aria-hidden="true"><span></span></p>
+      <ul class="needs">{$needsH}</ul>
+    </section>
+    <div class="b-actions" role="group" aria-label="Keep your city">
+      <button type="button" class="btn btn-sm" data-act="picture">Save picture</button>
+      <button type="button" class="btn btn-sm btn-quiet" data-act="link">Copy link</button>
+      <button type="button" class="btn btn-sm btn-quiet" data-act="print">Print</button>
+    </div>
+  </div>
+  <div class="b-main">
+    <div class="b-goals" hidden><strong class="chal-title"></strong><ul class="chal-goals"></ul><button type="button" class="chal-stop" aria-label="Stop this challenge" title="Stop this challenge">×</button></div>
+    <div class="b-stage">
+      <label class="b-name"><span class="sr-only">Name of your city</span><input type="text" id="city-name" maxlength="32" placeholder="Name your city" autocomplete="off" spellcheck="false"></label>
+      <div class="b-view">
+        <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
+          <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build."></div></div>
+          <ul class="city-tiles" aria-hidden="true"></ul>
+        </div>
+      </div>
+      <div class="b-hint" hidden><p><span><b>1</b> Pick a piece</span> <span><b>2</b> Tap a square</span></p><button type="button" class="btn btn-sm" data-act="random">Start with a random city</button></div>
+      <p class="b-done" role="status" hidden></p>
+      <div class="b-zoom" role="group" aria-label="Zoom"><button type="button" class="ctrl b-ico" data-zoom="-1" aria-label="Zoom out" disabled>−</button><button type="button" class="ctrl b-ico" data-zoom="1" aria-label="Zoom in">+</button></div>
+    </div>
+    <div class="b-info">
+      <span class="bi-pic" aria-hidden="true" hidden></span>
+      <p class="b-status" aria-live="polite">Pick a piece, then tap a square on the map.</p>
+      <div class="bi-acts">
+        <button type="button" class="ctrl" data-sel="move" hidden>Move</button>
+        <button type="button" class="ctrl" data-sel="turn" hidden>Turn</button>
+        <button type="button" class="ctrl" data-sel="remove" hidden>Remove</button>
+        <button type="button" class="ctrl" data-sel="done" hidden>Done</button>
+      </div>
+    </div>
+  </div>
+  <section class="b-palette" aria-label="Pieces">
+    <div class="pal-top">
+      <label class="sr-only" for="pal-q">Find a piece</label>
+      <input type="search" id="pal-q" placeholder="Find: castle, bread, car…" autocomplete="off" spellcheck="false">
+      <div class="pal-kinds" role="group" aria-label="Show">
+        <button type="button" class="chip" data-kind="" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-kind="b" aria-pressed="false">Buildings</button>
+        <button type="button" class="chip" data-kind="p" aria-pressed="false">People</button>
+        <button type="button" class="chip" data-kind="v" aria-pressed="false">Vehicles</button>
+        <button type="button" class="chip" data-kind="g" aria-pressed="false">Ground</button>
+      </div>
+    </div>
+    <p class="pal-note" hidden><span></span> <button type="button" class="linkish">Show all</button></p>
+    <div class="pal-body">
+      <div class="pal-tabs" role="tablist" aria-label="World">{$tabs}</div>
+      <div class="pal-panels">{$panels}<p class="pal-none" hidden>Nothing found. Try another word.</p></div>
+    </div>
   </section>
   <section class="b-chal" aria-labelledby="chal-h">
-    <h2 id="chal-h">Challenges</h2>
-    <p class="b-score"><strong class="chal-n">0</strong> of {$chalCount} done</p>
-    <div class="chal-list" role="group" aria-label="Pick a challenge">{$chalChips}</div>
-    <div class="chal-card" hidden><p class="chal-title"></p><p class="chal-text"></p><ul class="chal-goals"></ul><p class="chal-done" hidden>Challenge complete! Pick another one.</p></div>
+    <h2 id="chal-h">Challenges <span class="b-score"><strong class="chal-n">0</strong> of {$chalCount} done</span></h2>
+    <ul class="chal-list">{$chalCards}</ul>
   </section>
-  <div class="b-actions">
-    <button type="button" class="btn" data-act="picture">Save picture</button>
-    <button type="button" class="btn btn-quiet" data-act="link">Copy link</button>
-    <button type="button" class="btn btn-quiet" data-act="print">Print</button>
+  <div class="b-sheet-q">
+    <p>1. Which need was the hardest to meet? How did you meet it?</p><i></i><i></i>
+    <p>2. Who would like to live in your city? Why?</p><i></i><i></i>
+    <p>3. What would you add next?</p><i></i><i></i>
+    <small>Made with The Atlas of Cities: atlasofcities.org/play/city-builder</small>
   </div>
 </div>
 <script type="application/json" id="challenge-data">{$chalData}</script>
@@ -409,18 +492,18 @@ page('/play/city-builder/', [
   <ul class="plain-points">
     <li>Who lives in your city? How do they get water, food and help when they are sick?</li>
     <li>Which world's buildings did you use most? Why?</li>
-    <li>Your city is saved in this browser and in the page address, so you can share the link.</li>
+    <li>What would happen if one need was missing for a week?</li>
   </ul>
+  <p><a href="/teachers/what-does-a-city-need/">What does a city need? The 10 things</a> · <a href="/teachers/design-a-city-project/">Design a city project for class</a></p>
 </section>
 <section class="wrap section" aria-labelledby="cbfaq-h">
   <h2 id="cbfaq-h">Questions about the city builder</h2>
   {$cbFaqH}
-  <p><a href="/teachers/what-does-a-city-need/">What does a city need? 10 things every city needs</a>, a guide for class.</p>
 </section>
 {$cbExtras}
 HTML,
   'ld' => [crumbs([['Home', '/'], ['Play and create', '/play/'], ['City builder', '/play/city-builder/']]), $cbFaqLd,
-    learning('Build your own city', 'An online city builder: place buildings from seven illustrated worlds and check that the city meets every need.', '/play/city-builder/', 'City planning and what a city needs')],
+    learning('Build your own city', 'An online city builder: place buildings, people and vehicles from seven illustrated worlds and check that the city meets every need.', '/play/city-builder/', 'City planning and what a city needs')],
 ]);
 
 // ---------- Quiz ----------

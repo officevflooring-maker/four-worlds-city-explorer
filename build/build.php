@@ -134,8 +134,9 @@ function page($path, $o) {
     if ($code) $verify .= '<meta name="' . $name . '" content="' . h($code) . '">' . "\n";
   $cssV = asset_v('/css/site.css');
   $jsV = asset_v('/js/site.js');
-  // Page-only scripts (city builder, quiz), from public/js/{name}.js.
-  $moreJs = '';
+  // Page-only styles (city builder) and scripts (city builder, quiz), from public/css/{name}.css and public/js/{name}.js.
+  $moreJs = $moreCss = '';
+  foreach ($o['css'] ?? [] as $name) $moreCss .= "<link rel=\"stylesheet\" href=\"/css/$name.css?v=" . asset_v("/css/$name.css") . "\">\n";
   foreach ($o['js'] ?? [] as $name) $moreJs .= "<script src=\"/js/$name.js?v=" . asset_v("/js/$name.js") . "\" defer></script>\n";
   $ld = '';
   foreach ($o['ld'] ?? [] as $block) {
@@ -219,7 +220,7 @@ HTML;
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/site.css?v={$cssV}">
-<script src="/js/site.js?v={$jsV}" defer></script>
+{$moreCss}<script src="/js/site.js?v={$jsV}" defer></script>
 {$moreJs}{$ld}</head>
 <body class="{$bodyClass}">
 <a class="skip" href="#main">Skip to main content</a>

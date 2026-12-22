@@ -49,6 +49,8 @@ for world in roman modern green future egypt heaven medieval; do
     # The Medieval Kingdom's guard and farmer (people_4 and people_5) still have a grey background: left out.
     [ "$world/$name" = medieval/people-4 ] || [ "$world/$name" = medieval/people-5 ] && continue
     pose="crop=512:512:0:0,format=rgba"
+    # The runner's first pose has her head and foot cut off by the frame: use the second one.
+    [ "$world/$name" = modern/people-4 ] && pose="crop=512:512:512:0,format=rgba"
     # The Green World's flower-crown child came with a soft white glow around the figure: drop its light, partly
     # see-through pixels.
     # The Medieval Kingdom's walkers came with a faint glow and colored fringes around the figure, all nearly

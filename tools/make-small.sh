@@ -13,4 +13,12 @@ for big in "$ROOT"/public/assets/worlds/*/*-480.webp; do
   ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgba,scale=iw/2:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 4 "$small"
   n=$((n + 1))
 done
+# The ground textures too: {name}-256.webp for the city builder, whose squares are never wider than that.
+for big in "$ROOT"/public/assets/worlds/*/ground-*.webp; do
+  case "$big" in *-256.webp) continue ;; esac
+  small="${big%.webp}-256.webp"
+  [ -f "$small" ] && [ "$small" -nt "$big" ] && continue
+  ffmpeg -nostdin -loglevel error -y -i "$big" -vf "format=rgb24,scale=256:256:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$small"
+  n=$((n + 1))
+done
 echo "made $n small pictures"

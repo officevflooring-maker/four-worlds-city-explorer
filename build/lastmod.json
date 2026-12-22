@@ -104,8 +104,8 @@
         "2026-11-11"
     ],
     "/play/city-builder/": [
-        "21dd476de5b72f79426c41cee256d6b2",
-        "2026-12-08"
+        "163d0e46df358ff50e8a90de39116abb",
+        "2026-12-22"
     ],
     "/play/hero-cards/": [
         "e2d1a3458b2b414a3b464b9952f60422",
@@ -160,8 +160,8 @@
         "2026-12-05"
     ],
     "/search/": [
-        "245d04e9c0f5d9a421c90e51190e520f",
-        "2026-12-17"
+        "cc585d78c369d2ef53734ef22d531bb9",
+        "2026-12-22"
     ],
     "/shop/": [
         "6aad3ea630ae76bd059e7e57b601f1fd",
@@ -464,8 +464,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/camel/": [
-        "7081670015b0977bd03b86c3cc80e81a",
-        "2026-12-17"
+        "437008f938a6b8a8d728aaf4d3d79861",
+        "2026-12-22"
     ],
     "/worlds/egypt/caravan-camp/": [
         "6afce135aeba30ca1d7bbe119f22a9aa",
@@ -480,8 +480,8 @@
         "2026-11-21"
     ],
     "/worlds/egypt/chariot/": [
-        "e290aed1ae1c42aa4116dc51d6088766",
-        "2026-12-17"
+        "1ebe61073faf53fb391b6185f59385de",
+        "2026-12-22"
     ],
     "/worlds/egypt/courtyard-villa/": [
         "c9571d562f42965d239e5fd81625cc65",
@@ -544,8 +544,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/ox-cart/": [
-        "0a22ebcdbd1be347dec0753ef86960f6",
-        "2026-12-17"
+        "84e733b32d58591705fe9c47c4576a3b",
+        "2026-12-22"
     ],
     "/worlds/egypt/palm-grove/": [
         "824549892486e820adb3b44ce1de2b29",
@@ -596,8 +596,8 @@
         "2026-12-17"
     ],
     "/worlds/egypt/stone-sledge/": [
-        "b7c7d2dc4df34dfb538768b76ec6229e",
-        "2026-12-17"
+        "f69cd8a45f9053e9ca367b0fa34bd9e2",
+        "2026-12-22"
     ],
     "/worlds/egypt/temple-gateway/": [
         "735676894e7fd6492ea5fe7386c62a1b",
@@ -632,8 +632,8 @@
         "2026-12-17"
     ],
     "/worlds/future/cargo-pod/": [
-        "7a65a90f7b47b93af6bc52e05b1193bc",
-        "2026-12-17"
+        "0a027931e7ecfd0a3df08679cb79858f",
+        "2026-12-22"
     ],
     "/worlds/future/centrifuge-arena/": [
         "41718f860dc1174150789bfe0b7f4b04",
@@ -648,8 +648,8 @@
         "2026-12-17"
     ],
     "/worlds/future/drone-taxi/": [
-        "946b24d2c465b59dc48d8652f00be074",
-        "2026-12-17"
+        "8406ac97cd8e12de840fb04a3f4a31b1",
+        "2026-12-22"
     ],
     "/worlds/future/fab-shop/": [
         "2c7338e0ecdeaed62dbe0fcafd1c9654",
@@ -668,8 +668,8 @@
         "2026-11-19"
     ],
     "/worlds/future/hover-car/": [
-        "da920276397685377aa9e9230884b7cc",
-        "2026-12-17"
+        "ac599883d20130535d011542b50f6da4",
+        "2026-12-22"
     ],
     "/worlds/future/ice-mine/": [
         "cae187e23ade2f5b633abb9ced18bb33",
@@ -716,8 +716,8 @@
         "2026-11-19"
     ],
     "/worlds/future/pressurized-rover/": [
-        "0815c757621ed065c9bc025094ab472d",
-        "2026-12-17"
+        "7b294acea4e08414355a6bc9f4a0bb30",
+        "2026-12-22"
     ],
     "/worlds/future/printed-habitat/": [
         "e623690a81a2f217979f63863a0e82a5",
@@ -800,8 +800,8 @@
         "2026-11-19"
     ],
     "/worlds/green/deer-sleigh/": [
-        "eb17f17ac1478e75dd57efbb87a68d1f",
-        "2026-12-17"
+        "dcf1036c1ba3e47c2ead77b110b8bf87",
+        "2026-12-22"
     ],
     "/worlds/green/deer-statue/": [
         "c2682ecd1e9199ef8aa8e087d6d3692b",
@@ -816,8 +816,8 @@
         "2026-12-17"
     ],
     "/worlds/green/flower-cart/": [
-        "840b52ea6e44ee8acb4f53909b971b48",
-        "2026-12-17"
+        "6cf110fd150afb26c5a2a59c74a2ff6f",
+        "2026-12-22"
     ],
     "/worlds/green/flower-meadow/": [
         "e8698e36062baf5f061fc14e97727205",
@@ -868,8 +868,8 @@
         "2026-11-19"
     ],
     "/worlds/green/mushroom-carriage/": [
-        "93413629b813a4e5df2b41f5fd725734",
-        "2026-11-11"
+        "38225f5d229ad81ef426690b76306318",
+        "2026-12-22"
     ],
     "/worlds/green/mushroom-cottage/": [
         "14d14520ff6e3bef961a5ebf2b4d5aa8",
@@ -960,8 +960,8 @@
         "2026-11-19"
     ],
     "/worlds/heaven/cloud-carriage/": [
-        "5f7c1ae908f85f6e0c2c88d6f047db24",
-        "2026-12-17"
+        "dc626b2a342c413eb41432359a56df4d",
+        "2026-12-22"
     ],
     "/worlds/heaven/cloud-island/": [
         "275330e48b74fa72594f2ec0cc84de93",
@@ -976,8 +976,8 @@
         "2026-11-19"
     ],
     "/worlds/heaven/fruit-donkey/": [
-        "3effccdec69bd919043f6a706641c281",
-        "2026-12-17"
+        "913e6bf8b7d3642655b3eef18cff8f2e",
+        "2026-12-22"
     ],
     "/worlds/heaven/garden-of-light/": [
         "92aa19f1586e8747f363fd2232b678c6",
@@ -988,8 +988,8 @@
         "2026-11-19"
     ],
     "/worlds/heaven/golden-chariot/": [
-        "811d1fa3f54acfc6dc4bc826440586de",
-        "2026-11-21"
+        "398491a228d4cc3d644d811656b16bb3",
+        "2026-12-22"
     ],
     "/worlds/heaven/golden-track/": [
         "0128f578f67de1af5f9a6f0eb7f3f9d9",
@@ -1076,8 +1076,8 @@
         "2026-11-21"
     ],
     "/worlds/heaven/swan-boat/": [
-        "c7eac4680e11852894552e507aaf23e5",
-        "2026-12-17"
+        "b80a79304341932aec18be8702bd3a92",
+        "2026-12-22"
     ],
     "/worlds/heaven/tree-of-life/": [
         "7ecfee6236ca9e630bec66f935133fad",
@@ -1124,16 +1124,16 @@
         "2026-11-21"
     ],
     "/worlds/medieval/covered-wagon/": [
-        "31bcf71be7d7f84f23586a72785f5c33",
-        "2026-11-11"
+        "ac53e158eb146e9dfd237d05ad9baacc",
+        "2026-12-22"
     ],
     "/worlds/medieval/crane/": [
         "dbf2b2925a446badb1efdb0df9d42597",
         "2026-11-19"
     ],
     "/worlds/medieval/donkey-cart/": [
-        "869bec5db7f1ef4fe2e932063adb1d40",
-        "2026-12-17"
+        "5170d3d26c3da1f7398f47c501cc3880",
+        "2026-12-22"
     ],
     "/worlds/medieval/farmstead/": [
         "5d2c7578ea6121113285596b3c60a434",
@@ -1156,16 +1156,16 @@
         "2026-11-19"
     ],
     "/worlds/medieval/hay-cart/": [
-        "f79d2a27926052aa79715275a333f914",
-        "2026-12-17"
+        "a523dd563e41657fab5d9993f48c9035",
+        "2026-12-22"
     ],
     "/worlds/medieval/herb-garden/": [
         "5cb8fc6884b0c4ddef090924283620d0",
         "2026-12-17"
     ],
     "/worlds/medieval/horse-and-rider/": [
-        "b6da37896742721c989a55e8a6849e3c",
-        "2026-12-17"
+        "2905435e3c169ed440c97ed9b50365f1",
+        "2026-12-22"
     ],
     "/worlds/medieval/kitchen/": [
         "e461e01a27e55707ba952bc66d9441b9",
@@ -1288,12 +1288,12 @@
         "2026-11-19"
     ],
     "/worlds/modern/delivery-van/": [
-        "3f787b208b2dec4dcd875e65a6f692d1",
-        "2026-12-17"
+        "b8827fdee0168dc15be1c17c12bd7339",
+        "2026-12-22"
     ],
     "/worlds/modern/family-car/": [
-        "d2915239ce1e41676f5b7dca58c02bca",
-        "2026-12-17"
+        "de8e57bb8b9b31634bde779e3fac0ee5",
+        "2026-12-22"
     ],
     "/worlds/modern/fire-lookout/": [
         "652c5757d8c821b4adac74c3af2fb63b",
@@ -1336,8 +1336,8 @@
         "2026-12-07"
     ],
     "/worlds/modern/pickup-truck/": [
-        "6584fe5b3209e0bdc352d876f8fdba16",
-        "2026-12-17"
+        "fb81daad0647d95a42a9aca623ae61b1",
+        "2026-12-22"
     ],
     "/worlds/modern/place-of-worship/": [
         "07edca3849e5254e1c107ea666ec8139",
@@ -1400,8 +1400,8 @@
         "2026-11-19"
     ],
     "/worlds/modern/taxi/": [
-        "f3335d56d16b219ed4b130573584b5cb",
-        "2026-12-17"
+        "66e292884deaa0226bcfff198a652806",
+        "2026-12-22"
     ],
     "/worlds/modern/tower-crane/": [
         "1d3ec91b6304b4c25ff2cafd5ca2092f",
@@ -1444,8 +1444,8 @@
         "2026-11-19"
     ],
     "/worlds/roman/chariot/": [
-        "b8a0d28a9f1ed3c0772710655c86f972",
-        "2026-12-17"
+        "cc7e26763e22da2439d2c15c17c86063",
+        "2026-12-22"
     ],
     "/worlds/roman/circus/": [
         "8aba40c7178c27936ff273595dbbdb58",
@@ -1468,8 +1468,8 @@
         "2026-11-19"
     ],
     "/worlds/roman/donkey-cart/": [
-        "05a31206314ba161e7e4a92cc38ab0fa",
-        "2026-12-17"
+        "9c57615748cc75b3e87874baee31514b",
+        "2026-12-22"
     ],
     "/worlds/roman/farmhouse/": [
         "ad67db1372e5e9f80d77e9de56659126",
@@ -1508,8 +1508,8 @@
         "2026-12-17"
     ],
     "/worlds/roman/litter/": [
-        "4d1082ea84a95eac85b9ee767f6acc75",
-        "2026-12-17"
+        "839acd76eced9cea1ff05c0da0e9b9b2",
+        "2026-12-22"
     ],
     "/worlds/roman/mausoleum/": [
         "90476de6228faf8bc2677eec65ea0a4e",
@@ -1520,8 +1520,8 @@
         "2026-12-17"
     ],
     "/worlds/roman/ox-cart/": [
-        "58aee3b4a18719b6bac442749b868582",
-        "2026-12-17"
+        "3f0cc719e7e2d2ef8cf12d26918a25e5",
+        "2026-12-22"
     ],
     "/worlds/roman/pantheon/": [
         "e5c1bb3d90997a90390395ea1e247c2a",

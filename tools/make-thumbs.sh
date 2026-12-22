@@ -15,5 +15,11 @@ for world in roman modern green future egypt heaven medieval; do
     ffmpeg -nostdin -loglevel error -y -i "$f" -vf "format=rgba,scale=w=200:h=200:force_original_aspect_ratio=decrease:flags=lanczos" \
       -c:v libwebp -quality 78 -compression_level 6 "$OUT/$name.webp"
   done
+  # the ground textures, 96 pixels wide, for the city builder's ground buttons
+  for f in "$IN"/ground-*-256.webp; do
+    name=$(basename "$f" -256.webp)
+    [ -f "$OUT/$name.webp" ] && continue
+    ffmpeg -nostdin -loglevel error -y -i "$f" -vf "scale=96:96:flags=lanczos" -c:v libwebp -quality 78 -compression_level 6 "$OUT/$name.webp"
+  done
   echo "$world: $(ls "$OUT" | wc -l) thumbs"
 done

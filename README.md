@@ -13,10 +13,10 @@ No accounts, cookies, ads or third-party requests. The one form is the free samp
 - World and building pages: content in `build/worlds/{world}.php`, photo captions in `build/photos/{world}-captions.php`, photo credits in `build/photos/{world}.json`.
 - `tools/fetch-photos.php` finds openly licensed photos on Wikimedia Commons (searches in `tools/photo-queries.txt`, rejected files in `tools/photo-reject.txt`). Every photo was checked by eye.
 - Checks: `bash tools/check-site.sh` (links, images, alt text, outbound links) and `php tools/deep-check.php` (ids, JSON-LD, stray characters, titles, sitemap).
-- `tools/copy-people-vehicles.sh` copies the people art (first pose of each walk strip) and the vehicle art (front and back views). Rome, the Modern Town and the Robotic Future use people-batch-03 and vehicle-batch-01. Egypt, the Medieval Kingdom and the Heavenly City use the Life RPG game's art folder. The Green World uses the game's people and vehicle-batch-01's vehicles. Source images are never changed.
+- `tools/copy-people-vehicles.sh` copies the people art (first pose of each walk strip; the Modern Town's runner is the second pose, the first one is cut off) and the vehicle art (front and back views). Rome, the Modern Town and the Robotic Future use people-batch-03 and vehicle-batch-01. Egypt, the Medieval Kingdom and the Heavenly City use the Life RPG game's art folder. The Green World uses the game's people and vehicle-batch-01's vehicles. Source images are never changed.
 - `tools/copy-artwork.sh` exports every supplied illustration for the Artwork page (`public/assets/artwork/`).
-- `tools/make-thumbs.sh` makes the small preview images in `public/assets/thumbs/` (search results, city builder, quiz, passport) from the web-sized building images.
-- `build/play.php` builds search (`/data/search.json` and the A to Z page), the play hub and the games: city builder (with challenges), quiz, map hunt, memory match, word search, shadow match, zoom detective, picture puzzle, odd one out, world sort and passport. Card memory and Hero Cards are in `build/cardmemory.php` and `build/herocards.php`. Their browser code is in `public/js/`: `site.js` (search, phone menu, passport, badges), `builder.js`, `quiz.js`, `hunt.js` (runs on the world maps), `memory.js`, `wordsearch.js`, `puzzle.js`, `sort.js`, `cardmemory.js` and `herocards.js`.
+- `tools/make-thumbs.sh` makes the small preview images in `public/assets/thumbs/` (search results, city builder, quiz, passport) from the web-sized building images, people, vehicles and ground textures.
+- `build/play.php` builds search (`/data/search.json` and the A to Z page), the play hub and the games: city builder (with challenges), quiz, map hunt, memory match, word search, shadow match, zoom detective, picture puzzle, odd one out, world sort and passport. Card memory and Hero Cards are in `build/cardmemory.php` and `build/herocards.php`. Their browser code is in `public/js/`: `site.js` (search, phone menu, passport, badges), `builder.js` (with its own style sheet, `public/css/builder.css`, loaded on that page only through the `css` key of `page()`), `quiz.js`, `hunt.js` (runs on the world maps), `memory.js`, `wordsearch.js`, `puzzle.js`, `sort.js`, `cardmemory.js` and `herocards.js`.
 - `build/classroom.php` builds the teacher tools: printable worksheets with answer keys, the glossary and the question bank. Word search puzzles are made once in `build/play.php` and shared by the game and the worksheets.
 - `tools/copy-assets.sh` copies the selected artwork from the read-only source folders into `public/assets/worlds/{world}/` as web-sized WebP with transparency kept. The selection is listed in `tools/assets.txt`. Ancient Egypt, the Medieval Kingdom and the Heavenly City come from the Life RPG game's art folder (its full-size originals in `art/inbox/done/{world}/`, and its cut-out horizons). Source images are never changed.
 
@@ -55,7 +55,7 @@ The site is live at https://atlasofcities.org. After each change:
 | `/teachers/free-images-for-classroom/` | How to use and credit the site's CC BY art |
 | `/compare/` | One city question across all seven worlds (printable) |
 | `/play/` | Play and create: the 13 games below |
-| `/play/city-builder/` | City builder: place buildings, trees, water and squares from all seven worlds on a 6 x 6 city, check off ten needs, ten challenges, save a picture, share a link, print |
+| `/play/city-builder/` | City builder: more than 340 pieces (buildings, trees, ground, people and vehicles) from all seven worlds on a 6 x 6, 8 x 8 or 10 x 10 city; ten needs, ten challenges, zoom, full screen, name your city, save a picture, copy a link, print a worksheet. Links: `#pick=CODE` opens it with a piece picked, `#challenge=ID` starts a challenge (ids in `CHALLENGES`, `build/play.php`), `#city=...` is a saved city |
 | `/play/quiz/` | City quiz: ten questions in five kinds (name it, which world, same job in another world, key words, who works here) |
 | `/play/map-hunt/` | Map hunt: read a clue, find the place on a world map (the game runs on `/worlds/{world}/#hunt`) |
 | `/play/memory/` | Memory match: six pairs (same job in two worlds, or picture and name) |
@@ -139,7 +139,7 @@ The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`,
 
 Picture frames: `python tools/art-bounds.py` records where each world picture's drawing sits in its transparent square (`build/art-bounds.json`), so `crop_img()` can show a place page's picture cut to its drawing. Run it after adding or retaking pictures.
 
-Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture, which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
+Small pictures: `bash tools/make-small.sh` makes a 240 px size of every world picture (and a 256 px size of the ground textures, for the city builder), which `img()` offers to browsers for the places that show pictures small. Run it after adding or retaking pictures.
 
 The sitemap gives each page the day its content last changed (`build/lastmod.json`, kept by the build).
 
