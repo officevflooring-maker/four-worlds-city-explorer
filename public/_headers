@@ -1,4 +1,4 @@
-# Cloudflare (Workers or Pages): the same security and caching rules as public/.htaccess (which only Apache reads).
+# Cloudflare (Workers or Pages): the same security rules as public/.htaccess (which only Apache reads).
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
@@ -7,14 +7,17 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 
+# Style sheets, scripts and pictures get a new address (?v=) when they change, so a browser uses its copy at once and only
+# looks for a newer one in the background. Not "immutable for a year": in the minute after a push an address can still answer
+# with the old file or "not found", and a browser would then keep that for a year.
 /css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000
 
 /js/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000
 
 /assets/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 
 # Search index: always check for a newer copy.
 /data/*
