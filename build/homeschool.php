@@ -15,7 +15,7 @@
 // week: run it after adding one.
 const HOME_WEEKS = [
   'egypt' => ['see' => ['*sphinx', 'family-house', 'papyrus-boat'], 'learn' => ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
-    'print' => ['egypt-vocabulary', 'egypt-word-search'], 'bible' => ['rescue', 'God rescues His people', 'granary']],
+    'print' => ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet'], 'play' => ['/play/hieroglyphs/', 'Write your name in hieroglyphs'], 'bible' => ['rescue', 'God rescues His people', 'granary']],
   'rome' => ['see' => ['*circus', 'domus', 'chariot'], 'learn' => ['how-did-roman-aqueducts-work', 'build-a-roman-aqueduct'],
     'print' => ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching'], 'bible' => ['jesus', 'Jesus comes', 'inn']],
   'middle-ages' => ['see' => ['*tournament-field', 'peasant-cottage', 'horse-and-rider'], 'learn' => ['how-did-castles-work', 'medieval-market-day-lesson'],
@@ -91,7 +91,7 @@ foreach ($weekIds as $k => $id) {
   $build = substr(current(array_filter($more, fn($m) => str_starts_with($m, 'build:'))), 6);
   [$bName, , , $bPic] = CHALLENGES[$build];
   $bHref = "/play/city-builder/#challenge=$build";
-  $days .= $day(4, 'Play', 'Find it, then build it', [["/worlds/$w/#hunt", 'Map hunt'], [$bHref, 'Build ' . lcfirst($bName)]],
+  $days .= $day(4, 'Play', 'Find it, then build it', [["/worlds/$w/#hunt", 'Map hunt'], [$bHref, 'Build ' . lcfirst($bName)], ...(isset($plan['play']) ? [$plan['play']] : [])],
     '<span class="wd-play">' . $picLink("/worlds/$w/#hunt", 'tm-pic tm-lens', thumb_img(thumb($w, $WORLDS[$w]['card']))) . $picLink($bHref, 'tm-pic tm-build', thumb_img(thumb(...explode('/', $bPic)))) . '</span>');
   // Any day
   [$bibleTo, $bibleName, $biblePic] = $plan['bible'];

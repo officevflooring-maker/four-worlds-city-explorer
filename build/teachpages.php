@@ -14,7 +14,7 @@ const TEACH_UNITS = [
     ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:waterfront', 'build:time-travel']],
   'egypt' => ['Ancient Egypt', 'Ancient Egypt', 'egypt', 'egypt/pyramid',
     ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
-    ['egypt-vocabulary', 'egypt-word-search', 'hunt', 'build:nile-town', 'story']],
+    ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
   'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
     ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
     ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'hunt', 'build:roman-town', 'story']],
@@ -186,7 +186,7 @@ const GUIDE_SHEETS = [
   'city-builder-challenges' => ['city-builder-challenge-cards', 'plan-a-city', 'city-needs-poster'],
   'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => ROMAN_SHEETS, 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
-  'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => EGYPT_SHEETS,
+  'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
   'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => MEDIEVAL_SHEETS, 'daily-life-in-a-medieval-town' => MEDIEVAL_SHEETS,
   'how-local-government-works' => MODERN_SHEETS, 'how-do-cities-get-clean-water' => MODERN_SHEETS,
   'what-does-a-city-need' => ['city-needs-matching', 'city-needs-poster', 'plan-a-city'],   // shown as cards on the page itself
@@ -204,7 +204,8 @@ function sheet_label($slug) {
   global $WORLDS;
   static $names = ['plan-a-city' => 'Plan a city', 'city-project-cards' => 'Job and surprise cards', 'city-project-rubric' => 'Project rubric', 'city-needs-matching' => 'Match the city needs', 'city-needs-poster' => 'City needs poster',
     'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities',
-    'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature'];
+    'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature',
+    'hieroglyph-alphabet' => 'Hieroglyph alphabet', 'egyptian-numbers' => 'Egyptian numbers'];
   return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
 }
 // A small picture of a printable, the way it comes out of the printer (tools/make-classroom-pictures.sh makes them).

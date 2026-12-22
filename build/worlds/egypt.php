@@ -7,6 +7,7 @@
 $EGYPT_SOURCES = [
   'bible-genesis' => 'The Bible, Genesis',
   'bible-exodus'  => 'The Bible, Exodus',
+  'joseph-barns'  => 'Wikipedia, "Joseph\'s granaries": pilgrims and travelers from the 4th to the 15th century who took the pyramids for grain stores',
   'brit-egypt'    => 'Encyclopaedia Britannica, "Ancient Egypt"',
   'brit-giza'     => 'Encyclopaedia Britannica, "Pyramids of Giza"',
   'brit-khufu'    => 'Encyclopaedia Britannica, "Khufu"',
@@ -133,11 +134,11 @@ $EGYPT = [
 'obelisk' => [
   'name' => 'Obelisk', 'latin' => 'tekhen', 'cat' => 'monuments', 'src' => 'art/monument.png',
   'summary' => 'A tall, four-sided stone pillar with a pointed top, cut from a single piece of granite and set up in pairs at temple gates.',
-  'facts' => ['Made from' => 'One piece of granite, usually from Aswan', 'Tallest in Egypt today' => 'Hatshepsut\'s obelisk at Karnak, about 29 meters', 'The tip' => 'Sometimes covered in gold or electrum', 'Also found in' => 'Rome, Paris, London and New York'],
+  'facts' => ['Made from' => 'One piece of granite, usually from Aswan', 'Tallest in Egypt today' => 'Hatshepsut\'s obelisk at Karnak, about 29.5 meters', 'The tip' => 'Sometimes covered in gold or electrum', 'Also found in' => 'Rome, Paris, London and New York'],
   'sections' => [
     ['Needles of stone', [
       'Obelisks were tall, narrow pillars topped by a small pyramid. They were linked to the sun god Ra, and the top was sometimes covered in gold or electrum, a natural mix of gold and silver, so it flashed in the sunlight. They usually stood in pairs in front of temple gateways, carved with the name of the ruler who set them up.',
-      'Queen Hatshepsut, one of the few women to rule Egypt as pharaoh, raised two great obelisks at Karnak around 1460 BC. One still stands, about 29 meters tall. Its inscription says their tips were covered in electrum.',
+      'Queen Hatshepsut, one of the few women to rule Egypt as pharaoh, raised two great obelisks at Karnak around 1460 BC. One still stands, about 29.5 meters tall. Its inscription says their tips were covered in electrum.',
     ]],
     ['Cut from one stone', [
       'Each obelisk was carved from a single block of granite at the quarries of Aswan. Workers pounded the rock with balls of a harder stone called dolerite to free it, then floated it down the Nile on a barge. At Aswan you can still see the Unfinished Obelisk, about 42 meters long, which cracked while it was being cut and was left in the quarry.',
@@ -399,13 +400,14 @@ $EGYPT = [
     ]],
     ['Joseph\'s grain stores', ['tag' => 'bible'], [
       'The Bible tells how Joseph, a young Hebrew who rose to serve the pharaoh, prepared Egypt for a famine: "During those seven years, Joseph collected all the excess food in the land of Egypt and stored it in the cities" (Genesis 41:48). When the famine came, "every nation came to Joseph in Egypt to buy grain" (Genesis 41:57).',
+      'In the Middle Ages, many travelers thought that the pyramids were Joseph\'s granaries. They were wrong: the pyramids are tombs, and almost solid stone inside.',
     ]],
   ],
   'art' => 'The illustration shows round domed granaries with ladders and sacks stacked in front, much like the granaries in Egyptian models and paintings.',
   'look' => ['Find the ladders. Why are they needed?', 'Count the domed stores.'],
   'questions' => ['Why is it wise to store food from good years?', 'What could spoil stored grain, and how would you stop it?', 'How do towns today make sure there is enough food?'],
   'words' => ['Granary' => 'A building for storing grain.', 'Harvest' => 'The time when crops are gathered.', 'Famine' => 'A time when there is not enough food.'],
-  'sources' => ['met-meketre', 'brit-nile', 'un-thebes', 'shaw', 'bible-genesis'],
+  'sources' => ['met-meketre', 'brit-nile', 'un-thebes', 'shaw', 'bible-genesis', 'joseph-barns'],
   'related' => ['royal-treasury', 'market', 'palm-grove'],
 ],
 
@@ -671,7 +673,7 @@ $EGYPT = [
 'mud-brick-house' => [
   'name' => 'Mud-brick house', 'cat' => 'homes', 'src' => 'art/floor_s.png',
   'summary' => 'A small house of sun-dried mud brick: the home of most Egyptian farmers and workers.',
-  'facts' => ['Built of' => 'Bricks of Nile mud, sand and straw', 'Dried by' => 'The sun', 'Roof' => 'Flat: palm logs, reeds and mud', 'Cool because of' => 'Thick walls and small windows'],
+  'facts' => ['Home of' => 'Farmers and workers', 'Built of' => 'Sun-dried bricks of mud, sand and straw', 'Roof' => 'Flat: palm logs, reeds and mud', 'Cool because of' => 'Thick walls and small windows'],
   'sections' => [
     ['Making mud bricks', [
       'Brickmakers mixed Nile mud with sand and chopped straw, pressed the mix into wooden molds and left the bricks to dry in the sun. A painting in the tomb of the official Rekhmire, from around 1450 BC, shows every step, from fetching water to stacking the finished bricks. Mud brick is cheap and keeps houses cool by day and warm at night, and many villages in Egypt still build with it today.',

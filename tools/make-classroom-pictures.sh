@@ -7,8 +7,9 @@
 #   public/assets/og/city-builder.jpg   the sharing picture of the City Builder and its challenges
 #   public/assets/og/design-a-city-project.jpg   that guide's sharing picture
 #   public/assets/og/biomimicry-examples.jpg   the sharing picture of /teachers/biomimicry-examples-for-students/
+#   public/assets/og/hieroglyphs.jpg   the sharing picture of /play/hieroglyphs/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city. Needs php, node, Chrome and ffmpeg with libwebp.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs. Needs php, node, Chrome and ffmpeg with libwebp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -21,19 +22,19 @@ php -r '
   $jobs = [];
   // letter paper at 96 dots an inch, with the printer margins
   $what = $argv[2] ?? "all";
-  if ($what !== "home") foreach (glob("public/teachers/worksheets/*/index.html") as $f) {
+  if ($what !== "home" && $what !== "names") foreach (glob("public/teachers/worksheets/*/index.html") as $f) {
     $slug = basename(dirname($f));
     $jobs[] = ["name" => $slug, "path" => "/teachers/worksheets/$slug/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
       ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\"", "quiet" => true], ["wait" => 400], ["shot" => "$slug.png"]]];
   }
-  if ($what !== "home") foreach (FACT_SHEETS as $w => $s) $jobs[] = ["name" => "fact-$w", "path" => "/worlds/$w/$s/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
+  if ($what !== "home" && $what !== "names") foreach (FACT_SHEETS as $w => $s) $jobs[] = ["name" => "fact-$w", "path" => "/worlds/$w/$s/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
     ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\";document.querySelectorAll(\".b-hero img,.b-grid img\").forEach(i=>i.loading=\"eager\")", "quiet" => true], ["wait" => 700], ["shot" => "fact-$w.png"]]];
   // the City Builder draws its example cities; each picture is caught before it is saved, without the words and the sky
   $catch = "CanvasRenderingContext2D.prototype.fillText=function(){};HTMLCanvasElement.prototype.toBlob=function(f){window.cityPicture=this.toDataURL();f(null)};"
     . "(function(p,fill){p.fillRect=function(x,y,w,h){if(w!==this.canvas.width||h!==this.canvas.height)fill.call(this,x,y,w,h)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fillRect);";
   $draw = fn($name, $code, $png) => ["name" => $name, "path" => "/play/city-builder/#city=" . $code, "w" => 1366, "h" => 700,
     "init" => $catch, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
-  if ($what !== "sheets") $jobs[] = $draw("seven-worlds", HOME_CITY, "seven-worlds.png");
+  if ($what === "all" || $what === "home") $jobs[] = $draw("seven-worlds", HOME_CITY, "seven-worlds.png");
   if ($what === "all") {
     foreach (EXAMPLE_CITIES as $slug => $c) $jobs[] = $draw($slug, $c[4], "map-$slug.png");
     // three of them with a title, for sharing
@@ -57,6 +58,21 @@ php -r '
       . "ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:26px 48px 0;padding:0}li{display:grid;grid-template-columns:1fr 1fr;font-size:25px;font-weight:bold;text-align:center}img{grid-column:1/3;width:100%;margin-bottom:6px}p{margin:22px 50px 0;font-size:30px;font-weight:bold;color:#23396b}</style>"
       . "<h1>20 biomimicry examples</h1><ul>$cells</ul><p>The Atlas of Cities</p>");
     $jobs[] = ["name" => "bio", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/bio.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "bio.png"]]];
+  }
+  // a name in hieroglyphs on a painted wall, and the scribe who wrote it
+  if ($what === "all" || $what === "names") {
+    function h($s) { return htmlspecialchars((string)$s); }
+    require "build/hieroglyphs.php";
+    $signs = ["s", "a", "m", "w", "y", "l"];
+    $z = 842 / hg_cartouche($signs)[0];
+    $x = 42;
+    $letters = "";
+    foreach (hg_groups($signs) as $k => [, $w]) { $letters .= "<b style=\"left:" . round(306 + ($x + $w / 2) * $z) . "px\">" . "SAMUEL"[$k] . "</b>"; $x += $w + 10; }
+    $band = "repeating-linear-gradient(90deg,#2a7fa8 0 30px,#fff2cf 30px 60px,#5a9b57 60px 90px,#fff2cf 90px 120px,#b8562c 120px 150px,#fff2cf 150px 180px,#e5a93a 180px 210px,#fff2cf 210px 240px)";
+    file_put_contents($argv[1] . "/names.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:$band 0 0/100% 24px no-repeat,$band 0 100%/100% 24px no-repeat,#efd9a6;color:#3a2413;font-family:Georgia,serif;overflow:hidden}"
+      . "h1{margin:0;padding:62px 0 0;font-size:68px;line-height:1;text-align:center}svg{position:absolute;left:306px;top:186px;width:842px}b{position:absolute;top:408px;font-size:60px;line-height:1;transform:translateX(-50%);color:#b8562c}img{position:absolute;left:-108px;top:118px;width:512px}p{position:absolute;right:54px;bottom:52px;margin:0;font-size:34px;font-weight:bold;color:#23396b}</style>"
+      . "<h1>Write your name in hieroglyphs</h1><img src=\"file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/worlds/egypt/people-2-512.webp\">" . hg_svg($signs) . $letters . "<p>The Atlas of Cities</p>");
+    $jobs[] = ["name" => "names", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/names.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "names.png"]]];
   }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
@@ -90,4 +106,5 @@ if [ -f "$TMP/map-riverside.png" ]; then
   ffmpeg -nostdin -loglevel error -y -f lavfi -i "color=c=0xfbf5e8:s=1200x630" -i "$TMP/map-riverside.png" -filter_complex "[1]scale=1060:-1:flags=lanczos[c];[0][c]overlay=W-w+14:H-h+34,drawtext=$F:text='Design a':fontsize=76:fontcolor=0x17202b:x=48:y=44,drawtext=$F:text='city project':fontsize=76:fontcolor=0x17202b:x=48:y=126,drawtext=$F:text='The Atlas of Cities':fontsize=30:fontcolor=0x23396b:x=50:y=560" -frames:v 1 -q:v 3 public/assets/og/design-a-city-project.jpg
 fi
 [ -f "$TMP/bio.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/bio.png" -vf "scale=1200:630" -frames:v 1 -q:v 3 public/assets/og/biomimicry-examples.jpg
+[ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2

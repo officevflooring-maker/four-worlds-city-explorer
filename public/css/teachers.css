@@ -137,6 +137,7 @@
   .also .la { flex: none; min-height: 0; height: 118px; }
   .tm-t { font-size: .88rem; }
 }
+@media (min-width: 641px) and (max-width: 860px) { .tm-build::before { bottom: -9px; width: 60px; height: 60px; } }   /* seven in a row on a tablet: the town keeps clear of its neighbors */
 @media (max-width: 640px) {
   .th-head { padding-block: .9rem .8rem; }
   .tts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }

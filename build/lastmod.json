@@ -1,6 +1,6 @@
 {
     "/": [
-        "34b1fa81ece794b099dfc650d92394a9",
+        "302489bd7de21d017c2ec10ace3155fc",
         "2026-12-22"
     ],
     "/404.html": [
@@ -8,7 +8,7 @@
         "2026-11-11"
     ],
     "/about/": [
-        "16a34023455952e3e0ce92c264ecb6c4",
+        "8ab1bc63e5a0a6a43a106f8591cfe650",
         "2026-12-22"
     ],
     "/activity/": [
@@ -96,7 +96,7 @@
         "2026-12-05"
     ],
     "/play/": [
-        "a5e375591859fbc4dd890b3894a1a113",
+        "174e47e2991b3b17e5858632ced612d3",
         "2026-12-22"
     ],
     "/play/card-memory/": [
@@ -109,6 +109,10 @@
     ],
     "/play/hero-cards/": [
         "97b3d828d563d212cf84e06f469824ab",
+        "2026-12-22"
+    ],
+    "/play/hieroglyphs/": [
+        "a295d7ea1e1457820de8be2a5dbd40cd",
         "2026-12-22"
     ],
     "/play/map-hunt/": [
@@ -160,7 +164,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "051a4580aa62313b0505a76d50437de2",
+        "4779b77dfeff7ccef67d5d3321e730cf",
         "2026-12-22"
     ],
     "/shop/": [
@@ -212,7 +216,7 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "e6efb4a504be8ec6f34d239df8dbe0bb",
+        "8c5c8aa0686813a70fc2142db0a757dc",
         "2026-12-22"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
@@ -236,7 +240,7 @@
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
-        "ea414228b25992a8f01a4c7311eab0d6",
+        "7ba3516ac9e092b1dac36a248011ca62",
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
@@ -272,7 +276,7 @@
         "2026-12-17"
     ],
     "/teachers/homeschool/": [
-        "3f54f492204cf679cec351346b3ba796",
+        "e693acfb924c3732be59045221030231",
         "2026-12-22"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
@@ -336,15 +340,15 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/": [
-        "ff31d5c2280486a7e2f1da2038e560b8",
+        "da586c0ef51a91f907c1f12419cef5ea",
         "2026-12-22"
     ],
     "/teachers/worksheets/biomimicry-design-sheet/": [
-        "1df433b66462bbc3d861f5c82dae9852",
+        "9a074014214ef8b206489d46fa61461a",
         "2026-12-22"
     ],
     "/teachers/worksheets/biomimicry-matching/": [
-        "87ad222971767824d8ea3b5deb561133",
+        "91b7688bd7fc7c5a00069b2f2bab87d2",
         "2026-12-22"
     ],
     "/teachers/worksheets/city-builder-challenge-cards/": [
@@ -372,7 +376,7 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/earth-and-mars-matching/": [
-        "078363797e20a59bf371bae6e7b306f1",
+        "3e8adc01b17acb2efe6d42da70c928fe",
         "2026-12-22"
     ],
     "/teachers/worksheets/egypt-vocabulary/": [
@@ -381,6 +385,10 @@
     ],
     "/teachers/worksheets/egypt-word-search/": [
         "fac516217837334abf47a19693fc4230",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/egyptian-numbers/": [
+        "0539358eaf2d9b557f16911c445e7578",
         "2026-12-22"
     ],
     "/teachers/worksheets/future-vocabulary/": [
@@ -405,6 +413,10 @@
     ],
     "/teachers/worksheets/heaven-word-search/": [
         "58aeb97ec04c006b2abd04cccdc5e2b7",
+        "2026-12-22"
+    ],
+    "/teachers/worksheets/hieroglyph-alphabet/": [
+        "1262be79447e3e213b6565c854ee605d",
         "2026-12-22"
     ],
     "/teachers/worksheets/medieval-vocabulary/": [
@@ -436,7 +448,7 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/rome-and-today-matching/": [
-        "dbf257a9652c87dff5094b3655a18a29",
+        "24ec55a589a4f9b9cb6deb53ec6b9528",
         "2026-12-22"
     ],
     "/tours/": [
@@ -480,7 +492,7 @@
         "2026-12-05"
     ],
     "/worlds/egypt/": [
-        "4da587096c3240725776e9eadf7c8690",
+        "2f6d73d28ff9cca8273b01f991a867d7",
         "2026-12-22"
     ],
     "/worlds/egypt/archery-range/": [
@@ -532,7 +544,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/granary/": [
-        "84acf39bff9c20363029619f4683be2b",
+        "5e75713de2e3024f878c286892a0fe95",
         "2026-12-22"
     ],
     "/worlds/egypt/great-library/": [
@@ -568,11 +580,11 @@
         "2026-12-22"
     ],
     "/worlds/egypt/mud-brick-house/": [
-        "12cdfee4c65fa9dede8ec21bfff31cfe",
+        "215678c652256d9191572aca3c817ca4",
         "2026-12-22"
     ],
     "/worlds/egypt/obelisk/": [
-        "bd2ef33166d864558aa14901366ea0e4",
+        "ec54d6095b2a8cadf73bc10a3df63c7b",
         "2026-12-22"
     ],
     "/worlds/egypt/ox-cart/": [
@@ -588,7 +600,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/people/": [
-        "cac4e0b1bf0a64a2f71c38561e300e53",
+        "3a9159106d01561240836637317b6eaf",
         "2026-12-22"
     ],
     "/worlds/egypt/pharaohs-palace/": [
@@ -620,7 +632,7 @@
         "2026-12-22"
     ],
     "/worlds/egypt/scribe-school/": [
-        "e7ceaf45a301385a02e2c02b51185f1e",
+        "00c359a632bdd90ab06aa7ec25741968",
         "2026-12-22"
     ],
     "/worlds/egypt/sphinx/": [

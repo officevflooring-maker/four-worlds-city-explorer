@@ -201,6 +201,7 @@ const WM_ICONS = [
   'tour'   => 'M12 2.2c-4 0-7 3-7 6.9 0 4.9 7 12.7 7 12.7s7-7.8 7-12.7c0-3.9-3-6.9-7-6.9zm0 9.5a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z',
   'people' => 'M8.5 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM16.7 11.2a3 3 0 1 0 0-6.1 3 3 0 0 0 0 6.1zM1.8 20c0-4.3 2.7-7.3 6.7-7.3s6.7 3 6.7 7.3zM16.8 20c0-2.8-.8-5-2.3-6.6.7-.4 1.4-.6 2.2-.6 3.4 0 5.5 2.7 5.5 7.2z',
   'story'  => 'M11.2 6.3C9 4.9 5.6 4.3 2 4.8v13.7c3.6-.5 7 .1 9.2 1.5zM12.8 6.3c2.2-1.4 5.6-2 9.2-1.5v13.7c-3.6-.5-7 .1-9.2 1.5z',
+  'write'  => 'M7.6 5.2h7a6.8 6.8 0 0 1 0 13.6h-7a6.8 6.8 0 0 1 0-13.6zm0 2.3a4.5 4.5 0 0 0 0 9h7a4.5 4.5 0 0 0 0-9zM21.1 4.8h2.2v14.4h-2.2zM7 9.6h1.7v4.8H7zM10.3 9.6H12v4.8h-1.7zM13.6 9.6h1.7v4.8h-1.7z',
   'build'  => 'M12 1.9 3 6.8v10.4l9 4.9 9-4.9V6.8zM12 4.3l5.9 3.2L12 10.7 6.1 7.5zM5.1 9.4l5.8 3.1v6.4l-5.8-3.1zM13.1 18.9v-6.4l5.8-3.1v6.4z',
 ];
 function wm_icon($id) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' . WM_ICONS[$id] . '"/></svg>'; }
@@ -306,7 +307,8 @@ function full_world($w) {
   $firstHref = "/worlds/$w/" . array_key_first($pages) . '/';
   $btn = fn($href, $icon, $text, $cls = '') => '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a class="wm-btn" href="' . $href . '">' . wm_icon($icon) . '<span>' . h($text) . '</span></a></li>';
   $go = ($story ? $btn($firstHref, 'start', 'Start with part 1', 'wm-main wm-half') : '')
-    . '<li' . ($story ? '' : ' class="wm-main"') . '><button type="button" class="wm-btn hunt-start" hidden>' . wm_icon('hunt') . '<span>Play the map hunt</span></button></li>'
+    . ($w === 'egypt' ? $btn('/play/hieroglyphs/', 'write', 'Write your name', 'wm-main wm-half') : '')
+    . '<li' . ($story || $w === 'egypt' ? '' : ' class="wm-main"') . '><button type="button" class="wm-btn hunt-start" hidden>' . wm_icon('hunt') . '<span>Play the map hunt</span></button></li>'
     . $btn("/tours/$tourSlug/", 'tour', 'Guided tour')
     . $btn("/worlds/$w/people/", 'people', 'Meet the people')
     . $btn("/stories/$w/", 'story', 'Picture story')
@@ -322,7 +324,7 @@ function full_world($w) {
     . wm_card("/stories/$w/", 'Picture story', 'A story in three chapters', story_img($w, 1, 1, '', '200px'), 'wm-fill')
     . wm_card($buildHref, 'City Builder', $buildText, $cityPic, str_contains($buildPic, '/') ? '' : 'wm-fill')
     . wm_card("/teachers/worksheets/$w-word-search/", 'To print', 'Word search', sheet_pic("$w-word-search"), 'wm-sheet')
-    . wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four');
+    . ($w === 'egypt' ? wm_card('/play/hieroglyphs/', 'Hieroglyphs', 'Write your name', hg_svg(['a', 't', 'l', 'a', 's']), 'wm-hiero') : wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four'));
   $others = '';
   foreach (WORLD_ORDER as $o) if ($o !== $w) $others .= wm_card("/worlds/$o/", $WORLDS[$o]['short'], $WORLDS[$o]['name'], img($o, $WORLDS[$o]['card'], '', '150px', 'loading="lazy"'), "world-$o");
   $week = key(array_filter(TEACH_UNITS, fn($u) => $u[2] === $w));   // the world's week on the homeschool page
@@ -549,6 +551,10 @@ HTML,
     $findH = $onMap ? '<a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/#find-' . $slug . '"><span class="b-long">Find it on the map</span><span class="b-short">Map</span></a> ' : '';
     // Every building and vehicle is a city builder piece: open the builder with this one picked.
     if (!in_array("$w/$slug", NOT_PIECES)) $findH = '<a class="btn btn-sm" href="/play/city-builder/#pick=' . WORLD_LETTER[$w] . $slug . '">' . (empty($r['vehicle']) ? '<span class="b-short">Build it</span><span class="b-long">Build it in' : '<span class="b-short">Add to city</span><span class="b-long">Add it to') . ' your city</span></a> ' . $findH;
+    // A few places have something more to show or to do (hieroglyphs.php).
+    $extra = $GLOBALS['PLACE_EXTRAS']["$w/$slug"] ?? [];
+    $topH = $extra['top'] ?? '';
+    $endH = $extra['end'] ?? '';
     page("/worlds/$w/$slug/", [
       'title' => $pageTitle,
       'desc' => h($desc),
@@ -557,7 +563,8 @@ HTML,
       'ogAlt' => $r['name'] . ', ' . $label . ': an illustration from ' . SITE_NAME,
       'class' => "world world-$w building",
       'lightbox' => true,
-      'js' => ['check'],
+      'css' => $extra ? ['hieroglyphs'] : [],
+      'js' => $extra ? ['check', 'hieroglyphs'] : ['check'],
       'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/worlds/{$w}/">{$label}</a></li><li><a href="/worlds/{$w}/#{$r['cat']}">{$catH}</a></li><li aria-current="page">{$nameH}</li></ol></nav>
@@ -574,7 +581,7 @@ HTML,
     <p class="paper-name">Name <i></i> Date <i></i></p>
   </div>
 </section>
-
+{$topH}
 <article class="wrap b-grid{$long}">
     {$body}
     <section class="read b-card art-box{$artWide}" id="artwork" aria-labelledby="art-h">
@@ -596,7 +603,7 @@ HTML,
     </section>
     {$tail}
 </article>
-
+{$endH}
 <section class="wrap section b-more" aria-labelledby="rel-h">
   <h2 id="rel-h">More in {$the}{$label}</h2>
   <ul class="places places-3">{$rel}</ul>
@@ -698,6 +705,7 @@ function people_page($w) {
     // Everyone walks on the world's map; one of them also leads its guided tour.
     $more = '<a class="btn btn-sm" href="/worlds/' . $w . '/#find-' . $file . '">Find them on the map</a>';
     if ($tour && $tour['guide'] === $file) $more .= ' <a class="btn btn-quiet btn-sm" href="/tours/' . $tourSlug . '/">Join their tour</a>';
+    if ($w === 'egypt' && $file === 'people-2') $more .= ' <a class="btn btn-quiet btn-sm" href="/play/hieroglyphs/">Write your name like a scribe</a>';
     if ($gear && $file === 'people-6') $more .= ' <a class="btn btn-quiet btn-sm" href="#legionary-gear">See the real gear</a>';
     $links = '';
     foreach ($places as $p) {

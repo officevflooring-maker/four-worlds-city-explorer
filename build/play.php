@@ -104,6 +104,7 @@ foreach ($COMPARE as [$key, $label, $question, $cells]) {
 foreach ([
   ['Play and create', '/play/', 'Activity', 'Free games: build a city, sort pictures, match shadows, solve puzzles, quizzes and more.', 'games play fun kids'],
   ['Build your own city', '/play/city-builder/', 'Activity', 'Mix buildings from all seven worlds and give your city everything it needs.', 'city builder game make design'],
+  ['Write your name in hieroglyphs', '/play/hieroglyphs/', 'Activity', 'Type a name or a secret message and see it in Egyptian signs. Save it, print it or color it in.', 'hieroglyphics hieroglyph alphabet egyptian writing name translator letters code cartouche secret message numbers scribe'],
   ['City quiz', '/play/quiz/', 'Activity', 'Ten picture questions about the seven worlds.', 'quiz test game questions'],
   ['World sort', '/play/world-sort/', 'Activity', 'A race against the clock: send each picture home to its world.', 'sort sorting speed race timer game worlds'],
   ['Shadow match', '/play/shadows/', 'Activity', 'Whose shadow is it? Match shadows to buildings, people and vehicles.', 'shadow shadows silhouette shapes match game'],
@@ -249,6 +250,7 @@ function play_cards($only, $short = false) {
     '/play/hero-cards/' => ['Hero Cards', 'Duel the computer, and collect the cards in an album.', '56 cards', '<span class="pa pa-hc" aria-hidden="true">' . hc_card_html(hc_by_id('modern_heli')) . hc_card_html(hc_by_id('medieval_knight')) . hc_card_html(hc_by_id('green_fox')) . '</span>'],
     '/play/card-memory/' => ['Card memory', 'Turn over painted cards and match the seven city worlds.', '7 pairs', '<span class="pa pa-cm" aria-hidden="true">' . cm_mini() . cm_mini('medieval') . cm_mini('heaven') . '</span>'],
     '/play/memory/' => ['Memory match', 'Turn over two cards at a time and find what goes together.', '6 pairs', '<span class="pa pa-mem" aria-hidden="true"><span class="pa-card pa-card-back"><img src="/assets/brand/aoc-icon-64.webp" width="44" height="44" alt=""></span><span class="pa-card">' . thumb_img(thumb('roman', 'aqueduct')) . '</span><span class="pa-card">' . thumb_img(thumb('future', 'water-recycler')) . '</span></span>'],
+    '/play/hieroglyphs/' => ['Your name in hieroglyphs', 'Type a name and see it in Egyptian signs.', 'A to Z', '<span class="pa pa-hiero" aria-hidden="true">' . hg_svg(['s', 'a', 'm']) . '</span>'],
     '/play/passport/' => ['Your city passport', 'Collect a stamp for every place you visit, and badges too.', "$total places", '<span class="pa pa-pass" aria-hidden="true">' . $stamps . '</span>'],
   ];
   $out = '';
@@ -267,6 +269,8 @@ $playGroups = '';
 foreach (PLAY_GROUPS as $name => $list) $playGroups .= '<h2 class="play-group">' . h($name) . '</h2><ul class="play-cards hub-cards">' . play_cards($list) . '</ul>';
 // The top picture is the city of the home page; it opens in the builder.
 $hubCity = h('/play/city-builder/#city=' . HOME_CITY);
+$hieroArt = hg_svg(['a', 't', 'l', 'a', 's']);
+$hieroScribe = person_img('egypt', 'people-2', '230px');   // only on tablets, where the tile is tall (site.css)
 // More to explore: stories, comparing, tours and printables.
 $cmpArt = '';
 foreach ([['roman', 'aqueduct'], ['egypt', 'lotus-pool'], ['future', 'water-recycler'], ['heaven', 'fountain-of-life']] as [$w, $s]) $cmpArt .= '<span>' . thumb_img(thumb($w, $s)) . '</span>';
@@ -292,13 +296,16 @@ page('/play/', [
 <section class="wrap section play-top">
   <h1>City games for kids</h1>
   <p class="lead">{$gameWord} free games. No sign-up, and your scores stay on your device.</p>
+  <div class="play-tops">
   <div class="play-big">
     <div class="play-big-text">
       <h2>Build your own city</h2>
       <p>Mix buildings from all seven worlds. The builder checks the ten things every city needs, like clean water, food and homes.</p>
       <p class="play-big-go"><a class="btn btn-big" href="/play/city-builder/" data-mine="city-builder">Start building</a> <a class="btn btn-quiet" href="/teachers/city-builder-challenges/">Try a challenge</a></p>
     </div>
-    <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 550px, (min-width: 861px) 46vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: a castle and a windmill in the middle, golden palaces and a forest village behind them, a rocket base, a modern town, an amphitheater, and pyramids by a river" fetchpriority="high" decoding="async"><span>Open this city<i> and change it</i></span></a>
+    <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 430px, (min-width: 1001px) 36vw, (min-width: 641px) 56vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: a castle and a windmill in the middle, golden palaces and a forest village behind them, a rocket base, a modern town, an amphitheater, and pyramids by a river" fetchpriority="high" decoding="async"><span>Open this city</span></a>
+  </div>
+  <a class="play-hiero" href="/play/hieroglyphs/"><span class="play-scribe">{$hieroScribe}</span>{$hieroArt}<h2>Write your name in hieroglyphs</h2><span class="btn">Write my name</span></a>
   </div>
   {$playGroups}
 </section>

@@ -153,6 +153,7 @@
   .pp-line b { padding-inline: .2rem; font-size: .84rem; }
 }
 @media (max-width: 760px) { .pp-stage, .pp-one { scroll-margin-top: 6px; } .people-page .gear { scroll-margin-top: 0; } }   /* the header does not stay up there */
+@media (max-width: 345px) { .pp-one { overflow-x: clip; } }   /* the empty edge of a picture shown larger */
 @media (max-width: 699px) {   /* a class photo: two rows */
   .pp-stage { --g: 180px; border-radius: 18px 18px 0 0; }
   .pp-say { display: block; padding: .9rem 1rem 1.6rem; }
