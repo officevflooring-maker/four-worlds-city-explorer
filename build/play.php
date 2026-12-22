@@ -143,6 +143,13 @@ foreach ([
   ['City Dominoes', '/dominoes/', 'Shop', 'Picture dominoes to print, with seven worlds in place of the dots.', 'dominoes tiles matching game preschool toddler kids print play buy'],
   ['Story Starters', '/story-starters/', 'Shop', '70 writing prompts to print, ten from every world.', 'writing prompts story starters creative writing cards journal classroom teacher print buy'],
 ] as [$n, $u, $y, $d, $k]) if (!shop_hidden_url($u)) $SEARCH[] = [$n, $u, $y, '', null, $d, $k];
+// Things to do on a place's own page (crane.php, wagon.php).
+foreach ([
+  ['Work a treadwheel crane', 'medieval', 'crane', '#lift', 'Activity', 'Walk inside the wheel, lift five loads and build a bell tower.', 'medieval crane human hamster wheel lift build tower game simple machine wheel and axle engineering'],
+  ['Lift a temple stone', 'roman', 'crane', '#lift', 'Activity', 'A Roman crane with one, three or five pulleys.', 'roman crane pulley pulleys treadwheel lift build temple game simple machine engineering'],
+  ['Parts of a covered wagon quiz', 'medieval', 'covered-wagon', '#parts', 'Activity', 'Find the hoops, the hub and the tongue.', 'covered wagon parts quiz bows bed tongue hub spokes tire'],
+  ['Types of covered wagons', 'medieval', 'covered-wagon', '#types', 'Page', 'A medieval wagon, a Conestoga wagon and a prairie schooner at the same scale.', 'conestoga wagon prairie schooner oregon trail pioneer pioneers oxen covered wagon types'],
+] as [$n, $w, $slug, $at, $y, $d, $k]) $SEARCH[] = [$n, "/worlds/$w/$slug/$at", $y, $w, thumb($w, $slug), $d, $k];
 
 $json = [];
 foreach ($SEARCH as [$n, $u, $y, $w, $t, $d, $k]) $json[] = ['n' => $n, 'u' => $u, 'y' => $y, 'w' => $w, 't' => $t[0] ?? '', 'd' => $d, 'k' => search_words($k)];

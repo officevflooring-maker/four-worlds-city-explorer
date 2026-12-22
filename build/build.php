@@ -27,6 +27,8 @@ require __DIR__ . '/vehicles.php';
 require __DIR__ . '/people.php';
 require __DIR__ . '/hieroglyphs.php';   // the signs, for the name maker and two places of Ancient Egypt
 require __DIR__ . '/race.php';          // a Roman circus and its chariots, for the race and the chariot's page
+require __DIR__ . '/crane.php';         // a treadwheel crane that works, for the two crane pages
+require __DIR__ . '/wagon.php';         // the parts of a covered wagon, a quiz about them, and three wagons through time
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
 function url($path) { return SITE_URL . $path; }

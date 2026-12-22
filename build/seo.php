@@ -51,16 +51,21 @@ const SEO = [
     'What holds a residential tower up in the wind? See the concrete core, the deep foundations, and how water and people reach the top floors.'],
   'modern/cultural-center' => ['What is a cultural center? What happens inside, and why',
     'A cultural center is a place where a community shares its art, food, language and history. See what happens inside, and why a town needs one.'],
-  'medieval/covered-wagon' => ['Medieval covered wagon: how goods traveled between towns',
-    'A cloth cover stretched over hoops kept the load dry on muddy roads. See how medieval carriers moved goods, and why horses took over from oxen.'],
+  // Rewritten 2026-12-22 (Search Console: "covered wagon" shown 367 times in eight weeks at #7.5, no clicks): people look
+  // for the parts, the types and the American wagons, so the page now has them (build/wagon.php).
+  'medieval/covered-wagon' => ['Covered wagon: parts, types and history, with pictures',
+    'Find the hoops, the hub and the tongue on a covered wagon, then take the quiz. Compare a medieval wagon, a Conestoga wagon and a prairie schooner.'],
   // Added 2026-11-19 (Search Console: about 35 views at #6-10 for "fortified home of a king", and 70 views at #5 for
   // medieval orchards, with no clicks).
   'medieval/royal-castle' => ['Medieval castle: how a king\'s fortified home worked',
     'Keep, bailey, curtain wall and moat: see how each ring kept a king or lord safe, why towers were round, and real castles you can still visit today.'],
   'medieval/orchard' => ['Medieval orchards: how people kept fruit all winter',
     'Apples, pears, quinces and medlars: how medieval people dried, stored and pressed fruit, why orchards grew inside castle walls, and the art of grafting.'],
-  'roman/crane' => ['Treadwheel crane: how Romans lifted stone by walking',
-    'Workers walked inside a giant wooden wheel to wind the rope, and pulleys helped them lift heavy stone blocks. Illustrated, with a real Roman carving.'],
+  // Rewritten 2026-12-22 with the working crane: 93 views at #2 for "treadwheel crane", and 315 views of the medieval page, with 2 clicks.
+  'roman/crane' => ['Roman treadwheel crane: try one and lift a temple stone',
+    'Walk inside the wheel, add pulleys and lift stones of up to 5,500 kg. A working picture of a Roman crane, its six parts, and a real Roman carving of one.'],
+  'medieval/crane' => ['Medieval crane: walk the treadwheel, build a bell tower',
+    'Medieval builders lifted stone by walking inside a giant wheel. Try a working treadwheel crane, learn its six parts, and see which old cranes still stand.'],
   'egypt/mud-brick-house' => ['Mud-brick houses of ancient Egypt: who lived in them?',
     'Small mud-brick houses were the homes of most Egyptian farmers and workers. See how bricks of Nile mud and straw were made, and why the houses stayed cool.'],
   'egypt/granary' => ['How did ancient Egypt store grain? The granary explained',

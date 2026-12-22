@@ -93,6 +93,12 @@ $VEHICLE_SOURCES = [
   'medieval' => [
     'brit-transport'   => 'Encyclopaedia Britannica, "Wagon" and the history of land transportation',
     'brit-horsecollar' => 'Encyclopaedia Britannica, "Horse collar"',
+    'luttrell'         => 'The Luttrell Psalter (England, about 1325 to 1340), pictures of a covered traveling wagon and of a cart with nails in its wheels, British Library',
+    'york-wain'        => 'Yorkshire Historical Dictionary, University of York, "Iron-bound wain" (the tolls of York, 1489 and 1497)',
+    'masschaele'       => 'James Masschaele, "Transport Costs in Medieval England", Economic History Review (1993)',
+    'wiki-wagons'      => 'Wikipedia, "Covered wagon" and "Conestoga wagon"',
+    'nps-wagon'        => 'US National Park Service, "Murphy Wagon Replica" and "Emigrant Wagons" (Oregon Trail)',
+    'blm-trail'        => 'US Bureau of Land Management, National Historic Oregon Trail Interpretive Center, "Basic Facts about the Oregon Trail"',
     'brit-cooperage'   => 'Encyclopaedia Britannica, "Cooperage"',
   ],
 ];
@@ -659,18 +665,18 @@ $VEHICLES = [
   'facts' => ['Pulled by' => 'Horses or oxen', 'Speed' => 'About walking pace', 'Carried' => 'Goods to market, and sometimes passengers', 'Roads' => 'Mostly earth tracks, muddy in winter'],
   'sections' => [
     ['On the road', [
-      'Medieval roads were mostly earth tracks. In winter the mud could make them almost impossible to use. Carriers ran wagons between towns on regular days, bringing goods, letters and sometimes passengers.',
-      'A cloth cover stretched over hoops kept rain off the load. Heavy goods often went by river or by sea instead, because boats could carry far more for less money.',
+      'Medieval roads were mostly earth tracks. In winter the mud could make them almost impossible to use. Carriers ran wagons between towns on regular days, with goods, letters and sometimes passengers.',
+      'Heavy goods often went by river or by sea instead. In England in the 1300s, moving a load by road cost about twice as much as moving it by river.',
     ]],
     ['Horses take over', [
-      'For heavy farm work, oxen were used for centuries. During the Middle Ages, the padded horse collar spread across Europe. It let horses pull hard without choking, so more farmers and carters began to use horses, which were faster than oxen.',
+      'For centuries, oxen did the heavy work. Then the padded horse collar spread across Europe. It let a horse pull hard without choking, so more farmers and carters used horses, which were faster than oxen.',
     ]],
   ],
   'art' => 'The illustration shows a wooden wagon with a green cloth cover, a lantern and a basket of apples, pulled by two ponies.',
   'look' => ['Count the wheels.', 'What do you think is under the cover?'],
-  'questions' => ['Why might traders send heavy goods by boat instead of by road?', 'How would winter change a journey?', 'How do goods reach the shops in your town today?'],
+  'questions' => ['Why might traders send heavy goods by boat instead of by road?', 'Why did the city of York make iron wheels pay, and not wooden ones?', 'What would you pack if your whole family had one wagon?'],
   'words' => ['Carrier' => 'A person who carries goods for others, for a fee.', 'Horse collar' => 'A padded collar that lets a horse pull heavy loads.', 'Wagon' => 'A vehicle with four wheels; a cart has two.'],
-  'sources' => ['brit-transport', 'brit-horsecollar'],
+  'sources' => ['luttrell', 'york-wain', 'masschaele', 'wiki-wagons', 'nps-wagon', 'blm-trail', 'brit-transport', 'brit-horsecollar'],
   'related' => ['merchants-house', 'market-hall', 'gatehouse'],
 ],
 'horse-and-rider' => [

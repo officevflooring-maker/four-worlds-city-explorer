@@ -331,6 +331,7 @@ $TEACH = [
   'title' => 'Roman Engineering Lesson: Arches, Concrete, Roads and Domes',
   'h1' => 'Roman engineering: arches, concrete, roads and domes',
   'desc' => 'A ready-to-teach lesson on Roman engineering: how arches, concrete, roads, domes and cranes worked, with activities and discussion questions.',
+  'next' => ['/worlds/roman/crane/#lift', 'Try it', 'Lift a temple stone', 'with a treadwheel crane. Pick one, three or five pulleys and count the steps.'],
   'kind' => 'Lesson', 'grades' => '6-10', 'time' => '1 to 2 class periods', 'subjects' => 'History, engineering, physics',
   'quick' => 'Roman engineers combined the arch, a strong concrete made with volcanic ash, careful surveying and human-powered cranes to build aqueducts, roads, domes and amphitheaters, many of which still stand nearly 2,000 years later.',
   'sections' => [
@@ -1093,6 +1094,7 @@ $TEACH = [
   'title' => 'How Did Castles Work? The Parts of a Medieval Castle Explained',
   'h1' => 'How did medieval castles work?',
   'desc' => 'How medieval castles worked: earth mounds and stone keeps, moats, curtain walls, gatehouses and portcullises, who lived inside, and why castles stopped being built, with questions.',
+  'next' => ['/worlds/medieval/crane/#lift', 'Try it', 'Build a bell tower', 'with a treadwheel crane, the way castle and church builders lifted stone.'],
   'kind' => 'Explainer', 'grades' => '3-8', 'time' => '20-minute read', 'subjects' => 'History, engineering',
   'quick' => 'A castle was a fortress and a home at the same time. A king or lord lived there with his household and soldiers, and ruled the land around it. Castles were built in rings of defense: a ditch or moat, a high wall with towers, a strong gatehouse and, in the middle, the keep, the strongest tower of all. Most were built in Europe between about 900 and 1500.',
   'sections' => [
@@ -1117,7 +1119,7 @@ $TEACH = [
       'Draw a castle plan from above, with every ring of defense labeled.',
       'Build a cardboard gatehouse with a portcullis that goes up and down on a string.',
       'Find the defenses in the pictures of the Royal castle, Gatehouse and Watchtower pages.',
-      'Look at the treadwheel crane, then work out how builders lifted stone without engines.',
+      'Work the treadwheel crane on its page, then explain how builders lifted stone without engines.',
     ]]],
     ['Questions for students', [], ['list' => [
       'Why would a lord want his home to be a fortress?',
@@ -1177,6 +1179,7 @@ $TEACH = [
   'title' => 'Medieval Market Day: A Classroom Lesson on Guilds and Trade',
   'h1' => 'Medieval market day: a lesson on guilds and trade',
   'desc' => 'A role-play lesson for grades 3 to 7: students form guilds, agree on rules for quality and fair prices, pay a toll at the town gate and trade at a medieval market.',
+  'next' => ['/worlds/medieval/covered-wagon/#parts', 'Quiz', 'Find the parts of a covered wagon', 'that brought goods to the market, and see which wheels paid a toll in York.'],
   'kind' => 'Lesson', 'grades' => '3-7', 'time' => '1 to 2 class periods', 'subjects' => 'History, economics, math',
   'quick' => 'Students form guilds of bakers, weavers, smiths and other trades, write rules for quality and fair prices, then trade at a class market day with paper pennies. Along the way they find out how medieval towns worked: markets and fairs, guilds and apprentices, tolls at the town gate and honest weights. Then they compare it with the shops and rules around them today.',
   'sections' => [

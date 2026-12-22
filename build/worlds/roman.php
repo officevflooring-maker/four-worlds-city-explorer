@@ -32,6 +32,8 @@ $ROMAN_SOURCES = [
   'sh-villa'       => 'Smarthistory, "The villa" and "A virtual tour of Hadrian\'s Villa"',
   'sh-domusaurea'  => 'Smarthistory, "The Domus Aurea, Nero\'s Golden Palace"',
   'sh-haterii'     => 'Smarthistory, "Roman funeral rituals and social status: the Amiternum tomb and the Tomb of the Haterii"',
+  'vat-haterii'    => 'Vatican Museums, "Mausoleum of the Haterii"',
+  'wiki-crane'     => 'Wikipedia, "Crane (machine)" and "Treadwheel crane": how much people could lift',
   'sh-augustus'    => 'Smarthistory, "Augustus of Primaporta"',
   'sh-ostia'       => 'Smarthistory, "Ostia: an introduction"',
   'un-hercules'    => 'UNESCO World Heritage Centre, "Tower of Hercules"',
@@ -978,11 +980,11 @@ $ROMAN = [
   'facts' => ['Used for' => 'Lifting heavy building materials', 'Power' => 'People walking inside a large wheel', 'Described by' => 'Vitruvius, 1st century BC', 'Shown on' => 'A carved relief from the Tomb of the Haterii'],
   'sections' => [
     ['What it was', [
-      'Roman builders lifted huge stone blocks, columns and beams without engines. They used wooden cranes with ropes and pulleys. For the heaviest loads, the crane was powered by a large wooden wheel. Workers walked inside the wheel like a hamster in a wheel, turning it and winding up the rope.',
+      'Roman builders lifted huge stone blocks, columns and beams without engines. They used wooden cranes with ropes and pulleys. For the heaviest loads, workers walked inside a large wooden wheel, like a hamster, and wound up the rope.',
     ]],
     ['How it worked', [
-      'Pulleys make lifting easier. By running a rope through several wheels, a small pulling force can lift a much heavier load, though the rope has to be pulled further. A big treadwheel added even more power, because the wide wheel turned a narrow drum that wound the rope.',
-      'The Roman architect Vitruvius described several lifting machines in his book On Architecture, including cranes with many pulleys and one turned by men walking inside a drum-wheel.',
+      'Pulleys share the weight between several ropes, so a small pull lifts a heavy load. The price is a longer rope to wind up. A big treadwheel added even more power, because the wide wheel turned a narrow drum.',
+      'The Roman architect Vitruvius described cranes like these in his book On Architecture. One with three pulleys was called a trispastos, one with five a pentaspastos, and one with many a polyspastos.',
     ]],
     ['Evidence', [
       'A carved stone relief from the Tomb of the Haterii, a family tomb near Rome, shows a large crane with a treadwheel being used to build a monument. It is now in the Vatican Museums. Modern engineers have built working copies of Roman treadwheel cranes to test how they lifted stone.',
@@ -992,7 +994,7 @@ $ROMAN = [
   'look' => ['Follow the rope from the wheel to the stone block.', 'Find the pulleys at the top of the arm.'],
   'questions' => ['How does a big wheel make a heavy stone easier to lift?', 'What machines do builders use today instead?', 'What would it be like to work inside the wheel?'],
   'words' => ['Pulley' => 'A wheel with a rope that helps lift loads.', 'Treadwheel' => 'A wheel turned by people or animals walking inside it.', 'Relief' => 'A carving that stands out from a flat surface.'],
-  'sources' => ['anc-vitruvius', 'sh-haterii'],
+  'sources' => ['anc-vitruvius', 'sh-haterii', 'vat-haterii', 'wiki-crane'],
   'related' => ['building-materials', 'amphitheater', 'pantheon'],
 ],
 

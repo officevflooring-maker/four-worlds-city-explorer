@@ -32,6 +32,9 @@ $MEDIEVAL_SOURCES = [
   'brit-wool'       => 'Encyclopaedia Britannica, "Wool" and "Woolen industry"',
   'brit-hall'       => 'Encyclopaedia Britannica, "Hall" and "Hammer-beam roof"',
   'brit-crane'      => 'Encyclopaedia Britannica, "Crane" (machine)',
+  'wiki-crane'      => 'Wikipedia, "Treadwheel crane" and "Crane (machine)": first mentions, harbor cranes and what they lifted',
+  'canterbury-crane' => 'Canterbury Cathedral, "How did they build that? Stone": the treadwheel in Bell Harry Tower',
+  'lowtech-crane'   => 'Low-Tech Magazine, "The Sky is the Limit: Human-Powered Cranes and Lifting Devices"',
   'brit-mason'      => 'Encyclopaedia Britannica, "Masonry" and "Mortar"',
   'un-gwynedd'      => 'UNESCO World Heritage Centre, "Castles and Town Walls of King Edward in Gwynedd"',
   'un-carcassonne'  => 'UNESCO World Heritage Centre, "Historic Fortified City of Carcassonne"',
@@ -831,19 +834,19 @@ $MEDIEVAL = [
   'summary' => 'A wooden crane powered by people walking inside a giant wheel, used to lift stone for castles and cathedrals.',
   'facts' => ['Powered by' => 'People walking inside a wheel', 'Lifted' => 'Stone blocks, timber and bells', 'Used on' => 'Cathedrals, castles and harbors', 'Still standing' => 'The Crane in Gdańsk (Poland), and wheels in some cathedral roofs'],
   'sections' => [
-    ['How it worked', [
-      'Medieval builders lifted heavy stones with treadwheel cranes. One or two workers walked inside a big wooden wheel, like a giant hamster wheel. As the wheel turned, it wound a rope around its axle, and the rope ran up over the jib to lift the load.',
-      'Because the wheel was much wider than the axle, the walkers could lift far more than they could carry. The idea goes back to the Romans.',
+    ['At churches and in harbors', [
+      'The idea goes back to the Romans. Builders in France used it again around 1225. When a wall grew too high, they took the crane apart and put it up again on top. Harbors had cranes too: Utrecht in 1244, then Bruges and Hamburg.',
+      'In Gdańsk, Poland, the Crane (Żuraw), built in the 1400s, is a huge wooden harbor crane between two brick towers. Its treadwheels lifted cargo from ships and set up the masts of new ones.',
     ]],
-    ['Cranes that survive', [
-      'Some treadwheels still sit inside the roofs and towers of English cathedrals, where they were used for building and repairs. In Gdańsk, Poland, the Crane (Żuraw), built in the 1400s, is a huge wooden harbor crane between two brick towers. Its treadwheels lifted cargo from ships and set up the masts of new ones.',
+    ['Why the wheel helps', [
+      'The wheel is wide and its axle is thin. A long walk inside the wheel winds up only a little rope, but it pulls with many times your strength. With a wheel 14 times as wide as its axle, workers walked 140 meters to lift a load 10 meters.',
     ]],
   ],
   'art' => 'This crane is drawn with its wooden wheel at the bottom and a long jib lifting a stone block.',
   'look' => ['Find the big wheel. Where would the walkers be?', 'Follow the rope from the wheel to the stone.'],
   'questions' => ['Why does a big wheel make lifting easier?', 'What machines lift heavy things on building sites today?', 'How would it feel to walk in the wheel all day?'],
   'words' => ['Treadwheel' => 'A wheel turned by people walking inside it.', 'Jib' => 'The arm of a crane.', 'Axle' => 'The rod at the center of a wheel.'],
-  'sources' => ['brit-crane', 'gdansk-crane'],
+  'sources' => ['brit-crane', 'gdansk-crane', 'wiki-crane', 'canterbury-crane', 'lowtech-crane'],
   'related' => ['building-materials', 'abbey', 'royal-castle'],
 ],
 

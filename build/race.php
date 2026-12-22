@@ -294,8 +294,8 @@ $PLACE_EXTRAS['roman/chariot'] = ['top' => race_day(), 'css' => ['race'], 'go' =
 $PLACE_EXTRAS['roman/circus'] = ['top' => '<div class="wrap race-band-wrap">' . race_band('Race around a circus', 'Drive for Red, White, Blue or Green. 1 to 4 players.', false) . '</div>'];
 
 // ---------- The files ----------
-function race_write($file, $svg) {
-  $path = PUB . "/assets/race/$file.svg";
+function race_write($file, $svg, $dir = 'race') {
+  $path = PUB . "/assets/$dir/$file.svg";
   if (!is_dir(dirname($path))) mkdir(dirname($path), 0777, true);
   if (!is_file($path) || file_get_contents($path) !== $svg) file_put_contents($path, $svg);
 }

@@ -20,7 +20,7 @@ const TEACH_UNITS = [
     ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'race', 'hunt', 'build:roman-town', 'story']],
   'middle-ages' => ['The Middle Ages', 'Middle Ages', 'medieval', 'medieval/royal-castle',
     ['how-did-castles-work', 'daily-life-in-a-medieval-town', 'medieval-market-day-lesson'],
-    ['medieval-vocabulary', 'medieval-word-search', 'hunt', 'build:castle-town', 'story']],
+    ['medieval-vocabulary', 'medieval-word-search', 'crane', 'wagon', 'hunt', 'build:castle-town', 'story']],
   'nature' => ['Nature and green cities', 'Green cities', 'green', 'green/treetop-village',
     ['biomimicry-examples-for-students', 'sustainable-city-project-ideas', 'solarpunk-explained'],
     ['biomimicry-matching', 'biomimicry-design-sheet', 'green-vocabulary', 'green-word-search', 'hunt', 'build:green-city', 'story']],

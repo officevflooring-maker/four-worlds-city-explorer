@@ -19,7 +19,7 @@ const HOME_WEEKS = [
   'rome' => ['see' => ['*circus', 'domus', 'chariot'], 'learn' => ['how-did-roman-aqueducts-work', 'build-a-roman-aqueduct'],
     'print' => ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching'], 'play' => ['/play/chariot-race/', 'Race a chariot'], 'bible' => ['jesus', 'Jesus comes', 'inn']],
   'middle-ages' => ['see' => ['*tournament-field', 'peasant-cottage', 'horse-and-rider'], 'learn' => ['how-did-castles-work', 'medieval-market-day-lesson'],
-    'print' => ['medieval-vocabulary', 'medieval-word-search'], 'bible' => ['kingdom', 'The kingdom Jesus taught about', 'shepherds-cottage']],
+    'print' => ['medieval-vocabulary', 'medieval-word-search'], 'play' => ['/worlds/medieval/crane/#lift', 'Work a treadwheel crane'], 'bible' => ['kingdom', 'The kingdom Jesus taught about', 'shepherds-cottage']],
   'cities' => ['see' => ['*skyscraper', 'single-family-house', 'taxi'], 'learn' => ['what-does-a-city-need', 'explore-your-town-scavenger-hunt'],
     'print' => ['modern-vocabulary', 'city-needs-matching', 'modern-word-search'], 'bible' => ['your-town', 'Jesus in your town', 'place-of-worship']],
   'nature' => ['see' => ['*treetop-village', 'hillside-home', 'deer-sleigh'], 'learn' => ['biomimicry-examples-for-students', 'sustainable-city-project-ideas'],
