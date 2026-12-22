@@ -26,6 +26,7 @@ foreach (WORLD_ORDER as $w) {
 require __DIR__ . '/vehicles.php';
 require __DIR__ . '/people.php';
 require __DIR__ . '/hieroglyphs.php';   // the signs, for the name maker and two places of Ancient Egypt
+require __DIR__ . '/race.php';          // a Roman circus and its chariots, for the race and the chariot's page
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
 function url($path) { return SITE_URL . $path; }
@@ -305,6 +306,7 @@ foreach (WORLD_ORDER as $w) { full_world($w); if (!empty($PEOPLE[$w])) people_pa
 require __DIR__ . '/herocards.php';    // the cards, for the Play page's picture of them
 require __DIR__ . '/play.php';
 require __DIR__ . '/hieropage.php';     // write your name in hieroglyphs: after the Play page, whose cards it uses
+require __DIR__ . '/racepage.php';      // the chariot race: after the Play page too
 hc_page();                             // after play.php, whose game_extras() it uses
 require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
@@ -649,7 +651,7 @@ $urls['/play/passport/'] = '0.5';
 $urls['/play/map-hunt/'] = '0.8';
 $urls['/play/memory/'] = '0.8';
 $urls['/play/word-search/'] = '0.8';
-foreach (['/play/hieroglyphs/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
+foreach (['/play/hieroglyphs/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
 $urls['/teachers/worksheets/'] = '0.9';
 foreach ($SHEETS as [$slug]) $urls["/teachers/worksheets/$slug/"] = '0.8';
 $urls['/teachers/glossary/'] = '0.8';

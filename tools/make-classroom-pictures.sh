@@ -8,8 +8,9 @@
 #   public/assets/og/design-a-city-project.jpg   that guide's sharing picture
 #   public/assets/og/biomimicry-examples.jpg   the sharing picture of /teachers/biomimicry-examples-for-students/
 #   public/assets/og/hieroglyphs.jpg   the sharing picture of /play/hieroglyphs/
+#   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs. Needs php, node, Chrome and ffmpeg with libwebp.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race. Needs php, node, Chrome and ffmpeg with libwebp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -22,12 +23,12 @@ php -r '
   $jobs = [];
   // letter paper at 96 dots an inch, with the printer margins
   $what = $argv[2] ?? "all";
-  if ($what !== "home" && $what !== "names") foreach (glob("public/teachers/worksheets/*/index.html") as $f) {
+  if ($what === "all" || $what === "sheets") foreach (glob("public/teachers/worksheets/*/index.html") as $f) {
     $slug = basename(dirname($f));
     $jobs[] = ["name" => $slug, "path" => "/teachers/worksheets/$slug/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
       ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\"", "quiet" => true], ["wait" => 400], ["shot" => "$slug.png"]]];
   }
-  if ($what !== "home" && $what !== "names") foreach (FACT_SHEETS as $w => $s) $jobs[] = ["name" => "fact-$w", "path" => "/worlds/$w/$s/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
+  if ($what === "all" || $what === "sheets") foreach (FACT_SHEETS as $w => $s) $jobs[] = ["name" => "fact-$w", "path" => "/worlds/$w/$s/", "w" => 816, "h" => 1056, "steps" => [["media" => "print"],
     ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\";document.querySelectorAll(\".b-hero img,.b-grid img\").forEach(i=>i.loading=\"eager\")", "quiet" => true], ["wait" => 700], ["shot" => "fact-$w.png"]]];
   // the City Builder draws its example cities; each picture is caught before it is saved, without the words and the sky
   $catch = "CanvasRenderingContext2D.prototype.fillText=function(){};HTMLCanvasElement.prototype.toBlob=function(f){window.cityPicture=this.toDataURL();f(null)};"
@@ -74,6 +75,12 @@ php -r '
       . "<h1>Write your name in hieroglyphs</h1><img src=\"file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/worlds/egypt/people-2-512.webp\">" . hg_svg($signs) . $letters . "<p>The Atlas of Cities</p>");
     $jobs[] = ["name" => "names", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/names.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "names.png"]]];
   }
+  // the circus with its four chariots (build/race.php writes the picture)
+  if ($what === "all" || $what === "race") {
+    file_put_contents($argv[1] . "/race.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:#fbf5e8;color:#3a2413;font-family:Georgia,serif;overflow:hidden}h1{margin:0;padding:34px 0 0 44px;font-size:92px;line-height:1}img{position:absolute;left:30px;bottom:26px;width:1140px}p{position:absolute;right:46px;top:72px;margin:0;font-size:34px;font-weight:bold;color:#23396b}</style>"
+      . "<h1>Race a chariot</h1><p>The Atlas of Cities</p><img src=\"file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/race/race-day.svg\">");
+    $jobs[] = ["name" => "race", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/race.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "race.png"]]];
+  }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
@@ -106,5 +113,6 @@ if [ -f "$TMP/map-riverside.png" ]; then
   ffmpeg -nostdin -loglevel error -y -f lavfi -i "color=c=0xfbf5e8:s=1200x630" -i "$TMP/map-riverside.png" -filter_complex "[1]scale=1060:-1:flags=lanczos[c];[0][c]overlay=W-w+14:H-h+34,drawtext=$F:text='Design a':fontsize=76:fontcolor=0x17202b:x=48:y=44,drawtext=$F:text='city project':fontsize=76:fontcolor=0x17202b:x=48:y=126,drawtext=$F:text='The Atlas of Cities':fontsize=30:fontcolor=0x23396b:x=50:y=560" -frames:v 1 -q:v 3 public/assets/og/design-a-city-project.jpg
 fi
 [ -f "$TMP/bio.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/bio.png" -vf "scale=1200:630" -frames:v 1 -q:v 3 public/assets/og/biomimicry-examples.jpg
+[ -f "$TMP/race.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/race.png" -frames:v 1 -q:v 3 public/assets/og/chariot-race.jpg
 [ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2

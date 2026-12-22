@@ -34,6 +34,9 @@ $VEHICLE_SOURCES = [
     'juvenal'      => 'Juvenal, Satires, Book 1, Satire 3 (on traffic noise in Rome at night)',
     'brit-chariot' => 'Encyclopaedia Britannica, "Chariot" and "Triumph"',
     'diocles'      => 'Inscription honoring the charioteer Gaius Appuleius Diocles (CIL VI 10048), 2nd century AD',
+    'natgeo-circus' => 'National Geographic, "Inside the thrilling chariot races of ancient Rome\'s Circus Maximus"',
+    'smith-circus' => 'William Smith, A Dictionary of Greek and Roman Antiquities, "Circus" (1890)',
+    'suet-augustus' => 'Suetonius, Life of Augustus, chapter 45',
     'brit-cursus'  => 'Encyclopaedia Britannica, "Cursus publicus" (the Roman state transport service)',
     'testaccio'    => 'University of Barcelona, CEIPAC research project on Monte Testaccio and Roman amphorae',
     'brit-litter'  => 'Encyclopaedia Britannica, "Litter" (sedan chair)',
@@ -136,7 +139,7 @@ $VEHICLES = [
   'look' => ['How many wheels does the chariot have?', 'Find the laurel wreath decoration on the side.'],
   'questions' => ['Why would a racing chariot need to be very light?', 'Which modern sports stars are as famous as Roman charioteers?', 'Why might a general want to parade through the city in a chariot?'],
   'words' => ['Biga' => 'A chariot pulled by two horses.', 'Quadriga' => 'A chariot pulled by four horses.', 'Auriga' => 'A chariot driver.'],
-  'sources' => ['brit-chariot', 'brit-circus', 'diocles'],
+  'sources' => ['brit-chariot', 'brit-circus', 'diocles', 'natgeo-circus', 'smith-circus', 'suet-augustus'],
   'related' => ['circus', 'triumphal-arch', 'amphitheater'],
 ],
 'donkey-cart' => [

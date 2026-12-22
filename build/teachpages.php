@@ -17,7 +17,7 @@ const TEACH_UNITS = [
     ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
   'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
     ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
-    ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'hunt', 'build:roman-town', 'story']],
+    ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'race', 'hunt', 'build:roman-town', 'story']],
   'middle-ages' => ['The Middle Ages', 'Middle Ages', 'medieval', 'medieval/royal-castle',
     ['how-did-castles-work', 'daily-life-in-a-medieval-town', 'medieval-market-day-lesson'],
     ['medieval-vocabulary', 'medieval-word-search', 'hunt', 'build:castle-town', 'story']],

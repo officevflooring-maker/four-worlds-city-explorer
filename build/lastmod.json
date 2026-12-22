@@ -1,6 +1,6 @@
 {
     "/": [
-        "302489bd7de21d017c2ec10ace3155fc",
+        "f28687924cebba5999dcab47314f93f2",
         "2026-12-22"
     ],
     "/404.html": [
@@ -8,7 +8,7 @@
         "2026-11-11"
     ],
     "/about/": [
-        "8ab1bc63e5a0a6a43a106f8591cfe650",
+        "9a8a6099a622ce7f4ab8936a53604f20",
         "2026-12-22"
     ],
     "/activity/": [
@@ -96,19 +96,23 @@
         "2026-12-05"
     ],
     "/play/": [
-        "174e47e2991b3b17e5858632ced612d3",
+        "266fdf77dfb254a2246ba708edb187eb",
         "2026-12-22"
     ],
     "/play/card-memory/": [
-        "2293a8e4c068e23fb1980c188f7e80e6",
+        "eed0c954b53f9fa37805668a0b34f4b9",
+        "2026-12-22"
+    ],
+    "/play/chariot-race/": [
+        "a7e799798a1c26f79b120ade38d3b766",
         "2026-12-22"
     ],
     "/play/city-builder/": [
-        "f823f738fe10ea53700b78dddd30a0c3",
+        "308f0a84d0a4b167f9bcd079fecbed7e",
         "2026-12-22"
     ],
     "/play/hero-cards/": [
-        "97b3d828d563d212cf84e06f469824ab",
+        "8ec22aaba9510bb743c1bcdfabe36ffc",
         "2026-12-22"
     ],
     "/play/hieroglyphs/": [
@@ -116,43 +120,43 @@
         "2026-12-22"
     ],
     "/play/map-hunt/": [
-        "94957cb75a008dcf7fd07561c5438a4f",
+        "aa070f50a2a9aefecfeaf50b4e53c7f4",
         "2026-12-22"
     ],
     "/play/memory/": [
-        "8bfcebaa3c8758c8f2a23cfc18c621bd",
+        "51581910077bbe64fb604ac57fef09cd",
         "2026-12-22"
     ],
     "/play/odd-one-out/": [
-        "647cc450efb93b35cc4920b06a03d664",
+        "f772d011755db426bd3e8ee749c7adb0",
         "2026-12-22"
     ],
     "/play/passport/": [
-        "f0c979d35ab19be041d207c24f812ce6",
+        "2fe6426ede2d649759e00cf67eddb4a8",
         "2026-12-22"
     ],
     "/play/puzzle/": [
-        "88de1a99f5f934270ca3e1e3bd4c312a",
+        "d2a475864503c12a575842c55609ba7b",
         "2026-12-22"
     ],
     "/play/quiz/": [
-        "a61ce159874093fb178cd38de1f3682f",
+        "453962f74af14f3d9ff03938191f1e5a",
         "2026-12-22"
     ],
     "/play/shadows/": [
-        "bbf427d0cc34061a8383c11cb152c18a",
+        "a0985a11424ed645330f0f6752c95f8b",
         "2026-12-22"
     ],
     "/play/word-search/": [
-        "167d2d5e191b83e486a99d0316f1e5b6",
+        "c6174ae1c49663b00fd12dad0d8eb4a9",
         "2026-12-22"
     ],
     "/play/world-sort/": [
-        "874bb207ec83226e8ad34f5440f4d5e1",
+        "70d41167cd6507463b7ffafac7ded36a",
         "2026-12-22"
     ],
     "/play/zoom/": [
-        "efe7f5c72e4a54249dc77454e7b3c05e",
+        "2f3d9aebfa5aeebb62afd95f84e68981",
         "2026-12-22"
     ],
     "/playset/": [
@@ -164,7 +168,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "4779b77dfeff7ccef67d5d3321e730cf",
+        "aedeb22a44337dc348f8255c78e0d7fd",
         "2026-12-22"
     ],
     "/shop/": [
@@ -216,7 +220,7 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "8c5c8aa0686813a70fc2142db0a757dc",
+        "24e9468c94b2a7534081b1a59a92280e",
         "2026-12-22"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
@@ -244,7 +248,7 @@
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
-        "c8d8a826410c9095a4fd5cab993aef17",
+        "11a6b7610d46af4d97d3c0397d26f212",
         "2026-12-22"
     ],
     "/teachers/design-a-city-project/": [
@@ -276,7 +280,7 @@
         "2026-12-17"
     ],
     "/teachers/homeschool/": [
-        "e693acfb924c3732be59045221030231",
+        "9b184aed13940bd0aa887300a548e868",
         "2026-12-22"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
@@ -496,107 +500,107 @@
         "2026-12-22"
     ],
     "/worlds/egypt/archery-range/": [
-        "10879905b8b214fe4a7b4d88ccc5fae2",
+        "c1af27475b984106583457795a42cc52",
         "2026-12-22"
     ],
     "/worlds/egypt/boat-workshop/": [
-        "9e0c2380369e655ee6f4322aceac49cd",
+        "2953bd95099806e2cdc8f9ee87f63007",
         "2026-12-22"
     ],
     "/worlds/egypt/building-materials/": [
-        "6820581e4367b53083fd4b45ce974131",
+        "ddfb1cef86bf2c6dbf9596b69cb39f45",
         "2026-12-22"
     ],
     "/worlds/egypt/camel/": [
-        "9892a93aea92fc925292898faf22b372",
+        "3949aa9f14433ecdf0fc755c75ce76fc",
         "2026-12-22"
     ],
     "/worlds/egypt/caravan-camp/": [
-        "e733b366c12e524b7b6f113353d17f94",
+        "84149232943f3bea58e93507ab8f3b56",
         "2026-12-22"
     ],
     "/worlds/egypt/cat-statue/": [
-        "c609ca349f72dd9f213c5dcf2c0c9234",
+        "f3752e48bd797b3036f763bb1f8e273c",
         "2026-12-22"
     ],
     "/worlds/egypt/chariot-arena/": [
-        "0d0bdd3c47ab816c7d860e4d783ec2d6",
+        "715b9023c3d2b0e2c1a6c75db3bc8464",
         "2026-12-22"
     ],
     "/worlds/egypt/chariot/": [
-        "9295fd39245791fe69b44d47dfff7680",
+        "db5b0e99871af130a25a88446ad3c972",
         "2026-12-22"
     ],
     "/worlds/egypt/courtyard-villa/": [
-        "b8b60896c4197d50b43937cc676416df",
+        "1a72ceacdc72d69751c9e45c1bdcb435",
         "2026-12-22"
     ],
     "/worlds/egypt/family-house/": [
-        "fc29c3bc4ad6f15089e10f20fed96985",
+        "4edff22967260413e216e5b8765e7aa3",
         "2026-12-22"
     ],
     "/worlds/egypt/feast-hall/": [
-        "217fba81e3521a27175f47169bf89b0a",
+        "1fd1e7975986afcb249e619d34bc85d3",
         "2026-12-22"
     ],
     "/worlds/egypt/garden-villa/": [
-        "d07ad075cfa95a4075a86049e108b835",
+        "1051e912e9214b4ab0f0201707c64536",
         "2026-12-22"
     ],
     "/worlds/egypt/granary/": [
-        "5e75713de2e3024f878c286892a0fe95",
+        "dee664d9ac1998e60a852e2cc3f35318",
         "2026-12-22"
     ],
     "/worlds/egypt/great-library/": [
-        "4e8d7602a1ababae2b319704b93f3af8",
+        "a32fe66bdbbd07145f19eca2d0e0098e",
         "2026-12-22"
     ],
     "/worlds/egypt/hall-of-columns/": [
-        "c5095847011546ef5f9786f06f587aeb",
+        "5e18e476fa3b0cf8a0719ce8603950fb",
         "2026-12-22"
     ],
     "/worlds/egypt/house-of-life/": [
-        "8ce8432680149818210f89b5433ec28a",
+        "1b3caf8c6cf756eb4dd3254f1ead9ebd",
         "2026-12-22"
     ],
     "/worlds/egypt/lifting-lever/": [
-        "739fa392cf5e7cc43f6f748a20cfabd2",
+        "33e9cdd26c729f24e872b7bbcc60ad1f",
         "2026-12-22"
     ],
     "/worlds/egypt/lotus-garden/": [
-        "cca5a814d36064e241aca924dc0226ca",
+        "67f79dbe53cd10a1677018f1d65a6f47",
         "2026-12-22"
     ],
     "/worlds/egypt/lotus-pavilion/": [
-        "a3673b9e7313b3a84c46fd16af7dc895",
+        "5effff4dc3328623480034ac2d17eff7",
         "2026-12-22"
     ],
     "/worlds/egypt/lotus-pool/": [
-        "2cc5baff9a2b4b91288df311181e96c6",
+        "f1ba2a422e3a5a442f80d62bcaed0df3",
         "2026-12-22"
     ],
     "/worlds/egypt/market/": [
-        "c4455644c6e2e1ebb0974047f8ff9996",
+        "ac33e8366bb6064116bf9c2724dfa386",
         "2026-12-22"
     ],
     "/worlds/egypt/mud-brick-house/": [
-        "215678c652256d9191572aca3c817ca4",
+        "1b83e65dfc965cb9c60239d44eecfd43",
         "2026-12-22"
     ],
     "/worlds/egypt/obelisk/": [
-        "ec54d6095b2a8cadf73bc10a3df63c7b",
+        "7b59e2bd928898750492237469ba573f",
         "2026-12-22"
     ],
     "/worlds/egypt/ox-cart/": [
-        "cfbde56971cd00790dc7729610892435",
+        "d32b4e6e7f2037c1e3efab496894ea31",
         "2026-12-22"
     ],
     "/worlds/egypt/palm-grove/": [
-        "02e273e3eb93deca70c3c509ff23f5ba",
+        "a51ff0ca5423a2f77d26fd803af1438d",
         "2026-12-22"
     ],
     "/worlds/egypt/papyrus-boat/": [
-        "3583f43eabaa056378dc59a975abb968",
+        "2b3a730d7893acb560dc8efafcaa7fff",
         "2026-12-22"
     ],
     "/worlds/egypt/people/": [
@@ -604,63 +608,63 @@
         "2026-12-22"
     ],
     "/worlds/egypt/pharaohs-palace/": [
-        "5a9f8925ce771cb23122bba62e859959",
+        "402e8702491cdf0713022a674e202b26",
         "2026-12-22"
     ],
     "/worlds/egypt/porch-house/": [
-        "b258c1c562c12e60deadf20f3e671931",
+        "63ee934227ad44c1beadad31929bbdb1",
         "2026-12-22"
     ],
     "/worlds/egypt/pyramid/": [
-        "22a8695c15d2c906cd472cdbf98a0659",
+        "c40899d82be1b5253756aa1733d5df78",
         "2026-12-22"
     ],
     "/worlds/egypt/rooftop-house/": [
-        "493915e68340843969f4f7a32777fce7",
+        "819cf314ee9fa415006c16662b0913f6",
         "2026-12-22"
     ],
     "/worlds/egypt/rowing-pool/": [
-        "a79fb56d1bb0203bd3f52fd61a4fa9c1",
+        "2adfff30206890db7a61f91671edba3a",
         "2026-12-22"
     ],
     "/worlds/egypt/royal-treasury/": [
-        "4aa6be17aae792f86346fc3d2dedfab2",
+        "d4eba6df2775b12013fc08a92e251116",
         "2026-12-22"
     ],
     "/worlds/egypt/sailing-boat/": [
-        "e544e9881a4ada3857bbc3734b5b06dc",
+        "a8d7eadbe27129e49e6196a67233f70a",
         "2026-12-22"
     ],
     "/worlds/egypt/scribe-school/": [
-        "00c359a632bdd90ab06aa7ec25741968",
+        "484c27f23dd642c7a1a677de897a8f4d",
         "2026-12-22"
     ],
     "/worlds/egypt/sphinx/": [
-        "306d2bf121f47655ae21d8ba02062fa3",
+        "0e1858a5cc8f326797a76467f55c61f1",
         "2026-12-22"
     ],
     "/worlds/egypt/stone-sledge/": [
-        "30e804694f966c6532aa1d134dbbf906",
+        "1af133bcfd88121de3886b90974ace89",
         "2026-12-22"
     ],
     "/worlds/egypt/temple-gateway/": [
-        "93aea63675a2904583dd59dba67ef11c",
+        "c6303f17caf7dc8c58aae545cc38cd57",
         "2026-12-22"
     ],
     "/worlds/egypt/town-house/": [
-        "27652d324be373efb0b4bbb8934ece31",
+        "265e2943b6088b5987779a5a30d09037",
         "2026-12-22"
     ],
     "/worlds/egypt/twin-colossi/": [
-        "d32f91ee2f74d6c986d3636f62144de5",
+        "ac9fa8572ee343a2508b5c9330885485",
         "2026-12-22"
     ],
     "/worlds/egypt/village-house/": [
-        "9985229a8bbbaef2b4acc21f39931dc7",
+        "ebe00f86de5f0b82cec7aa456700caa8",
         "2026-12-22"
     ],
     "/worlds/egypt/watchtower/": [
-        "54acd158fa4519b0628888d93eaa0ee9",
+        "baded6e7e2d723e1ee87a8cfb4cdc5d2",
         "2026-12-22"
     ],
     "/worlds/future/": [
@@ -668,87 +672,87 @@
         "2026-12-22"
     ],
     "/worlds/future/airlock-hangar/": [
-        "13d8a5ee1d7b61f05fe7e23516c94498",
+        "02f5b79e5be3eb3824721a5570c52a64",
         "2026-12-22"
     ],
     "/worlds/future/building-materials/": [
-        "bb52fd7f896d2f5705282b4118651449",
+        "763ffc72ff4c1b49ffe3833827cab5b8",
         "2026-12-22"
     ],
     "/worlds/future/cargo-pod/": [
-        "9a9190c14d5a7b485250b713bb2cf4dc",
+        "a48f26e06cbd4a3329edce0113647e37",
         "2026-12-22"
     ],
     "/worlds/future/centrifuge-arena/": [
-        "31ed3825fc86ef2200d48c4aa327a2a6",
+        "5120ca0216b90a45fdfa9fd1fcb460d1",
         "2026-12-22"
     ],
     "/worlds/future/civic-dome/": [
-        "e07b943c40de3ab6139a1e64b2c315db",
+        "e59932c3072db4a78cbd1201d85c13c3",
         "2026-12-22"
     ],
     "/worlds/future/comms-relay/": [
-        "4e3d8b2b6dedaf73eda84768d9c9211f",
+        "1a780934c52d10b18a22203e00430b7c",
         "2026-12-22"
     ],
     "/worlds/future/drone-taxi/": [
-        "6a0fd0df64725057c9570fcc79bf3591",
+        "2f2150fe7b90fb25b11dec7ab3b5323c",
         "2026-12-22"
     ],
     "/worlds/future/fab-shop/": [
-        "3f6dad7cad7166c1ad6fad1397e3ca9a",
+        "655c143fa4d4dffa6d84adac5c212d6e",
         "2026-12-22"
     ],
     "/worlds/future/gravity-gym/": [
-        "82df26aa7dc103d99cbb8eb241b0faf1",
+        "d5f7aed2146123fead53262e12f7dd1f",
         "2026-12-22"
     ],
     "/worlds/future/greenhouse-dome/": [
-        "c098abaa735d42d6876fc498712abdba",
+        "a6ae3ff8210c38f8a33f04f94b2f3ab7",
         "2026-12-22"
     ],
     "/worlds/future/habitat-cluster/": [
-        "0168985d057e23cd8df40ba956f4ea62",
+        "41b645245850d4ed40a24886b62b26b7",
         "2026-12-22"
     ],
     "/worlds/future/hover-car/": [
-        "c77dcb1f2549db3d1c746e78eb98dd8a",
+        "c423a81102984131d13d202da50b39d4",
         "2026-12-22"
     ],
     "/worlds/future/ice-mine/": [
-        "4ce5a46141f9449ea001b936a26b2640",
+        "c51eadd084502802a040b28f31ce0d3b",
         "2026-12-22"
     ],
     "/worlds/future/indoor-farm/": [
-        "39af590d9a3c0af8ff1e6eecc22bb1c1",
+        "7756739996a56aa048a9979c264dc4f6",
         "2026-12-22"
     ],
     "/worlds/future/inflatable-habitat/": [
-        "7103e8ab82a50f878d71849576511cd9",
+        "d9f966c3d74068bf3d37e8f1ce7a89e7",
         "2026-12-22"
     ],
     "/worlds/future/launch-pad/": [
-        "b367f8a5dc3d7570e51e47f6e8fd0156",
+        "886602f67bd834aad392886786f8abbf",
         "2026-12-22"
     ],
     "/worlds/future/lunar-base/": [
-        "c5bbc92660ebf4241eaeaee5e93be215",
+        "2b1b0018786779a00e57432b83466f8b",
         "2026-12-22"
     ],
     "/worlds/future/medical-bay/": [
-        "6ed387b86e7d9812c6c8f65ca9c07c87",
+        "e41208805a3650a7709eeed95879252d",
         "2026-12-22"
     ],
     "/worlds/future/mission-control/": [
-        "7373d58f533eada6fcd1fbfdb5ad5044",
+        "c1ab55c7b8981f85a08be734771e10d8",
         "2026-12-22"
     ],
     "/worlds/future/operations-center/": [
-        "f3fe9e9471c569e011f4afc0694998b0",
+        "7eae886c13fb512bab8c1c0759a55073",
         "2026-12-22"
     ],
     "/worlds/future/oxygen-factory/": [
-        "a236be4803ee5abd42b46d1bb25a6b99",
+        "be634fa50eb6ca60bece1a21530c7995",
         "2026-12-22"
     ],
     "/worlds/future/people/": [
@@ -756,71 +760,71 @@
         "2026-12-22"
     ],
     "/worlds/future/power-tower/": [
-        "33be2e0af3eacdc27a5281e2101dbdca",
+        "cac376ec92e5b8e08df0442dd2352106",
         "2026-12-22"
     ],
     "/worlds/future/pressurized-rover/": [
-        "77127b00be3d6ea2038cdef0f85e302a",
+        "0df601b57118faab399712f62de1d767",
         "2026-12-22"
     ],
     "/worlds/future/printed-habitat/": [
-        "444c3d747dc38e07596a4e21b0b83f49",
+        "b0e50298d3c3f3285de96436963e2c46",
         "2026-12-22"
     ],
     "/worlds/future/public-plaza/": [
-        "3ff9e479d56cdaf380e3ab6339d03091",
+        "c9161efb3ba7f9d79e661ba789957327",
         "2026-12-22"
     ],
     "/worlds/future/radio-telescope/": [
-        "20e19f9db6d19fa23352668498dd728a",
+        "4d1b191c141c499f96d7f708815d836f",
         "2026-12-22"
     ],
     "/worlds/future/robot-helpers/": [
-        "90764b11ea5a5211d55e081bc7fa4579",
+        "0a9839e49ea9302c67882517503c6542",
         "2026-12-22"
     ],
     "/worlds/future/robotic-crane/": [
-        "1c67858d1d3804363af4d4eaed982483",
+        "b8201eb8f6ae1507da1355182cf6aaeb",
         "2026-12-22"
     ],
     "/worlds/future/robotics-factory/": [
-        "ef71e5419bee3ea07db67942731d93cb",
+        "cd14d9ce1d3574b958a30840fba7bec3",
         "2026-12-22"
     ],
     "/worlds/future/rover-track/": [
-        "63cfa3a4c04e2f725f29440e7348fc45",
+        "81e4f51db010f3cfda63acf4cb2a3941",
         "2026-12-22"
     ],
     "/worlds/future/science-lab/": [
-        "61ca9ebd1595a8738d48851d2f50fa2c",
+        "7d54e161a36a4a8c20ddb050c8826416",
         "2026-12-22"
     ],
     "/worlds/future/space-elevator/": [
-        "c1eecb940558c922982bff1cec9e9083",
+        "abe4e9c839a0e2439f83c078c2b711dd",
         "2026-12-22"
     ],
     "/worlds/future/space-weather-station/": [
-        "b6f9a96aea283fef6da219cc0e247402",
+        "c487e4db493cb13dcd23da214e6ff7b7",
         "2026-12-22"
     ],
     "/worlds/future/spaceport/": [
-        "eb874a097eb997a7f232e17c7b54365f",
+        "264bb39547d1d78cffa6fa850e43e67b",
         "2026-12-22"
     ],
     "/worlds/future/storm-shelter/": [
-        "86142155ba307992cb045cf040f41ff4",
+        "7a2f35ff84fc6159072f4261140752bf",
         "2026-12-22"
     ],
     "/worlds/future/telepresence/": [
-        "22de1b8c9f4d67d074f4e3a40a099bf7",
+        "2d8b5e91adb838ab483a1f6f2c92221b",
         "2026-12-22"
     ],
     "/worlds/future/tree-pod-habitat/": [
-        "bc2a0a3a7a6ab160136bb8b4277b8c95",
+        "abce7a5ae36b7bfb05116bb6b6669de8",
         "2026-12-22"
     ],
     "/worlds/future/water-recycler/": [
-        "61156da4058ee1620cb238cb70c4a117",
+        "12a98acf438fc51bc916be844c2462c0",
         "2026-12-22"
     ],
     "/worlds/green/": [
@@ -828,103 +832,103 @@
         "2026-12-22"
     ],
     "/worlds/green/building-materials/": [
-        "587bc28dd227f352d550191035ed9f3e",
+        "ca65fba22ffc653d5c3312f0003ca4cc",
         "2026-12-22"
     ],
     "/worlds/green/canopy-market/": [
-        "8fed95661190ad81603d9a238efceb04",
+        "3a6644579b97f4ff019bc06ef77bcabc",
         "2026-12-22"
     ],
     "/worlds/green/canopy-walkway/": [
-        "db8d10cc766ed79b3abf3a15ad8497f0",
+        "a42698a8ea656ae8f1b8823dd79ca829",
         "2026-12-22"
     ],
     "/worlds/green/council-terrace/": [
-        "e71c3ed6fc0373fe2d132471f0a65160",
+        "77a09882ef127d0908799d2a047cfb29",
         "2026-12-22"
     ],
     "/worlds/green/deer-sleigh/": [
-        "6e24f1026376a70aadc9224baa0b6a8b",
+        "d2c393fdc79d021558edf449525720ca",
         "2026-12-22"
     ],
     "/worlds/green/deer-statue/": [
-        "6e22404a71dd0cda0923bd16d361f203",
+        "d482ab8645af7065f476a82148d1ae04",
         "2026-12-22"
     ],
     "/worlds/green/domed-observatory/": [
-        "e534bdaddd538af5d04fbc79c2b7f013",
+        "da8d005a206ec10c78ed6e1d89c38405",
         "2026-12-22"
     ],
     "/worlds/green/firefly-tower/": [
-        "bb279d30fed3d66cf6c9a433ab27f941",
+        "eb10dfcda5fc6ec31f386fa06aa877d7",
         "2026-12-22"
     ],
     "/worlds/green/flower-cart/": [
-        "565ee4645347b068579a54831e91cb94",
+        "cbdac821872ef9998f8f82a095ae8104",
         "2026-12-22"
     ],
     "/worlds/green/flower-meadow/": [
-        "22831e07053fe0ecc08bf43d975bfe76",
+        "4a461b3dfa2ba4256e7dfdcdbcc409a8",
         "2026-12-22"
     ],
     "/worlds/green/forest-gym/": [
-        "ade278d2383f5969c01582bcbf87777c",
+        "7a5af789aa619a61a69c8c05ec0244b7",
         "2026-12-22"
     ],
     "/worlds/green/forest-palace/": [
-        "a1264497f3a13a4d16a2460a49a3f3d6",
+        "002d45721aab0de0a930e0c9271d8564",
         "2026-12-22"
     ],
     "/worlds/green/garden-court/": [
-        "cc8e17c3a3c2fc6538e1c0a442c3e840",
+        "2cdd36b7618455e4cbd216bc42184170",
         "2026-12-22"
     ],
     "/worlds/green/gathering-circle/": [
-        "0aca7b89829f6f11170450ab58415520",
+        "16274aea49d799de02494e7c83b50b7a",
         "2026-12-22"
     ],
     "/worlds/green/grand-tree-hall/": [
-        "58431e8ea067fe08335c6ce6853389ed",
+        "8a5da9255ef4d9adb4030e0ec0b59663",
         "2026-12-22"
     ],
     "/worlds/green/great-tree-hall/": [
-        "d1e32e355bdce1261dda8917a2e1a4a0",
+        "24a68dbd177121bdcf9d905de112da74",
         "2026-12-22"
     ],
     "/worlds/green/green-roof-cottage/": [
-        "84e3663ae9bb5622cb3c7b24bdfdb965",
+        "294b2dd8d371ba027a49f6e136742a24",
         "2026-12-22"
     ],
     "/worlds/green/hillside-home/": [
-        "56c695a2ab516a9a057fc5f073d4fd91",
+        "e4205c1b4c1cc6edc1616eb9cc4bd59a",
         "2026-12-22"
     ],
     "/worlds/green/leafy-cottage/": [
-        "7c8afca8dcdf2f11376848f563ef2019",
+        "6217f06f8274258c2f6522f0badf6ead",
         "2026-12-22"
     ],
     "/worlds/green/living-crane/": [
-        "d4ebee7b844c18c2aae417b286fabe78",
+        "4c5230b57ebb7d571ab71fc82363b0ef",
         "2026-12-22"
     ],
     "/worlds/green/market-hall/": [
-        "4c738f93e56bd97d0f7643541792e961",
+        "7bdf2853d5cbe8a574596bc4fab01952",
         "2026-12-22"
     ],
     "/worlds/green/mushroom-carriage/": [
-        "bc5230d58882778b365ec4e1355dc1cb",
+        "614cccbc7051a03ebe30bef633f89c72",
         "2026-12-22"
     ],
     "/worlds/green/mushroom-cottage/": [
-        "04a9dee0f05b301cff7abcee4a637e8a",
+        "9e3d937f83b0897926131820c45f0167",
         "2026-12-22"
     ],
     "/worlds/green/natural-cottage/": [
-        "b3493954ef59ab32d6ab2c05825f5190",
+        "ef2b08f4fee454a63debbc988e7e2831",
         "2026-12-22"
     ],
     "/worlds/green/open-air-theater/": [
-        "f46157b5e01eb62c118f74223d24c34d",
+        "8863bf761045367986095ef40a8cc1bf",
         "2026-12-22"
     ],
     "/worlds/green/people/": [
@@ -932,55 +936,55 @@
         "2026-12-22"
     ],
     "/worlds/green/spire-house/": [
-        "cda4e00caa45f54da8fa6ed29a944bd6",
+        "98d812b2a24628da28aedb9d2bced23c",
         "2026-12-22"
     ],
     "/worlds/green/spring-circle/": [
-        "207784660677371fb7fa351b562a0bd4",
+        "8a29e91ab10b3f9253fb6a2c0c7f1363",
         "2026-12-22"
     ],
     "/worlds/green/stag-monument/": [
-        "6a57a7a38c5527bc06ee50994213b54a",
+        "b174e84f8d7a1cc0558233b59b9604cf",
         "2026-12-22"
     ],
     "/worlds/green/timber-house/": [
-        "2ea98e804d1083a318ec8e74bf46d1af",
+        "44d6318b57d8e07285efc8c338d2e041",
         "2026-12-22"
     ],
     "/worlds/green/tree-library/": [
-        "f0d9ef6eee6595d82cd809a412e55a70",
+        "f41e3e8a17725bf8de324b64a435a3ff",
         "2026-12-22"
     ],
     "/worlds/green/tree-tower-home/": [
-        "40eca592114a8e97a5f42f1e5f6a700e",
+        "cec3059a94d94f77838993a80817972f",
         "2026-12-22"
     ],
     "/worlds/green/treehouse-school/": [
-        "ac6092f1973b226ef2f973b690195f82",
+        "6ec5b8e6ca72fb24432107a1d282c741",
         "2026-12-22"
     ],
     "/worlds/green/treetop-village/": [
-        "f9837654e37a3af99e9d8e3a67b3f521",
+        "2a270b60f414f496449bc7385296acd4",
         "2026-12-22"
     ],
     "/worlds/green/waterfall-tower/": [
-        "21b323fed573c5e0c7e82770f1faa70f",
+        "e58e8a3aee7ce8a5f916bbd7f38a86be",
         "2026-12-22"
     ],
     "/worlds/green/weather-tower/": [
-        "d7a18f9546ea71830e0bcbb431d47dfe",
+        "006c78f9e5b98e505755d302b1b634ad",
         "2026-12-22"
     ],
     "/worlds/green/wetland-fountain/": [
-        "5cf0e59297f111dbfaf252f7faade776",
+        "e1d7e4160472d1266799001fc875c969",
         "2026-12-22"
     ],
     "/worlds/green/wild-grove/": [
-        "93c93502f93d41721a44254f074d185b",
+        "dca6b4d602ebd2c540240c13bf67e765",
         "2026-12-22"
     ],
     "/worlds/green/woodworking-workshop/": [
-        "96690a8723c06fc9d7ae9542194de3c9",
+        "48d7e35a324167995cd13f29af953461",
         "2026-12-22"
     ],
     "/worlds/heaven/": [
@@ -988,99 +992,99 @@
         "2026-12-22"
     ],
     "/worlds/heaven/angel-statue/": [
-        "122fa464971c457fefb8cf02b5277417",
+        "8d0cc617d4e8c71717d2ed1bb6984365",
         "2026-12-22"
     ],
     "/worlds/heaven/banquet-hall/": [
-        "63cda792d904fd7b5d1a6771daff5934",
+        "b591b61fe7469b330b452c86ce953dbe",
         "2026-12-22"
     ],
     "/worlds/heaven/bell-tower/": [
-        "0839699bccca332b29d82f34091fbc53",
+        "3498b621374a6d1635162a2a624a2b61",
         "2026-12-22"
     ],
     "/worlds/heaven/building-materials/": [
-        "5e202ee46636ba6f54eb2005976f7426",
+        "c107ce12c15f377dc864cc5b41c5b9ce",
         "2026-12-22"
     ],
     "/worlds/heaven/cloud-carriage/": [
-        "c1a5080057de917964ba10aa0cd07c49",
+        "c1c1e22e57300679c282d3cf918abffd",
         "2026-12-22"
     ],
     "/worlds/heaven/cloud-island/": [
-        "ea2cf0135c7ce0f4be0f0cb7cf6847f8",
+        "4702b539d0043031a3bf666fbece71b8",
         "2026-12-22"
     ],
     "/worlds/heaven/dove-statue/": [
-        "0b531e2e963894d666237896a11fccc6",
+        "c9dae9843eda38d330b941a19039074c",
         "2026-12-22"
     ],
     "/worlds/heaven/fountain-of-life/": [
-        "ca808a45675f6c05328f052fa791c78f",
+        "2348d756ea7cd8e48c8abfb26911caa4",
         "2026-12-22"
     ],
     "/worlds/heaven/fruit-donkey/": [
-        "6c4a72e39a579c6c851b2053e1e64430",
+        "0660a9a1dcb2f83a4f25f40b1a3c0583",
         "2026-12-22"
     ],
     "/worlds/heaven/garden-of-light/": [
-        "f3172d2e18b26e3cfc18524d8d5a8f9d",
+        "33577ec7f3db72d8a4c35996c5d606aa",
         "2026-12-22"
     ],
     "/worlds/heaven/garden-villa/": [
-        "d54975d40d1416940b432168d40402ed",
+        "746fb5ba5f87a9102cf314075fe70311",
         "2026-12-22"
     ],
     "/worlds/heaven/golden-chariot/": [
-        "125b745677fbd57fac45a223f7f8faa1",
+        "300948708c239f4ba90206431c009701",
         "2026-12-22"
     ],
     "/worlds/heaven/golden-track/": [
-        "ccccdafc19585755952443ff3de05f08",
+        "518e874a758d1eb87d93b936ce67aed0",
         "2026-12-22"
     ],
     "/worlds/heaven/hall-of-treasures/": [
-        "5e38e32bdd03f21bd0670ba673139f76",
+        "5e4ff7216c297db59e594ed129462376",
         "2026-12-22"
     ],
     "/worlds/heaven/hall-of-wisdom/": [
-        "8553215f3c84fddd5cea19347e66019f",
+        "27c34fd8f940685dfb7548135df55381",
         "2026-12-22"
     ],
     "/worlds/heaven/harp-workshop/": [
-        "4577d11367a870b88a6cd9377217ac4b",
+        "3432a8a190feb48decbe73b69866a9cb",
         "2026-12-22"
     ],
     "/worlds/heaven/house-of-many-rooms/": [
-        "8fa824891cb19467bbfe158506ebdb7b",
+        "68e2582bf0b536a6806b42b9ec44318a",
         "2026-12-22"
     ],
     "/worlds/heaven/lamp-tower/": [
-        "bb3ec00e5cd0bb51f5a5aa916f68811a",
+        "a7910c1c0223ec25e381b80beb1fb63b",
         "2026-12-22"
     ],
     "/worlds/heaven/lantern-circle/": [
-        "f8f651491b5310914a223195a743b597",
+        "88b5ce5550c35ec0290095ba4e51529a",
         "2026-12-22"
     ],
     "/worlds/heaven/light-crane/": [
-        "ffc8aa5490599cb37f62a54a645c2b2a",
+        "5876fe79e44463edc0d450a3213adac4",
         "2026-12-22"
     ],
     "/worlds/heaven/lily-garden/": [
-        "bbc11bebfe1b2594137634f77ce3ae6e",
+        "518d41cf01f66d7816061a464ebfaff9",
         "2026-12-22"
     ],
     "/worlds/heaven/marble-cottage/": [
-        "8d68e323810d1322483e515e2443fe87",
+        "a62f35e526bcb12668178606866cfaaf",
         "2026-12-22"
     ],
     "/worlds/heaven/palace-of-light/": [
-        "9c4d227fd410216a28132c23ac57af7f",
+        "1fe8249e5c0ada0a2e0b4e62c840d028",
         "2026-12-22"
     ],
     "/worlds/heaven/pearl-gate/": [
-        "6bd37da5595d2d086417c5a7ee1b87d0",
+        "365d6cc809e9728d98ecf51b82f5e7d3",
         "2026-12-22"
     ],
     "/worlds/heaven/people/": [
@@ -1088,31 +1092,31 @@
         "2026-12-22"
     ],
     "/worlds/heaven/prayer-chapel/": [
-        "84308b5c14de4396822985ae2d965587",
+        "7c7fa7b539d0b853a23f6c9d0b7c7565",
         "2026-12-22"
     ],
     "/worlds/heaven/rainbow-pavilion/": [
-        "46f855f63e03c455658ce7798ca070ac",
+        "5b2ae1e604246e7ae84d0e5bf4ad3e85",
         "2026-12-22"
     ],
     "/worlds/heaven/school-of-wisdom/": [
-        "6a9241f1e0d9f02556d37b3922247ead",
+        "362c83a017085b0e8d963f9bbbee5303",
         "2026-12-22"
     ],
     "/worlds/heaven/scroll-library/": [
-        "d17785923dd5407669472e7ca931c7af",
+        "c3e39e8e2963b1818ca1112c63aa88a8",
         "2026-12-22"
     ],
     "/worlds/heaven/sharing-pavilion/": [
-        "c322827fee3f9042efd9e9708b701d47",
+        "b3c9206878bea885ad7e7b8aed0bf432",
         "2026-12-22"
     ],
     "/worlds/heaven/sky-bridge/": [
-        "e8e1df88d24070466ddd906162e29f51",
+        "037b570cbccb5bd39fd539fc69f94065",
         "2026-12-22"
     ],
     "/worlds/heaven/spring-pool/": [
-        "ad55dd97e98ff757bf3851f347030b47",
+        "8ef3656f77e96912f5d6f5bba1ab6c60",
         "2026-12-22"
     ],
     "/worlds/heaven/story/": [
@@ -1120,19 +1124,19 @@
         "2026-12-22"
     ],
     "/worlds/heaven/swan-boat/": [
-        "112f6af9a02b71017f91870cf28b3234",
+        "71ed9b967888f4422a6ecd299bc4aa4c",
         "2026-12-22"
     ],
     "/worlds/heaven/tree-of-life/": [
-        "7d189264f58447da5d7c3982669a949b",
+        "538e0d7e9ec254d8b4c5614ad94d565a",
         "2026-12-22"
     ],
     "/worlds/heaven/victors-arena/": [
-        "6fcc0144bddb4be27f12445dbe57cb8d",
+        "742843e983cdd11693bce5b588bc23bc",
         "2026-12-22"
     ],
     "/worlds/heaven/welcome-hall/": [
-        "5d18ad2be52b7cf57b338a0a89e039e3",
+        "a4aede5904e4020b978b703d2c920b80",
         "2026-12-22"
     ],
     "/worlds/medieval/": [
@@ -1140,107 +1144,107 @@
         "2026-12-22"
     ],
     "/worlds/medieval/abbey/": [
-        "9642400c80d573add9c2543f5a66650b",
+        "6bb5b417c53ddbecca8f33f54f387ca4",
         "2026-12-22"
     ],
     "/worlds/medieval/archery-butts/": [
-        "6eaf1981574d102c92733df78c5cd61b",
+        "bde449d33871be5d202720c213cfdc03",
         "2026-12-22"
     ],
     "/worlds/medieval/bakery/": [
-        "567483fe06ea6ed44ca7c938a6f4568e",
+        "a1e8da48344f5a8647d8c13e6d940f1d",
         "2026-12-22"
     ],
     "/worlds/medieval/bell-tower/": [
-        "d1826b931b5a031b0ae10a42f04f3493",
+        "0530a93e167a2ad5d47fe59e85fca2d5",
         "2026-12-22"
     ],
     "/worlds/medieval/blacksmith/": [
-        "b3729c0f95a045e05b0b389aa805ad33",
+        "6941de6a8b3dc40a6b8b7df691f5fc0e",
         "2026-12-22"
     ],
     "/worlds/medieval/building-materials/": [
-        "c623a767f22101b721c70b99eb49127f",
+        "8355f9c2ec608b20ad685dc370a9a63c",
         "2026-12-22"
     ],
     "/worlds/medieval/chapel/": [
-        "d923bb02465938b49f99eea5b6f34dbf",
+        "6e310fffc40ca3a42d76e80b08ba64a0",
         "2026-12-22"
     ],
     "/worlds/medieval/covered-wagon/": [
-        "8d3f310fcb1f23d3d1f1862192840abb",
+        "c2b5bc4134c77ab2ec9471728cb9224e",
         "2026-12-22"
     ],
     "/worlds/medieval/crane/": [
-        "3cf95ad39c3cedb91c0ced704277b568",
+        "23e8ad3341fdf9f1389d85dd409b9f6d",
         "2026-12-22"
     ],
     "/worlds/medieval/donkey-cart/": [
-        "adae94c69a9865a8abc43ed5c21c6f4e",
+        "eb654f64a5707c5257e2f30487e0c1ec",
         "2026-12-22"
     ],
     "/worlds/medieval/farmstead/": [
-        "a306a2c39008ec523744835867522fd7",
+        "d2072478d6c8c544ffbef379c7fc081d",
         "2026-12-22"
     ],
     "/worlds/medieval/feast-hall/": [
-        "35150f1cf25afdb14fab058f20fc11e1",
+        "adbb7ba707789e7b363630b78248315f",
         "2026-12-22"
     ],
     "/worlds/medieval/gatehouse/": [
-        "fbec31240355feede233ae56e09ce3ff",
+        "982d9f84dc9b4b77053780b3821ab7a5",
         "2026-12-22"
     ],
     "/worlds/medieval/great-hall/": [
-        "11e21cb17e3f3f47d7c9685a4a4c8156",
+        "362fb66bec9bcb1c15834ee707c0504b",
         "2026-12-22"
     ],
     "/worlds/medieval/guild-hall/": [
-        "b7670f11b2605e5fe04b2895528f166d",
+        "d127450d73a97a9d61727a6eda72f7de",
         "2026-12-22"
     ],
     "/worlds/medieval/hay-cart/": [
-        "56a89fdae1a016246eb223796fab4556",
+        "e0688d23abf1f91afc1c5c1a338bda1e",
         "2026-12-22"
     ],
     "/worlds/medieval/herb-garden/": [
-        "0edeabdf417d7a68de600e2f96ea2829",
+        "fbf3c9773491bc42dd7b4edee078eba4",
         "2026-12-22"
     ],
     "/worlds/medieval/horse-and-rider/": [
-        "9aed3058a0cdb4bb9c3b2457f6d22d5a",
+        "0827da93a4bd91ef9ac132f8cdb60571",
         "2026-12-22"
     ],
     "/worlds/medieval/kitchen/": [
-        "d07869556920b953282626e301aa73ba",
+        "d160caefb84f1efcabe93bb9544f3a2f",
         "2026-12-22"
     ],
     "/worlds/medieval/knight-statue/": [
-        "ee14daa7dc85342e73630aa5b2113a4c",
+        "4cd3559b673dc40955f75d3319baf667",
         "2026-12-22"
     ],
     "/worlds/medieval/manor-house/": [
-        "60ee44691f0466e073c6e037fc9dfdc9",
+        "6cdaff1e565174d098c34ff83a8454a9",
         "2026-12-22"
     ],
     "/worlds/medieval/market-cross/": [
-        "aa29c7fee288a7ccd517ccaf7fef8d6b",
+        "f3a57a0844e3fb7383d0e0012ffbc2b1",
         "2026-12-22"
     ],
     "/worlds/medieval/market-hall/": [
-        "c3df36cd3096da972006e3b197d4abef",
+        "c7b5cae84c9306499a38519b5fa22955",
         "2026-12-22"
     ],
     "/worlds/medieval/merchants-house/": [
-        "df21fe066821c61fdb3ddd16543f0ed3",
+        "657366a0d51765020e3f2f079bad0e8b",
         "2026-12-22"
     ],
     "/worlds/medieval/orchard/": [
-        "1f2b072f6c2da5cbebb90ef8a1651da2",
+        "ce4b4ad25c8726ace0c3df23a4b9e418",
         "2026-12-22"
     ],
     "/worlds/medieval/peasant-cottage/": [
-        "e165537e3b88ab6fcbc6024e13a056d9",
+        "c29aa818f94766eaa1cc1be17a1851af",
         "2026-12-22"
     ],
     "/worlds/medieval/people/": [
@@ -1248,51 +1252,51 @@
         "2026-12-22"
     ],
     "/worlds/medieval/royal-castle/": [
-        "d6a78c98fedbbd8592f1fe1d568046e4",
+        "6b0c8a0f8a2bf1fae031a48ffd13dba1",
         "2026-12-22"
     ],
     "/worlds/medieval/scriptorium/": [
-        "d3ee8dca17a1fed4d8ea54113ed3f5de",
+        "d1f5119cb3bcd5d4ed02c6d95996289a",
         "2026-12-22"
     ],
     "/worlds/medieval/shepherds-cottage/": [
-        "7c7b8357b3166320be6bad3e8c28c870",
+        "f5e5ca89f180ac935b3b7cee91c480da",
         "2026-12-22"
     ],
     "/worlds/medieval/tournament-field/": [
-        "8b8f5c38d2f079699e23215e5ec12414",
+        "33775455bb6cda78eb20e5f4a6648ef2",
         "2026-12-22"
     ],
     "/worlds/medieval/tower-house/": [
-        "3ad1b575837ffb81ea8c851c7c84874b",
+        "c490500756f692c50f85a8bc665f302e",
         "2026-12-22"
     ],
     "/worlds/medieval/town-house/": [
-        "dc9241069bb52c2dafb5842f55b7b7d4",
+        "079f1d8f3fa8520a6f99dc27c4de30bb",
         "2026-12-22"
     ],
     "/worlds/medieval/training-yard/": [
-        "cd9e0a1f1619293d9cb2f0e59ee8f30c",
+        "60ca4e75de45e80206c5646ce7325683",
         "2026-12-22"
     ],
     "/worlds/medieval/university/": [
-        "5c594c5876645aa058f4d08ae72a0af0",
+        "6e128738e133b5a008539b0ba8866ee3",
         "2026-12-22"
     ],
     "/worlds/medieval/village-school/": [
-        "97739e2a9c3557ba18b41a289f138ec2",
+        "b7c7c7523c5e3a74dac9d3467c5e68f9",
         "2026-12-22"
     ],
     "/worlds/medieval/village-well/": [
-        "cba0587ccfd00ce770ecf6a29602f589",
+        "6039483005473b3f5e6a71189b5e2112",
         "2026-12-22"
     ],
     "/worlds/medieval/watchtower/": [
-        "1e86ac5ea985ba30e2e6e542f360d351",
+        "3f9924c93bfe8c57276812413799d6af",
         "2026-12-22"
     ],
     "/worlds/medieval/windmill/": [
-        "e35e73d17cd5ad77462aa134823819c6",
+        "919caa030c8d85dd2b5652c6d6091be3",
         "2026-12-22"
     ],
     "/worlds/modern/": [
@@ -1300,79 +1304,79 @@
         "2026-12-22"
     ],
     "/worlds/modern/apartment-building/": [
-        "cfd280fc0881b2d88cc715910027d20b",
+        "07a6536ed1892485f0872cb6bbf026b2",
         "2026-12-22"
     ],
     "/worlds/modern/building-materials/": [
-        "acccd496d45b717c267c892ac5b48aa2",
+        "b9e82b2050d7b80446793404633c585e",
         "2026-12-22"
     ],
     "/worlds/modern/capitol/": [
-        "c01df1aea392a0201c7ba6f90757487e",
+        "83bec46c0b91514709f8e38c25e9c55a",
         "2026-12-22"
     ],
     "/worlds/modern/clock-tower/": [
-        "d53dd3251a1a74b091a049b5596af4b5",
+        "b5424da30a4924eece6de07f8c99eedd",
         "2026-12-22"
     ],
     "/worlds/modern/community-center/": [
-        "7fb5344f549f5a364cf662fbd552ac01",
+        "5102c3da7a99cc6997a1b7a229c7e7ab",
         "2026-12-22"
     ],
     "/worlds/modern/community-garden/": [
-        "998c2fa81214d669b17df0e163018515",
+        "a7c21484d625aacfb55f355c2365a8dd",
         "2026-12-22"
     ],
     "/worlds/modern/corner-store/": [
-        "884d5495817142ea5296dd59a9561df2",
+        "144fc758acdcd9d9e1d74df711b0aafb",
         "2026-12-22"
     ],
     "/worlds/modern/cultural-center/": [
-        "2f703b12f0435d1320f814b4ab2e2613",
+        "fb2fe5c859b4fecc26d867a1c6ca786c",
         "2026-12-22"
     ],
     "/worlds/modern/delivery-van/": [
-        "aa9bb2e5e65bced920a1c5911192e1ff",
+        "eb5c70d9785bd01d367b87a3f0044b48",
         "2026-12-22"
     ],
     "/worlds/modern/family-car/": [
-        "fa611453bcff07380cb97c234a536f35",
+        "50a1ca4d40c2ce9fd4c16c27b1538657",
         "2026-12-22"
     ],
     "/worlds/modern/fire-lookout/": [
-        "cbe4abbd63efbdf0f5c8d3d2f74e6bcb",
+        "549518e68cbaa1285361e7cf52c44b45",
         "2026-12-22"
     ],
     "/worlds/modern/gathering-circle/": [
-        "77886c59ba3d79980e4d62dc5526374d",
+        "601869ffd0527813c92188875d41786c",
         "2026-12-22"
     ],
     "/worlds/modern/health-clinic/": [
-        "604a73461288e5058b130ea2abcd11d5",
+        "8a8302fed4ed195964b9b3c40ffe78a4",
         "2026-12-22"
     ],
     "/worlds/modern/lighthouse/": [
-        "905b10c79116a78e6076908607050727",
+        "86031d2b08b280560f689f708b6a7392",
         "2026-12-22"
     ],
     "/worlds/modern/memorial/": [
-        "1e6eed2bbc21093c9e0d1c60e249b643",
+        "44e591d57646232db41a83afa0f534d6",
         "2026-12-22"
     ],
     "/worlds/modern/mixed-use-building/": [
-        "7752aa2fa38bd7f4dd5a3390473707d5",
+        "520b62f615497745ef1c6cd2cdd15109",
         "2026-12-22"
     ],
     "/worlds/modern/office-building/": [
-        "330d0c41150d4204467a585a0648c8b9",
+        "ebdb7232fcd80b565db3ab292bd617b7",
         "2026-12-22"
     ],
     "/worlds/modern/older-home/": [
-        "c9727021d8ff0aeec1a0ced8c9f52da7",
+        "4e81db89b82450803e45a94a319e780e",
         "2026-12-22"
     ],
     "/worlds/modern/park-pond/": [
-        "c63128362b158cc03cf3b0a551ea9ce7",
+        "49bae564b08c6850b7a328a87b1dd4e9",
         "2026-12-22"
     ],
     "/worlds/modern/people/": [
@@ -1380,59 +1384,59 @@
         "2026-12-22"
     ],
     "/worlds/modern/pickup-truck/": [
-        "a2b356e5a15181ec88a92a62f01507b5",
+        "cc93be1b1548ca1007dec17d2ca12b04",
         "2026-12-22"
     ],
     "/worlds/modern/place-of-worship/": [
-        "50239091aaea00b837dd9f4f91dac88e",
+        "07b749ae8ca38eccc1ebce7c4f05a0db",
         "2026-12-22"
     ],
     "/worlds/modern/playground/": [
-        "a07d33bf0ba9a8a2838e0f897fe60b7f",
+        "966b594074dfcde11ba09e6a91d692ee",
         "2026-12-22"
     ],
     "/worlds/modern/plaza-fountain/": [
-        "34d1e8d6c88e5a7604c31873520eae3a",
+        "683e360ed076ee6e1c0f0ec4ca1ad1fe",
         "2026-12-22"
     ],
     "/worlds/modern/public-art/": [
-        "678fb336977b900ff1d1830184798253",
+        "3e39cf366d33c7843d1d2d2890808b62",
         "2026-12-22"
     ],
     "/worlds/modern/public-library/": [
-        "7463a98d41ab6811bc0099cff9d285c4",
+        "33ec2a9d714d4f39ca88b6c2f49ca162",
         "2026-12-22"
     ],
     "/worlds/modern/recreation-center/": [
-        "19ab4b8ae93b8c13cdb1dc08dc75d59e",
+        "b9357f9e7ffcf3866c58285a93dc87bf",
         "2026-12-22"
     ],
     "/worlds/modern/residential-tower/": [
-        "2ed91ba21bdf8c4bc6fa099e39d85d3a",
+        "ba65ee5d59ff5c1401334a84e651ae60",
         "2026-12-22"
     ],
     "/worlds/modern/school/": [
-        "6119b1a0575d7d3f4da1c0af581f500a",
+        "285519d315c27a2777fd4c0676a5651b",
         "2026-12-22"
     ],
     "/worlds/modern/science-center/": [
-        "425d77d0d3bfe8e5cfdd4b1af217de6c",
+        "4b483255cbf397c1942458d612243749",
         "2026-12-22"
     ],
     "/worlds/modern/single-family-house/": [
-        "2c062770b577a8a21f43e37b1a1ca9c2",
+        "a3a728d4efc26f112cfa799f8a9b0e70",
         "2026-12-22"
     ],
     "/worlds/modern/skyscraper/": [
-        "e439eaf0b37ac0724ffaf9b05d18f4cd",
+        "9df56f45081bcacde0ed59f0654bc8db",
         "2026-12-22"
     ],
     "/worlds/modern/sports-field/": [
-        "380b3278378cb3174303b3f45999f6ca",
+        "610b816456ceaf94434906aab94a10c6",
         "2026-12-22"
     ],
     "/worlds/modern/stadium/": [
-        "cad4fc19e58ec27d38950c3df884f79b",
+        "c9fcfb01bdc821f5699e3e2bbe151d31",
         "2026-12-22"
     ],
     "/worlds/modern/streets-crosswalks/": [
@@ -1440,23 +1444,23 @@
         "2026-12-22"
     ],
     "/worlds/modern/suburban-house/": [
-        "0fbb2a14712230d9dca3b0d1003b632e",
+        "eb5555b7a43ec923f11fc37a1f42d5a7",
         "2026-12-22"
     ],
     "/worlds/modern/taxi/": [
-        "26561bcc2321380eb61d6ee9f8489427",
+        "67768f0cc8c983aa6d8ad34ea231a7f0",
         "2026-12-22"
     ],
     "/worlds/modern/tower-crane/": [
-        "50a3c4a4a00cfc6e58c6011043d868ce",
+        "e3dafe930185926e8c89b38e31a75c4c",
         "2026-12-22"
     ],
     "/worlds/modern/town-hall/": [
-        "84bae53ad8eaa69b6b572a3037885bd1",
+        "b30a7d6560e5727fc28571fc06bb308d",
         "2026-12-22"
     ],
     "/worlds/modern/warehouse/": [
-        "1f8f65bd362e00e6399b1b239d456f78",
+        "5c3dd374f5b364c87e8dc16c6ee8b4fd",
         "2026-12-22"
     ],
     "/worlds/modern/water-system/": [
@@ -1464,111 +1468,111 @@
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "97767a6a75215b85910a6f873381c687",
+        "175d88053df4ee894130d8d46ba624a6",
         "2026-12-22"
     ],
     "/worlds/roman/amphitheater/": [
-        "f23fb35799acb58f7be2fb0eb716f184",
+        "f7a358fbe5b820b64476ce65c89555aa",
         "2026-12-22"
     ],
     "/worlds/roman/apartment-block/": [
-        "689686fa5dda600d135efe40c081bf61",
+        "3f0317054533787bbed2e072419ccd35",
         "2026-12-22"
     ],
     "/worlds/roman/aqueduct/": [
-        "6fb595273574fe9c2dd3c6964afd42f3",
+        "995fd4f5841668b204a2c8926468fb82",
         "2026-12-22"
     ],
     "/worlds/roman/basilica/": [
-        "a1e21eaff598488ccfc8dbfae209d161",
+        "57e6639012c15f9848ef84f2fa3aed2d",
         "2026-12-22"
     ],
     "/worlds/roman/building-materials/": [
-        "ce7a49874b95a247f282d817d9af1893",
+        "e8fa2a858d306de864310103218c0a6d",
         "2026-12-22"
     ],
     "/worlds/roman/chariot/": [
-        "61c44e7a557473e722fb1326ef9a0d60",
+        "b639b0b54c7d923511c1deb23348287f",
         "2026-12-22"
     ],
     "/worlds/roman/circus/": [
-        "473180c359435c45dd044e51b7d5d784",
+        "d0b89238372e1416b50f6ad3ab54820a",
         "2026-12-22"
     ],
     "/worlds/roman/city-walls/": [
-        "01ea618d4fb0d9413cd56aee19fe750d",
+        "5d7f5e3e88b0715247b2206447a9324d",
         "2026-12-22"
     ],
     "/worlds/roman/crane/": [
-        "a73bf79e3b7013fe85dc16cb229f7174",
+        "9dc365555d57c0aa5269c27492fc81cd",
         "2026-12-22"
     ],
     "/worlds/roman/curia/": [
-        "1b4bd9f50c0f6424dee539d94d5e793d",
+        "b8435e00e7351484e138af89662b995b",
         "2026-12-22"
     ],
     "/worlds/roman/domus/": [
-        "b3db1eb93410081332b0ff0da1ffa078",
+        "3cd7effb17440218f9162a885177d575",
         "2026-12-22"
     ],
     "/worlds/roman/donkey-cart/": [
-        "280144414e9a461ff7e19e8036921bf5",
+        "19c85d5b56d683857609889deafc1ca2",
         "2026-12-22"
     ],
     "/worlds/roman/farmhouse/": [
-        "8d0c6d0b6f0843d5f02d060dd43bfed6",
+        "c782ecbd9e173c0a61c47a16cb06a1bf",
         "2026-12-22"
     ],
     "/worlds/roman/forum/": [
-        "117a7810de021e110a7801f6ae558eb5",
+        "804a0969ac0746724bb9ac25c207a99d",
         "2026-12-22"
     ],
     "/worlds/roman/garden/": [
-        "1684dbd9f02d1bcbca9d5ec892ce84a3",
+        "588a117f8477c63250c41d8feada5632",
         "2026-12-22"
     ],
     "/worlds/roman/gladiator-school/": [
-        "d77626050e5ca13d874ae33dcce7f522",
+        "f0aa0f8459d63c7e343048a58577efd0",
         "2026-12-22"
     ],
     "/worlds/roman/imperial-palace/": [
-        "e6122930c414ac1745f0115c86321b50",
+        "8687c7795ce0967c8e90304b4d2fe5e2",
         "2026-12-22"
     ],
     "/worlds/roman/imperial-statue/": [
-        "0de3219319431a37864cb432f632fae4",
+        "8c272ac3227d69f535efe7dee678842e",
         "2026-12-22"
     ],
     "/worlds/roman/inn/": [
-        "d3bcec042a3ea7fec4cdbe01b8e944e9",
+        "88caee8ebd6b1ebd246895ffea0b89ad",
         "2026-12-22"
     ],
     "/worlds/roman/library/": [
-        "246bb2861a7d30ddd0b09a8cd25f88f0",
+        "d05dafbec718b1deffb11844cd42e4cf",
         "2026-12-22"
     ],
     "/worlds/roman/lighthouse/": [
-        "f20c633d3237fb97e8b16f1d739c0faf",
+        "a76c8fb801f1dab4bb0ea2ab0f22b41f",
         "2026-12-22"
     ],
     "/worlds/roman/litter/": [
-        "286d80fe660bd20889ed189b796cbfdf",
+        "3856a0b0823214176d45e403a3e9d9d7",
         "2026-12-22"
     ],
     "/worlds/roman/mausoleum/": [
-        "08f61cf93f0612d5b0d99794b72e80b2",
+        "19543eb892f7b1617a843266e08a68b0",
         "2026-12-22"
     ],
     "/worlds/roman/olive-grove/": [
-        "808b208a1f1561e4c67b118aa2d68faa",
+        "c01dd2a3bd52ec463adca72735c2fc20",
         "2026-12-22"
     ],
     "/worlds/roman/ox-cart/": [
-        "7ad635c9f192b52dff532c8802909ebf",
+        "ecf310ccb9f5d4958d4acf4d0d2f2558",
         "2026-12-22"
     ],
     "/worlds/roman/pantheon/": [
-        "26114c47805a3ddccb683ba404b32ef5",
+        "90100df3d349a442b8c2aaf08920864e",
         "2026-12-22"
     ],
     "/worlds/roman/people/": [
@@ -1576,55 +1580,55 @@
         "2026-12-22"
     ],
     "/worlds/roman/public-baths/": [
-        "1280e2be52ab805ea0a16e822d16b090",
+        "6043b55d9fa13ca7ef66f9d75eb4cb26",
         "2026-12-22"
     ],
     "/worlds/roman/public-fountain/": [
-        "78aa39f0fc10523b8b506b383090acdc",
+        "b71c9e0b88ced58fd6e34eb73d555aab",
         "2026-12-22"
     ],
     "/worlds/roman/records-office/": [
-        "bbfbd50b0b26909c7fac87889a4576c9",
+        "461a9e975bfbbbf355227749484360c2",
         "2026-12-22"
     ],
     "/worlds/roman/school/": [
-        "7ceb2f6f9af1ea00ff7b22e8b5e57757",
+        "1048040566a30f8d581b10d51887881f",
         "2026-12-22"
     ],
     "/worlds/roman/shop/": [
-        "e5feb8f40166c9ec141f5f88f91abd88",
+        "b38a5f58cb100d947f94e03629a8ac1f",
         "2026-12-22"
     ],
     "/worlds/roman/street-food/": [
-        "90f153c6382ae87d0a0b2a5af28a179d",
+        "061bd3c1efe1385b65f7d0d472fc0b9a",
         "2026-12-22"
     ],
     "/worlds/roman/temple-of-vesta/": [
-        "79243eac6265926c592de106cb5f0ffa",
+        "7cb1c8f1bac0d62ad3308695d6882c59",
         "2026-12-22"
     ],
     "/worlds/roman/temple/": [
-        "06a7c79d289f613337b1a58e7f261538",
+        "d2c8b14c0d116266df9c6df0b4c04885",
         "2026-12-22"
     ],
     "/worlds/roman/treasury/": [
-        "4526c7a3e9be514206a7d84951da1c23",
+        "2fbf6b27f585000a7bed199cf98ab702",
         "2026-12-22"
     ],
     "/worlds/roman/triumphal-arch/": [
-        "3154c405590e6cc727d10d0a1bffd3c3",
+        "d1fb7ad99f3834d7019983621a7941eb",
         "2026-12-22"
     ],
     "/worlds/roman/victory-column/": [
-        "1e6e65fdc890c40f23beb414c1426d9a",
+        "521a3b279d9c7110546d6bdf69b7930b",
         "2026-12-22"
     ],
     "/worlds/roman/villa/": [
-        "f6139acb9cf6c9918950188aa446e115",
+        "b29fe05cfcf5ae4efffdb9989b7baef9",
         "2026-12-22"
     ],
     "/worlds/roman/warehouse/": [
-        "bebeb47c0da80ad5798ab0e5a9d6cad6",
+        "72f9d1489d7701fef014ac696ce6469f",
         "2026-12-22"
     ]
 }

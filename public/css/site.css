@@ -1794,6 +1794,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .wm-pic { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; height: 132px; margin-bottom: .6rem; overflow: hidden; background: color-mix(in srgb, var(--accent) 11%, #fff); }
 .wm-pic img { width: auto; height: 122px; max-width: none; }
 .wm-fill .wm-pic img { width: 100%; height: 100%; object-fit: cover; }
+.wm-race .wm-pic img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 90% 50%; }
 .wm-people .wm-pic img { height: 104px; margin-inline: -21px; }
 .wm-tour .wm-pic img:first-child { margin-right: -34px; }
 .wm-tour .wm-pic img:last-child { height: 104px; }
@@ -2140,6 +2141,17 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .play-hiero h2 { margin: 0; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); line-height: 1.12; text-wrap: balance; }
 .pa-hiero { display: grid; place-items: center; background: linear-gradient(#efd9a6, #f7e8c4); }
 .pa-hiero svg { width: 76%; height: auto; }
+/* The chariot race as a band: a piece of the track with the words on the sand (race_band() in build/race.php) */
+.race-band { position: relative; display: block; aspect-ratio: 5; margin-top: 1rem; overflow: hidden; border: 1px solid #b99a66; border-radius: 26px; background: #e6c88f; color: #3a2413; text-decoration: none; }
+.race-band img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transition: transform .3s; }
+.race-band:hover img { transform: scale(1.015); }
+.race-band-text { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; padding-left: 1.7rem; font-size: 1.08rem; }
+.race-band-text b { font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem)/1.1 var(--serif); }
+.race-band-text .btn { margin-top: .4rem; }
+.race-band-wrap { margin-bottom: 1.8rem; }
+@media print { .race-band-wrap { display: none; } }
+.pa-race { background: #e6c88f; }
+.pa-race img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 89.5% 50%; }
 .wm-hiero .wm-pic { align-items: center; background: #efd9a6; }
 .wm-hiero .wm-pic svg { width: 88%; height: auto; }
 .tm-names svg { width: 104px; max-width: 96%; height: auto; }
@@ -2151,6 +2163,8 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .hub-cards .what { font-size: .95rem; line-height: 1.45; }
 .hub-cards .pa-pass { flex-wrap: wrap; align-content: center; gap: 2px; }
 .hub-more { padding-top: .5rem; }
+.pa-place { display: grid; place-items: center; background: radial-gradient(circle at 50% 60%, #fff, #f6e7c4 78%); }   /* "More from Ancient Egypt", "… Ancient Rome": a whole building on a card */
+.pa-place img { width: 94%; height: 190px; object-fit: contain; }
 .hub-more h2 { margin: 0; font-size: clamp(1.4rem, 1.2rem + .7vw, 1.75rem); }
 .hub-more .sec-row { align-items: center; margin-bottom: .8rem; }
 .pa-tour { display: flex; align-items: flex-end; justify-content: center; gap: 10px; background: radial-gradient(circle at 50% 80%, #fff, #e6e0f2 75%); }
@@ -2185,7 +2199,15 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .play-big-go .btn { padding: .75rem 1rem; font-size: 1.02rem; }
   .play-big-pic span { right: .7rem; bottom: .4rem; padding: .25rem .75rem; font-size: .85rem; }
 }
+@media (max-width: 1100px) {   /* narrower: the words beside the picture, on a phone under it */
+  .race-band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); aspect-ratio: auto; }
+  .race-band img { position: relative; order: 1; height: 176px; object-position: 94% 50%; }
+  .race-band-text { position: relative; padding: .8rem .6rem .8rem 1.3rem; background: #f7e8c4; font-size: 1rem; }
+}
 @media (max-width: 640px) {
+  .race-band { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .race-band img { order: 0; height: 140px; object-position: 96% 50%; }
+  .race-band-text { padding: .9rem 1.2rem 1.1rem; }
   .play-tops { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .play-scribe { display: none; }
   .play-big-text { padding: .3rem 1.2rem 1.2rem; }

@@ -37,6 +37,7 @@ foreach (TEACH_UNITS as $id => [$name, $tab, $w, $pic, $slugs, $more]) {
   foreach ($more as $m) {
     if ($m === 'hunt') $item = ["/worlds/$w/#hunt", 'Play', 'Map hunt in ' . $theWorld($w), '<span class="tm-pic tm-lens">' . thumb_img(thumb($w, $WORLDS[$w]['card'])) . '</span>'];
     elseif ($m === 'names') $item = ['/play/hieroglyphs/', 'Play', 'Names in hieroglyphs', '<span class="tm-pic tm-names">' . hg_svg(['s', 'a', 'm']) . '</span>'];
+    elseif ($m === 'race') $item = ['/play/chariot-race/', 'Play', 'Chariot race', '<span class="tm-pic tm-race">' . race_strip_img() . '</span>'];
     elseif ($m === 'story') $item = ["/stories/$w/", 'Read', 'Picture-book story', '<span class="tm-pic tm-story">' . story_img($w, 1, 3, '', '(max-width: 640px) 80px, 104px') . '</span>'];
     elseif (str_starts_with($m, 'build:')) {
       [$bName, , , $bPic] = CHALLENGES[substr($m, 6)];

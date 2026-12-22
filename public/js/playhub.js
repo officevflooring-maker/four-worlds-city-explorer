@@ -9,6 +9,7 @@
   var count = function (o) { return o && typeof o === 'object' ? Object.keys(o).length : 0; };
   var best = function (n, after) { return n ? 'Your best: ' + n + after : ''; };
   var MINE = {
+    'chariot-race': function () { var r = get('atlas.race'), n = r ? Math.floor(Number(r.wins)) : 0; return n > 0 ? 'Races won: ' + n : ''; },
     'shadows': function () { return best(most('atlas.shadows'), ' of 10'); },
     'zoom': function () { return best(most('atlas.zoom'), ' of 30'); },
     'odd-one-out': function () { return best(most('atlas.odd'), ' of 10'); },

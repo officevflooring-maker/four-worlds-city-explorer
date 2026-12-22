@@ -1,0 +1,209 @@
+/* The chariot race (/play/chariot-race/) and race day on the chariot's page. The picture of the circus, two canvases (ruts
+   in the sand, and the chariots), then the wall with everything that stands on it, so a chariot drives behind the obelisk. */
+.t-red { --t: #c8372d; --td: #8f1f19; --ti: #fff; }
+.t-white { --t: #f7f2e6; --td: #8a7b60; --ti: #17202b; }
+.t-blue { --t: #2f6fc0; --td: #1c4680; --ti: #fff; }
+.t-green { --t: #2f8545; --td: #1d5f2f; --ti: #fff; }
+
+.rc { padding-block: 12px 20px; --stage: min(100%, max(620px, (100vh - 190px) * 1180 / 460)); }
+.rc-head { width: var(--stage); margin-inline: auto; display: flex; align-items: baseline; gap: 4px 18px; flex-wrap: wrap; margin-bottom: 8px; min-height: 44px; }
+.rc-head h1 { font-size: 2rem; margin: 0; }
+.rc-head p { margin: 0; color: #2f3a48; font-size: 1.1rem; }
+.rc-stage { position: relative; width: var(--stage); aspect-ratio: 1180 / 460; margin-inline: auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rc-stage:focus { outline: none; }
+.rc-ground img, .rc-marks, .rc-run, .rc-wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rc-marks, .rc-run, .rc-wall { pointer-events: none; }
+.rc-tall { display: none; }
+.racing .rc-stage { cursor: pointer; }
+.rc-on, .rc-on body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+
+/* What moves on the wall: an egg comes down and a dolphin turns over for every lap. */
+.rc-egg, .rc-dolphin { transition: transform .6s cubic-bezier(.5, 0, .7, 1.4), opacity .4s; }
+.rc-egg.gone { transform: translateY(16px) scale(.4); opacity: 0; }
+.rc-dolphin.gone { transform: scaleY(-1); opacity: .75; }
+.rc-egg.off, .rc-dolphin.off { opacity: 0; transition: none; }
+.rc-leaf { transition: transform .35s ease-out; }
+.open .rc-leaf { transform: rotate(-82deg); }
+.open .rc-leaf-2 { transform: rotate(82deg); }
+.rc-doors, .rc-cloth { visibility: hidden; }
+.racing .rc-doors { visibility: visible; }
+.racing.cloth .rc-cloth { visibility: visible; animation: rc-fall .7s ease-in both; }
+.racing.open .rc-cloth { animation: rc-lie 2.4s both; }
+@keyframes rc-fall { 0% { transform: translate(-204px, 8px) scale(.45); } 40% { transform: translate(-188px, 2px) scale(.95) rotate(-24deg); } 100% { transform: translate(-166px, 8px) scale(1.25) rotate(14deg); } }
+@keyframes rc-lie { 0%, 70% { transform: translate(-166px, 8px) scale(1.25) rotate(14deg); opacity: 1; } 100% { transform: translate(-166px, 8px) scale(1.25) rotate(14deg); opacity: 0; } }
+
+/* During the race: the lap, the places, sound and stop. They sit in the row of the heading. */
+.rc-hud { position: absolute; right: 0; bottom: calc(100% + 8px); display: none; align-items: center; gap: 14px; background: var(--bg); padding-left: 14px; }
+.racing .rc-hud { display: flex; }
+.rc-lap { font: 700 1.25rem/1 var(--serif); min-width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
+.rc-rank { position: relative; list-style: none; margin: 0; padding: 0; width: 392px; height: 36px; }
+.rc-rank li { position: absolute; left: 0; top: 0; width: 92px; height: 36px; border-radius: 999px; background: var(--t); color: var(--ti); border: 2px solid var(--td); display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 .95rem/1 var(--sans); transform: translateX(calc(var(--at, 0) * 100px)); transition: transform .35s; }
+.rc-rank li.me { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); z-index: 1; }
+.rc-rank b:not(:empty)::after { content: '.'; }
+.rc-tools { display: flex; gap: 8px; }
+.rc-sound { display: inline-flex; align-items: center; gap: 5px; }
+.rc-sound .rc-waves { opacity: 0; }
+.rc-sound[aria-pressed="true"] .rc-waves { opacity: 1; }
+
+.rc-call { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; font: 700 clamp(2.4rem, 7vw, 4.4rem)/1 var(--serif); color: #fff; background: rgb(23 32 43 / .82); padding: .22em .5em .28em; border-radius: .3em; white-space: nowrap; transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .6, 1); z-index: 3; }
+.rc-call.on { opacity: 1; transform: translate(-50%, -50%); }
+.rc-call.go { background: #1d6b35; }
+
+/* One button for each player, in the corners. */
+.rc-pad { position: absolute; width: clamp(64px, 9.5vmin, 104px); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--td); background: var(--t); color: var(--ti); padding: 0; box-shadow: 0 5px 0 var(--td); cursor: pointer; touch-action: none; z-index: 2; -webkit-tap-highlight-color: transparent; }
+.rc-pad kbd { font: 700 1.6rem/1 var(--sans); }
+.rc-pad.on { transform: translateY(4px); box-shadow: 0 1px 0 var(--td); filter: brightness(1.12); }
+.rc-pads .rc-pad { left: 0; bottom: 0; }
+.rc-pads [data-spot$="-1"] { left: auto; right: 0; }
+.rc-pads [data-spot="3-1"], .rc-pads [data-spot="4-1"] { left: 0; right: auto; top: 0; bottom: auto; }
+.rc-pads [data-spot="3-2"], .rc-pads [data-spot="4-3"] { left: auto; right: 0; }
+.rc-pads [data-spot="4-2"] { left: auto; right: 0; top: 0; bottom: auto; }
+
+/* Before and after the race. */
+.rc-panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, 100% - 20px); margin: 0; padding: 16px 20px; background: rgb(255 253 247 / .97); border-radius: 18px; box-shadow: 0 0 0 1px rgb(122 90 54 / .4), 0 14px 40px rgb(66 38 10 / .4); display: grid; gap: 12px; z-index: 4; -webkit-user-select: text; user-select: text; }
+.rc-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.rc-teams { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rc-team { position: relative; width: 100%; display: grid; justify-items: center; gap: 2px; padding: 8px 4px 8px; border: 3px solid transparent; border-radius: 14px; background: #f1ddb2; color: var(--ink); font: 700 1.05rem/1.2 var(--sans); cursor: pointer; }
+.rc-team:hover:not(:disabled) { background: #ebd19a; }
+.rc-team[aria-pressed="true"] { border-color: var(--td); background: #fff; box-shadow: 0 0 0 2px var(--td); }
+.rc-team:disabled { cursor: default; color: var(--ink); }
+.rc-pic { width: 100%; max-width: 116px; height: auto; display: block; }
+.rc-team kbd { position: absolute; right: 6px; top: 6px; min-width: 28px; padding: 5px 6px; border-radius: 8px; background: var(--t); color: var(--ti); border: 1.5px solid var(--td); font: 700 1rem/1 var(--sans); }
+.rc-how { margin: 0; font-size: 1rem; color: #2f3a48; text-align: center; }
+.rc-panel .btn-big { padding: .75rem 1.6rem; }
+
+.rc-won { display: flex; align-items: center; gap: 12px; }
+.rc-title { margin: 0; font-size: 2rem; }
+.rc-wreath { width: 58px; height: 60px; display: none; }
+.won .rc-wreath { display: block; }
+.rc-order { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; gap: 6px 10px; counter-reset: p; }
+.rc-order li { counter-increment: p; display: grid; grid-template-columns: 1.3em 58px 1fr auto; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 10px; background: #f6e8c8; font-size: 1rem; }
+.rc-order li::before { content: counter(p) '.'; font-weight: 700; }
+.rc-order li.me { background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.rc-order span { font-variant-numeric: tabular-nums; }
+.rc-order .rc-pic { width: 58px; }
+.rc-palms, .rc-fact { margin: 0; }
+.rc-palms:not([hidden]) { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; }
+.rc-palms i { width: calc(var(--n, 1) * 24px); height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke-linecap='round'%3E%3Cpath d='M5.4 17.6L3 11M8 15L5.4 7.6M10.8 12L8.6 4.6M13.6 9L12.4 3M5.8 17.4L12 18.6M8.4 14.7L15.6 15.6M11.2 11.7L18.4 11.6M14 8.6L19.6 7.6' stroke='%23438a31' stroke-width='2.1'/%3E%3Cpath d='M3 20.4C8 15.4 13 10 19 3' stroke='%23275c1b' stroke-width='1.7'/%3E%3C/svg%3E") 0 50% / 24px 24px repeat-x; }
+.rc-fact { padding: 9px 13px; border-radius: 10px; background: var(--cream); border: 1px solid var(--cream-line); }
+noscript .rc-panel { display: block; }
+
+/* ---------- Race day (the chariot's page) ---------- */
+.rd { margin-block: 1.7rem 1.2rem; }
+.rd-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.2rem; margin-bottom: .8rem; }
+.rd-head h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); text-wrap: balance; }
+.rd-map { position: relative; }
+.rd-map img { display: block; width: 100%; height: auto; }
+.rd-map b, .rd-list li::before { width: 30px; height: 30px; border: 2px solid #fff; border-radius: 50%; background: #f2b52b; box-shadow: 0 0 0 1px #6b4a10, 0 2px 5px rgb(66 38 10 / .4); color: #17202b; font: 700 1rem/26px var(--sans); text-align: center; }
+.rd-map b { position: absolute; margin: -15px 0 0 -15px; }
+.rd-map .rd-tall { display: none; }
+.rd-list { counter-reset: rd; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1.5rem; margin: 1.1rem 0 0; padding: 0; }
+.rd-list li { counter-increment: rd; position: relative; min-height: 34px; padding-left: 42px; line-height: 1.4; }
+.rd-list li::before { content: counter(rd); position: absolute; left: 1px; top: 1px; }
+.rd-list b { display: block; font-size: 1.08rem; }
+.rd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin-top: 1.7rem; }
+.rd-two > div { padding: 1rem 1.2rem 1.2rem; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.rd-two h3 { margin: 0; font-size: 1.4rem; }
+.rd-two p { margin: .1rem 0 .8rem; color: var(--muted); }
+.rd-teams ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; }
+.rd-teams .rc-team { height: 100%; align-content: center; padding-block: 14px 12px; text-decoration: none; }
+.rd-teams .rc-team:hover { border-color: var(--td); background: #fff; }
+.rd-teams i { font: italic 400 .92rem/1.2 var(--serif); }
+.rd-stars ol { list-style: none; display: grid; gap: .45rem; margin: 0; padding: 0; }
+.rd-stars li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; font-weight: 600; }
+.rd-stars li b { padding: .3rem .6rem; border: 2px solid var(--td); border-radius: 6px 999px 999px 6px; background: var(--t); color: var(--ti); font-size: .98rem; line-height: 1.1; text-align: right; }
+.rd-stars .rd-note { margin: .8rem 0 0; }
+@media (max-width: 1000px) {
+  .rd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-two { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+@media (max-width: 640px) {
+  .rd-map .rd-wide { display: none; }
+  .rd-map .rd-tall { display: block; }
+  .rd-map img { width: min(100%, 440px); margin-inline: auto; }
+  .rd-list { gap: .8rem .9rem; }
+  .rd-list li { padding-left: 38px; font-size: .95rem; }
+  .rd-list b { font-size: 1rem; }
+  .rd-teams .rc-team { padding-block: 9px; }
+  .rd-teams i { font-size: .85rem; }
+}
+@media print {
+  .rd { margin-block: .6rem; }
+  .rd-head .btn, .rd-teams p, .rd-stars .rd-note { display: none; }
+  .rd-map, .rd-list li, .rd-two > div { break-inside: avoid; }
+  .rd-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .8rem; margin-top: .6rem; }
+  .rd-list li { font-size: 9.5pt; line-height: 1.3; }
+  .rd-list b { font-size: 10.5pt; }
+  .rd-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .8rem; }
+  .rd-two > div { padding: .5rem .7rem .6rem; }
+  .rd-teams ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .5rem; }
+  .rd-teams .rc-team { padding: 6px 4px; }
+}
+
+/* A screen that is higher than it is wide gets the tall picture: the gates are at the bottom, near the thumbs. */
+@media (max-aspect-ratio: 1/1) {
+  .rc { --stage: min(100%, (100vh - 16px) * 440 / 700); --stage: min(100%, (100svh - 16px) * 440 / 700); width: calc(100% - 12px); padding-block: 6px 16px; }
+  .rc-stage { aspect-ratio: 440 / 700; }
+  .rc-wide { display: none; }
+  .rc-tall { display: block; }
+  .race-page .site-header { position: static; }
+  .rc-head { min-height: 0; margin-bottom: 6px; }
+  .rc-head h1 { font-size: 1.6rem; }
+  .rc-head p { font-size: 1rem; }
+  .racing .rc-hud { display: contents; }
+  .rc-lap, .rc-tools { position: absolute; top: 0; z-index: 2; height: 32px; background: rgb(255 253 247 / .95); }
+  .rc-lap { right: calc(50% - 26px); border-radius: 0 0 0 12px; padding: 7px 6px 0 14px; font-size: 1rem; min-width: 0; }
+  .rc-tools { left: calc(50% + 26px); border-radius: 0 0 12px 0; padding: 2px 6px 4px 2px; }
+  .rc-tools .rc-sound { display: none; }
+  .rc-tools .chip { position: relative; min-height: 0; height: 26px; padding: 0 12px; font-size: .85rem; }
+  .rc-tools .chip::after { content: ''; position: absolute; inset: -4px -10px -14px; }   /* easy to hit with a thumb */
+  .rc-rank { position: absolute; right: 0; top: 0; z-index: 2; width: 34px; height: 144px; }
+  .rc-rank li { width: 30px; height: 30px; left: auto; right: 2px; top: 2px; transform: translateY(calc(var(--at, 0) * 35px)); }
+  .rc-rank li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rc-rank b:not(:empty)::after { content: ''; }
+  .rc[data-many="3"] .rc-rank, .rc[data-many="4"] .rc-rank { display: none; }   /* their buttons are in these corners */
+  .rc-panel { padding: 14px; }
+  .rc-start { top: 12px; transform: translateX(-50%); }
+  .rc-start .rc-line { justify-content: center; }
+  .rc-start .btn-big { width: 100%; text-align: center; }
+  .rc-order { grid-template-columns: 1fr; grid-auto-flow: row; }
+}
+@media (max-width: 560px) {
+  .rc-start { gap: 11px; }
+  .rc-start .rc-line { gap: 6px; }
+  .rc-start .chip { padding-inline: .7rem; }
+  .rc-start .rc-sound { width: 44px; padding: 0; justify-content: center; }
+  .rc-start .rc-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rc-teams { gap: 6px; }
+  .rc-team { padding: 7px 2px; border-radius: 11px; font-size: .95rem; }
+  .rc-team kbd { right: 2px; top: 2px; min-width: 22px; padding: 4px; font-size: .85rem; }
+}
+@media (max-width: 345px) {
+  .rc-start .chip { padding-inline: .5rem; font-size: .8rem; }
+}
+/* A phone on its side: the circus fills the screen. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .rc { --stage: min(100%, (100vh - 8px) * 1180 / 460); --stage: min(100%, (100svh - 8px) * 1180 / 460); padding-block: 4px 12px; }
+  .race-page .site-header { position: static; }
+  .rc-head { min-height: 0; margin-bottom: 4px; }
+  .rc-head h1 { font-size: 1.4rem; }
+  .rc-panel { padding: 8px 12px; gap: 7px; width: min(560px, 100% - 12px); }
+  .rc-pic { max-width: 84px; }
+  .rc-team { padding: 3px; }
+  .rc-how { display: none; }
+  .racing .rc-hud { display: contents; }
+  .rc-lap, .rc-tools, .rc-rank { position: absolute; right: 0; z-index: 2; }
+  .rc-lap { top: 0; background: rgb(255 253 247 / .95); border-radius: 0 0 0 10px; padding: 6px 9px; font-size: .95rem; min-width: 0; }
+  .rc-tools { top: 34px; }
+  .rc-tools .rc-sound { display: none; }
+  .rc-rank { bottom: 2px; width: 124px; height: 28px; }
+  .rc-rank li { width: 28px; height: 28px; transform: translateX(calc(var(--at, 0) * 32px)); }
+  .rc-rank li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rc-rank b:not(:empty)::after { content: ''; }
+  .rc[data-many="2"] .rc-rank, .rc[data-many="3"] .rc-rank, .rc[data-many="4"] .rc-rank { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-egg, .rc-dolphin, .rc-leaf, .rc-rank li, .rc-call { transition: none; }
+  .racing.cloth .rc-cloth { animation-duration: .01s; }
+}

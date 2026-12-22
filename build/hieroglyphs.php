@@ -294,6 +294,6 @@ function obelisk_row() {
 // What two places of Ancient Egypt show besides their text: under the picture at the top, and at the end.
 $hgWrap = fn($html, $signs = true) => '<div class="hg-page" style="' . hg_style() . '">' . ($signs ? hg_sprite() : '') . $html . '</div>';
 $PLACE_EXTRAS = [
-  'egypt/scribe-school' => ['top' => $hgWrap(hg_mini('hg-scribe', 'papyrus', 'Write your name like a scribe', 'Each sign stands for a sound. The oval is a cartouche, a ring for a royal name.', 'Your name'))],
-  'egypt/obelisk' => ['top' => $hgWrap(obelisk_row()), 'end' => $hgWrap(hg_mini('hg-ob', 'obelisk', 'Put your name on an obelisk', 'Obelisks stood in pairs at a temple gate, with the ruler\'s name carved from top to bottom.', 'Your name'), false)],
+  'egypt/scribe-school' => ['top' => $hgWrap(hg_mini('hg-scribe', 'papyrus', 'Write your name like a scribe', 'Each sign stands for a sound. The oval is a cartouche, a ring for a royal name.', 'Your name')), 'css' => ['hieroglyphs'], 'js' => ['hieroglyphs']],
+  'egypt/obelisk' => ['top' => $hgWrap(obelisk_row()), 'end' => $hgWrap(hg_mini('hg-ob', 'obelisk', 'Put your name on an obelisk', 'Obelisks stood in pairs at a temple gate, with the ruler\'s name carved from top to bottom.', 'Your name'), false), 'css' => ['hieroglyphs'], 'js' => ['hieroglyphs']],
 ];

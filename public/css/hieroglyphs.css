@@ -121,8 +121,6 @@
 .hg-facts li > div { padding: .9rem 1.1rem 1.1rem; }
 .hg-facts h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
 .hg-facts p { margin: 0; font-size: .96rem; line-height: 1.5; }
-.pa-place { display: grid; place-items: center; background: radial-gradient(circle at 50% 60%, #fff, #f6e7c4 78%); }
-.pa-place img { width: auto; height: 190px; }
 
 /* ---------- The small maker (scribe school, obelisk) ---------- */
 .hg-mini { display: grid; grid-template-columns: minmax(280px, 350px) minmax(0, 1fr); gap: 1.6rem; align-items: center; margin-block: .4rem 1.6rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }

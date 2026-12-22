@@ -20,6 +20,8 @@ $TEACH_SOURCES = [
   'sh-insula'     => 'Smarthistory, "Roman domestic architecture: the insula"',
   'sh-pantheon'   => 'Smarthistory, "The Pantheon, Rome"',
   'brit-thermae'  => 'Encyclopaedia Britannica, "Thermae"',
+  'brit-circus'   => 'Encyclopaedia Britannica, "Circus" and "Chariot racing"',
+  'natgeo-circus' => 'National Geographic, "Inside the thrilling chariot races of ancient Rome\'s Circus Maximus"',
   'masic'         => 'Seymour, Masic and others, "Hot mixing: Mechanistic insights into the durability of ancient Roman concrete", Science Advances (2023)',
   'jackson'       => 'Jackson and others, study of Roman marine concrete, American Mineralogist (2017)',
   'cdc-water'     => 'US Centers for Disease Control and Prevention, "Water Treatment"',
@@ -364,9 +366,10 @@ $TEACH = [
 'daily-life-in-ancient-rome' => [
   'title' => 'Daily Life in Ancient Rome: Homes, Food, Water and Baths',
   'h1' => 'What was daily life like in ancient Rome?',
-  'desc' => 'Daily life for ordinary people in ancient Rome: apartment homes, street food, water from fountains, public toilets and baths, with classroom questions.',
+  'desc' => 'Daily life for ordinary people in ancient Rome: apartment homes, street food, water from fountains, toilets, baths and chariot races, with questions.',
   'kind' => 'Explainer', 'grades' => '5-12', 'time' => '20-minute read', 'subjects' => 'History',
   'quick' => 'Most people in the city of Rome rented rooms in crowded apartment blocks called insulae. They fetched water from street fountains, bought ready-made food from snack bars, used shared public toilets, and went to the public baths to wash and meet friends.',
+  'next' => ['/play/chariot-race/', 'Play', 'Race a chariot', 'around a Roman circus. One to four players on one screen.'],
   'sections' => [
     ['Where people lived', [
       'Wealthy families lived in a domus, a private house built around open courtyards. Most people lived in insulae: apartment blocks several stories high with shops on the ground floor. The best apartments were on the lower floors. Upper floors were cheaper, smaller, hotter and more dangerous, especially because of fire.',
@@ -380,6 +383,9 @@ $TEACH = [
     ['The baths', [
       'Going to the public baths was part of almost every Roman\'s day. Entry was cheap. Bathers moved through warm, hot and cold rooms, scraped oil off their skin with a curved tool called a strigil, exercised, met friends and did business.',
     ]],
+    ['A day at the races', [
+      'Chariot racing was the most popular sport in Rome. At the Circus Maximus, 150,000 people or more cheered for one of four teams: Red, White, Blue or Green. A race was seven laps, and a big day had 24 of them.',
+    ]],
     ['Questions for students', [], ['list' => [
       'Which part of Roman daily life would you find hardest? Why?',
       'Why were the best Roman apartments on the lower floors, when today the top floors are often the most expensive?',
@@ -391,8 +397,8 @@ $TEACH = [
     ['Did ancient Romans live in apartments?', 'Yes. Most people in Rome rented rooms in apartment blocks called insulae, which were several stories high with shops on the ground floor.'],
     ['What did ordinary Romans eat?', 'Mostly bread, porridge, beans, lentils, vegetables, olives and cheese, with fish sauce for flavor. Many bought ready-made food from street snack bars.'],
   ],
-  'links' => ['roman/apartment-block', 'roman/domus', 'roman/street-food', 'roman/public-baths', 'roman/public-fountain', 'roman/shop'],
-  'sources' => ['sh-insula', 'brit-thermae', 'frontinus'],
+  'links' => ['roman/apartment-block', 'roman/domus', 'roman/street-food', 'roman/public-baths', 'roman/shop', 'roman/circus'],
+  'sources' => ['sh-insula', 'brit-thermae', 'frontinus', 'brit-circus', 'natgeo-circus'],
 ],
 
 'how-did-roman-aqueducts-work' => [
