@@ -323,6 +323,7 @@ function full_world($w) {
     . wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four');
   $others = '';
   foreach (WORLD_ORDER as $o) if ($o !== $w) $others .= wm_card("/worlds/$o/", $WORLDS[$o]['short'], $WORLDS[$o]['name'], img($o, $WORLDS[$o]['card'], '', '150px', 'loading="lazy"'), "world-$o");
+  $week = key(array_filter(TEACH_UNITS, fn($u) => $u[2] === $w));   // the world's week on the homeschool page
   $groundTex = tex($w, $W['ground'] . '-256');
   $roadTex = tex($w, 'ground-crossroads-256');
   $leadH = h($W['lead']);
@@ -395,7 +396,7 @@ function full_world($w) {
   <ul class="wm-more">{$more}</ul>
   <h2 class="wm-h">Six more worlds</h2>
   <ul class="wm-more wm-worlds">{$others}</ul>
-  <p class="play-line">Also: <a href="/artwork/#{$w}">All {$label} artwork</a> · <a href="/teachers/worksheets/{$w}-vocabulary/">Key words to print</a> · <a href="/play/world-sort/">World sort</a> · <a href="/play/shadows/">Shadow match</a> · <a href="/play/puzzle/">Picture puzzle</a></p>
+  <p class="play-line">Also: <a href="/artwork/#{$w}">All {$label} artwork</a> · <a href="/teachers/worksheets/{$w}-vocabulary/">Key words to print</a> · <a href="/teachers/homeschool/#{$week}">Homeschool week plan</a> · <a href="/play/world-sort/">World sort</a> · <a href="/play/shadows/">Shadow match</a> · <a href="/play/puzzle/">Picture puzzle</a></p>
 </section>
 HTML,
     'ld' => [

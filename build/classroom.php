@@ -49,6 +49,7 @@ foreach (WORLD_ORDER as $w) {
   $pool = [];
   foreach ($quizWords as $e) if ($e['w'] === $w && strlen($e['d']) <= 80 && strlen($e['t']) <= 22) $pool[strtolower($e['t'])] ??= $e;
   $pick = array_slice(seeded_shuffle(array_values($pool), crc32("$w-vocab")), 0, 10);
+  $VOCAB_WORDS[$w] = array_column($pick, 't');   // the homeschool page's week plan lists them too
   $order = seeded_shuffle(range(0, 9), crc32("$w-vocab-order"));
   $left = '';
   $right = '';

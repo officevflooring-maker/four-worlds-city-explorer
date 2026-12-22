@@ -1,5 +1,5 @@
 // The Teachers page (/teachers/): one topic open at a time, picked with its tab, and the buttons that pick lessons by grade
-// and length. Without it every topic is open, one under the other.
+// and length. The homeschool page's weeks use the same tabs. Without it every topic is open, one under the other.
 (function () {
   'use strict';
   var box = document.querySelector('.units');
@@ -22,16 +22,17 @@
   };
   units.forEach(function (u) { u.querySelector('h2').tabIndex = -1; });
   box.addEventListener('click', function (e) {
-    var a = e.target.closest('.tt');
+    var a = e.target.closest('.tt, .tt-go');   // a tab, or the link to the next week
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     open(document.getElementById(a.hash.slice(1)), true);
   });
   window.addEventListener('hashchange', function () { if (asked()) open(asked(), true); });
-  open(asked() || units[0]);
+  open(asked() || box.querySelector('.tu[data-now]') || units[0]);   // data-now: the week they are in (homeschool.js)
   box.classList.add('one');
 
   // ---------- All lessons: by grade and by length ----------
+  if (!box.querySelector('.lfs')) return;   // the homeschool page has no such list
   var rows = all('.lrs > li', box), chips = all('.lf .chip', box), say = box.querySelector('.lf-n'), pick = { g: '', t: '' };
   var draw = function () {
     var g = pick.g ? pick.g.split(' ').map(Number) : null, n = 0;

@@ -1,6 +1,6 @@
 <?php
 // One page per lesson guide (/teachers/{slug}/), the topics they belong to, and the picture cards that lead to them. The
-// Teachers page and the homeschool page are in build/teachhub.php. Content lives in build/teach.php. Included from build.php after the tours.
+// Teachers page is in build/teachhub.php, the homeschool page in build/homeschool.php. Content lives in build/teach.php. Included from build.php after the tours.
 
 // Each topic: address (#id) => [name, name on its tab, world whose colors it takes ('' = the site's), picture on its tab, the
 // lessons, what goes with them]. What goes with them: a printable, 'hunt' (the world's map hunt), 'story' (its picture book)
@@ -122,16 +122,18 @@ function story_card() {   // the Heavenly City's story page, which goes with the
   $parts = count(array_filter($WORLD_DATA['heaven']['pages'], fn($r) => isset($r['part'])));
   return pic_card('/worlds/heaven/story/', 'Story', 'Read the story of Jesus', ['All ages', "$parts parts"], card_art('heaven', '*pearl-gate'));
 }
+// The picture of a tour's card: its first stop, and its guide waving.
+function tour_art($t) {
+  $stops = array_filter(array_column($t['stops'], 0), fn($p) => !in_array($p, NOT_PIECES));   // no flat street picture
+  return '<span class="la la-tour world-' . $t['world'] . '"><span class="la-m">' . img($t['world'], basename(reset($stops)), '', CARD_MAIN, 'loading="lazy"') . '</span><span class="la-g">' . person_img($t['world'], $t['guide'], '(max-width: 640px) 77px, 95px') . '</span></span>';
+}
 // The cards of a topic: the guided tour of its world, its lessons and what else there is to do. Each guide shows them too.
 function unit_cards($id) {
   global $TOURS;
   $w = TEACH_UNITS[$id][2];
   $cards = [];
-  foreach ($TOURS as $s => $t) if ($t['world'] === $w) {
-    $stops = array_filter(array_column($t['stops'], 0), fn($p) => !in_array($p, NOT_PIECES));   // no flat street picture
-    $cards[$s] = pic_card("/tours/$s/", 'Guided tour', $t['h1'], ['Grades ' . $t['grades'], count($t['stops']) . ' stops, ' . $t['time']],
-      '<span class="la la-tour world-' . $w . '"><span class="la-m">' . img($w, basename(reset($stops)), '', CARD_MAIN, 'loading="lazy"') . '</span><span class="la-g">' . person_img($w, $t['guide'], '(max-width: 640px) 77px, 95px') . '</span></span>');
-  }
+  foreach ($TOURS as $s => $t) if ($t['world'] === $w)
+    $cards[$s] = pic_card("/tours/$s/", 'Guided tour', $t['h1'], ['Grades ' . $t['grades'], count($t['stops']) . ' stops, ' . $t['time']], tour_art($t));
   foreach (TEACH_UNITS[$id][4] as $s) $cards[$s] = lesson_card($s);
   if ($id === 'design') $cards['builder'] = pic_card('/play/city-builder/', 'Game', 'Build your own city', ['10 needs to meet', 'Seven worlds to mix'], card_art('city', 'aurelia'));
   if ($id === 'jesus') {
@@ -401,6 +403,7 @@ foreach ($slugsT as $k => $slug) {
   // list where a topic has fewer.
   $unit = $unitOf[$slug][0];
   $topic = unit_cards($unit);
+  $week = TEACH_UNITS[$unit][2] ? "#$unit" : '';   // this topic's week on the homeschool page
   $at = array_search($slug, array_keys($topic));
   $next = (TEACH_UNITS[$unit][2] ? array_slice($topic, 0, 1) : []) + array_slice($topic, $at + 1) + array_slice($topic, 0, $at);
   for ($i = 1; count($next) < 3; $i++) $next += [$slugsT[($k + $i) % count($slugsT)] => lesson_card($slugsT[($k + $i) % count($slugsT)])];
@@ -443,7 +446,7 @@ foreach ($slugsT as $k => $slug) {
   <div class="quick-answer" id="answer"><h2>Quick answer</h2><p>{$quick}</p></div>
   {$tiles}
   {$try}
-  <p class="share-note">Free to print and share for teaching, in a classroom or a homeschool. Please credit The Atlas of Cities.</p>
+  <p class="share-note">Free to print and share for teaching, in a classroom or a <a href="/teachers/homeschool/{$week}">homeschool</a>. Please credit The Atlas of Cities.</p>
 </section>
 <div class="wrap b-layout">
   <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, .b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p:not(.day-link, .read-btn), .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>

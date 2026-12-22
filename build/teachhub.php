@@ -1,8 +1,9 @@
 <?php
 // The Teachers page (/teachers/): one topic at a time, with everything that goes together (its tour, lessons, printables,
-// games and story), then the classroom tools. And the homeschool page (/teachers/homeschool/).
+// games and story), then the classroom tools.
 // The lessons come from build/teach.php, the topics and the cards from teachpages.php. Included from build.php after the Play page and
-// the printables, whose pictures and counts it uses. Browser side: public/js/teachers.js and public/css/teachers.css.
+// the printables, whose pictures and counts it uses, and before homeschool.php, which uses $tools and $theWorld.
+// Browser side: public/js/teachers.js and public/css/teachers.css.
 
 // ---------- The classroom tools, as picture tiles (also on the homeschool page) ----------
 $teachCount = count($TEACH);
@@ -80,7 +81,7 @@ foreach ($TOURS as $t) $guides .= person_img($t['world'], $t['guide'], '96px'); 
 $three = '';
 foreach (['egypt', 'roman', 'future'] as $w) $three .= person_img($w, 'guide', '100px');
 $also = '<ul class="also">'
-  . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool</span><span>A week with one city, and lessons by subject.</span></span></a></li>'
+  . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool</span><span>Seven cities in seven weeks, day by day.</span></span></a></li>'
   . '<li><a href="/tours/"><span class="la la-guides">' . $three . '</span><span class="lc-text"><span class="guide-title">' . $tourCount . ' guided tours</span><span>A walk through each world, with a question at every stop.</span></span></a></li>'
   . '<li><a href="/stories/"><span class="la la-pic">' . story_img('medieval', 1, 3, '', '200px') . '</span><span class="lc-text"><span class="guide-title">Picture-book stories</span><span>A painted story in three chapters for every world.</span></span></a></li></ul>';
 $promo = shop_cards('', ['bundle', 'classroom-pack', 'wordwall', 'bingo']);
@@ -113,110 +114,4 @@ HTML,
   'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/']]),
     ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Teachers & Homeschool', 'url' => url('/teachers/'), 'inLanguage' => 'en', 'isAccessibleForFree' => true,
       'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => ['teacher', 'parent']], 'hasPart' => ['@type' => 'ItemList', 'itemListElement' => $hubList]]],
-]);
-
-// ---------- Homeschool ----------
-// Free homeschool resources (/teachers/homeschool/): a week with one city, the guides by subject, printables and
-// games, and the questions homeschool parents ask.
-const HOMESCHOOL_SUBJECTS = [
-  ['History', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt', 'daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'how-did-castles-work', 'daily-life-in-a-medieval-town']],
-  ['Bible', ['story-of-jesus-bible-lesson']],
-  ['Writing and art', ['fantasy-city-worldbuilding', 'free-images-for-classroom']],
-  ['Science and engineering', ['build-a-roman-aqueduct', 'how-do-cities-get-clean-water', 'how-could-humans-live-on-mars', 'biomimicry-examples-for-students']],
-  ['Civics and community', ['what-does-a-city-need', 'how-local-government-works', 'explore-your-town-scavenger-hunt', 'design-a-city-project', 'city-builder-challenges']],
-];
-$cityLinks = implode(', ', array_map(fn($w) => '<a href="/worlds/' . $w . '/">' . h($WORLDS[$w]['name']) . '</a>', WORLD_ORDER));
-$weekItems = '';
-foreach ([
-  ['Monday: explore', "Open one city and read three places your child picks: {$cityLinks}."],
-  ['Tuesday: take the tour', 'One of the city\'s people walks you through it, with a question at every stop, and Listen reads it aloud. <a href="/tours/">Guided tours</a>'],
-  ['Wednesday: a lesson', 'Pick a guide below for the city\'s big idea, like how the pyramids were built or how a town gets clean water.'],
-  ['Thursday: print', 'The city\'s vocabulary sheet and word search, with answer keys. <a href="/teachers/worksheets/">Worksheets</a>'],
-  ['Friday: play', 'A quiz, a map hunt or the city builder, then count the week\'s stamps in the <a href="/play/passport/">passport</a>, or print it. <a href="/play/">Games</a>'],
-] as [$day, $what]) $weekItems .= '<li><b>' . h($day) . '</b>' . $what . '</li>';
-$subjectBlocks = '';
-$hsList = [];
-foreach (HOMESCHOOL_SUBJECTS as [$label, $slugs]) {
-  $cards = [];
-  foreach ($slugs as $s) {
-    if (!isset($TEACH[$s])) { fwrite(STDERR, "homeschool page: unknown guide $s\n"); continue; }
-    $cards[] = lesson_card($s);
-    $hsList[] = ['@type' => 'ListItem', 'position' => count($hsList) + 1, 'name' => $TEACH[$s]['h1'], 'url' => url("/teachers/$s/")];
-  }
-  // the Heavenly City's story page goes with the Bible lesson
-  if ($label === 'Bible') $cards[] = story_card();
-  $subjectBlocks .= '<section class="cat' . (count($cards) < 3 ? ' half' : '') . '" aria-label="' . h($label) . '"><h3>' . h($label) . '</h3><ul class="lcs" style="--n:' . count($cards) . '">' . implode('', $cards) . '</ul></section>';
-}
-// More Bible lessons on our sister site, Every Stone Speaks (only pages that are live there).
-$sisterCards = '';
-foreach ([
-  ['lessons/', 'All lessons · Ages 5 to 12', 'Bible lessons in order', 'From creation to the new city: the walk in seven chapters, then where God lives, the "I am" sayings and Advent.'],
-  ['leaders/','Lesson plans · Ages 5 to 12', 'Seven Sunday school lessons', '40-minute lesson plans, each with a memory verse, a picture walk, an activity and a prayer. They work at the kitchen table too.'],
-  ['jesus/', 'Bible story · All ages', 'The life of Jesus', 'From the manger to the empty tomb, told with pictures of Roman buildings like the ones of His time.'],
-  ['i-am/', 'Bible lesson · Ages 5 to 12', 'The seven "I am" sayings of Jesus', 'The bread of life, the light of the world, the good shepherd and more, each with a picture, a verse and a question.'],
-  ['stories/', 'Picture stories · All ages', 'Where is Jesus in this story?', 'Seven stories told in three paintings each, with a Bible verse, a question and a prayer.'],
-  ['god-with-us/', 'Bible lesson · Ages 5 to 12', 'Where God lives with His people', 'The garden, the tent, the temple, Jesus, the church and the new city, with a guide for the parent or leader.'],
-  ['memory-verses/', 'Printable · Free', 'Bible memory verse cards', '12 verses from the Berean Standard Bible, each with a picture. Print, cut apart and learn one a week.'],
-  ['advent/', 'Advent · Families', 'Advent calendar for kids', '25 days of God\'s promises, from the first garden to the manger, each with a reading, a question and a prayer.'],
-  ['printables/', 'Printables', 'Printable Bible activities', 'Free memory verse cards, plus printable packs with lessons, games, puzzles and stories for home, co-op or Sunday school.'],
-] as [$path, $tag, $title, $text]) $sisterCards .= '<li class="guide-card"><a href="' . SISTER_URL . $path . '"><span class="tag">' . h($tag) . '</span><span class="guide-title">' . h($title) . '</span><span class="what">' . h($text) . '</span></a></li>';
-$sisterHome = SISTER_URL;
-$hsFaq = [
-  ['Is it free for homeschool families?', 'Yes. Every page, lesson guide, worksheet, tour and game is free, with no account. The shop sells optional printable games and packs, and everything else stays free.'],
-  ['What ages is it for?', 'Most of it suits ages 8 to 14 (grades 3 to 8). Each lesson guide lists its grades: the Bible lesson starts at kindergarten, and a few guides go up to grade 12.'],
-  ['Does my child need an account or an email?', 'No. Nothing asks for a name or an email. Passport stamps, game scores and the city your child builds stay in your own browser.'],
-  ['Can we use it in a co-op?', 'Yes. The lesson guides and worksheets are free to print and share for teaching, for one family or a whole group. Please credit The Atlas of Cities.'],
-  ['Is there Bible teaching?', 'Yes. The Heavenly City tells the story of Jesus as the Bible tells it, in 35 parts from place to place, with verses from the Berean Standard Bible. The Bible lesson guide turns it into a six-week plan. Our sister site, Every Stone Speaks, has more free Bible lessons for kids 5 to 12, built from the same pictures.'],
-  ['Does it work on a tablet or a Chromebook?', 'Yes. It runs in any web browser, on phones, tablets, Chromebooks and computers, with nothing to install.'],
-];
-$faqHtml = implode('', array_map(fn($f) => '<div class="faq-item"><h3>' . h($f[0]) . '</h3><p>' . h($f[1]) . '</p></div>', $hsFaq));
-$hsFaqLd = array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $hsFaq);
-page('/teachers/homeschool/', [
-  'title' => 'Free Homeschool Resources: History, Science and the Bible',
-  'desc' => h('Free homeschool resources with no sign-up: seven illustrated cities, lesson guides, printable worksheets, games and the story of Jesus, for ages 5 to 14.'),
-  'class' => 'teachers',
-  'css' => ['teachers'],
-  'body' => <<<HTML
-<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li aria-current="page">Homeschool</li></ol></nav>
-</div>
-<section class="wrap section page-head">
-  <p class="tag">Homeschool</p>
-  <h1>Free homeschool resources</h1>
-  <p class="lead">Seven illustrated cities to explore, from ancient Egypt, Rome and a medieval castle town to a modern town and a settlement on Mars, with lesson guides, printables and games. All free for homeschool families and co-ops, with no sign-up, ads or personal tracking.</p>
-  <ul class="plain-points">
-    <li>Most of it suits ages 8 to 14, and the Bible lesson starts at kindergarten.</li>
-    <li>Free to print and share, for one family or a whole co-op.</li>
-    <li>The Heavenly City tells the story of Jesus, as the Bible tells it.</li>
-  </ul>
-</section>
-<section class="wrap section" aria-labelledby="week-h">
-  <h2 id="week-h">A week with one city</h2>
-  <p>Spend a week in one city, about 30 to 45 minutes a day.</p>
-  <ol class="week-plan">{$weekItems}</ol>
-</section>
-<section class="wrap section" aria-labelledby="subj-h">
-  <h2 id="subj-h">Lessons by subject</h2>
-  <div class="subjects">{$subjectBlocks}</div>
-</section>
-<section class="wrap section" aria-labelledby="hs-sister-h">
-  <h2 id="hs-sister-h">More Bible lessons</h2>
-  <p>Our sister site, <a href="{$sisterHome}">Every Stone Speaks</a>, uses pictures from all seven worlds for free Bible lessons for kids 5 to 12, where every building points to Jesus. No sign-up there either.</p>
-  <ul class="guide-grid">{$sisterCards}</ul>
-</section>
-<section class="wrap tools" aria-labelledby="hs-tools-h">
-  <h2 id="hs-tools-h">Printables and games</h2>
-  {$tools}
-</section>
-<section class="wrap section" aria-labelledby="hs-faq-h">
-  <h2 id="hs-faq-h">Questions homeschool parents ask</h2>
-  {$faqHtml}
-  <p class="try-it"><span class="badge badge-art">Teachers</span> Teaching in a public or private school? The same guides list grade ranges and class periods: <a href="/teachers/">all teacher guides</a>.</p>
-</section>
-HTML,
-  'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/'], ['Homeschool', '/teachers/homeschool/']]),
-    ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Free homeschool resources', 'url' => url('/teachers/homeschool/'), 'inLanguage' => 'en',
-      'isAccessibleForFree' => true, 'about' => 'Homeschooling', 'audience' => ['@type' => 'EducationalAudience', 'educationalRole' => 'parent'],
-      'hasPart' => ['@type' => 'ItemList', 'itemListElement' => $hsList]],
-    ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $hsFaqLd]],
 ]);

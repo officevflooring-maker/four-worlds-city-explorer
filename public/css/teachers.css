@@ -1,5 +1,6 @@
 /* The Teachers page (/teachers/) and the homeschool page, loaded on those two pages only. The picture cards of the lessons
-   (.lcs, .lc, .la), which every guide shows too, are in site.css. Script: public/js/teachers.js. */
+   (.lcs, .lc, .la), which every guide shows too, are in site.css; the homeschool page's own styles are in homeschool.css.
+   Script: public/js/teachers.js. */
 
 /* The top: a line of words, and the guides of the seven worlds */
 .th-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem .9rem; }
@@ -10,7 +11,7 @@
 .th-guides img { width: auto; height: 104px; margin-left: -20px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .18)); }
 
 /* The topics: tabs like those of a folder, and the open folder under them */
-.tts { list-style: none; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; }
+.tts { list-style: none; display: grid; grid-template-columns: repeat(var(--t, 9), minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; }
 .tt { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; height: 100%; padding: .4rem .2rem .55rem; border: 1px solid var(--line); border-top: 4px solid color-mix(in srgb, var(--accent) 45%, #fff); border-bottom: 0; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--accent) 7%, #fff); color: var(--ink); font: 700 .98rem/1.15 var(--serif); text-align: center; text-decoration: none; }
 .tt-pic { display: grid; place-items: end center; height: 66px; transition: transform .2s; }
 .tt-pic img { width: auto; height: 66px; }
@@ -48,7 +49,13 @@
 .tm-lens::before { content: ""; position: absolute; left: calc(50% + 24px); top: calc(50% + 21px); width: 34px; height: 11px; border-radius: 6px; background: linear-gradient(#3a4f86, #23396b); transform: rotate(45deg); transform-origin: 0 50%; }
 .tm-lens img { position: relative; width: 78px; height: 78px; object-fit: cover; border: 6px solid #23396b; border-radius: 50%; background: radial-gradient(circle, #fff 45%, #eef3f8); }
 .tm-build { position: relative; }
-.tm-build::before { content: ""; position: absolute; left: 50%; bottom: -17px; width: 74px; height: 74px; background: #c9d6c2 url(/assets/worlds/modern/ground-grass-256.webp) 0 0 / 37px; transform: translateX(-50%) scaleY(.5) rotate(45deg); box-shadow: 0 0 0 4px #d9d6cf; }
+.tm-build::before { content: ""; position: absolute; left: 50%; bottom: -17px; width: 74px; height: 74px; background: #c9d6c2 var(--gd, url(/assets/worlds/modern/ground-grass-256.webp)) 0 0 / 37px; transform: translateX(-50%) scaleY(.5) rotate(45deg); box-shadow: 0 0 0 4px #d9d6cf; }
+.world-egypt .tm-build { --gd: url(/assets/worlds/egypt/ground-grass-256.webp); }   /* each world's own ground */
+.world-roman .tm-build { --gd: url(/assets/worlds/roman/ground-grass-256.webp); }
+.world-medieval .tm-build { --gd: url(/assets/worlds/medieval/ground-grass-256.webp); }
+.world-green .tm-build { --gd: url(/assets/worlds/green/ground-grass-256.webp); }
+.world-future .tm-build { --gd: url(/assets/worlds/future/ground-plaza-256.webp); }
+.world-heaven .tm-build { --gd: url(/assets/worlds/heaven/ground-plaza-256.webp); }
 .tm-build img { position: relative; width: 82px; height: 82px; object-fit: contain; }
 .tm-t { font: 700 .98rem/1.2 var(--serif); }
 .tu-more .lc-kind { position: static; padding: 0; background: none; box-shadow: none; }
@@ -110,11 +117,6 @@
 .la-guides img { width: auto; height: 104px; margin-inline: -9px; }
 .teach-hub .shop-promo { margin-top: 0; }
 
-/* The homeschool page: two short subjects share a row */
-.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
-.subjects > .cat { grid-column: 1 / -1; }
-.subjects > .half { grid-column: auto; }
-
 @media (max-width: 1060px) {
   .th-guides img { height: 78px; margin-left: -18px; }
   .tts { gap: 4px; }
@@ -160,14 +162,13 @@
   .also a { flex-direction: row; }
   .also .la { flex: 0 0 132px; height: auto; min-height: 88px; }
   .also .la-guides img { height: 76px; margin-inline: -14px; }
-  .subjects > .half { grid-column: 1 / -1; }
   .teach-hub .shop-cards { flex-wrap: nowrap; gap: .8rem; padding-bottom: .6rem; overflow-x: auto; scroll-snap-type: x proximity; }
   .teach-hub .shop-cards > li { flex: 0 0 78%; scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .tt:hover .tt-pic, .tu-more a:hover .tm-pic, .lc a:hover { transform: none; } }
-/* On paper: the list of all lessons */
+/* On paper: the list of all lessons (the homeschool page prints a week instead: homeschool.css) */
 @media print {
-  .units > nav, .tu:not(#all), .lfs, .tools, .th-guides { display: none; }
+  .units > nav, .teach-hub .tu:not(#all), .lfs, .tools, .th-guides { display: none; }
   .tu { border: 0; padding: 0; }
   .lrs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; }
   .lrs a { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; break-inside: avoid; }

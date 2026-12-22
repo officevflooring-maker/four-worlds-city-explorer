@@ -193,7 +193,7 @@
   var saved = function () { try { return Object.keys(localStorage).filter(function (k) { return k.indexOf('atlas.') === 0; }); } catch (e) { return []; } };
   var clear = one('.pp-clear');
   clear.addEventListener('click', function () {
-    if (!window.confirm('Clear your stamps, stars, badges, scores, cards and saved cities on this device? This cannot be undone.')) return;
+    if (!window.confirm('Clear your stamps, stars, badges, scores, cards, saved cities and homeschool days on this device? This cannot be undone.')) return;
     saved().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     history.replaceState(null, '', location.pathname);
     location.reload();

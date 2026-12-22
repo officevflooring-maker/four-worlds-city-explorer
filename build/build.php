@@ -75,8 +75,8 @@ function art_alt($w, $name) {
 }
 function tex($world, $name) { return "/assets/worlds/$world/$name.webp"; }
 function asset_v($file) { static $v = []; return $v[$file] ??= substr(md5_file(PUB . $file), 0, 8); }
-// Pictures can change under the same name (a new shop picture, a retaken screenshot), and browsers keep /assets/ for
-// 30 days (public/_headers). So every picture address in a page carries its file's version, as the CSS and JS do.
+// Pictures can change under the same name (a new shop picture, a retaken screenshot), and browsers may show their own copy
+// of /assets/ for a month (public/_headers). So every picture address in a page carries its file's version, as the CSS and JS do.
 // The games' JSON data (<script type="application/json">) and /data/search.json get versions too, since their
 // scripts use the addresses as they are; other scripts (JSON-LD, code) stay as they are.
 function version_paths($s) {
@@ -108,7 +108,7 @@ function page($path, $o) {
   $title = h($o['title']);
   // Search results show about 60 characters of a title, so the site's name goes on the end only where it fits.
   $fullTitle = $path === '/' || strlen($o['title'] . ' | ' . SITE_NAME) > 65 ? $title : "$title | " . SITE_NAME;
-  // The picture's own version in its address, so a remade picture is fetched fresh, not from a 30-day cache.
+  // The picture's own version in its address, so a remade picture is fetched fresh, not from a browser's old copy.
   // A page with no share picture of its own takes the one of the first building it shows. Google treats a picture
   // that many pages share as decoration and shows no thumbnail for them in its results, so only the home page uses home.jpg.
   // Pages with no building picture get one that fits their subject; the worksheets get their world's picture.
@@ -306,6 +306,7 @@ require __DIR__ . '/play.php';
 hc_page();                             // after play.php, whose game_extras() it uses
 require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
+require __DIR__ . '/homeschool.php';
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------
@@ -408,7 +409,7 @@ page('/about/', [
   <p>This site has no accounts, comments, chat or ads. It sets no cookies and loads nothing from other websites. We only count page opens and button clicks, as plain numbers with nothing about you (see below). Our web host may keep standard server logs.</p>
   <p id="email-list">The one form is the email list on the <a href="/free/">free sampler</a> page, for parents, teachers and other grown-ups. Joining is optional: the sampler downloads without it. If you join, we keep your email address, the day you joined and the page you joined on, and nothing else. We use it only to write a few times a year with new free pages, new packs and shop news, and we never share or sell it. When we choose an email service to send these emails, we will name it here. You can <a href="/free/remove/">leave the list</a> at any time, and your address is deleted; that page also removes an address a child entered by mistake. To stop robots filling the list, Cloudflare, our web host, briefly limits how many tries one connection can make. We don't store IP addresses.</p>
   <p id="counting">We do count how often each page is opened, which website a visit came from, and how often a Buy or download button is clicked, so we know what is useful. The count is a plain number kept on our own server. It stores no cookie, no IP address and nothing about you or your device, and it is not shared with anyone.</p>
-  <p>Passport stamps, quiz scores and the cities you build are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
+  <p>Passport stamps, quiz scores, the cities you build and the days you tick in a homeschool week are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
   <p>Things in <a href="/shop/">the shop</a> are paid for {$aboutPay}</p>
 
   <h2 id="accessibility">Accessibility</h2>

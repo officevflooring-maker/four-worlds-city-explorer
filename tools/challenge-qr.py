@@ -1,7 +1,11 @@
-"""Draws the QR code of every City Builder challenge (CHALLENGES in build/cities.php) into public/assets/qr/<id>.svg.
+"""Draws the QR codes that are printed on paper into public/assets/qr/.
 
-The code opens https://atlasofcities.org/play/city-builder/#challenge=<id>. They are printed on the challenge cards
-(/teachers/worksheets/city-builder-challenge-cards/). Run it after adding a challenge, then build the site:
+<id>.svg opens a City Builder challenge, /play/city-builder/#challenge=<id> (CHALLENGES in build/cities.php). They are on the
+challenge cards (/teachers/worksheets/city-builder-challenge-cards/).
+week-<id>.svg opens a week of the homeschool page, /teachers/homeschool/#<id> (HOME_WEEKS in build/homeschool.php). They are on
+the printed week plans.
+
+Run it after adding a challenge or a week, then build the site:
 
     python tools/challenge-qr.py
 
@@ -63,11 +67,12 @@ def read_back(rows, png):
 
 def main():
     base = php('require "build/config.php"; echo SITE_URL;').rstrip('/')
-    ids = json.loads(php('require "build/cities.php"; echo json_encode(array_keys(CHALLENGES));'))
+    codes = {cid: f'{base}/play/city-builder/#challenge={cid}' for cid in json.loads(php('require "build/cities.php"; echo json_encode(array_keys(CHALLENGES));'))}
+    weeks = re.search(r'const HOME_WEEKS = \[\n(.*?)\n\];', (ROOT / 'build/homeschool.php').read_text('utf-8'), re.S)[1]
+    codes |= {f'week-{week}': f'{base}/teachers/homeschool/#{week}' for week in re.findall(r"^  '([a-z-]+)' => \[", weeks, re.M)}
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        for cid in ids:
-            link = f'{base}/play/city-builder/#challenge={cid}'
+        for cid, link in codes.items():
             (Path(tmp) / 'link.txt').write_bytes(link.encode())
             subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin', '-y', '-f', 'lavfi', '-i', 'qrencodesrc=textfile=link.txt:level=M:q=1480:Q=q*1.2', '-frames:v', '1', 'code.png'], cwd=tmp, check=True)
             rows = squares(Path(tmp) / 'code.png')
