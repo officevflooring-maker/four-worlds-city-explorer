@@ -12,8 +12,9 @@
 #   public/assets/og/hieroglyphs.jpg   the sharing picture of /play/hieroglyphs/
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 #   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
+#   public/assets/og/mosaic.jpg   the sharing picture of /play/mosaic/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms, "... mosaic" only the Roman mosaic. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -100,6 +101,16 @@ php -r '
       . "<h1>Make your own coat of arms</h1>$pics<p>The Atlas of Cities</p>");
     $jobs[] = ["name" => "arms", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/arms.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "arms.png"]]];
   }
+  // the floor its maker begins with, in the room of a villa (the page paints it), and three small floors
+  if ($what === "all" || $what === "mosaic") {
+    $jobs[] = ["name" => "mosaic-room", "path" => "/play/mosaic/", "w" => 1366, "h" => 900, "dpr" => 2, "init" => "localStorage.clear()",
+      "steps" => [["wait" => 1200], ["click" => "[data-look=villa]"], ["wait" => 1200], ["save" => "mosaic-room.png", "from" => "document.querySelector(\".mo-stage canvas\").toDataURL()"]]];
+    $pics = "";
+    foreach (["peacock", "knot", "swirl"] as $k => $n) $pics .= "<img class=\"s\" style=\"left:" . (56 + 154 * $k) . "px\" src=\"file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/mosaic/$n-160.webp\">";
+    file_put_contents($argv[1] . "/mosaic.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:linear-gradient(#fbf5e6,#ecdcb9) 0 -16px/100% 690px;color:#3a2413;font-family:Georgia,serif;overflow:hidden}h1{position:absolute;left:54px;top:44px;width:500px;margin:0;font-size:75px;line-height:1.05}.r{position:absolute;right:-8px;top:-16px;width:690px}.s{position:absolute;top:350px;width:128px;border:5px solid #a5301f;border-radius:4px}p{position:absolute;left:56px;bottom:30px;margin:0;font-size:32px;font-weight:bold;color:#23396b}</style>"
+      . "<img class=\"r\" src=\"file:///" . str_replace("\\", "/", $argv[1]) . "/mosaic-room.png\"><h1>Make your own Roman mosaic</h1>$pics<p>The Atlas of Cities</p>");
+    $jobs[] = ["name" => "mosaic", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/mosaic.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 600], ["shot" => "mosaic.png"]]];
+  }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
@@ -143,5 +154,6 @@ fi
 [ -f "$TMP/bio.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/bio.png" -vf "scale=1200:630" -frames:v 1 -q:v 3 public/assets/og/biomimicry-examples.jpg
 [ -f "$TMP/race.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/race.png" -frames:v 1 -q:v 3 public/assets/og/chariot-race.jpg
 [ -f "$TMP/arms.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/arms.png" -frames:v 1 -q:v 3 public/assets/og/coat-of-arms.jpg
+[ -f "$TMP/mosaic.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/mosaic.png" -frames:v 1 -q:v 3 public/assets/og/mosaic.jpg
 [ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2

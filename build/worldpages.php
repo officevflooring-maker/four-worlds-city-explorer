@@ -347,7 +347,7 @@ function full_world($w) {
     . wm_card("/tours/$tourSlug/", 'Guided tour', $tour['h1'], img($w, basename($tour['stops'][0][0]), '', '150px', 'loading="lazy"') . person_img($w, $tour['guide'], '90px'), 'wm-tour')
     . wm_card("/stories/$w/", 'Picture story', 'A story in three chapters', story_img($w, 1, 1, '', '200px'), 'wm-fill')
     . wm_card($buildHref, 'City Builder', $buildText, $cityPic, str_contains($buildPic, '/') ? '' : 'wm-fill')
-    . wm_card("/teachers/worksheets/$w-word-search/", 'To print', 'Word search', sheet_pic("$w-word-search"), 'wm-sheet')
+    . ($w === 'roman' ? wm_card('/play/mosaic/', 'Mosaic maker', 'Make your own mosaic', mosaic_trio(), 'wm-mosaic') : wm_card("/teachers/worksheets/$w-word-search/", 'To print', 'Word search', sheet_pic("$w-word-search"), 'wm-sheet'))
     . ($own ? wm_card($own[0], $own[3], $own[4], ...['egypt' => [hg_svg(['a', 't', 'l', 'a', 's']), 'wm-hiero'], 'roman' => [race_strip_img(), 'wm-race'], 'medieval' => [arms_trio(), 'wm-arms']][$w]) : wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four'));
   $others = '';
   foreach (WORLD_ORDER as $o) if ($o !== $w) $others .= wm_card("/worlds/$o/", $WORLDS[$o]['short'], $WORLDS[$o]['name'], img($o, $WORLDS[$o]['card'], '', '150px', 'loading="lazy"'), "world-$o");

@@ -17,7 +17,7 @@ const TEACH_UNITS = [
     ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
   'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
     ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
-    ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching', 'race', 'hunt', 'build:roman-town', 'story']],
+    ['roman-vocabulary', 'roman-word-search', 'roman-mosaic-template', 'mosaic-symmetry', 'mosaic', 'race', 'hunt', 'build:roman-town', 'story']],
   'middle-ages' => ['The Middle Ages', 'Middle Ages', 'medieval', 'medieval/royal-castle',
     ['how-did-castles-work', 'daily-life-in-a-medieval-town', 'medieval-market-day-lesson'],
     ['medieval-vocabulary', 'medieval-word-search', 'coat-of-arms-template', 'arms', 'crane', 'wagon', 'hunt', 'build:castle-town', 'story']],
@@ -185,7 +185,7 @@ const FUTURE_SHEETS = ['future-vocabulary', 'future-word-search'];
 const GUIDE_SHEETS = [
   'design-a-city-project' => ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-needs-poster'],
   'city-builder-challenges' => ['city-builder-challenge-cards', 'plan-a-city', 'city-needs-poster'],
-  'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => ROMAN_SHEETS, 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
+  'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => [...ROMAN_SHEETS, 'roman-mosaic-template', 'mosaic-symmetry'], 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
   'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
   'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => [...MEDIEVAL_SHEETS, 'coat-of-arms-template', 'read-a-coat-of-arms'], 'daily-life-in-a-medieval-town' => [...MEDIEVAL_SHEETS, 'personal-coat-of-arms', 'coat-of-arms-template'],
@@ -207,7 +207,8 @@ function sheet_label($slug) {
     'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities',
     'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature',
     'hieroglyph-alphabet' => 'Hieroglyph alphabet', 'egyptian-numbers' => 'Egyptian numbers',
-    'coat-of-arms-template' => 'Coat of arms template', 'personal-coat-of-arms' => 'Personal coat of arms', 'read-a-coat-of-arms' => 'Read a coat of arms'];
+    'coat-of-arms-template' => 'Coat of arms template', 'personal-coat-of-arms' => 'Personal coat of arms', 'read-a-coat-of-arms' => 'Read a coat of arms',
+    'roman-mosaic-template' => 'Roman mosaic to color', 'blank-mosaic-template' => 'Blank mosaic template', 'mosaic-symmetry' => 'Finish the mosaic'];
   return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
 }
 // A small picture of a printable, the way it comes out of the printer (tools/make-classroom-pictures.sh makes them).

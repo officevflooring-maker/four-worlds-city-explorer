@@ -1,6 +1,6 @@
 {
     "/": [
-        "8011733417c7ce461c5cbfb1dfee9718",
+        "c9d2a16d2ead00b3b144c453cecbe749",
         "2026-12-23"
     ],
     "/404.html": [
@@ -96,19 +96,19 @@
         "2026-12-05"
     ],
     "/play/": [
-        "c34c7611a40156bb850936aef768ff9c",
+        "387e47cff4a54648d83029401bfecbba",
         "2026-12-23"
     ],
     "/play/card-memory/": [
-        "368e5dbaf48ac64c82b7bb78add507f8",
+        "6c5dd1dfe90e14373fa640999e01713f",
         "2026-12-23"
     ],
     "/play/chariot-race/": [
-        "6072c9970af0932975370f5ee5e60fd1",
+        "1dcad1f5209617ff3a2c2de9276e4215",
         "2026-12-23"
     ],
     "/play/city-builder/": [
-        "b4409533d39a5803e4ee2401e1b3c0b7",
+        "b8c403f5766f33c4f7025a7dbf4a4129",
         "2026-12-23"
     ],
     "/play/coat-of-arms/": [
@@ -116,7 +116,7 @@
         "2026-12-23"
     ],
     "/play/hero-cards/": [
-        "1ae0e5ce92fbf56a61c0b9053178717d",
+        "1e67ac9abd765c6bb1fdf1cef0527b6a",
         "2026-12-23"
     ],
     "/play/hieroglyphs/": [
@@ -124,43 +124,47 @@
         "2026-12-22"
     ],
     "/play/map-hunt/": [
-        "498a9e7583a53f1f524c899da18723a7",
+        "16bb738c252d570af2c059f6c3fb2d80",
         "2026-12-23"
     ],
     "/play/memory/": [
-        "6edc706210ec332350782b6522681e3c",
+        "50fc29b1007b1f66a8880ab00bf45d38",
+        "2026-12-23"
+    ],
+    "/play/mosaic/": [
+        "56dab75b6dfba608e4c62f5c46df4657",
         "2026-12-23"
     ],
     "/play/odd-one-out/": [
-        "b3d2c24ef495f187ad2d7566c88f0d51",
+        "236e63ed4f71039cc83cefe2bb47df63",
         "2026-12-23"
     ],
     "/play/passport/": [
-        "0a7ea7ec36b660978f6dd97f9c87e217",
+        "4a7e0ceef6f3c0a8feea0f1d5a323b3e",
         "2026-12-23"
     ],
     "/play/puzzle/": [
-        "d733010564cf1b28cf747e1136668a93",
+        "e81002d0cd9b4cb5a28df2b87a87c727",
         "2026-12-23"
     ],
     "/play/quiz/": [
-        "50e0e9e9e39aa9a467aa767e5e7d68db",
+        "56e698ca33e773c48f2031e18de76e30",
         "2026-12-23"
     ],
     "/play/shadows/": [
-        "25576fd1a2d8a10bbf3b94e0edee8788",
+        "c53aa3138d75e0659326bf691b17718f",
         "2026-12-23"
     ],
     "/play/word-search/": [
-        "c1dd2b60c4670071a58a7d70bc22eaee",
+        "052ecf6734739e7e5930141cefce3d96",
         "2026-12-23"
     ],
     "/play/world-sort/": [
-        "154b97e21b4cd9ff1093db7e57d3a272",
+        "7602531933d8fe9b8bc7d1b4ca3b6a1e",
         "2026-12-23"
     ],
     "/play/zoom/": [
-        "5f1e64f4be7dbc6eeb154796fe74bc0f",
+        "6a3df8ac48a05188c91b2dd4b260f174",
         "2026-12-23"
     ],
     "/playset/": [
@@ -172,7 +176,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "f3c9d90bd4b0569f40775e3a2d1d1675",
+        "c91d8380a230bfed7cf826240e591d2a",
         "2026-12-23"
     ],
     "/shop/": [
@@ -224,7 +228,7 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "4143d68b5ab3471e81c4740337c755cb",
+        "1c6d6bce82fb406aa9df9964aecab69f",
         "2026-12-23"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
@@ -252,8 +256,8 @@
         "2026-12-22"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
-        "11a6b7610d46af4d97d3c0397d26f212",
-        "2026-12-22"
+        "6e0d4819f88f2a5b45b9e6b4078a6b53",
+        "2026-12-23"
     ],
     "/teachers/design-a-city-project/": [
         "4af1394a82150fbd41f30f408f9cc1ed",
@@ -284,7 +288,7 @@
         "2026-12-23"
     ],
     "/teachers/homeschool/": [
-        "de12cf901c9bc4249bf79a39cac65f2b",
+        "330dd354e261b0c499ec6c21c9efeaec",
         "2026-12-23"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
@@ -348,7 +352,7 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/": [
-        "9c24e9ea91de0102b12a940cc3855931",
+        "9ceaef837bdc0cada5fb4b215b3ed3d2",
         "2026-12-23"
     ],
     "/teachers/worksheets/biomimicry-design-sheet/": [
@@ -357,6 +361,10 @@
     ],
     "/teachers/worksheets/biomimicry-matching/": [
         "25b924fc24568df25814a1d668cfcd25",
+        "2026-12-23"
+    ],
+    "/teachers/worksheets/blank-mosaic-template/": [
+        "484932154b7aedd7d7ab84e34906c10f",
         "2026-12-23"
     ],
     "/teachers/worksheets/city-builder-challenge-cards/": [
@@ -372,7 +380,7 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/city-project-cards/": [
-        "a20648a148b99a81717f470a16f8aa76",
+        "c019accddda0811df99620c54aaa5ea6",
         "2026-12-23"
     ],
     "/teachers/worksheets/city-project-rubric/": [
@@ -380,7 +388,7 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/coat-of-arms-template/": [
-        "3cf0fc23b34929842fcb026f5cfad3b8",
+        "82d19aacf434338c8d6b01fe3adcc077",
         "2026-12-23"
     ],
     "/teachers/worksheets/compare-four-cities-chart/": [
@@ -396,11 +404,11 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/egypt-word-search/": [
-        "fac516217837334abf47a19693fc4230",
-        "2026-12-22"
+        "c3815d9449fb65d8b868a9a6a37edc69",
+        "2026-12-23"
     ],
     "/teachers/worksheets/egyptian-numbers/": [
-        "a4c340b7f16d563497d88b2b029e9866",
+        "a0376e90fbd08d744cb3ce4412b60616",
         "2026-12-23"
     ],
     "/teachers/worksheets/future-vocabulary/": [
@@ -408,27 +416,27 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/future-word-search/": [
-        "f893bff6def6d25a0ea1b01084efc0d3",
-        "2026-12-22"
+        "3074c88aa602c291ac7af6176da5fb68",
+        "2026-12-23"
     ],
     "/teachers/worksheets/green-vocabulary/": [
         "9fbd44b02752d723e847766826e35172",
         "2026-12-22"
     ],
     "/teachers/worksheets/green-word-search/": [
-        "30f876cba1a4e343d402d61c80a8a4f4",
-        "2026-12-22"
+        "b130d9b1c33529874fbf62e64bdbae2c",
+        "2026-12-23"
     ],
     "/teachers/worksheets/heaven-vocabulary/": [
         "0c93c3b61cda14c7f5ed013797e598ac",
         "2026-12-22"
     ],
     "/teachers/worksheets/heaven-word-search/": [
-        "58aeb97ec04c006b2abd04cccdc5e2b7",
-        "2026-12-22"
+        "12f4724fd6530881101b73e000fd433a",
+        "2026-12-23"
     ],
     "/teachers/worksheets/hieroglyph-alphabet/": [
-        "473e57af8efe38bd1fdd287c087fafdd",
+        "ded3c19aba85c0ab6157e177d30d956c",
         "2026-12-23"
     ],
     "/teachers/worksheets/medieval-vocabulary/": [
@@ -436,27 +444,35 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/medieval-word-search/": [
-        "fc176e4b332d2883dedfa005d4a7ac74",
-        "2026-12-22"
+        "4efb4d4e43c577a18c94fb5953cb8bf6",
+        "2026-12-23"
     ],
     "/teachers/worksheets/modern-vocabulary/": [
         "e14f8d05997eaebb71171547eda059b6",
         "2026-12-22"
     ],
     "/teachers/worksheets/modern-word-search/": [
-        "7e9babbf86e87b9603839596ad0b4d10",
-        "2026-12-22"
+        "1438136e58f6698ddd74418e6e0e3e50",
+        "2026-12-23"
+    ],
+    "/teachers/worksheets/mosaic-symmetry/": [
+        "1df4bff33ee4239790a8465c137e02c9",
+        "2026-12-23"
     ],
     "/teachers/worksheets/personal-coat-of-arms/": [
-        "0453085d538cf937c109d7daaa76fb66",
+        "49c916612de5084ae6f11e8c1a9b9963",
         "2026-12-23"
     ],
     "/teachers/worksheets/plan-a-city/": [
-        "28e9fdd317de0a8d106a25e20ad07443",
+        "3452818258f5b5457da58c925ef180b2",
         "2026-12-23"
     ],
     "/teachers/worksheets/read-a-coat-of-arms/": [
-        "62517718dead601d733718d7ef0a25d9",
+        "cae347c45bf758b495a48a222b7875d8",
+        "2026-12-23"
+    ],
+    "/teachers/worksheets/roman-mosaic-template/": [
+        "c2e1a465a2add600d42671f5431a1f0b",
         "2026-12-23"
     ],
     "/teachers/worksheets/roman-vocabulary/": [
@@ -464,8 +480,8 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/roman-word-search/": [
-        "f3b55c9fa693025ee4d502d8b0216cfc",
-        "2026-12-22"
+        "d5ce440f3a602af4d006b77d9b17f9d5",
+        "2026-12-23"
     ],
     "/teachers/worksheets/rome-and-today-matching/": [
         "24ec55a589a4f9b9cb6deb53ec6b9528",
@@ -1484,7 +1500,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "a540246f5a76c6569d063924b522ff30",
+        "7ac91db40ddae388b73abd6fe164d859",
         "2026-12-23"
     ],
     "/worlds/roman/amphitheater/": [
@@ -1528,8 +1544,8 @@
         "2026-12-22"
     ],
     "/worlds/roman/domus/": [
-        "3cd7effb17440218f9162a885177d575",
-        "2026-12-22"
+        "6f8ff1050cc8e2f58340a00f34daeab6",
+        "2026-12-23"
     ],
     "/worlds/roman/donkey-cart/": [
         "19c85d5b56d683857609889deafc1ca2",
@@ -1596,8 +1612,8 @@
         "2026-12-22"
     ],
     "/worlds/roman/public-baths/": [
-        "6043b55d9fa13ca7ef66f9d75eb4cb26",
-        "2026-12-22"
+        "0bf7d539dd85f3c2a581da02afb3f3b0",
+        "2026-12-23"
     ],
     "/worlds/roman/public-fountain/": [
         "b71c9e0b88ced58fd6e34eb73d555aab",
@@ -1640,8 +1656,8 @@
         "2026-12-22"
     ],
     "/worlds/roman/villa/": [
-        "b29fe05cfcf5ae4efffdb9989b7baef9",
-        "2026-12-22"
+        "7eef12427a30c896408ca32888f420ec",
+        "2026-12-23"
     ],
     "/worlds/roman/warehouse/": [
         "72f9d1489d7701fef014ac696ce6469f",

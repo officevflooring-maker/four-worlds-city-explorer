@@ -39,6 +39,7 @@ foreach (TEACH_UNITS as $id => [$name, $tab, $w, $pic, $slugs, $more]) {
     elseif ($m === 'names') $item = ['/play/hieroglyphs/', 'Play', 'Names in hieroglyphs', '<span class="tm-pic tm-names">' . hg_svg(['s', 'a', 'm']) . '</span>'];
     elseif ($m === 'race') $item = ['/play/chariot-race/', 'Play', 'Chariot race', '<span class="tm-pic tm-race">' . race_strip_img() . '</span>'];
     elseif ($m === 'arms') $item = ['/play/coat-of-arms/', 'Play', 'Coat of arms maker', '<span class="tm-pic tm-arms">' . arms_img('maker') . '</span>'];
+    elseif ($m === 'mosaic') $item = ['/play/mosaic/', 'Play', 'Roman mosaic maker', '<span class="tm-pic tm-mosaic">' . mosaic_img('star') . '</span>'];
     elseif ($m === 'crane') $item = ['/worlds/medieval/crane/#lift', 'Play', 'Work a treadwheel crane', '<span class="tm-pic tm-build">' . thumb_img(thumb('medieval', 'crane')) . '</span>'];
     elseif ($m === 'wagon') $item = ['/worlds/medieval/covered-wagon/#parts', 'Quiz', 'Parts of a covered wagon', '<span class="tm-pic tm-build">' . thumb_img(thumb('medieval', 'covered-wagon')) . '</span>'];
     elseif ($m === 'story') $item = ["/stories/$w/", 'Read', 'Picture-book story', '<span class="tm-pic tm-story">' . story_img($w, 1, 3, '', '(max-width: 640px) 80px, 104px') . '</span>'];

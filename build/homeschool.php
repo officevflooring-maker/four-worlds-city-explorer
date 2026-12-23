@@ -17,7 +17,7 @@ const HOME_WEEKS = [
   'egypt' => ['see' => ['*sphinx', 'family-house', 'papyrus-boat'], 'learn' => ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
     'print' => ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet'], 'play' => ['/play/hieroglyphs/', 'Write your name in hieroglyphs'], 'bible' => ['rescue', 'God rescues His people', 'granary']],
   'rome' => ['see' => ['*circus', 'domus', 'chariot'], 'learn' => ['how-did-roman-aqueducts-work', 'build-a-roman-aqueduct'],
-    'print' => ['roman-vocabulary', 'roman-word-search', 'rome-and-today-matching'], 'play' => ['/play/chariot-race/', 'Race a chariot'], 'bible' => ['jesus', 'Jesus comes', 'inn']],
+    'print' => ['roman-vocabulary', 'roman-word-search', 'roman-mosaic-template'], 'play' => ['/play/chariot-race/', 'Race a chariot'], 'bible' => ['jesus', 'Jesus comes', 'inn']],
   'middle-ages' => ['see' => ['*tournament-field', 'peasant-cottage', 'horse-and-rider'], 'learn' => ['how-did-castles-work', 'medieval-market-day-lesson'],
     'print' => ['medieval-vocabulary', 'medieval-word-search', 'coat-of-arms-template'], 'play' => ['/play/coat-of-arms/', 'Make a coat of arms'], 'bible' => ['kingdom', 'The kingdom Jesus taught about', 'shepherds-cottage']],
   'cities' => ['see' => ['*skyscraper', 'single-family-house', 'taxi'], 'learn' => ['what-does-a-city-need', 'explore-your-town-scavenger-hunt'],

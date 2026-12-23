@@ -1,0 +1,200 @@
+/* Make your own Roman mosaic (build/mosaicpage.php; script: public/js/mosaic.js). */
+.mosaic-page .section { padding-block: clamp(1.1rem, .7rem + 1.2vw, 1.9rem); }
+
+/* ---------- The maker: the floor on the left, the stones and patterns on the right ---------- */
+.mo { --board: clamp(300px, 100vh - 204px, 620px); display: grid; grid-template-columns: var(--board) minmax(0, 1fr); gap: 10px 26px; align-items: start; padding-block: 14px 26px; scroll-margin-top: 60px; }
+.mo h1 { margin: 0; font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.1; text-wrap: balance; grid-column: 1 / -1; grid-row: 1; padding-right: 330px; }
+.mo-top { grid-column: 1 / -1; grid-row: 1; justify-self: end; display: flex; gap: 8px; }
+.mo-top .btn:disabled { opacity: .4; cursor: default; }
+.mo-show { display: grid; gap: 10px; }
+.mo-stage { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #b9ad97; box-shadow: 0 0 0 5px #8a7a5c, 0 10px 26px rgb(66 44 14 / .3); }
+.mo-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 10px; }
+.mo-stage canvas { touch-action: pan-y pinch-zoom; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mo-stage.armed canvas { touch-action: pinch-zoom; }   /* a stone is picked: from now on a finger lays tiles instead of moving the page */
+.mo-stage[data-on="lines"] canvas { touch-action: auto; cursor: default; }
+.mo-stage canvas:focus-visible { outline: 4px solid var(--focus); outline-offset: -4px; }
+.mo-mark { pointer-events: none; }
+.mo-mark polygon { fill: rgb(255 255 255 / .22); stroke: #fff; stroke-width: 3.500; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 0 2px rgb(0 0 0 / .9)); }
+.mo-looks, .mo-go { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mo :is(.mo-look, .mo-tool, .mo-n) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: 600 .95rem/1.15 var(--sans); cursor: pointer; white-space: nowrap; }
+.mo-look svg, .mo-tool svg { flex: none; width: 27px; height: 27px; }
+
+.mo-make { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; min-width: 0; }
+.mo-stones { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.mo-stone { display: grid; justify-items: center; gap: 3px; padding: 4px 0 3px; border: 1px solid transparent; border-radius: 11px; background: none; color: var(--ink); font: 600 .78rem/1.1 var(--sans); cursor: pointer; }
+.mo-stone i { width: min(38px, 80%); aspect-ratio: 1; border-radius: 5px; background: var(--d); box-shadow: inset 2px 2px 1px rgb(255 252 240 / .5), inset -2px -2px 1px rgb(30 18 6 / .36), 0 1px 3px rgb(50 32 10 / .4); }
+.mo-stone b { font-weight: 600; }
+.mo-line { display: flex; justify-content: space-between; gap: 1rem; margin: 0; min-height: 1.4em; color: #2f3a48; line-height: 1.4; }
+.mo-count { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mo-tools { display: flex; justify-content: space-between; gap: 8px 18px; }
+.mo-hands, .mo-fold { display: flex; align-items: center; gap: 8px; }
+.mo-fold { gap: 5px; }
+.mo-fold span { margin-right: 3px; font-weight: 700; }
+.mo-n { min-width: 46px; padding-inline: 8px !important; }
+.mo-t { margin: 1px 0 -2px; font-weight: 700; line-height: 1.3; }
+.mo-pics { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.mo-pic { padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; }
+.mo-pic img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
+.mo-go { grid-template-columns: repeat(3, auto); justify-content: start; margin-top: 5px; }
+.mo-go .btn { padding-inline: 1.3rem; }
+.mo-nojs { margin: 0; padding: .7rem 1rem; border-radius: 12px; background: #fff4d6; }
+@media (hover: hover) {
+  .mo :is(.mo-look, .mo-tool, .mo-n, .mo-pic):hover, .mo-patterns button:hover { border-color: var(--accent); box-shadow: 0 4px 12px rgb(0 0 0 / .1); }
+  .mo-stone:hover { background: #f1e8d6; }
+}
+.mo :is(.mo-look, .mo-tool, .mo-n, .mo-pic, .mo-stone)[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, #fff); box-shadow: inset 0 0 0 2px var(--accent); }
+.mo :is(.mo-look, .mo-tool, .mo-n)[aria-pressed="true"] { color: var(--accent); }
+
+/* ---------- Patterns ---------- */
+.mo-patterns .sec-row { margin-bottom: .9rem; }
+.mo-patterns .sec-row p { margin: .2rem 0 0; }
+.mo-patterns ul, .mo-facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.mo-patterns li { display: grid; }
+.mo-patterns button { display: flex; flex-direction: column; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; overflow: hidden; cursor: pointer; }
+.mo-patterns img { width: 100%; height: auto; }
+.mo-patterns button > span { display: grid; gap: 2px; padding: .7rem .9rem .85rem; line-height: 1.35; }
+.mo-patterns b { font: 700 1.15rem/1.2 var(--serif); }
+.mo-patterns button span span { color: #2f3a48; }
+
+/* ---------- The layers ---------- */
+.mo-parts .cr-scene { background: linear-gradient(#dcebf5, #f6f0e0); }
+.mo-parts .cr-parts li { line-height: 1.35; }
+
+/* ---------- Real floors, good to know ---------- */
+.mo-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mo-photos .photo { max-width: none; margin: 0; width: auto; }
+.mo-photos .photo button { display: block; width: 100%; }
+.mo-photos .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.mo-facts li { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
+.mo-facts li > div { padding: .8rem 1rem 1rem; }
+.mo-facts h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.mo-facts p { margin: 0; line-height: 1.45; }
+.mo-fact-art { display: grid; place-items: center; height: 148px; background: #f3e7cc; }
+.mo-million { display: grid; grid-template-columns: repeat(10, 18px); gap: 3px; justify-content: center; }
+.mo-million b { grid-column: 1 / -1; justify-self: center; margin-bottom: 7px; font: 700 2.1rem/1 var(--serif); }
+.mo-million i { width: 18px; height: 18px; border-radius: 3px; background: var(--d); box-shadow: inset 1px 1px 0 rgb(255 252 240 / .5), inset -1px -1px 0 rgb(30 18 6 / .34); }
+.mo-sizes { display: grid; grid-template-columns: auto auto; gap: 12px 26px; align-items: end; justify-items: end; }
+.mo-sizes i:last-child { grid-area: 1 / 2 / 3 / 3; }
+.mo-sizes i { aspect-ratio: 1; border-radius: 12%; background: #a93c2c; box-shadow: inset 1px 1px 0 rgb(255 240 225 / .5), inset -1px -1px 0 rgb(30 18 6 / .4), 0 1px 3px rgb(50 32 10 / .4); }
+.mo-people { display: flex; align-items: end; gap: 6px; height: 100%; }
+.mo-people img { width: 118px; height: 136px; object-fit: contain; }
+.mo-cave { padding: 0; border: 0; background: none; cursor: pointer; }
+.mo-cave img { width: 132px; height: 132px; border-radius: 8px; box-shadow: 0 0 0 4px #8a7a5c, 0 3px 10px rgb(66 44 14 / .3); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1240px), (min-height: 740px) {   /* a narrower column beside the floor: the stones take two rows */
+  .mo-stones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mo-tools { flex-wrap: wrap; }
+}
+@media (min-width: 1101px) and (min-height: 860px) {
+  .mo { --board: clamp(620px, 100vh - 220px, 660px); }
+  .mo-make { gap: 11px; }
+  .mo-pics { gap: 10px; }
+}
+@media (max-width: 1100px) { .mo { --board: clamp(280px, 44vw, 480px); gap: 10px 20px; } }
+@media (min-width: 700px) { .mo-show { position: sticky; top: 72px; } }
+@media (max-width: 899px) {
+  .mo-patterns ul, .mo-facts ul, .mo-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mo-pics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .mo { --board: 51vw; }
+  .mo h1 { font-size: 1.7rem; padding-right: 318px; }
+  .mo-top .btn { padding-inline: .8rem; }
+  .mo-line { min-height: 2.8em; }   /* two lines, so that nothing jumps */
+  .mo-hands { display: grid; grid-template-columns: repeat(3, auto); width: 100%; }
+  .mo-fold { width: 100%; }
+  .mo-n { flex: 1; }
+  .mo .mo-tool, .mo .mo-look { gap: 5px; padding-inline: 7px; font-size: .88rem; }
+  .mo-look svg, .mo-tool svg { width: 22px; height: 22px; }
+  .mo-go .btn { padding-inline: .9rem; }
+}
+/* A tablet held upright: the pictures and borders take the whole width under the floor and its stones. */
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 501px) {
+  .mo { grid-template-rows: auto auto auto auto 1fr; }
+  .mo-show { position: static; grid-row: 2 / 6; }
+  .mo-make { display: contents; }
+  .mo-make > * { grid-column: 2; }
+  .mo-make > .mo-t, .mo-make > .mo-pics { grid-column: 1 / -1; }
+  .mo-pics { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .mo-go { grid-row: 5; align-self: end; grid-template-columns: repeat(3, auto); justify-content: stretch; margin: 0; }
+  .mo-go .btn { padding-inline: .4rem; justify-content: center; text-align: center; }
+}
+@media (min-width: 700px) and (max-height: 500px) {   /* a phone on its side: the header does not stay there */
+  .mo { --board: clamp(240px, 100vh - 70px, 420px); }
+  .mo-show { top: 6px; }
+  .mo .mo-look { gap: 4px; padding-inline: 4px; font-size: .86rem; }
+  .mo-look svg { width: 21px; height: 21px; }
+}
+/* A phone: the floor stays in sight while the stones and patterns move under it. */
+@media (max-width: 699px) {
+  .mo { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 8px; }
+  .mo-show { display: contents; }
+  .mo h1 { padding: 0; font-size: 1.45rem; }
+  .mo-stage { position: sticky; top: 5px; z-index: 5; width: min(100% - 10px, 100vh - 280px); min-width: 250px; margin: 5px auto 3px; box-shadow: 0 0 0 5px #8a7a5c, 0 0 0 12px var(--bg), 0 12px 18px 6px rgb(66 44 14 / .2); }
+  .mo-stage { width: min(100% - 10px, 100svh - 280px); }
+  .mo-looks { order: 4; }
+  .mo button { scroll-margin-top: calc(100vw + 10px); }   /* never under the floor, when the keyboard goes to it */
+  .mo-make { display: contents; }
+  .mo-stones { order: 2; gap: 4px; }
+  .mo-line { order: 2; font-size: .95rem; }
+  .mo-tools { order: 3; }
+  .mo-top { order: 3; justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mo-top .btn { justify-content: center; padding-inline: .3rem; min-height: 44px; text-align: center; }
+  .mo-t, .mo-pics, .mo-go, .mo-nojs { order: 5; }
+  .mo-looks { grid-template-columns: repeat(3, auto); }
+  .mo-hands { display: grid; grid-template-columns: repeat(3, auto); width: 100%; }
+  .mo-fold { width: 100%; }
+  .mo-n { flex: 1; }
+  .mo .mo-tool, .mo .mo-look { gap: 5px; padding-inline: 4px; font-size: .88rem; }
+  .mo-look svg, .mo-tool svg { width: 22px; height: 22px; }
+  .mo-go { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
+  .mo-go .btn { padding-inline: .3rem; text-align: center; }
+  .mo-patterns ul, .mo-facts ul, .mo-photos { gap: 10px; }
+  .mo-facts li > div { padding: .7rem .8rem .8rem; }
+  .mo-people img { width: 74px; height: 110px; }
+  .mo-million { grid-template-columns: repeat(10, 12px); }
+  .mo-million i { width: 12px; height: 12px; }
+  .mo-million b { font-size: 1.6rem; }
+  .mo-sizes { gap: 12px 14px; }
+}
+
+/* ---------- The printables (mosaic_sheets() in build/mosaic.php) ---------- */
+.mos ul, .mos ol { margin: 0; padding: 0; list-style: none; }
+.mos h3 { margin: .8rem 0 .45rem; }
+.mos-floor { width: min(100%, 700px); margin-inline: auto; }
+.mos-stones { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.mos-stones li { display: grid; justify-items: center; font-size: .9rem; line-height: 1.25; }
+.mos-stones i { width: 32px; height: 32px; margin-bottom: 3px; border: 2px solid #222; border-radius: 4px; }
+.mos-strips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mos svg { display: block; width: 100%; height: auto; }
+.mos-strips b, .mos-tasks b { display: block; margin-top: 3px; text-align: center; }
+.mos-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; justify-items: center; }
+.mos-tasks li { width: min(100%, 290px); }
+.mos-small { counter-reset: n; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.mos-small li { counter-increment: n; position: relative; padding-left: 24px; }
+.mos-small li::before { content: counter(n, lower-alpha) "."; position: absolute; left: 0; top: 0; font-weight: 700; }
+.mos-small span { display: block; height: 26px; border-bottom: 1px solid #555; }
+.mos-small b { display: block; font-size: 1.4rem; text-align: center; }
+.mos-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .mos-stones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mos-strips, .mos-small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mos-tasks { gap: 14px; }
+}
+
+@media print {
+  .mos-floor { width: 6.75in; }
+  .mos-stones { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .mos-strips, .mos-small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mos-tasks { gap: 10px 40px; }
+  .mos-tasks li { width: 2.95in; }
+  .mos-keys li { width: 2in; }
+  .mos h3 { margin: .5rem 0 .3rem; }
+  .mosaic-page .world-roman > :not(.mo), .mo > :not(.mo-show), .mo-looks, .mo-mark { display: none !important; }
+  .mo { display: block; width: auto; padding: 0; }
+  .mo-show { display: block; position: static; }
+  .mo-stage { position: static; width: 7.2in; height: 7.2in; margin: 0 auto; border-radius: 0; box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .mo-stage > * { position: static; border-radius: 0; }
+  .on .mo-stage > img { display: none; }
+}

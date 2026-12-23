@@ -152,5 +152,7 @@
   });
   root.querySelector('[data-ws="new"]').addEventListener('click', render);
   root.querySelector('[data-ws="print"]').addEventListener('click', function () { window.print(); });
-  render();
+  // /play/word-search/#roman begins with the words of that world (the printable word searches link to it)
+  var from = /^#[a-z]+$/.test(location.hash) && root.querySelector('[data-set="' + location.hash.slice(1) + '"]');
+  if (from) from.click(); else render();
 })();
