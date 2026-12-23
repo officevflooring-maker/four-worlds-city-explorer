@@ -104,22 +104,25 @@ foreach ($weekIds as $k => $id) {
   ] as [$href, $cls, $pic, $title, $line]) $extra .= '<li><a href="' . $href . '"><span class="wx-pic ' . $cls . '">' . $pic . '</span><span class="wx-text"><b>' . h($title) . '</b><span>' . h($line) . '</span></span></a></li>';
   $words = implode(', ', array_map('h', $VOCAB_WORDS[$w]));
   $nameH = h($name);
+  $unitTo = UNIT_STUDIES[$id][0];
+  $band = unit_band($id);
   // the next week opens on this page (teachers.js), the last week has a page to go on with
   [$go, $goTo, $goName] = isset($plan['next']) ? ['wk-go', ...$plan['next']] : ['tt-go', '#' . $weekIds[$weekNo], 'Next: ' . TEACH_UNITS[$weekIds[$weekNo]][0]];
   $next = '<a class="' . $go . '" href="' . $goTo . '">' . h($goName) . ' <span aria-hidden="true">&rarr;</span></a>';
   $weekTabs .= '<li><a href="#' . $id . '" class="tt world-' . $w . '"><span class="tt-pic">' . thumb_img(thumb(...explode('/', $tabPic)), '', '') . '</span><span><small>Week ' . $weekNo . '</small>' . h($tab) . '</span></a></li>';
   $weekBody .= <<<HTML
 <section class="tu world-{$w}" id="{$id}" aria-labelledby="{$id}-h">
-  <div class="tu-head"><h2 id="{$id}-h"><small>Week {$weekNo}</small> {$nameH}</h2><p><button type="button" class="btn btn-quiet btn-sm wk-print" hidden>Print this week</button> <a href="/worlds/{$w}/">Explore {$theWorld($w)} <span aria-hidden="true">&rarr;</span></a></p></div>
+  <div class="tu-head"><h2 id="{$id}-h"><small>Week {$weekNo}</small> {$nameH}</h2><p><button type="button" class="btn btn-quiet btn-sm wk-print" hidden>Print this week</button> <a class="btn btn-sm" href="{$unitTo}">Open the full week</a></p></div>
   <div class="wk-paper wk-top"><p>Name</p><p>Date</p><span class="wk-scan">Scan to open<br>this week <img src="/assets/qr/week-{$id}.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span></div>
   <ol class="wk">{$days}</ol>
+  {$band}
   <h3 class="tu-sub">Any day this week</h3>
   <ul class="wx">{$extra}</ul>
   <p class="wk-foot"><span class="wk-done" role="status"></span><button type="button" class="linkish wk-print" data-all hidden>Print all seven weeks</button>{$next}</p>
   <div class="wk-paper wk-notes"><p><b>Ten words to learn:</b> {$words}</p><p class="wk-line"><b>My favorite place, and why:</b></p><p class="wk-line"><b>Something I want to know more about:</b></p><p class="wk-from">Free to print and share. The Atlas of Cities, atlasofcities.org/teachers/homeschool/</p></div>
 </section>
 HTML;
-  $weekList[] = ['@type' => 'ListItem', 'position' => $weekNo, 'name' => "Week $weekNo: $name", 'url' => url('/teachers/homeschool/') . "#$id"];
+  $weekList[] = ['@type' => 'ListItem', 'position' => $weekNo, 'name' => UNIT_STUDIES[$id][1], 'url' => url($unitTo)];
 }
 // The top's picture: children of the seven worlds on their way to a family's house. The ones on the right are turned around.
 $homeArt = '';
@@ -152,6 +155,8 @@ $sisterHome = SISTER_URL;
 
 // ---------- The questions ----------
 $hsFaq = [
+  ['What is in a unit study?', 'A plan for five days, with three things to open each day. Then an experiment to try at home, five moments in photos, ten words, three books for the library and a certificate.'],
+  ['Can I print a whole week at once?', 'Yes. Open the full week, tick the pages you want and press Print. The plan, the experiment, the worksheets and the answer keys come out together.'],
   ['Is it free for homeschool families?', 'Yes. Every week, lesson guide, worksheet, tour and game is free, with no account. The shop sells optional printable games and packs, and everything else stays free.'],
   ['What ages is it for?', 'Most of it suits ages 8 to 14 (grades 3 to 8). Each lesson guide lists its grades: the Bible lesson starts at kindergarten, and a few guides go up to grade 12.'],
   ['How long does a week take?', 'About 30 to 45 minutes a day for five days. Wednesday has a second lesson or project, for families with more time.'],

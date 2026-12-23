@@ -176,7 +176,7 @@
         "2026-12-05"
     ],
     "/search/": [
-        "c91d8380a230bfed7cf826240e591d2a",
+        "284d69bb8c2e1922576c4ef0b8bb230d",
         "2026-12-23"
     ],
     "/shop/": [
@@ -228,35 +228,35 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "1c6d6bce82fb406aa9df9964aecab69f",
+        "235d748f4ff6a1afcff2a07eda1ac5ee",
         "2026-12-23"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
-        "33ef65cb4d66fa921691d679f8ee2b3f",
-        "2026-12-22"
+        "d13f91b67927f32093b1a4bb01ef7b65",
+        "2026-12-23"
     ],
     "/teachers/biomimicry-examples-for-students/": [
-        "efc33e68499e076b930cb4e64917bde7",
-        "2026-12-22"
+        "25ab023cb2b610b8ddc155bc193fd2b4",
+        "2026-12-23"
     ],
     "/teachers/build-a-roman-aqueduct/": [
-        "b3f26d5f2e777226c50ed9877f957b9e",
-        "2026-12-22"
+        "26a14ba5f54a634a2030ce0a156bcec3",
+        "2026-12-23"
     ],
     "/teachers/city-builder-challenges/": [
         "b893f3df723b4b033a4ee1a7db62b29e",
         "2026-12-23"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
-        "c7f78d58d541ae97fe4cf467d0841292",
+        "5aafaca7be7fd0105a3d3f29392577f2",
         "2026-12-23"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
-        "7ba3516ac9e092b1dac36a248011ca62",
-        "2026-12-22"
+        "801bb813f250155465d9e0924eae58cd",
+        "2026-12-23"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
-        "6e0d4819f88f2a5b45b9e6b4078a6b53",
+        "a7af13f486382cc283f4ca0604c7aac6",
         "2026-12-23"
     ],
     "/teachers/design-a-city-project/": [
@@ -264,16 +264,16 @@
         "2026-12-23"
     ],
     "/teachers/design-a-mars-colony-project/": [
-        "dd272c713a5dab9aac169faec28ec8d5",
-        "2026-12-22"
+        "9ca213743fd1b502c503b76ee65b233d",
+        "2026-12-23"
     ],
     "/teachers/discussion-questions-what-makes-a-good-city/": [
         "d5a5abe96765ca3d2a4a31d61eb40e05",
         "2026-12-23"
     ],
     "/teachers/explore-your-town-scavenger-hunt/": [
-        "68d344e03a040f1585372be4257cb38e",
-        "2026-12-22"
+        "c22f8257713b295815db91afce5062d3",
+        "2026-12-23"
     ],
     "/teachers/fantasy-city-worldbuilding/": [
         "9adda5848ec4bd5134fb8f60f4bcd534",
@@ -288,67 +288,95 @@
         "2026-12-23"
     ],
     "/teachers/homeschool/": [
-        "330dd354e261b0c499ec6c21c9efeaec",
+        "e1e16f85e7586049f5ee994034e0c162",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/ancient-egypt-unit-study/": [
+        "0cbb9616d3c90796c3fbbb65ae3641b1",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/ancient-rome-unit-study/": [
+        "4efdea2bec8e2b218899fc40a83ec8d5",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/biomimicry-unit-study/": [
+        "2ae1ec58f45e6bfd77e3dff0374fc420",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/how-cities-work-unit-study/": [
+        "5ed24c4e8d4e501f9fcf285a8e004517",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/life-of-jesus-unit-study/": [
+        "90708f27774047537edc03234f879716",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/mars-unit-study/": [
+        "164d05415c9b9d64160351520382e7c9",
+        "2026-12-23"
+    ],
+    "/teachers/homeschool/middle-ages-unit-study/": [
+        "3339f747415d59c5e1e67ef4c97186b6",
         "2026-12-23"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
-        "90f78b5000ff0c730c28d821cd6e2c3f",
-        "2026-12-22"
+        "cc5f293360e70ffe9a2c5270810b8ce6",
+        "2026-12-23"
     ],
     "/teachers/how-did-castles-work/": [
-        "d1688d6bfb1201549e10bc6734fa70ff",
+        "95e723e3301547bca0902598b92d90c4",
         "2026-12-23"
     ],
     "/teachers/how-did-roman-aqueducts-work/": [
-        "f6e42a6edd297c2e55238a30bcce1d47",
-        "2026-12-22"
+        "c5349e633aa85c63df68bcbcc75b32ae",
+        "2026-12-23"
     ],
     "/teachers/how-do-cities-get-clean-water/": [
-        "d86c48e00903efb10845c5dac937187b",
-        "2026-12-22"
+        "2197acf940cda725a8fcc78caba06888",
+        "2026-12-23"
     ],
     "/teachers/how-local-government-works/": [
-        "3b26da07b93a84aa102592469f2ccb57",
-        "2026-12-22"
+        "93db0640a9111f64a0408f16ee9036f5",
+        "2026-12-23"
     ],
     "/teachers/how-were-the-pyramids-built/": [
-        "1324230d473887cc626cdd6bdb91c767",
-        "2026-12-22"
+        "b557d2ea976bd70cf394afb057981d05",
+        "2026-12-23"
     ],
     "/teachers/life-on-the-space-station/": [
-        "940541dc26256814615ea0ac5e2f6bad",
-        "2026-12-22"
+        "387a159eb3927e87c122edce54a24290",
+        "2026-12-23"
     ],
     "/teachers/medieval-market-day-lesson/": [
-        "188fccb4039e543a300884db28e264bc",
-        "2026-12-22"
+        "34fa0cdc801d7956a3cdc0f30b2e06e7",
+        "2026-12-23"
     ],
     "/teachers/question-bank/": [
         "79f09c1703bff3329dbb7dad8040e9cc",
         "2026-12-22"
     ],
     "/teachers/roman-engineering-lesson/": [
-        "c2a20e5bfc54cbda55eaefdce1bdee39",
-        "2026-12-22"
+        "df6206a5ea8691de5d0a1a36b2c66308",
+        "2026-12-23"
     ],
     "/teachers/solarpunk-explained/": [
-        "ecd0c2ad864632969ed65315944d54a8",
-        "2026-12-22"
+        "de06cd876a596c11b9b2b0df75773055",
+        "2026-12-23"
     ],
     "/teachers/story-of-jesus-bible-lesson/": [
-        "8a4b180c8066a80eca7fa3b5f2014ba1",
-        "2026-12-22"
+        "b0a37e854d524b8419c9234681445a23",
+        "2026-12-23"
     ],
     "/teachers/sustainable-city-project-ideas/": [
-        "a8505e3c3faab52216be52c965b9e611",
+        "43ed7091327412993da99b1953cfb0ae",
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "e398ef30f719021132a3807cd8f04f79",
+        "8998b340b60bf79e6f9c243c4aee418e",
         "2026-12-23"
     ],
     "/teachers/what-does-a-city-need/": [
-        "867703164f3143bd9d27cc095c867c45",
+        "c3ed0fb8ddb1d32dd358e9905404a8c0",
         "2026-12-23"
     ],
     "/teachers/worksheets/": [
@@ -356,11 +384,11 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/biomimicry-design-sheet/": [
-        "f824c39ebf090766c1766c085bfd46d5",
+        "890f579c5cfac8f2ed7f84e58dcd7d1e",
         "2026-12-23"
     ],
     "/teachers/worksheets/biomimicry-matching/": [
-        "25b924fc24568df25814a1d668cfcd25",
+        "8bbf9f7fb8ec537d579a6d120932bfe8",
         "2026-12-23"
     ],
     "/teachers/worksheets/blank-mosaic-template/": [
@@ -372,11 +400,11 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/city-needs-matching/": [
-        "022fd700b684f01ed4ad9cd3ef178629",
-        "2026-12-22"
+        "80e48eee70c97ee2f19e9936e9bbe0a9",
+        "2026-12-23"
     ],
     "/teachers/worksheets/city-needs-poster/": [
-        "62fb8424df00ead511c6fda6ff297373",
+        "2b476bc05adb90658af239051082fa5a",
         "2026-12-23"
     ],
     "/teachers/worksheets/city-project-cards/": [
@@ -388,7 +416,7 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/coat-of-arms-template/": [
-        "82d19aacf434338c8d6b01fe3adcc077",
+        "6723d17d3b3275e3d98fcd9086aed2e8",
         "2026-12-23"
     ],
     "/teachers/worksheets/compare-four-cities-chart/": [
@@ -396,15 +424,15 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/earth-and-mars-matching/": [
-        "3e8adc01b17acb2efe6d42da70c928fe",
-        "2026-12-22"
+        "590679a759b245c3ec0cf6c2ef563575",
+        "2026-12-23"
     ],
     "/teachers/worksheets/egypt-vocabulary/": [
-        "2238294c0acc79a204e93b19566eec51",
+        "1b3514ff3b56e2bb4b8d73539ff5f57a",
         "2026-12-23"
     ],
     "/teachers/worksheets/egypt-word-search/": [
-        "c3815d9449fb65d8b868a9a6a37edc69",
+        "4f2f41e1b0567fda65c68a726c3bdd73",
         "2026-12-23"
     ],
     "/teachers/worksheets/egyptian-numbers/": [
@@ -412,51 +440,51 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/future-vocabulary/": [
-        "5c5c4b456aab8b9f108cd1cb74073abb",
-        "2026-12-22"
+        "23ea216bf6febbf5d14768877944188e",
+        "2026-12-23"
     ],
     "/teachers/worksheets/future-word-search/": [
-        "3074c88aa602c291ac7af6176da5fb68",
+        "feb47b423c265a96219d275128a4df2a",
         "2026-12-23"
     ],
     "/teachers/worksheets/green-vocabulary/": [
-        "9fbd44b02752d723e847766826e35172",
-        "2026-12-22"
+        "bea7d8891a92143f0486dacdcf74942a",
+        "2026-12-23"
     ],
     "/teachers/worksheets/green-word-search/": [
-        "b130d9b1c33529874fbf62e64bdbae2c",
+        "b588187a94c48226c1452a3a48db6f0b",
         "2026-12-23"
     ],
     "/teachers/worksheets/heaven-vocabulary/": [
-        "0c93c3b61cda14c7f5ed013797e598ac",
-        "2026-12-22"
+        "3f006e8144580cca7c76ea3058672d29",
+        "2026-12-23"
     ],
     "/teachers/worksheets/heaven-word-search/": [
-        "12f4724fd6530881101b73e000fd433a",
+        "f950b91f84020f8b7deb1f640dc7baf4",
         "2026-12-23"
     ],
     "/teachers/worksheets/hieroglyph-alphabet/": [
-        "ded3c19aba85c0ab6157e177d30d956c",
+        "f99330577967c059f35c6f5eff4f33f3",
         "2026-12-23"
     ],
     "/teachers/worksheets/medieval-vocabulary/": [
-        "0965c2c63ac820d9d0d6557fd1ed800d",
-        "2026-12-22"
+        "a198ec9e9226943ce31963e86cc0847c",
+        "2026-12-23"
     ],
     "/teachers/worksheets/medieval-word-search/": [
-        "4efb4d4e43c577a18c94fb5953cb8bf6",
+        "db2789508425c8cde0a2bbd991d85e01",
         "2026-12-23"
     ],
     "/teachers/worksheets/modern-vocabulary/": [
-        "e14f8d05997eaebb71171547eda059b6",
-        "2026-12-22"
+        "5ec661828f4f3eafc52c5fdb61839c49",
+        "2026-12-23"
     ],
     "/teachers/worksheets/modern-word-search/": [
-        "1438136e58f6698ddd74418e6e0e3e50",
+        "bea3f843714f82cb8dd1abdaaea400f3",
         "2026-12-23"
     ],
     "/teachers/worksheets/mosaic-symmetry/": [
-        "1df4bff33ee4239790a8465c137e02c9",
+        "dcbfb023db301b8da023943bb36ee282",
         "2026-12-23"
     ],
     "/teachers/worksheets/personal-coat-of-arms/": [
@@ -472,15 +500,15 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/roman-mosaic-template/": [
-        "c2e1a465a2add600d42671f5431a1f0b",
+        "900b3f72a44d39ce73d3938334345c63",
         "2026-12-23"
     ],
     "/teachers/worksheets/roman-vocabulary/": [
-        "bae17e87331e7d29a7ab6b722b02800f",
-        "2026-12-22"
+        "fde59a85cef8fcbcd27908fabba1d290",
+        "2026-12-23"
     ],
     "/teachers/worksheets/roman-word-search/": [
-        "d5ce440f3a602af4d006b77d9b17f9d5",
+        "c312c427e498547cf782ed5520fd9546",
         "2026-12-23"
     ],
     "/teachers/worksheets/rome-and-today-matching/": [
@@ -528,7 +556,7 @@
         "2026-12-05"
     ],
     "/worlds/egypt/": [
-        "8c9351260ee1a757f76c286f01b77628",
+        "59b7c4563b038bdb04bbdae979d4e6fe",
         "2026-12-23"
     ],
     "/worlds/egypt/archery-range/": [
@@ -700,7 +728,7 @@
         "2026-12-22"
     ],
     "/worlds/future/": [
-        "51417c818bc4a7e670bb43cd02688490",
+        "f735f4bbc219899bec4b841cb94ff829",
         "2026-12-23"
     ],
     "/worlds/future/airlock-hangar/": [
@@ -860,7 +888,7 @@
         "2026-12-22"
     ],
     "/worlds/green/": [
-        "6ee987b99e6ab691515822090dce9042",
+        "16ce07a69dec94c9e77ef8c428f1633c",
         "2026-12-23"
     ],
     "/worlds/green/building-materials/": [
@@ -1020,7 +1048,7 @@
         "2026-12-22"
     ],
     "/worlds/heaven/": [
-        "4fbc9cddfbbdd79ec0743f243457023d",
+        "943900d801cf014a76c37a6d65e49ee5",
         "2026-12-23"
     ],
     "/worlds/heaven/angel-statue/": [
@@ -1172,7 +1200,7 @@
         "2026-12-22"
     ],
     "/worlds/medieval/": [
-        "6372eef40158524da493a2ced24e22b8",
+        "eac45522dd21704d0ca485d74c8f62e9",
         "2026-12-23"
     ],
     "/worlds/medieval/abbey/": [
@@ -1332,7 +1360,7 @@
         "2026-12-22"
     ],
     "/worlds/modern/": [
-        "75273c25a2d4b7c26730f8b7c63800df",
+        "28d7238b8212144745cd470bd31ed81f",
         "2026-12-23"
     ],
     "/worlds/modern/apartment-building/": [
@@ -1500,7 +1528,7 @@
         "2026-12-22"
     ],
     "/worlds/roman/": [
-        "7ac91db40ddae388b73abd6fe164d859",
+        "3964388f162c0e3bab83067add2eeb6f",
         "2026-12-23"
     ],
     "/worlds/roman/amphitheater/": [

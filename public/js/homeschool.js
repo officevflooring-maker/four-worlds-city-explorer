@@ -1,5 +1,6 @@
 // The homeschool page: a tick for every day that is done, and the week plans on paper. It runs before teachers.js, which opens
 // one week at a time: the week with data-now, unless the address asks for another. Without it the page has no ticks.
+// A unit study's own page (build/unitpages.php) has one of the weeks, with the same ticks and no tabs; its number is in data-no.
 (function () {
   'use strict';
   var box = document.querySelector('.weeks');
@@ -18,21 +19,23 @@
   // ---------- The ticks ----------
   var draw = function (week, k, spoken) {
     var days = did(week.id), n = days.length, tab = box.querySelector('.tt[href="#' + week.id + '"]');
-    list('.wd', week).forEach(function (li, d) {
+    list('.wd, .ud', week).forEach(function (li, d) {
       li.classList.toggle('did', days.indexOf(d) > -1);
       li.querySelector('.wd-tick').setAttribute('aria-pressed', String(days.indexOf(d) > -1));
     });
-    var mark = tab.querySelector('.tt-n') || tab.appendChild(make('span', 'tt-n'));
-    mark.hidden = !n;
-    mark.classList.toggle('full', full(week));
-    mark.textContent = full(week) ? '\u2605' : n + '/' + DAYS.length;
-    mark.setAttribute('role', 'img');
-    mark.setAttribute('aria-label', full(week) ? 'done' : n + ' of ' + DAYS.length + ' days done');
-    var say = !n ? '' : full(week) ? '\u2605 Week ' + (k + 1) + ' is done!' : n + ' of ' + DAYS.length + ' days done';
+    if (tab) {
+      var mark = tab.querySelector('.tt-n') || tab.appendChild(make('span', 'tt-n'));
+      mark.hidden = !n;
+      mark.classList.toggle('full', full(week));
+      mark.textContent = full(week) ? '\u2605' : n + '/' + DAYS.length;
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', full(week) ? 'done' : n + ' of ' + DAYS.length + ' days done');
+    }
+    var say = !n ? '' : full(week) ? '\u2605 Week ' + (week.getAttribute('data-no') || k + 1) + ' is done!' : n + ' of ' + DAYS.length + ' days done';
     if (spoken || say) week.querySelector('.wk-done').textContent = say;
   };
   weeks.forEach(function (week, k) {
-    list('.wd', week).forEach(function (li, d) {
+    list('.wd, .ud', week).forEach(function (li, d) {
       var b = make('button', 'wd-tick');
       b.type = 'button';
       b.setAttribute('aria-label', DAYS[d] + ' done');

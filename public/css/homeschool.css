@@ -53,6 +53,7 @@
 .wd-tick[aria-pressed="true"] i::after { opacity: 1; transform: rotate(42deg); }
 .wd.did { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, #fff); }
 /* any day this week */
+.weeks .ub + .tu-sub { margin-top: .9rem; }
 .wx { list-style: none; display: grid; grid-template-columns: 1fr 1.15fr 1fr 1fr; gap: .6rem; margin: 0; padding: .6rem; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, #fff); }
 .wx a { display: flex; align-items: center; gap: .7rem; height: 100%; padding: .3rem .4rem; border-radius: 10px; color: var(--ink); text-decoration: none; }
 .wx a:hover b { text-decoration: underline; }

@@ -106,7 +106,7 @@ function shop_promo_for($path) {
   }
   elseif (preg_match('~^/stories/~', $path)) $pick = ['storybook', 'story-starters'];
   elseif (preg_match('~^/tours/~', $path)) $pick = ['journey', 'trivia'];
-  elseif ($path === '/teachers/homeschool/') $pick = ['bundle', 'classroom-pack', 'wordwall'];
+  elseif (str_starts_with($path, '/teachers/homeschool/')) $pick = ['bundle', 'classroom-pack', 'wordwall'];
   elseif ($path === '/teachers/') $pick = null;   // the Teachers page has its own shop band
   elseif ($path === '/teachers/worksheets/') $pick = ['classroom-pack', 'activity'];
   elseif (preg_match('~^/teachers/worksheets/~', $path)) $pick = null;   // a worksheet prints its whole page

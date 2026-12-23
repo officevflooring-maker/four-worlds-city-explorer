@@ -99,6 +99,8 @@ foreach ($TEACH as $slug => $g) {
 }
 $SEARCH[] = ['Free homeschool unit studies', '/teachers/homeschool/', 'Teacher guide', '', thumb('egypt', 'pyramid'), 'Seven cities in seven weeks, with a plan for every day',
   'homeschool home school homeschooling free resources unit study unit studies weekly plan curriculum co-op parents bible lessons'];
+foreach (UNIT_STUDIES as $id => [$to, $name, , , $try]) $SEARCH[] = [$name, $to, 'Unit study', '', thumb(...explode('/', TEACH_UNITS[$id][3])), "Five days, with $try and pages to print",
+  'homeschool home school homeschooling unit studies week plan curriculum experiment printables books certificate ' . TEACH_UNITS[$id][0]];
 foreach ($COMPARE as [$key, $label, $question, $cells]) {
   $SEARCH[] = ["Compare: $label", "/compare/#$key", 'Compare', '', thumb('roman', $cells['roman'][0]) ?? thumb('modern', $cells['modern'][3] ?? ''), $question, 'compare seven worlds'];
 }

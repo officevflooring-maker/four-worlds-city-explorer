@@ -35,6 +35,24 @@
 }
 @media (scripting: none) { .tu { border-radius: 18px; } }
 
+/* The way to a topic's unit study (unit_band() in build/teachpages.php): its painting, what a child tries, three of its sheets */
+.ub { display: flex; align-items: center; gap: .3rem 1.2rem; margin: .8rem 0 0; padding-right: 1.1rem; overflow: hidden; border: 1px solid var(--accent); border-radius: 16px; background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 15%, #fff), #fff 72%); color: var(--ink); text-decoration: none; transition: box-shadow .2s; }
+.ub-pic { position: relative; flex: 0 0 190px; align-self: stretch; min-height: 106px; }
+.ub-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ub-text { flex: 1 1 0; min-width: 0; padding-block: .6rem; }
+.ub-text b { display: block; color: var(--accent); font: 700 1.32rem/1.2 var(--serif); }
+.ub-text span { display: block; margin-top: .15rem; line-height: 1.35; }
+.ub-fan { display: flex; flex: none; align-self: stretch; align-items: flex-start; height: 106px; padding: 12px 14px 0; }
+.ub-fan img { width: auto; height: 122px; margin-inline: -11px; border-radius: 3px; background: #fff; box-shadow: 0 3px 9px rgb(20 32 57 / .26); transform-origin: 50% 100%; transition: transform .2s; }
+.ub-fan img:first-child { transform: rotate(-7deg); }
+.ub-fan img:nth-child(2) { z-index: 1; transform: translateY(-4px); }
+.ub-fan img:last-child { transform: rotate(7deg); }
+.ub .btn { flex: none; }
+@media (hover: hover) {
+  .ub:hover { box-shadow: 0 10px 24px rgb(0 0 0 / .14); }
+  .ub:hover .ub-fan img:nth-child(2) { transform: translateY(-9px); }
+}
+
 /* What goes with the lessons: printables, a map hunt, a building challenge and a story */
 .tu-sub { margin: 0 0 .4rem; font-size: 1.08rem; }
 .tu-more { list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .5rem; margin: 0; padding: .7rem .5rem; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, #fff); }
@@ -135,6 +153,7 @@
   .also a { flex-direction: column; }
   .also .la { flex: none; min-height: 0; height: 118px; }
   .tm-t { font-size: .88rem; }
+  .ub-fan { display: none; }
 }
 @media (max-width: 640px) {
   .th-head { padding-block: .9rem .8rem; }
@@ -148,6 +167,12 @@
   /* what goes with it stands in a row to push sideways */
   .tu-more { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% + .75rem) / 3.35 - .5rem); margin-inline: -.75rem; padding: .7rem .75rem; border-radius: 0; overflow-x: auto; scroll-snap-type: x proximity; }
   .tu-more > li { scroll-snap-align: center; }
+  .ub { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: .1rem .8rem; padding-right: .7rem; border-radius: 14px; }
+  .ub-pic { grid-row: 1 / 3; }
+  .ub-text { align-self: end; padding-block: .6rem 0; }
+  .ub-text b { font-size: 1.14rem; }
+  .ub-text span { font-size: .92rem; }
+  .ub .btn { justify-self: start; margin-bottom: .65rem; padding: .3rem .9rem; font-size: .92rem; }
   .lfs { flex-direction: column; gap: .4rem; }
   .lf { gap: .25rem; }
   .lf .chip { padding-inline: .5rem; font-size: .84rem; }
@@ -167,7 +192,7 @@
 @media (prefers-reduced-motion: reduce) { .tt:hover .tt-pic, .tu-more a:hover .tm-pic, .lc a:hover { transform: none; } }
 /* On paper: the list of all lessons (the homeschool page prints a week instead: homeschool.css) */
 @media print {
-  .units > nav, .teach-hub .tu:not(#all), .lfs, .tools, .th-guides { display: none; }
+  .units > nav, .teach-hub .tu:not(#all), .lfs, .tools, .th-guides, .ub { display: none; }
   .tu { border: 0; padding: 0; }
   .lrs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; }
   .lrs a { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; break-inside: avoid; }

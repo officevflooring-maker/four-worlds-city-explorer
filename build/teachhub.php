@@ -52,7 +52,7 @@ foreach (TEACH_UNITS as $id => [$name, $tab, $w, $pic, $slugs, $more]) {
   $go = $w ? '<a href="/worlds/' . $w . '/">Explore ' . h($theWorld($w)) . ' <span aria-hidden="true">&rarr;</span></a>' : '<a href="/play/">See all games <span aria-hidden="true">&rarr;</span></a>';
   $unitBody .= '<section class="tu' . $cls . '" id="' . $id . '" aria-labelledby="' . $id . '-h"><div class="tu-head"><h2 id="' . $id . '-h">' . $nameH . '</h2><p>' . $go . '</p></div>'
     . '<ul class="lcs" style="--n:' . count($cards) . '">' . implode('', $cards) . '</ul>'
-    . '<h3 class="tu-sub">' . (in_array('story', $more) ? 'Print, play and read' : 'Print and play') . '</h3><ul class="tu-more" style="--n:' . count($more) . '">' . $extra . '</ul></section>';
+    . '<h3 class="tu-sub">' . (in_array('story', $more) ? 'Print, play and read' : 'Print and play') . '</h3><ul class="tu-more" style="--n:' . count($more) . '">' . $extra . '</ul>' . (isset(UNIT_STUDIES[$id]) ? unit_band($id) : '') . '</section>';
 }
 // Every lesson in one list, with buttons to pick a grade or a length (teachers.js).
 $range = function ($g) {   // "K-8" => [0, 8]
@@ -86,7 +86,7 @@ foreach ($TOURS as $t) $guides .= person_img($t['world'], $t['guide'], '96px'); 
 $three = '';
 foreach (['egypt', 'roman', 'future'] as $w) $three .= person_img($w, 'guide', '100px');
 $also = '<ul class="also">'
-  . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool</span><span>Seven cities in seven weeks, day by day.</span></span></a></li>'
+  . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool unit studies</span><span>Seven cities in seven weeks, day by day.</span></span></a></li>'
   . '<li><a href="/tours/"><span class="la la-guides">' . $three . '</span><span class="lc-text"><span class="guide-title">' . $tourCount . ' guided tours</span><span>A walk through each world, with a question at every stop.</span></span></a></li>'
   . '<li><a href="/stories/"><span class="la la-pic">' . story_img('medieval', 1, 3, '', '200px') . '</span><span class="lc-text"><span class="guide-title">Picture-book stories</span><span>A painted story in three chapters for every world.</span></span></a></li></ul>';
 $promo = shop_cards('', ['bundle', 'classroom-pack', 'wordwall', 'bingo']);

@@ -2,8 +2,7 @@
 
 <id>.svg opens a City Builder challenge, /play/city-builder/#challenge=<id> (CHALLENGES in build/cities.php). They are on the
 challenge cards (/teachers/worksheets/city-builder-challenge-cards/).
-week-<id>.svg opens a week of the homeschool page, /teachers/homeschool/#<id> (HOME_WEEKS in build/homeschool.php). They are on
-the printed week plans.
+week-<id>.svg opens a homeschool week's own page (UNIT_STUDIES in build/teachpages.php). They are on the printed week plans.
 
 Run it after adding a challenge or a week, then build the site:
 
@@ -68,8 +67,8 @@ def read_back(rows, png):
 def main():
     base = php('require "build/config.php"; echo SITE_URL;').rstrip('/')
     codes = {cid: f'{base}/play/city-builder/#challenge={cid}' for cid in json.loads(php('require "build/cities.php"; echo json_encode(array_keys(CHALLENGES));'))}
-    weeks = re.search(r'const HOME_WEEKS = \[\n(.*?)\n\];', (ROOT / 'build/homeschool.php').read_text('utf-8'), re.S)[1]
-    codes |= {f'week-{week}': f'{base}/teachers/homeschool/#{week}' for week in re.findall(r"^  '([a-z-]+)' => \[", weeks, re.M)}
+    units = re.search(r'const UNIT_STUDIES = \[\n(.*?)\n\];', (ROOT / 'build/teachpages.php').read_text('utf-8'), re.S)[1]
+    codes |= {f'week-{week}': base + path for week, path in re.findall(r"'([a-z-]+)' => \['([^']+)'", units)}
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for cid, link in codes.items():

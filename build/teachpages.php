@@ -31,6 +31,17 @@ const TEACH_UNITS = [
     ['story-of-jesus-bible-lesson'],
     ['heaven-vocabulary', 'heaven-word-search', 'hunt', 'build:heaven-city', 'story']],
 ];
+// The homeschool weeks (HOME_WEEKS in homeschool.php) each have a page of their own, a unit study (unitpages.php): its
+// address, its name, the painting at its top (chapter and picture of the world's story) and what a child tries at home.
+const UNIT_STUDIES = [
+  'egypt' => ['/teachers/homeschool/ancient-egypt-unit-study/', 'Ancient Egypt Unit Study', 3, 3, 'a wet sand test'],
+  'rome' => ['/teachers/homeschool/ancient-rome-unit-study/', 'Ancient Rome Unit Study', 2, 2, 'a paper bridge'],
+  'middle-ages' => ['/teachers/homeschool/middle-ages-unit-study/', 'Middle Ages Unit Study', 1, 3, 'a shoebox drawbridge'],
+  'cities' => ['/teachers/homeschool/how-cities-work-unit-study/', 'How Cities Work Unit Study', 2, 2, 'a water filter'],
+  'nature' => ['/teachers/homeschool/biomimicry-unit-study/', 'Biomimicry Unit Study', 2, 3, 'a paper seed that spins'],
+  'space' => ['/teachers/homeschool/mars-unit-study/', 'Mars Unit Study', 2, 2, 'craters in a pan'],
+  'jesus' => ['/teachers/homeschool/life-of-jesus-unit-study/', 'Life of Jesus Unit Study', 1, 1, 'two houses in the rain'],
+];
 // The order of the lessons in llms.txt and on Pinterest (build.php), with older names for the groups.
 const TEACH_GROUPS = [
   ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
@@ -141,6 +152,19 @@ function unit_cards($id) {
     $cards['sister'] = pic_card(SISTER_URL . 'lessons/', 'Our sister site', 'Bible lessons in order', ['Ages 5 to 12', 'Every Stone Speaks'], '<span class="la la-logo world-heaven"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="" decoding="async" loading="lazy"></span>');
   }
   return $cards;
+}
+// The way to a topic's unit study: a wide band on the Teachers and homeschool pages, a card under the guides.
+function unit_band($id) {
+  [$to, $name, $chapter, $pic, $try] = UNIT_STUDIES[$id];
+  $w = TEACH_UNITS[$id][2];
+  $fan = '';
+  foreach (['plan', 'try', 'mine'] as $s) if (is_file(PUB . "/assets/units/$id-$s.webp")) $fan .= '<img src="/assets/units/' . "$id-$s" . '.webp" width="408" height="528" alt="" decoding="async" loading="lazy">';   // tools/make-classroom-pictures.sh units
+  return '<a class="ub world-' . $w . '" href="' . $to . '"><span class="ub-pic">' . story_img($w, $chapter, $pic, '', '(max-width: 640px) 170px, 230px', 'loading="lazy"') . '</span>'
+    . '<span class="ub-text"><b>' . h($name) . '</b><span>Five days, with ' . $try . ' and pages to print.</span></span><span class="ub-fan">' . $fan . '</span><span class="btn">Open it</span></a>';
+}
+function unit_card($id) {
+  [$to, $name, $chapter, $pic] = UNIT_STUDIES[$id];
+  return pic_card($to, 'Unit study', $name, ['Grades 3-8', '5 days'], '<span class="la la-pic">' . story_img(TEACH_UNITS[$id][2], $chapter, $pic, '', '(max-width: 640px) 160px, 280px', 'loading="lazy"') . '</span>');
 }
 
 // Every guide must be in exactly one topic and one group, and have a card.
@@ -402,13 +426,13 @@ foreach ($slugsT as $k => $slug) {
     $srcs .= '<li>' . h($TEACH_SOURCES[$s]) . '</li>';
   }
   $srcBox = $srcs ? '<section class="read sources-box" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p>The facts in this guide are based on these sources:</p><ul class="sources">' . $srcs . '</ul></section>' : '';
-  // What to do next: the tour, then the cards that follow this one in its topic; three or four, with the next lessons of the
+  // What to do next: the tour and the unit study, then the cards that follow this one in its topic; three or four, with the next lessons of the
   // list where a topic has fewer.
   $unit = $unitOf[$slug][0];
   $topic = unit_cards($unit);
-  $week = TEACH_UNITS[$unit][2] ? "#$unit" : '';   // this topic's week on the homeschool page
+  $atHome = UNIT_STUDIES[$unit][0] ?? '/teachers/homeschool/';
   $at = array_search($slug, array_keys($topic));
-  $next = (TEACH_UNITS[$unit][2] ? array_slice($topic, 0, 1) : []) + array_slice($topic, $at + 1) + array_slice($topic, 0, $at);
+  $next = (TEACH_UNITS[$unit][2] ? array_slice($topic, 0, 1) + ['unit' => unit_card($unit)] : []) + array_slice($topic, $at + 1) + array_slice($topic, 0, $at);
   for ($i = 1; count($next) < 3; $i++) $next += [$slugsT[($k + $i) % count($slugsT)] => lesson_card($slugsT[($k + $i) % count($slugsT)])];
   $next = array_slice($next, 0, 4);
   $rel = '<ul class="lcs" style="--n:' . count($next) . '">' . implode('', $next) . '</ul>';
@@ -449,7 +473,7 @@ foreach ($slugsT as $k => $slug) {
   <div class="quick-answer" id="answer"><h2>Quick answer</h2><p>{$quick}</p></div>
   {$tiles}
   {$try}
-  <p class="share-note">Free to print and share for teaching, in a classroom or a <a href="/teachers/homeschool/{$week}">homeschool</a>. Please credit The Atlas of Cities.</p>
+  <p class="share-note">Free to print and share for teaching, in a classroom or a <a href="{$atHome}">homeschool</a>. Please credit The Atlas of Cities.</p>
 </section>
 <div class="wrap b-layout">
   <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, .b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p:not(.day-link, .read-btn), .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>

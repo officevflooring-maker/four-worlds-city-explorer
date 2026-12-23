@@ -46,6 +46,17 @@ Each world has one page per building, with an illustration, how it worked, key w
 - [What makes a good place to live? Discussion questions](https://atlasofcities.org/teachers/discussion-questions-what-makes-a-good-city/): 30 discussion questions about cities and communities: fairness, nature, technology, history and the future, for seminars, journals and debates.
 - [Free images for the classroom: how to use and credit them](https://atlasofcities.org/teachers/free-images-for-classroom/): How to use free, openly licensed images in slides, worksheets and projects, how to credit them (TASL), and 453 free city illustrations.
 
+## Homeschool unit studies
+
+- [Free homeschool unit studies](https://atlasofcities.org/teachers/homeschool/): seven cities in seven weeks, with a plan for every day.
+- [Ancient Egypt Unit Study](https://atlasofcities.org/teachers/homeschool/ancient-egypt-unit-study/): A free ancient Egypt unit study for grades 3 to 8: a plan for five days, a sand and sled experiment, printables with answer keys, a timeline and a book list.
+- [Ancient Rome Unit Study](https://atlasofcities.org/teachers/homeschool/ancient-rome-unit-study/): A free ancient Rome unit study for grades 3 to 8: a plan for five days, a paper bridge experiment, printables with answer keys, a timeline and a book list.
+- [Middle Ages Unit Study](https://atlasofcities.org/teachers/homeschool/middle-ages-unit-study/): A free Middle Ages unit study for grades 3 to 8: a plan for five days in a medieval town, a drawbridge to build, printables with answer keys, a timeline and books.
+- [How Cities Work Unit Study](https://atlasofcities.org/teachers/homeschool/how-cities-work-unit-study/): A free community and cities unit study for grades 3 to 8: a plan for five days, a water filter to make, printables with answer keys, a timeline and a book list.
+- [Biomimicry Unit Study](https://atlasofcities.org/teachers/homeschool/biomimicry-unit-study/): A free biomimicry unit study for grades 3 to 8: five days of ideas from plants and animals, a paper seed that spins, printables with answer keys, a timeline and books.
+- [Mars Unit Study](https://atlasofcities.org/teachers/homeschool/mars-unit-study/): A free Mars and space unit study for grades 3 to 8: a plan for five days, craters to make in a pan, printables with answer keys, a timeline and a book list.
+- [Life of Jesus Unit Study](https://atlasofcities.org/teachers/homeschool/life-of-jesus-unit-study/): A free life of Jesus unit study for ages 8 to 14: five days with the story of Jesus as the Bible tells it, two houses to build, printables and photos of real places.
+
 ## Guided tours
 
 - [Life on the Nile](https://atlasofcities.org/tours/life-on-the-nile/): A guided walk through an Egyptian city with a scribe: the river and granaries, markets without money, a scribe school, temples and the pyramids.

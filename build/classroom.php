@@ -49,6 +49,7 @@ foreach (WORLD_ORDER as $w) {
   $pool = [];
   foreach ($quizWords as $e) if ($e['w'] === $w && strlen($e['d']) <= 80 && strlen($e['t']) <= 22) $pool[strtolower($e['t'])] ??= $e;
   $pick = array_slice(seeded_shuffle(array_values($pool), crc32("$w-vocab")), 0, 10);
+  $VOCAB_ROWS[$w] = $pick;   // for the word cards of the unit studies (unitpages.php)
   $VOCAB_WORDS[$w] = array_column($pick, 't');   // the homeschool page's week plan lists them too
   $order = seeded_shuffle(range(0, 9), crc32("$w-vocab-order"));
   $left = '';
@@ -351,7 +352,9 @@ foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $
   $onlineBtn = $online ? ' <a class="btn btn-quiet" href="' . $online[0] . '">' . $online[1] . '</a>' : '';
   // The guides this sheet goes with (GUIDE_SHEETS in teachpages.php).
   $guides = array_slice(array_keys(array_filter(GUIDE_SHEETS, fn($list) => in_array($slug, $list))), 0, 3);
-  $goesWith = $guides ? '<p>Goes with: ' . implode(' · ', array_map(fn($g) => '<a href="/teachers/' . $g . '/">' . h($TEACH[$g]['h1']) . '</a>', $guides)) . '</p>' : '';
+  $goesWith = array_map(fn($g) => '<a href="/teachers/' . $g . '/">' . h($TEACH[$g]['h1']) . '</a>', $guides);
+  foreach (UNIT_STUDIES as $id => [$to, $name]) if (in_array($slug, TEACH_UNITS[$id][5])) array_unshift($goesWith, '<a href="' . $to . '">' . h($name) . '</a>');
+  $goesWith = $goesWith ? '<p>Goes with: ' . implode(' · ', $goesWith) . '</p>' : '';
   $more = more_sheets($slug);
   $noun = ['poster' => 'poster', 'cards' => 'cards', 'rubric' => 'rubric'][substr(strrchr($slug, '-'), 1)] ?? 'worksheet';
   $credit = $noun === 'poster' ? '' : '<p class="sheet-credit">The Atlas of Cities · free to print and share for teaching</p>';   // a poster has it in the picture

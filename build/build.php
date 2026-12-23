@@ -323,6 +323,7 @@ hc_page();                             // after play.php, whose game_extras() it
 require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
 require __DIR__ . '/homeschool.php';
+require __DIR__ . '/unitpages.php';      // a page for each of its weeks
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------
@@ -655,6 +656,7 @@ $urls['/stories/'] = '0.8';
 foreach (array_keys($STORIES) as $w) $urls["/stories/$w/"] = '0.7';
 $urls['/teachers/'] = '0.9';
 $urls['/teachers/homeschool/'] = '0.9';
+foreach (UNIT_STUDIES as [$path]) $urls[$path] = '0.9';
 foreach (array_keys($TEACH) as $slug) $urls["/teachers/$slug/"] = '0.8';
 $urls['/play/'] = '0.8';
 $urls['/play/city-builder/'] = '0.8';
@@ -714,6 +716,8 @@ $llm = '# ' . SITE_NAME . "\n\n> " . SITE_DESC . "\n\n"
 foreach (WORLD_ORDER as $w) $llm .= '- [' . $WORLDS[$w]['name'] . '](' . url("/worlds/$w/") . '): ' . $WORLDS[$w]['lead'] . "\n";
 $llm .= "\nEach world has one page per building, with an illustration, how it worked, key words, discussion questions and sources. Every building is listed in the sitemap: " . url('/sitemap.xml') . "\n\n## Lessons for teachers and homeschool\n\n";
 foreach (TEACH_GROUPS as [$label, $slugs]) foreach ($slugs as $s) $llm .= '- [' . $TEACH[$s]['h1'] . '](' . url("/teachers/$s/") . '): ' . $TEACH[$s]['desc'] . "\n";
+$llm .= "\n## Homeschool unit studies\n\n" . '- [Free homeschool unit studies](' . url('/teachers/homeschool/') . "): seven cities in seven weeks, with a plan for every day.\n";
+foreach (UNIT_STUDIES as $id => [$to, $name]) $llm .= "- [$name](" . url($to) . '): ' . UNIT_PAGES[$id]['desc'] . "\n";
 $llm .= "\n## Guided tours\n\n";
 foreach ($TOURS as $slug => $t) $llm .= '- [' . $t['h1'] . '](' . url("/tours/$slug/") . '): ' . $t['desc'] . "\n";
 $llm .= "\n## Classroom tools and games\n\n"

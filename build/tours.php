@@ -166,19 +166,22 @@ function tour_guide($t) {
   return [$t['guideName'], $t['guideRole'] ?? ''];
 }
 
-// The certificate at the end of a tour: the world's frame with the tour's name, a line to write a name on, and the
-// gold seal. "Print the certificate" prints it alone, on a landscape page. Frames and seal: tools/copy-bonus-art.sh.
+// A certificate: the world's frame with a line to write a name on, what was done ("took the guided tour", "Life on the
+// Nile", "The Egyptian City · 8 stops"), and the gold seal beside the name of whoever signs. "Print the certificate" (site.js) prints it alone, on a landscape
+// page. Frames and seal: tools/copy-bonus-art.sh. Used by the tours and the unit studies (unitpages.php).
+function certificate($w, $did, $what, $line, $signer) {
+  $f = fn($n) => "/assets/certificates/$w-$n.webp";
+  return '<div class="cert world-' . $w . '"><img class="cert-frame" src="' . $f(768) . '" srcset="' . $f(768) . ' 768w, ' . $f(1536) . ' 1536w" sizes="(min-width: 900px) 760px, 100vw" width="768" height="512" alt="" loading="lazy" decoding="async">'
+    . '<div class="cert-text"><p class="cert-kicker">Atlas of Cities</p><p class="cert-title">Certificate of Exploration</p>'
+    . '<p>This certifies that</p><p class="cert-line"><span class="sr-only">(space for your name)</span></p><p>' . h($did) . '</p>'
+    . '<p class="cert-tour">' . h($what) . '</p><p class="cert-world">' . h($line) . '</p>'
+    . '<div class="cert-foot"><span>Date</span><img class="cert-seal" src="/assets/certificates/seal-160.webp" srcset="/assets/certificates/seal-160.webp 160w, /assets/certificates/seal-320.webp 320w" sizes="80px" width="160" height="222" alt="Gold seal" loading="lazy" decoding="async"><span>' . h($signer) . '</span></div></div></div>';
+}
 function tour_certificate($t, $gname) {
   global $WORLDS;
-  $w = $t['world'];
-  $f = fn($n) => "/assets/certificates/$w-$n.webp";
   return '<section class="cert-box" id="certificate" aria-labelledby="cert-h"><h2 id="cert-h">Tour certificate</h2>'
     . '<p>Finished the tour? Print this certificate and write your name on it.</p>'
-    . '<div class="cert world-' . $w . '"><img class="cert-frame" src="' . $f(768) . '" srcset="' . $f(768) . ' 768w, ' . $f(1536) . ' 1536w" sizes="(min-width: 900px) 760px, 100vw" width="768" height="512" alt="" loading="lazy" decoding="async">'
-    . '<div class="cert-text"><p class="cert-kicker">Atlas of Cities</p><p class="cert-title">Certificate of Exploration</p>'
-    . '<p>This certifies that</p><p class="cert-line"><span class="sr-only">(space for your name)</span></p><p>took the guided tour</p>'
-    . '<p class="cert-tour">' . h($t['h1']) . '</p><p class="cert-world">' . h($WORLDS[$w]['name']) . ' · ' . count($t['stops']) . ' stops</p>'
-    . '<div class="cert-foot"><span>Date</span><img class="cert-seal" src="/assets/certificates/seal-160.webp" srcset="/assets/certificates/seal-160.webp 160w, /assets/certificates/seal-320.webp 320w" sizes="80px" width="160" height="222" alt="Gold seal" loading="lazy" decoding="async"><span>Guide: ' . h(strtolower($gname)) . '</span></div></div></div>'
+    . certificate($t['world'], 'took the guided tour', $t['h1'], $WORLDS[$t['world']]['name'] . ' · ' . count($t['stops']) . ' stops', 'Guide: ' . strtolower($gname))
     . '<p><button type="button" class="btn js-print-cert" hidden>Print the certificate</button></p></section>';
 }
 

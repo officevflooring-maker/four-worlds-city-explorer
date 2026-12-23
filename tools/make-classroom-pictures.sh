@@ -13,8 +13,10 @@
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 #   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
 #   public/assets/og/mosaic.jpg   the sharing picture of /play/mosaic/
+#   public/assets/units/<week>-plan.webp, -try.webp, -mine.webp   the three sheets every unit study prints of its own page (build/unitpages.php)
+#   public/assets/og/unit-<week>.jpg   the sharing picture of that unit study
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms, "... mosaic" only the Roman mosaic. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms, "... mosaic" only the Roman mosaic, "... units" only the unit studies. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -111,6 +113,28 @@ php -r '
       . "<img class=\"r\" src=\"file:///" . str_replace("\\", "/", $argv[1]) . "/mosaic-room.png\"><h1>Make your own Roman mosaic</h1>$pics<p>The Atlas of Cities</p>");
     $jobs[] = ["name" => "mosaic", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/mosaic.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 600], ["shot" => "mosaic.png"]]];
   }
+  // a unit study: its three sheets as they are printed, and those sheets beside a painting of the week, for sharing
+  if ($what === "all" || $what === "units") foreach (glob("public/teachers/homeschool/*-unit-study/index.html") as $f) {
+    $html = file_get_contents($f);
+    preg_match("~<section class=.tu. id=.([a-z-]+)~", $html, $id);
+    preg_match("~<h1>(.*?)</h1>~", $html, $h1);
+    preg_match("~up-pic.><img src=.([^ ?]+)-600~", $html, $art);
+    $id = $id[1];
+    $steps = [["js" => "document.querySelectorAll(\"img\").forEach(i=>i.loading=\"eager\")", "quiet" => true], ["wait" => 2500], ["media" => "print"]];
+    foreach (["plan", "try", "mine"] as $own) {
+      $no = implode(" ", array_map(fn($o) => "no-$o", array_diff(["plan", "try", "mine"], [$own])));
+      array_push($steps, ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\";document.body.classList.remove(\"no-plan\",\"no-try\",\"no-mine\");\"print-pack $no\".split(\" \").forEach(c=>document.body.classList.add(c))", "quiet" => true], ["wait" => 300], ["shot" => "unit-$id-$own.png"]);
+    }
+    $jobs[] = ["name" => "unit-$id", "path" => "/teachers/homeschool/" . basename(dirname($f)) . "/", "w" => 816, "h" => 1056, "steps" => $steps];
+    $here = "file:///" . str_replace("\\", "/", getcwd()) . "/public";
+    $tmp = "file:///" . str_replace("\\", "/", $argv[1]);
+    $pics = "";
+    foreach (["plan" => "left:52px;transform:rotate(-4deg)", "try" => "left:246px;transform:rotate(1.5deg)", "mine" => "left:440px;transform:rotate(5deg)"] as $own => $place) $pics .= "<img class=\"s\" style=\"$place\" src=\"$tmp/unit-$id-$own.png\">";
+    file_put_contents($argv[1] . "/unit-$id.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:#fbf5e8;color:#17202b;font-family:Georgia,serif;overflow:hidden}h1{position:relative;width:530px;margin:0;padding:42px 0 0 52px;font-size:72px;line-height:1.06}h1+p{position:relative;margin:16px 0 0 54px;font-size:29px;font-weight:bold;color:#7a5410}"
+      . ".p{position:absolute;right:0;top:0;width:612px;height:630px;object-fit:cover}.s{position:absolute;top:346px;width:186px;border:1px solid #d9ceb8;background:#fff;box-shadow:0 8px 22px rgb(20 32 57/.34)}.n{position:absolute;right:26px;bottom:24px;margin:0;padding:9px 22px;border-radius:99px;background:#fff;font-size:27px;font-weight:bold;color:#23396b}</style>"
+      . "<img class=\"p\" src=\"$here$art[1]-1200.webp\"><h1>" . str_replace(" Unit Study", "<br>Unit Study", $h1[1]) . "</h1><p>Five days, free to print</p>$pics<p class=\"n\">The Atlas of Cities</p>");
+    $jobs[] = ["name" => "unit-og-$id", "path" => "$tmp/unit-$id.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 700], ["shot" => "unit-og-$id.png"]]];
+  }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
@@ -155,5 +179,12 @@ fi
 [ -f "$TMP/race.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/race.png" -frames:v 1 -q:v 3 public/assets/og/chariot-race.jpg
 [ -f "$TMP/arms.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/arms.png" -frames:v 1 -q:v 3 public/assets/og/coat-of-arms.jpg
 [ -f "$TMP/mosaic.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/mosaic.png" -frames:v 1 -q:v 3 public/assets/og/mosaic.jpg
+for f in "$TMP"/unit-og-*.png; do
+  [ -f "$f" ] || continue
+  s="$(basename "$f" .png)"
+  s="${s#unit-og-}"
+  ffmpeg -nostdin -loglevel error -y -i "$f" -frames:v 1 -q:v 5 "public/assets/og/unit-$s.jpg"
+  for own in plan try mine; do ffmpeg -nostdin -loglevel error -y -i "$TMP/unit-$s-$own.png" -vf "scale=408:-1:flags=lanczos" -c:v libwebp -quality 78 "public/assets/units/$s-$own.webp"; done
+done
 [ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2
