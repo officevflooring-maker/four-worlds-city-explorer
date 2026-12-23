@@ -41,7 +41,9 @@
       p.w = fit[0] * (p.kind === 'p' ? 1.4 : 1.3); p.feet = fit[1]; p.feet2 = fit[2] || fit[1];
       p.how = go[0]; p.speed = Number(go[1]); p.sway = go[2] || '';      // how it gets around (VEHICLE_GO in build/vehicles.php)
       p.walk = d.walk;
+      p.beams = p.kind === 'v' && p.how !== 'air' && (w === 'modern' || w === 'future');      // it has headlights
     }
+    p.lights = d.lights; p.lights2 = d.lights2;      // its lit windows or lamps at night, and those of the back view
     p.url = d.kind === 'p' ? '/worlds/' + w + '/people/#' + slug : p.slot === 'g' || d.kind === 't' ? '' : '/worlds/' + w + '/' + slug + '/';
     p.title = ' ' + norm(p.name) + ' ';
     p.words = p.title + norm(WORLD[w] + ' ' + document.getElementById('pal-tab-' + w).textContent + ' ' + KINDS[d.kind] + ' ' + p.needs.map(function (n) { return NEED[n]; }).join(' ')) + ' ';
@@ -110,7 +112,7 @@
       var few = document.createElement('span'), long = document.createElement('span');
       few.className = 't-short';
       long.className = 't-long';
-      if (p.needs.length) few.innerHTML = '<span class="sr-only">gives your city ' + needText(p) + '. </span>' + p.needs.map(function (n) { return '<svg class="ni" aria-hidden="true"><use href="#n-' + n + '"/></svg>'; }).join('') + ' ';
+      if (p && p.needs.length) few.innerHTML = '<span class="sr-only">gives your city ' + needText(p) + '. </span>' + p.needs.map(function (n) { return '<svg class="ni" aria-hidden="true"><use href="#n-' + n + '"/></svg>'; }).join('') + ' ';
       few.append(short);
       long.textContent = text;
       status.append(few, long);
@@ -264,6 +266,7 @@
     city.style.setProperty('--roadtex', 'url(' + b.road + ')');
     city.className = city.className.replace(/\bworld-\w+/, 'world-' + w);
     Object.keys(bases).forEach(function (o) { bases[o].btn.setAttribute('aria-pressed', String(o === w)); });
+    drawNight();
   };
   var drawRoads = function () {
     city.classList.toggle('no-roads', !state.roads);
@@ -292,6 +295,7 @@
       if (c.p) drawTile(k, 'p');
       if (c.b && /boat$/.test(c.b)) drawTile(k, 'b');
     });
+    drawDark();
   };
   var label = function (k) {
     var c = state.cells[k];
@@ -317,6 +321,7 @@
     li.t = t;
     if (p.slot === 'p') { li.classList.toggle('flip', t % 2 === 1); li.style.setProperty('--b', t > 1 ? p.feet2 : p.feet); }
     if (img.getAttribute('src') !== src) img.src = src;
+    light(li, p, t);
   };
   // The marks of the piece you tapped or are dragging.
   var marks = function (li, k, slot) {
@@ -1087,8 +1092,9 @@
       im.src = src;
     });
   };
-  // Draws a city on a canvas W pixels wide, with the same geometry as the CSS map. sharp: with the bigger pictures.
-  var paint = function (st, W, sharp) {
+  // Draws a city on a canvas W pixels wide, with the same geometry as the CSS map. sharp: with the bigger pictures; dark: at
+  // night, with everything as builder.css has it.
+  var paint = function (st, W, sharp, dark) {
     // Units are the map's (1 = 1% of its width), with a margin on each side; the empty sky is cut off below.
     var N = st.n, M = 3, k = W / (100 + 2 * M), PAD = 8, H = Math.round((66 + PAD) * k), roads = st.roads;
     var base = bases[st.base], srcOf = function (p, t) { var s = picOf(p, t); return sharp ? big(s) : s; };
@@ -1099,6 +1105,7 @@
     st.cells.forEach(function (c) {
       if (c.b) want(srcOf(pieces[c.b], 0));
       if (c.p) want(srcOf(pieces[c.p], c.t));
+      if (dark) [c.b && pieces[c.b].lights, c.p && lightsOf(pieces[c.p], c.t)].forEach(function (s) { if (s) want(s); });
     });
     // The colors of this world's road and curb, as the style sheet has them.
     var probe = document.createElement('div');
@@ -1114,8 +1121,12 @@
       cv.width = W; cv.height = H;
       var ctx = cv.getContext('2d');
       var sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#e8eff7'); sky.addColorStop(1, '#f7f5f0');
+      sky.addColorStop(0, dark ? '#0b1233' : '#e8eff7'); sky.addColorStop(1, dark ? '#2b3a6e' : '#f7f5f0');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      if (dark) for (var star = 0; star < 90; star++) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (.25 + star * 7 % 10 / 14) + ')';
+        ctx.beginPath(); ctx.arc((star * 61.8034 % 100) / 100 * W, (star * 37.7 % 100) / 100 * H * .62, (.09 + star * 3 % 7 / 70) * k, 0, 7); ctx.fill();
+      }
       var L = 70.71 * k, cell = L / N, rw = roads ? cell * 0.32 : 0;
       var tile = function (v, x, y) {
         var img = im[v.src], s = cell - rw;
@@ -1210,10 +1221,19 @@
           ctx.stroke();
         });
       });
+      if (dark) { var e = edge(st) * L; ctx.drawImage(darkness(st, 1024), -e, -e, L + 2 * e, L + 2 * e); }
       ctx.restore();
       // Buildings, people and vehicles, from the back row to the front.
       var order = [], topY = (PAD + Y0 - 1) * k;
       st.cells.forEach(function (c, n) { if (c.b || c.p) order.push(n); });
+      // At night a piece is as dark as on the map, with its lights over it.
+      var draw = function (p, t, img, x, y, w, h) {
+        if (!dark) { ctx.drawImage(img, x, y, w, h); return; }
+        var lit = im[lightsOf(p, t)];
+        if (p.world === 'heaven') { ctx.save(); ctx.shadowColor = 'rgba(255,220,140,.9)'; ctx.shadowBlur = 2.2 * k; ctx.drawImage(img, x, y, w, h); ctx.restore(); return; }
+        ctx.drawImage(dim(img, Math.ceil(w), Math.ceil(h), p.beams ? '#7a8199' : p.slot === 'p' ? '#8f97ae' : '#5770b8'), x, y, w, h);
+        if (lit) ctx.drawImage(lit, x, y, w, h);
+      };
       order.sort(function (a, b) { return (a % N + Math.floor(a / N)) - (b % N + Math.floor(b / N)) || a - b; });
       order.forEach(function (n) {
         var c = st.cells[n], i = n % N, j = Math.floor(n / N), p, img, s, w, h, x, y, a;
@@ -1222,7 +1242,7 @@
           w = s * 96 / N * k; h = w * img.naturalHeight / img.naturalWidth;
           x = (M + 50 + (i - j) * 50 / N - s * 48 / N) * k;
           y = (PAD + Y0 + (i + j + 1 + s) * 25 / N + s * 4.8 / N) * k - h;
-          ctx.drawImage(img, x, y, w, h);
+          draw(pieces[c.b], 0, img, x, y, w, h);
           topY = Math.min(topY, y);
         }
         if (c.p && (img = im[srcOf(pieces[c.p], c.t)])) {
@@ -1234,12 +1254,15 @@
           ctx.save();
           ctx.translate(x, y);
           if (c.t % 2) ctx.scale(-1, 1);
-          ctx.drawImage(img, -w / 2, 0, w, h);
+          if (dark) shineOn(ctx, p, c.t, w, h, reach(st, c.t, i + a[0] + a[2] / 2, j + a[1] + a[2] / 2));
+          draw(p, c.t, img, -w / 2, 0, w, h);
           ctx.restore();
           topY = Math.min(topY, y);
         }
       });
+      if (dark) topY = Math.max(0, Math.min(topY, (PAD + Y0 - 1) * k) - 5 * k);
       var cut = Math.max(0, Math.floor(topY - 3 * k));
+      if (dark) moon(ctx, W - 11 * k, cut + 7 * k, 2.7 * k);
       var out = document.createElement('canvas');
       out.width = W; out.height = H - cut;
       out.getContext('2d').drawImage(cv, 0, -cut);
@@ -1250,12 +1273,12 @@
   var picture = function () {
     arrive();
     say('Making your picture\u2026');
-    paint(state, 1600, true).then(function (out) {
+    paint(state, 1600, true, night).then(function (out) {
       var o = out.getContext('2d'), W = out.width, k = W / 106;
-      o.fillStyle = '#17202b';
+      o.fillStyle = night ? '#fff' : '#17202b';
       o.font = 'bold ' + Math.round(2.6 * k) + 'px Georgia, serif';
       o.fillText(name || 'My city', 2.2 * k, out.height - 2.2 * k);
-      o.fillStyle = '#536072';
+      o.fillStyle = night ? '#cfd8f0' : '#536072';
       o.font = Math.round(1.3 * k) + 'px Georgia, serif';
       o.textAlign = 'right';
       o.fillText('Made with The Atlas of Cities', W - 2.2 * k, out.height - 3.8 * k);
@@ -1425,6 +1448,21 @@
     picture: picture,
     link: copyLink,
     print: function () { window.print(); },
+    night: function () {
+      var go = function () { drawNight(true); }, light = state.base === 'heaven', fade;
+      late = !late;
+      store.set('atlas.night', late);
+      // The day fades into the night. Then the windows light up, one after another.
+      if (fading || calm.matches || light || !document.startViewTransition) { if (fading) fading.skipTransition(); go(); }
+      else {
+        document.documentElement.classList.add('dusk');
+        fade = fading = document.startViewTransition(go);
+        fade.ready.catch(function () {});
+        fade.finished.then(function () { fading = null; document.documentElement.classList.remove('dusk'); });
+      }
+      if (late && light) card(null, '“There will be no more night in the city, and they will have no need for the light of a lamp or of the sun. For the Lord God will shine on them, and they will reign forever and ever.” (Revelation 22:5)', undefined, '“There will be no more night in the city …” (Revelation 22:5)');
+      else say(late ? 'Night falls. The windows light up, and the cars turn on their headlights.' : 'Good morning! The sun is up again.');
+    },
     life: function () {
       alive = !alive;
       store.set('atlas.life', alive);
@@ -1491,6 +1529,126 @@
   nameEl.addEventListener('change', function () { nameEl.value = name; });
   nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameEl.blur(); });
   window.addEventListener('resize', checkSharp);
+
+  // ---------- Night: a dark sky, lit windows, street lights and headlights ----------
+  // late: the button is on; night: it is dark on the map. With the Heavenly City as the ground it never is (Revelation 22:5).
+  var stage = $('.b-stage'), nightBtn = $('[data-act="night"]'), late = store.get('atlas.night', false) === true, night = false, darkEl = null, fading = null;
+  var LAMP = { modern: '255,206,130', green: '255,206,120', future: '140,225,255', heaven: '255,240,205' };      // the color of the lights; the other worlds have torches and lanterns
+  var lightsOf = function (p, t) { return t > 1 ? p.lights2 : p.lights; };
+  // How much of the headlight beams fits on the map in front of a vehicle that faces way t at (x, y).
+  var reach = function (st, t, x, y) { return Math.max(.06, Math.min(1, ([st.n - x, st.n - y, x + 1, y + 1][t] - .78 + (st.roads ? .16 : 0)) / .92)).toFixed(2); };
+  var aim = function (li, len) { if (li.len !== len) li.style.setProperty('--len', li.len = len); };
+  // The lights of a piece: a second picture over its own (tools/make-night.py). falling: they go on one after another.
+  var light = function (li, p, t, falling) {
+    var src = night && li !== ghost && lightsOf(p, t), g = li.glow;
+    li.classList.toggle('shines', p.world === 'heaven');
+    li.classList.toggle('beams', !!p.beams);
+    li.classList.toggle('cool', p.world === 'future');
+    li.classList.toggle('away', t > 1);
+    if (p.beams) aim(li, reach(state, t, li.at[0], li.at[1]));
+    if (!src) { if (g) { g.remove(); li.glow = null; } return; }
+    if (!g) {
+      g = li.glow = document.createElement('img');
+      g.alt = '';
+      g.className = 'bt-glow';
+      g.draggable = false;
+      g.style.setProperty('--late', falling ? (.5 + Math.random() * 1.4).toFixed(2) + 's' : '0s');
+      g.onload = function () { g.classList.add('on'); };
+      li.firstChild.after(g);
+      if (p.lights2) new Image().src = lightsOf(p, t > 1 ? 0 : 2);      // the other side is ready for a turn
+    }
+    if (g.getAttribute('src') !== src) g.src = src;
+  };
+  // How far the dark reaches past the squares, over the streets and the curb, as a part of the map's side. The curb of the
+  // Robotic Future is a light itself.
+  var edge = function (st) { return (st.roads ? .16 / st.n : 0) + (st.base === 'future' ? 0 : .0095); };
+  // The dark over the ground (seen from above), with light under the street lights and in front of lit windows.
+  var darkness = function (st, size, cv) {
+    var n = st.n, L = size / (1 + 2 * edge(st)), cell = L / n, o = edge(st) * L, spots = [], ctx, i, j;
+    var spot = function (x, y, r, how, w) { spots.push([o + x * cell, o + y * cell, r * cell, how, LAMP[w] || '255,176,86']); };
+    var shine = function (s, stops) {
+      var g = ctx.createRadialGradient(s[0], s[1], 0, s[0], s[1], s[2]);
+      stops.forEach(function (c, k) { g.addColorStop([0, .3, .65, 1][k], c); });
+      ctx.fillStyle = g;
+      ctx.fillRect(s[0] - s[2], s[1] - s[2], s[2] * 2, s[2] * 2);
+    };
+    st.cells.forEach(function (c, k) {
+      var x = k % n + .5, y = Math.floor(k / n) + .5, g = c.g && pieces[c.g], b = c.b && pieces[c.b];
+      if (g && g.world === 'heaven') spot(x, y, .95, 1, 'heaven');
+      else if (g && /~(road|plaza)$/.test(g.code)) spot(x, y, .72, .85, g.world);
+      if (b && b.world === 'heaven') spot(x, y, 1.3, .9, 'heaven');
+      else if (b && b.lights) spot(x + .12, y + .12, 1.05, .6, b.world);
+    });
+    if (st.roads) for (i = 0; i <= n; i++) for (j = 0; j <= n; j++) spot(i, j, .52, .8, st.base);
+    cv = cv || document.createElement('canvas');
+    cv.width = cv.height = size;
+    ctx = cv.getContext('2d');
+    ctx.fillStyle = 'rgba(8,15,48,.7)';
+    ctx.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'destination-out';
+    spots.forEach(function (s) { shine(s, [1, .78, .28, 0].map(function (a) { return 'rgba(0,0,0,' + a * s[3] + ')'; })); });
+    ctx.globalCompositeOperation = 'source-over';
+    spots.forEach(function (s) { shine(s, [.24, .17, .06, 0].map(function (a) { return 'rgba(' + s[4] + ',' + a * s[3] + ')'; })); });
+    return cv;
+  };
+  // While the day fades, the map is only a picture that nobody can press. So a press ends the fade; on the button it counts.
+  document.addEventListener('pointerdown', function (e) {
+    if (!fading) return;
+    var b = nightBtn.getBoundingClientRect(), hit = !e.target.closest('button') && e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom;
+    if (hit) actions.night(); else fading.skipTransition();
+  }, true);
+  var drawDark = function () {
+    if (!night) { if (darkEl) darkEl.remove(); return; }
+    darkEl = darkness(state, 512, darkEl);
+    darkEl.className = 'b-dark';
+    darkEl.style.setProperty('--edge', (edge(state) * 100).toFixed(3) + '%');
+    if (!darkEl.parentNode) city.querySelector('.city-ground').appendChild(darkEl);
+  };
+  var drawNight = function (falling) {
+    night = late && state.base !== 'heaven';
+    stage.classList.toggle('night', night);
+    nightBtn.setAttribute('aria-pressed', String(late));
+    nightBtn.title = late ? 'Back to day' : 'Your city at night';
+    Object.keys(tileEls).forEach(function (id) {
+      var li = tileEls[id], c = state.cells[id.slice(1)], p = c && pieces[c[id[0]]];
+      if (p) light(li, p, li.t, falling);
+    });
+    drawDark();
+  };
+  // The same for a saved picture (paint): a piece in the dark, what shines on the ground around someone, and the moon.
+  var dim = function (img, w, h, color) {
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), n;
+    cv.width = w; cv.height = h;
+    for (n = 0; n < 4; n++) ctx.drawImage(img, 0, 0, w, h);      // four times, so that its soft edges take the color, too
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(img, 0, 0, w, h);
+    return cv;
+  };
+  var shineOn = function (ctx, p, t, w, h, len) {
+    var back = t > 1, g;
+    ctx.save();
+    if (p.beams) {
+      ctx.translate((back ? -.28 : .26) * w, (back ? .42 : .7) * h);
+      ctx.scale(1, .5); ctx.rotate(Math.PI / 4 * (back ? 5 : 1)); ctx.scale(w * 1.05 * len, w * .32);
+    } else { ctx.translate(0, (back ? p.feet2 : p.feet) * h); ctx.scale(w * .62, w * .3); }
+    g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    (p.beams ? [.85, .4, 0] : [.5, .26, 0]).forEach(function (a, k) { g.addColorStop(k / 2, 'rgba(' + (p.world === 'future' ? '190,240,255' : '255,226,160') + ',' + a + ')'); });
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, p.beams ? -Math.PI / 2 : 0, p.beams ? Math.PI / 2 : 7);
+    ctx.fill();
+    ctx.restore();
+  };
+  var moon = function (ctx, x, y, r) {
+    var disc = function (dx, dy, s, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, s * r, 0, 7); ctx.fill(); }, g = ctx.createRadialGradient(x, y, r * .8, x, y, r * 3.6);
+    g.addColorStop(0, 'rgba(255,243,207,.4)'); g.addColorStop(1, 'rgba(255,243,207,0)');
+    disc(0, 0, 3.6, g);
+    disc(0, 0, 1, '#fff3cf');
+    disc(-.3, -.2, .24, '#eadcae'); disc(.32, .3, .18, '#eadcae'); disc(.28, -.42, .12, '#eadcae');
+  };
 
   // ---------- Life: people walk, and vehicles drive on the roads ----------
   // The city keeps one square for everyone (state.cells); on the map they only look as if they were on their way from it.
@@ -1571,7 +1729,7 @@
   var off = function (w) { var s = w.s * w.s * (3 - 2 * w.s); return [w.x + w.sx * s, w.y + w.sy * s]; };
   var begin = function (li, k) {
     var c = state.cells[k];
-    if (li.childNodes.length > 1) li.lastChild.remove();
+    if (li.steps) { li.steps.remove(); li.steps = null; }
     li.go = { li: li, code: c.p, p: pieces[c.p], k: k, at: k, live: false, wait: .7 + Math.random() * .9, s: 0, h: 0, sx: 0, sy: 0, x: li.at[0], y: li.at[1], pace: 0, dist: Math.random(), jx: Math.random() * .16 - .08, jy: Math.random() * .16 - .08 };
     return li.go;
   };
@@ -1660,13 +1818,15 @@
     if (!w.live && !w.s && !w.h) { if (li.style.translate) { li.style.translate = li.style.zIndex = ''; w.z = null; } return false; }
     if (w.live && li.t !== w.t) face(li, w.p, w.t);
     if (on) {
-      if (li.childNodes.length < 2 && w.p.walk) { a = li.appendChild(document.createElement('span')); a.className = 'steps'; a.style.backgroundImage = 'url(' + w.p.walk + ')'; w.step = -1; }
+      if (!li.steps && w.p.walk) { a = li.steps = li.appendChild(document.createElement('span')); a.className = 'steps'; a.style.backgroundImage = 'url(' + w.p.walk + ')'; w.step = -1; }
       a = steps ? Math.floor(w.dist / .13) % 4 : 1;                                    // 1: the feet side by side
-      if (a !== w.step && w.p.walk) { w.step = a; li.lastChild.style.backgroundPosition = a * 100 / 3 + '% 0'; }
+      if (a !== w.step && w.p.walk) { w.step = a; li.steps.style.backgroundPosition = a * 100 / 3 + '% 0'; }
       if (steps) up = Math.abs(Math.sin(w.dist / .26 * Math.PI)) * .12;
     } else if (w.p.sway === 'trot') up = Math.abs(Math.sin(then / 1000 * 2.6 * Math.PI + w.k)) * .16 * w.pace;
     else if (w.p.sway === 'float' && w.live) up = Math.sin(then / 600 + w.k) * .2;
-    a = off(w); b = a[1] - li.at[1]; a = a[0] - li.at[0];
+    a = off(w);
+    if (night && w.p.beams) aim(li, reach(state, li.t, a[0], a[1]));
+    b = a[1] - li.at[1]; a = a[0] - li.at[0];
     li.style.translate = ((a - b) * 50 / N).toFixed(3) + 'cqw ' + ((a + b) * 25 / N - (up + w.h * 10) * 6 / N).toFixed(3) + 'cqw';
     if (w.h) li.style.setProperty('--h', (w.h * 60 / N).toFixed(2) + 'cqw');
     // Who is in front: someone on the front sidewalk passes before the squares behind it, a car on the far lane behind one on the near lane.

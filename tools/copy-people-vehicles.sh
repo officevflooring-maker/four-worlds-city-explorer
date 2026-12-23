@@ -8,6 +8,8 @@
 #     full-size originals (art/inbox/done/{world}/people_N, worker_N and car_N[_back])
 #     -> public/assets/worlds/{world}/{slug}-{480,960}.webp and rear-{slug}-{480,960}.webp
 #     -> public/assets/artwork/{world}/vehicle-car-N[-back].webp and -thumb.webp
+#     A back view goes to the upper left, as the front view goes to the lower right: the two that came the other way round
+#     (the hover car's and the cargo pod's) are mirrored.
 # Usage: bash tools/copy-people-vehicles.sh   (needs ffmpeg with libwebp; skips files that already exist)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -65,13 +67,14 @@ for world in roman modern green future egypt heaven medieval; do
   n=1
   for slug in ${CARS[$world]}; do
     for side in "" "_back"; do
-      in="$cars/car_$n$side.png"
+      in="$cars/car_$n$side.png"; way="format=rgba"
+      case "$slug$side" in hover-car_back|cargo-pod_back) way="format=rgba,hflip" ;; esac
       out="$W/$slug"; [ -n "$side" ] && out="$W/rear-$slug"
-      webp "$in" "$out-480.webp" "format=rgba,scale=480:-1:flags=lanczos" 82
-      webp "$in" "$out-960.webp" "format=rgba,scale=960:-1:flags=lanczos" 82
+      webp "$in" "$out-480.webp" "$way,scale=480:-1:flags=lanczos" 82
+      webp "$in" "$out-960.webp" "$way,scale=960:-1:flags=lanczos" 82
       art="$A/vehicle-car-$n${side//_/-}"
-      webp "$in" "$art.webp" "format=rgba" 88
-      webp "$in" "$art-thumb.webp" "format=rgba,scale=480:-1:flags=lanczos" 80
+      webp "$in" "$art.webp" "$way" 88
+      webp "$in" "$art-thumb.webp" "$way,scale=480:-1:flags=lanczos" 80
     done
     n=$((n + 1))
   done

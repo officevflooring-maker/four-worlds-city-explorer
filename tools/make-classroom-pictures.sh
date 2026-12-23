@@ -129,7 +129,7 @@ if [ -f "$TMP/map-riverside.png" ]; then
   for f in "$TMP"/map-*.png; do
     s="$(basename "$f" .png)"
     s="${s#map-}"
-    ffmpeg -nostdin -loglevel error -y -f lavfi -i "gradients=s=1600x900:c0=0xe8eff7:c1=0xf7f5f0:x0=0:y0=0:x1=0:y1=900" -i "$f" -filter_complex "[0][1]overlay=0:H-h+30" -frames:v 1 "$TMP/sky-$s.png"
+    ffmpeg -nostdin -loglevel error -y -f lavfi -i "color=c=0xe8eff7:s=1600x900,format=rgb24,geq=r='232+15*Y/900':g='239+6*Y/900':b='247-7*Y/900'" -i "$f" -filter_complex "[0][1]overlay=0:H-h+30" -frames:v 1 "$TMP/sky-$s.png"
     for w in 800 480; do ffmpeg -nostdin -loglevel error -y -i "$TMP/sky-$s.png" -vf "scale=$w:-2:flags=lanczos" -c:v libwebp -quality 82 "public/assets/cities/$s-$w.webp"; done
   done
   ffmpeg -nostdin -loglevel error -y -i "$TMP/sky-riverside.png" -c:v libwebp -quality 84 public/assets/cities/riverside-1600.webp

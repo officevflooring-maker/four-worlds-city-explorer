@@ -362,6 +362,11 @@ $needSprite .= '</svg>';
 function tiny_src($w, $name) {
   return is_file(PUB . "/assets/worlds/$w/$name-240.webp") ? "/assets/worlds/$w/$name-240.webp" : small_src($w, $name);
 }
+// At night: the picture of a piece's lights (tools/make-night.py), if it has one.
+function lights_attr($attr, $w, $name) {
+  $src = "/assets/worlds/$w/lights-$name.webp";
+  return is_file(PUB . $src) ? " $attr=\"$src\"" : '';
+}
 $tabs = '';
 $panels = '';
 $grounds = '';
@@ -381,14 +386,15 @@ foreach (WORLD_ORDER as $n => $w) {
     $li .= $piece("$L~$g", 'g', $glabel, "/assets/worlds/$w/ground-$g-256.webp", '<span class="piece-tex" style="background-image:url(/assets/thumbs/' . $w . '/ground-' . $g . '.webp)"></span>', $need ? [$need] : []);
   }
   $tree = $D['tree'];
-  $li .= $piece($L . $tree, 't', ucfirst(str_replace('-', ' ', $tree)), tiny_src($w, $tree), $pic($tree), ['nature']);
+  $li .= $piece($L . $tree, 't', ucfirst(str_replace('-', ' ', $tree)), tiny_src($w, $tree), $pic($tree), ['nature'], lights_attr('data-lights', $w, $tree));
   $cars = '';
   foreach ($D['pages'] as $slug => $r) {
     if (in_array("$w/$slug", NOT_PIECES)) continue;
     $pname = preg_replace('/ \([^)]*\)$/', '', $r['name']);   // "Snack bar (thermopolium)" is just "Snack bar" here
-    if (empty($r['vehicle'])) { $li .= $piece($L . $slug, 'b', $pname, tiny_src($w, $slug), $pic($slug), needs_of("$w/$slug")); continue; }
+    if (empty($r['vehicle'])) { $li .= $piece($L . $slug, 'b', $pname, tiny_src($w, $slug), $pic($slug), needs_of("$w/$slug"), lights_attr('data-lights', $w, $slug)); continue; }
     // A vehicle turns four ways: its front and back views, and both mirrored. data-fit: width on the map and where the wheels touch (VEHICLE_FIT).
-    $cars .= $piece($L . $slug, 'v', $pname, tiny_src($w, $slug), $pic($slug), [], ' data-rear="' . tiny_src($w, "rear-$slug") . '" data-fit="' . implode(' ', VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1]) . '" data-go="' . (VEHICLE_GO["$w/$slug"] ?? 'road 1') . '"');
+    $cars .= $piece($L . $slug, 'v', $pname, tiny_src($w, $slug), $pic($slug), [], ' data-rear="' . tiny_src($w, "rear-$slug") . '" data-fit="' . implode(' ', VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1]) . '" data-go="' . (VEHICLE_GO["$w/$slug"] ?? 'road 1') . '"'
+      . lights_attr('data-lights', $w, $slug) . lights_attr('data-lights2', $w, "rear-$slug"));
   }
   $folk = '';
   foreach ($PEOPLE[$w] ?? [] as $file => [$pname]) {
@@ -417,13 +423,14 @@ $cityCards = city_cards('');
 $pieceRound = floor($pieceCount / 10) * 10;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
-$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
+$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Press the moon to see your city at night. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
   ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. People walk around your city and cars drive on its roads. Your city can have 36, 64 or 100 squares."],
+  ['Can I see my city at night?', 'Yes. Press the moon on the map. The sky turns dark, windows and street lights light up, and the cars turn on their headlights. A picture you save then shows your city at night, too.'],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
@@ -444,7 +451,7 @@ page('/play/city-builder/', [
 </div>
 <section class="wrap builder-head">
   <h1>Build your own city</h1>
-  <p class="lead">Mix seven worlds and watch your city come to life.</p>
+  <p class="lead">Mix seven worlds and light up your city at night.</p>
 </section>
 {$needSprite}
 <div class="builder" data-builder>
@@ -490,6 +497,7 @@ page('/play/city-builder/', [
     <div class="b-stage">
       <label class="b-name"><span class="sr-only">Name of your city</span><input type="text" id="city-name" maxlength="32" placeholder="Name your city" autocomplete="off" spellcheck="false"></label>
       <button type="button" class="ctrl b-mybtn" data-act="mine" hidden>My cities <span>0</span></button>
+      <button type="button" class="ctrl b-ico b-nightbtn" data-act="night" aria-pressed="false" aria-label="Night" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/><path class="i-sun" d="M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
       <div class="b-view">
         <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
           <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build."></div></div>
