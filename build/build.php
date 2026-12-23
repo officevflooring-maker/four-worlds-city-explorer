@@ -299,6 +299,7 @@ $GLOBALS['siteNameH'] = h(SITE_NAME);
 // Places per world, for passport progress on every page (public/js/site.js).
 $GLOBALS['ppTotals'] = implode(' ', array_map(fn($w) => "$w:" . count($WORLD_DATA[$w]['pages']), WORLD_ORDER));
 
+require __DIR__ . '/streets.php';       // who walks and drives on the world maps, and the button that stops them
 require __DIR__ . '/worldpages.php';
 require __DIR__ . '/shop.php';          // before the pages that point to the shop
 require __DIR__ . '/tours.php';         // before the teacher guides and the home page, which list the tours

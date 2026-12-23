@@ -393,8 +393,9 @@
     // The page loads small pictures. Drawn bigger, a picture may need its next size (never the biggest file).
     var sharpen = function () {
       var dpr = window.devicePixelRatio || 1;
-      map.querySelectorAll('img[sizes]').forEach(function (i) {
-        var w = Math.ceil(Math.min(i.clientWidth * .85, i.getAttribute('width') / dpr));   // a little soft beats a second download
+      map.querySelectorAll('.tile:not(.paces) img[sizes]').forEach(function (i) {
+        var box = i.clientWidth || i.closest('.tile').clientWidth;                          // a vehicle hides one of its two sides
+        var w = Math.ceil(Math.min(box * .85, i.getAttribute('width') / dpr));              // a little soft beats a second download
         if (w > (i.drawn || 0)) { i.drawn = w; i.sizes = w + 'px'; }
       });
       if (map.clientWidth * dpr > 2400) ['--tex', '--roadtex'].forEach(function (p) { map.style.setProperty(p, map.style.getPropertyValue(p).replace(/-256\.webp[^)"']*/, '.webp')); });
@@ -472,10 +473,12 @@
     });
 
     // The card: what the pointer or the keyboard is on.
+    var shows = null, pic = function (tile) { var i = tile.querySelector('img'); return i.currentSrc || i.src; };
     var describe = function (tile) {
-      if (map.classList.contains('hunting')) return;
+      if (map.classList.contains('hunting') || shows === tile) return;
       var card = make('div', 'mi'), box = make('div'), img = make('img'), go = make('p', 'mi-go'), link = make('a', '', 'Open page');
-      img.src = tile.querySelector('img').currentSrc; img.alt = '';
+      shows = tile;
+      img.src = pic(tile); img.alt = '';
       link.href = tile.querySelector('a').href;
       go.append(link);
       box.append(make('p', 'mi-cat', tile.dataset.catname), make('p', 'mi-name', tile.dataset.name), make('p', '', tile.dataset.sum), go);
@@ -483,7 +486,8 @@
       info.replaceChildren(card);
     };
     tiles.forEach(function (t) {
-      t.addEventListener('mouseenter', function () { describe(t); });
+      // People and vehicles move: only a pointer that moves too points at them, not one they pass by.
+      t.addEventListener(t.classList.contains('decor') ? 'mousemove' : 'mouseenter', function () { describe(t); });
       t.addEventListener('focusin', function () { describe(t); });
     });
     // On a touch screen the places are small: the first tap lights one up and says what it is, a second one opens it.
@@ -507,7 +511,7 @@
       tiles.forEach(function (t) {
         if (!t.classList.contains('on')) return;
         var li = make('li'), a = make('a'), im = make('img');
-        im.src = t.querySelector('img').currentSrc; im.alt = '';
+        im.src = pic(t); im.alt = '';
         a.href = t.querySelector('a').href;
         a.append(im, make('span', '', t.dataset.name));
         a.addEventListener('mouseenter', function () { t.classList.add('found'); });
@@ -516,6 +520,7 @@
         list.append(li);
       });
       if (list.children.length > 6 || list.children.length === 4) list.classList.add('four');
+      shows = null;
       info.replaceChildren(make('p', 'mi-cat', pick.options[pick.selectedIndex].text), list);
     };
     pick.addEventListener('change', function () {
@@ -524,7 +529,7 @@
       map.classList.toggle('filtering', !!f);
       tiles.forEach(function (t) { t.classList.toggle('on', !!f && t.dataset.cat === f); t.classList.remove('found'); });
       Array.prototype.forEach.call(names.children, function (s) { s.classList.toggle('on', !!f && s.dataset.cat === f); });
-      if (f) showGroup(); else info.innerHTML = empty;
+      if (f) showGroup(); else { shows = null; info.innerHTML = empty; }
     });
     view.addEventListener('mouseleave', function () { if (pick.value) showGroup(); });
 
@@ -718,12 +723,12 @@
   // ---------- People walk when you point at them ----------
   // Everyone has a small sheet with their four steps, each the size and place of the still picture (tools/make-walks.py).
   // atlasWalk(img, 3000) lets someone walk for three seconds; without a time they walk on, and 0 stops them. Tiny pictures
-  // stand still, and so do big ones: the sheet is too small for those.
+  // stand still, and so do big ones: the sheet is too small for those. The people on a city map have their own steps (streets.js).
   var PERSON = /^(.*\/assets\/worlds\/\w+\/)((?:people|worker)-\d)-\d+\.webp/, still = matchMedia('(prefers-reduced-motion: reduce)'), over = null;
   var walk = window.atlasWalk = function (img, ms) {
     var m = PERSON.exec(img.currentSrc || img.src), w = img.offsetWidth, sheet;
     clearTimeout(img.walking);
-    if (!m || ms === 0 || still.matches || w < 40 || w > 240 || Math.abs(w - img.offsetHeight) > 1) { img.walking = 0; img.classList.remove('walks'); return; }
+    if (!m || ms === 0 || still.matches || w < 40 || w > 240 || Math.abs(w - img.offsetHeight) > 1 || img.closest('.paces')) { img.walking = 0; img.classList.remove('walks'); return; }
     img.walking = -1;
     img.timed = ms > 0;
     sheet = new Image();

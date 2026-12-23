@@ -17,6 +17,7 @@ foreach ($stats as [$n, $l, $u]) $statsH .= '<li><a href="' . $u . '"><strong>' 
 // and vehicles move through it (living.php).
 require __DIR__ . '/living.php';
 $life = living_layer();
+$stop = LIFE_ICON;
 // Each world's name stands next to its part of the picture: left and top in percent. Phones show the short name.
 $pins = '';
 foreach (['green' => [69, 7], 'heaven' => [15, 20], 'future' => [88, 18], 'medieval' => [50, 26], 'egypt' => [11, 73], 'modern' => [82, 83], 'roman' => [27, 91]] as $w => [$x, $y])
@@ -155,7 +156,7 @@ page('/', [
         {$life}
         <ul class="pins" aria-label="The seven worlds">{$pins}</ul>
       </div>
-      <button type="button" class="life-stop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="i-play" d="M8 5.2v13.6l11-6.8z"/></svg></button>
+      <button type="button" class="life-stop" hidden>{$stop}</button>
       <p class="seven-note">We built this city in our own City Builder. <a href="{$homeCity}">Open it and change it</a></p>
     </div>
     <div class="hero3-text">

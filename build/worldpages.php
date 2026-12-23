@@ -152,13 +152,14 @@ function fit_desc($text, $max = 160) {
   return $out !== '' ? $out : $text;
 }
 
-// Where a person or vehicle stands on a map, and how big it is drawn (see .decor in site.css).
-function decor_at($u, $v) { return '--u:' . $u . ';--v:' . $v . ';--z:' . floor($u + $v); }
-function vehicle_fit($w, $slug, $side) {
-  [$width, $front, $back] = VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1];
-  return ';--w:' . $width . ';--b:' . ($side ? $back : $front);
+// Someone on the streets of a map: where they are when it opens, and their way from there for public/js/streets.js (see
+// streets.php). $fit is how big they are drawn (.decor in site.css), $sway how they go: 1 at a trot, 2 floating.
+function decor_li($kind, $life, $fit, $sway = 0) {
+  [[$u, $v, $z, $view], $way, $round] = $life;
+  $car = $kind === 'car';
+  $class = "tile decor decor-$kind" . ($car && $view > 1 ? ' rear' : '') . (($car ? $view % 2 : $view === 1 || $view === 2) ? ' flip' : '');
+  return '<li class="' . $class . '" style="--u:' . $u . ';--v:' . $v . ';--z:' . $z . $fit . '" data-way="' . json_encode([$round, $sway, $z, $view, ...$way]) . '"';
 }
-function person_fit($w) { return isset(PEOPLE_SCALE[$w]) ? ';--sc:' . PEOPLE_SCALE[$w] : ''; }
 
 // Three key words from other pages of the same world that could not be the answer, for "Check yourself" on a place's
 // page (public/js/check.js). Words that share a word with this one's name or meaning are left out.
@@ -260,26 +261,20 @@ function full_world($w) {
       . img($w, $slug, art_alt($w, $slug), $tileSizes, 'draggable="false"')
       . '<span class="tile-label">' . h($pages[$slug]['name']) . '</span></a></li>';
   }
-  // Street life on the two front edges, where no building hides it. Points are grid units (u along i, v along j);
-  // whole numbers are street lines. Every vehicle picture heads along u, so the vehicles drive along the left
-  // front street (v = 6): front views come toward you in the near lane, back views drive away in the far lane.
+  // People and vehicles on the streets. Where one covers the other, the one farther down this list is in front.
   global $VEHICLES, $PEOPLE;
-  $decor = '';
-  $carSpots = [[1.15, 6.14, ''], [2.65, 6.02, 'rear-'], [4.1, 6.14, ''], [5.5, 6.02, 'rear-']];
-  foreach (array_keys($VEHICLES[$w] ?? []) as $k => $vslug) {
-    [$u, $v, $side] = $carSpots[$k];
-    $decor .= '<li class="tile decor decor-car" style="' . decor_at($u, $v) . vehicle_fit($w, $vslug, $side) . '"' . $tileData($vslug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $vslug . '/">'
-      . img($w, $side . $vslug, art_alt($w, $side . $vslug), '(min-width: 900px) 90px, 9vw', 'draggable="false" loading="lazy"') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
-  }
-  // People: three on the sidewalk between the vehicles, the rest along the right front street.
-  $personSpots = [[.45, 6.2], [1.95, 6.2], [3.4, 6.2], [6.2, 5.55], [6.2, 4.45], [6.2, 3.35], [6.2, 2.2], [6.2, 1.05]];
-  foreach (array_keys($PEOPLE[$w] ?? []) as $k => $file) {
-    [$u, $v] = $personSpots[$k];
-    [$pname, $prole] = $PEOPLE[$w][$file];
-    $decor .= '<li class="tile decor decor-person" style="' . decor_at($u, $v) . person_fit($w) . '" data-cat="people" data-name="' . h($pname) . '" data-catname="People" data-sum="' . h($prole) . '"><a class="tile-btn" href="/worlds/' . $w . '/people/#' . $file . '">'
+  $life = street_life($w);
+  foreach ($PEOPLE[$w] ?? [] as $file => [$pname, $prole]) {
+    $map .= decor_li('person', $life[$file], isset(PEOPLE_SCALE[$w]) ? ';--sc:' . PEOPLE_SCALE[$w] : '')
+      . ' data-cat="people" data-name="' . h($pname) . '" data-catname="People" data-sum="' . h($prole) . '"><a class="tile-btn" href="/worlds/' . $w . '/people/#' . $file . '">'
       . img($w, $file, art_alt($w, $file), '64px', 'draggable="false" loading="lazy"') . '<span class="tile-label">' . h($pname) . '</span></a></li>';
   }
-  $map .= $decor;
+  foreach (array_keys($VEHICLES[$w] ?? []) as $vslug) {
+    [$width, $front, $rear] = VEHICLE_FIT["$w/$vslug"];
+    $view = fn($side, $class) => img($w, $side . $vslug, art_alt($w, $side . $vslug), '(min-width: 900px) 90px, 9vw', 'class="' . $class . '" draggable="false" loading="lazy"');
+    $map .= decor_li('car', $life[$vslug], ";--w:$width;--f:$front;--r:$rear", ['trot' => 1, 'float' => 2][explode(' ', VEHICLE_GO["$w/$vslug"])[2] ?? ''] ?? 0)
+      . $tileData($vslug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $vslug . '/">' . $view('', 'v-front') . $view('rear-', 'v-rear') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
+  }
   // The groups to light up on the map: every building group shown on it, plus people and vehicles.
   $onMap = [];
   foreach ($D['map'] as $slug) if ($slug !== 'tree') $onMap[$pages[$slug]['cat']] = true;
@@ -347,6 +342,7 @@ function full_world($w) {
   $noteH = h($D['note']);
   $sister = sister_box($D);
   [$asideH, $asideP] = array_map('h', $D['aside']);
+  $stop = LIFE_ICON;
   $itemList = [];
   foreach (array_keys($pages) as $k => $slug) $itemList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $pages[$slug]['name'], 'url' => url("/worlds/$w/$slug/")];
   page("/worlds/$w/", [
@@ -354,7 +350,7 @@ function full_world($w) {
     'desc' => h($D['desc']),
     'og' => $w,
     'class' => "world world-$w",
-    'js' => ['hunt'],
+    'js' => ['hunt', 'streets'],
     'body' => <<<HTML
 <section class="wm" id="hunt" aria-label="{$label}: city map">
   <div class="wm-in" data-map>
@@ -371,11 +367,12 @@ function full_world($w) {
     <div class="wm-stage">
       <div class="wm-sky" aria-hidden="true">{$horizon}</div>
       <div class="map-tools" hidden>
-        <select class="ctrl map-pick" aria-label="Light up a group on the map">{$groups}</select>
-        <label class="ctrl toggle"><input type="checkbox" id="show-labels"> Names</label>
         <span class="zoom" role="group" aria-label="Zoom"><button type="button" class="ctrl" data-zoom="-1" aria-label="Zoom out">&minus;</button><button type="button" class="ctrl" data-zoom="0" aria-label="Show the whole city">Fit</button><button type="button" class="ctrl" data-zoom="1" aria-label="Zoom in"><span class="z-word">Zoom </span>+</button></span>
         <button type="button" class="ctrl map-full" hidden>Full screen</button>
+        <select class="ctrl map-pick" aria-label="Light up a group on the map">{$groups}</select>
+        <label class="ctrl toggle"><input type="checkbox" id="show-labels"> Names</label>
       </div>
+      <button type="button" class="life-stop" hidden>{$stop}</button>
       <div class="map-view">
         <div class="city city-6" style="--tex:url({$groundTex});--roadtex:url({$roadTex});--n:6;--y0:10">
           <div class="city-ground" aria-hidden="true"></div>
