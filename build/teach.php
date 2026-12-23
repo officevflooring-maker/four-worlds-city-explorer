@@ -209,7 +209,7 @@ $TEACH = [
   'kind' => 'Project', 'grades' => '5-9', 'time' => '5 to 8 class periods', 'subjects' => 'Social studies, geography, math, civics',
   'quick' => 'Teams of three or four plan a city where people can live well. They study an example, draw a map with water, homes, food, jobs, streets and parks, test it with a flood or a power cut, then present it to a "city council" of classmates.',
   // [picture (public/assets/cities/), alt text, caption, link, link text]
-  'hero' => ['riverside', 'A small city drawn as a map: tall buildings and a town square at the back, houses and trees around them, and a river with a sailing boat, a farm and a windmill at the front.',
+  'hero' => ['riverside', 'A small city drawn as a map: two roads cross in front of tall buildings, shops and houses, and a bridge leads over a river with a sailing boat, a farm and a windmill.',
     'Riverside, an example made in the free City Builder. It meets all ten needs.', '/play/city-builder/#city=' . EXAMPLE_CITY, 'Open it and change it'],
   'sections' => [
     ['The plan, day by day', ['days' => true]],

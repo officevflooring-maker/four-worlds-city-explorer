@@ -20,8 +20,9 @@ $NEEDS = [
   'safety' => ['Safety', ['safety'], ['medieval/bell-tower']],
   'nature' => ['Nature', ['nature'], ['roman/olive-grove', 'green/flower-meadow', 'modern/community-garden', 'future/greenhouse-dome', 'egypt/palm-grove', 'medieval/herb-garden', 'heaven/tree-of-life', 'heaven/lily-garden']],
 ];
-// Ground squares in the builder: [label, need it meets].
-const GROUND_PIECES = ['water' => ['Water', 'water'], 'grass' => ['Grass', 'nature'], 'plaza' => ['Paved square', 'meet']];
+// Ground squares in the builder: [label, need it meets]. Roads join into bends, crossings and bridges (tools/make-roads.py
+// draws the shapes, look() in builder.js picks them). The Heavenly City's is the street of gold (Revelation 21:21).
+const GROUND_PIECES = ['road' => ['Road', ''], 'water' => ['Water', 'water'], 'grass' => ['Grass', 'nature'], 'plaza' => ['Paved square', 'meet']];
 
 // What the buildings in a cross-link group have in common, for the quiz's "same job" questions.
 // Groups whose members are too different for a fair question are left out.
@@ -317,7 +318,7 @@ page('/play/', [
       <p>Mix buildings from all seven worlds. The builder checks the ten things every city needs, like clean water, food and homes.</p>
       <p class="play-big-go"><a class="btn btn-big" href="/play/city-builder/" data-mine="city-builder">Start building</a> <a class="btn btn-quiet" href="/teachers/city-builder-challenges/">Try a challenge</a></p>
     </div>
-    <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 430px, (min-width: 1001px) 36vw, (min-width: 641px) 56vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: a castle and a windmill in the middle, golden palaces and a forest village behind them, a rocket base, a modern town, an amphitheater, and pyramids by a river" fetchpriority="high" decoding="async"><span>Open this city</span></a>
+    <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 430px, (min-width: 1001px) 36vw, (min-width: 641px) 56vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: streets meet in front of a castle in the middle, with golden palaces and a forest village behind it, a rocket base, a modern town, an amphitheater, and a pyramid by a river" fetchpriority="high" decoding="async"><span>Open this city</span></a>
   </div>
   <a class="play-hiero" href="/play/hieroglyphs/"><span class="play-scribe">{$hieroScribe}</span>{$hieroArt}<h2>Write your name in hieroglyphs</h2><span class="btn">Write my name</span></a>
   </div>
@@ -376,7 +377,8 @@ foreach (WORLD_ORDER as $n => $w) {
   };
   $pic = fn($name) => thumb_img(thumb($w, $name), '', 'loading="lazy" draggable="false"');
   foreach (GROUND_PIECES as $g => [$glabel, $need]) {
-    $li .= $piece("$L~$g", 'g', $glabel, "/assets/worlds/$w/ground-$g-256.webp", '<span class="piece-tex" style="background-image:url(/assets/thumbs/' . $w . '/ground-' . $g . '.webp)"></span>', [$need]);
+    if ("$w/$g" === 'heaven/road') $glabel = 'Street of gold';
+    $li .= $piece("$L~$g", 'g', $glabel, "/assets/worlds/$w/ground-$g-256.webp", '<span class="piece-tex" style="background-image:url(/assets/thumbs/' . $w . '/ground-' . $g . '.webp)"></span>', $need ? [$need] : []);
   }
   $tree = $D['tree'];
   $li .= $piece($L . $tree, 't', ucfirst(str_replace('-', ' ', $tree)), tiny_src($w, $tree), $pic($tree), ['nature']);
@@ -413,13 +415,13 @@ $cityCards = city_cards('');
 $pieceRound = floor($pieceCount / 10) * 10;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
-$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
+$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
   ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
-  ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Your city can have 36, 64 or 100 squares."],
+  ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. Your city can have 36, 64 or 100 squares."],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
@@ -460,7 +462,7 @@ page('/play/city-builder/', [
         <button type="button" class="ctrl" data-size="10" aria-pressed="false" aria-label="10 by 10 squares">10×10</button>
       </div>
       <div class="b-set">
-        <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Roads</button>
+        <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Street grid</button>
         <button type="button" class="ctrl" data-act="random">Random city</button>
         <button type="button" class="ctrl" data-act="fresh">New city</button>
         <button type="button" class="ctrl" data-act="challenges">Challenges</button>

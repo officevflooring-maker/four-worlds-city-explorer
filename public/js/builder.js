@@ -40,6 +40,7 @@
     p.url = d.kind === 'p' ? '/worlds/' + w + '/people/#' + slug : p.slot === 'g' || d.kind === 't' ? '' : '/worlds/' + w + '/' + slug + '/';
     p.title = ' ' + norm(p.name) + ' ';
     p.words = p.title + norm(WORLD[w] + ' ' + document.getElementById('pal-tab-' + w).textContent + ' ' + KINDS[d.kind] + ' ' + p.needs.map(function (n) { return NEED[n]; }).join(' ')) + ' ';
+    if (/~road$/.test(p.code)) p.words += 'road street path bridge ';
     p.more = p.words;
     b.setAttribute('aria-pressed', 'false');
     if (p.needs.length) {
@@ -169,8 +170,64 @@
   // Before every change: keeps the city as it is for Undo. auto: a random city nobody has changed yet.
   var remember = function () { if (!state.id) state.id = newId(); past.push(snap()); if (past.length > 80) past.shift(); next = []; state.auto = 0; drawUndo(); };
 
+  // ---------- How ground squares join: a road into bends, crossings and bridges, water into ponds and rivers ----------
+  // The sides of a square in the map's plane, clockwise from the top; as a sum: 1 top, 2 right, 4 bottom, 8 left.
+  var SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  // The picture (tools/make-roads.py) and the quarter turns for a road that is open on these sides.
+  var ROADS = { 1: ['-end', 2], 2: ['-end', 3], 4: ['-end', 0], 8: ['-end', 1], 5: ['', 0], 10: ['', 1], 6: ['-bend', 0], 12: ['-bend', 1], 9: ['-bend', 2], 3: ['-bend', 3],
+    14: ['-tee', 0], 13: ['-tee', 1], 11: ['-tee', 2], 7: ['-tee', 3], 15: ['-cross', 0] };
+  var roadPic = function (p, shape) { return p.src.replace('road-', 'road' + shape + '-'); };
+  var codeAt = function (st, i, j) { return i < 0 || j < 0 || i >= st.n || j >= st.n ? 'o~off' : st.cells[j * st.n + i].g || ''; };
+  // How square k looks with this ground: src, turns; shut: the sides where it ends; round: the corners to round off (as a
+  // sum, from the top left); wet: the corners a river around it takes; under: water below a pier or a bend in a lake.
+  var look = function (st, k, code) {
+    var i = k % st.n, j = Math.floor(k / st.n), kind = code ? code.slice(2) : '', open = 0, v = { kind: kind, src: code ? pieces[code].src : '', turns: 0, shut: 0, round: 0, wet: [], under: '', shape: '', open: 0 };
+    var near = SIDES.map(function (d) { return codeAt(st, i + d[0], j + d[1]); });
+    var is = function (n, what) { return near[n % 4].slice(2) === what; };
+    if (kind === 'road') {
+      near.forEach(function (g, n) { if (is(n, 'road')) open |= 1 << n; });
+      // At the edge of the map a road runs on, and a square on its own lies straight.
+      near.forEach(function (g, n) { if (open === 1 << n && is(n + 2, 'off')) open = n % 2 ? 10 : 5; });
+      if (!open) open = (is(1, 'off') || is(3, 'off')) && !is(0, 'off') && !is(2, 'off') ? 10 : 5;
+      var r = ROADS[open], dry = near.filter(function (g, n) { return !(open >> n & 1) && !is(n, 'water'); }).length;
+      v.open = open;
+      v.shape = !r[0] && !dry ? '-bridge' : r[0];
+      v.src = roadPic(pieces[code], v.shape);
+      v.turns = r[1];
+      if (!dry && (v.shape === '-end' || v.shape === '-bend')) v.under = near.filter(function (g, n) { return is(n, 'water'); })[0];
+      return v;
+    }
+    if (st.roads) { v.shut = code ? 15 : 0; return v; }      // with the street grid every square stands alone
+    near.forEach(function (g, n) {
+      // Water runs on under a bridge and off the map.
+      var on = kind === 'water' ? is(n, 'water') || is(n, 'off') || (is(n, 'road') && codeAt(st, i + 2 * SIDES[n][0], j + 2 * SIDES[n][1]).slice(2) === 'water') : g === code;
+      if (code && !on) v.shut |= 1 << n;
+      if (kind !== 'water' && is(n, 'water') && is(n + 3, 'water') && codeAt(st, i + SIDES[n][0] + SIDES[(n + 3) % 4][0], j + SIDES[n][1] + SIDES[(n + 3) % 4][1]).slice(2) === 'water') v.wet[n] = g;
+    });
+    if (kind === 'water') near.forEach(function (g, n) { if (v.shut >> n & 1 && v.shut >> (n + 3) % 4 & 1) v.round |= 1 << n; });
+    return v;
+  };
+  // Vehicles point along a road, never across it.
+  var align = function (st, k, p, t) {
+    if (p.kind !== 'v') return t;
+    var g = st.cells[k].g, open = g && /~road$/.test(g) ? look(st, k, g).open : 0;
+    return !open || (open & 5 && open & 10) ? t : open & 5 ? t | 1 : t & 2;
+  };
+  var traffic = function () { state.cells.forEach(function (c, k) { if (c.p) { var t = align(state, k, pieces[c.p], c.t); if (t !== c.t) { c.t = t; drawTile(k, 'p'); } } }); };
+  // Where someone stands: squares to the right and down from the middle (in the map's plane), and how far to the front.
+  // In front of a building; on a road, vehicles keep to the right lane and people to the sidewalk.
+  var stand = function (st, k, p, t) {
+    var c = st.cells[k], v;
+    if (c.b) return [0, 0, .78];
+    if (!c.g || !/~road$/.test(c.g)) return [0, 0, .2];
+    if (p.kind === 'p') return [0, 0, .84];
+    v = look(st, k, c.g);
+    if (v.shape === '-bend' || !(v.open & (t % 2 ? 5 : 10))) return [0, 0, .2];
+    return [[0, .165], [-.165, 0], [0, -.165], [.165, 0]][t].concat(.2);
+  };
+
   // ---------- Drawing ----------
-  var cells = [], tileEls = {}, ghost = null, hi = false, hot = null;
+  var cells = [], looks = [], tileEls = {}, ghost = null, hi = false, hot = null;
   // The small pictures are sharp enough at the first zoom level; a zoomed-in map gets the bigger ones.
   var big = function (src) { return src.replace('-240.webp', '-480.webp').replace('-256.webp', '-512.webp'); };
   var picOf = function (p, t) { return t > 1 && p.rear ? p.rear : p.src; };
@@ -179,7 +236,7 @@
     city.style.setProperty('--n', N);
     cellBox.textContent = '';
     Object.keys(tileEls).forEach(function (id) { tileEls[id].remove(); });
-    cells = []; tileEls = {}; hot = null;
+    cells = []; looks = []; tileEls = {}; hot = null;
     for (var k = 0; k < N * N; k++) {
       var c = document.createElement('button');
       c.type = 'button';
@@ -206,22 +263,45 @@
     city.classList.toggle('no-roads', !state.roads);
     roadsBtn.setAttribute('aria-pressed', String(state.roads));
   };
+  // The ground of the whole map, since a new road or river also changes the squares around it.
+  var CORNER = ['0 0', '100% 0', '100% 100%', '0 100%'];
+  var radii = function (v) { return [0, 1, 2, 3].map(function (n) { return v.round >> n & 1 ? 'calc(var(--cell) * .42)' : '0'; }).join(' '); };
+  var drawGround = function () {
+    state.cells.forEach(function (c, k) {
+      var v = look(state, k, c.g), key = [v.src, v.turns, v.shut, v.round, v.wet.join(), v.under].join('|'), cell = cells[k], g = cell.firstChild;
+      if (looks[k] === key) return;
+      looks[k] = key;
+      cell.className = cell.className.replace(/ ?\b(has-g|g-\w+)/g, '') + (c.g ? ' has-g g-' + v.kind : '') + (v.shape === '-bridge' ? ' g-bridge' : '');
+      cell.style.backgroundImage = v.under ? 'url(' + pieces[v.under].src + ')' : '';
+      g.style.backgroundImage = v.src ? 'url(' + v.src + ')' : '';
+      g.style.rotate = v.turns ? v.turns * 90 + 'deg' : '';
+      g.style.borderRadius = v.round ? radii(v) : '';
+      SIDES.forEach(function (s, n) { g.style.setProperty('--e' + n, v.shut >> n & 1); });
+      while (cell.childNodes.length > 1) cell.lastChild.remove();
+      v.wet.forEach(function (code, n) {
+        var w = cell.appendChild(document.createElement('span'));
+        w.className = 'bw bw-' + n;
+        w.style.backgroundImage = 'url(' + pieces[code].src + ')';
+      });
+      if (c.p) drawTile(k, 'p');
+    });
+  };
   var label = function (k) {
     var c = state.cells[k];
     var what = [c.p, c.b, c.g].filter(Boolean).map(function (x, n) { return n ? pieces[x].name.toLowerCase() : pieces[x].name; });
     return 'Square ' + (k % N + 1) + ', ' + (Math.floor(k / N) + 1) + ': ' + (what.join(', ') || 'empty');
   };
   // Puts a piece's picture in a map tile (also used for the see-through one under the pointer).
-  var dress = function (li, p, t, k, built) {
-    var img = li.firstChild, src = picOf(p, t);
+  var dress = function (li, p, t, k) {
+    var img = li.firstChild, src = picOf(p, t), s = p.slot === 'p' ? stand(state, k, p, t) : [0, 0];
     if (hi) src = big(src);
     li.className = 'tile' + (p.kind === 't' ? ' tile-tree' : p.slot === 'p' ? ' walker' + (t % 2 ? ' flip' : '') : '');
-    li.style.setProperty('--i', k % N);
-    li.style.setProperty('--j', Math.floor(k / N));
+    li.style.setProperty('--i', k % N + s[0]);
+    li.style.setProperty('--j', Math.floor(k / N) + s[1]);
     if (p.slot === 'p') {
       li.style.setProperty('--w', p.w);
       li.style.setProperty('--b', t > 1 ? p.feet2 : p.feet);
-      li.style.setProperty('--f', built ? .78 : .2);   // in front of a building, or in the middle of an open square
+      li.style.setProperty('--f', s[2]);
     }
     if (img.getAttribute('src') !== src) img.src = src;
   };
@@ -239,18 +319,17 @@
       li.appendChild(img);
       tilesEl.insertBefore(li, ghost);
     }
-    dress(li, p, c.t, k, !!c.b);
+    dress(li, p, c.t, k);
     if (sel && sel.k === k && sel.slot === slot) li.classList.add('sel');
     if (pop) { void li.offsetWidth; li.classList.add('pop'); }
   };
-  var drawCell = function (k, pop) {
-    var c = state.cells[k], cell = cells[k], g = c.g && pieces[c.g];
-    cell.firstChild.style.backgroundImage = g ? 'url(' + g.src + ')' : '';
-    cell.classList.toggle('has-g', !!g);
+  var drawCell = function (k, pop, many) {     // many: more squares follow, the ground comes last
     drawTile(k, 'b', pop === 'b');
     drawTile(k, 'p', pop === 'p');
-    cell.setAttribute('aria-label', label(k));
+    cells[k].setAttribute('aria-label', label(k));
+    if (!many) drawGround();
   };
+  var drawCells = function () { for (var k = 0; k < N * N; k++) drawCell(k, '', true); drawGround(); };
   var metCount = 0, doneEl = $('.b-done'), opening = false;   // opening: a city being opened wins no badge or challenge
   // The needs a city meets, each with the first piece that meets it.
   var meets = function (st) {
@@ -286,7 +365,7 @@
     if (cells.length !== state.n * state.n) buildCells();
     setBase(state.base);
     drawRoads();
-    for (var k = 0; k < N * N; k++) drawCell(k);
+    drawCells();
     drawNeeds();
     drawUndo();
   };
@@ -294,7 +373,7 @@
     var want = city.clientWidth * .77 / N * (window.devicePixelRatio || 1) > 300;
     if (want === hi) return;
     hi = want;
-    for (var k = 0; k < N * N; k++) drawCell(k);
+    drawCells();
   };
 
   // ---------- Challenges: goals checked after every change ----------
@@ -399,7 +478,8 @@
     city.classList.toggle('placing-g', !!p && p.kind === 'g');
     city.classList.toggle('erasing', t === 'erase');
     drawHint();
-    if (p && p.kind === 'g') city.style.setProperty('--gprev', 'url(' + p.src + ')');
+    if (p && p.kind === 'g') drawPreview();
+    if (p && /~road$/.test(t)) ['-end', '-bend', '-tee', '-cross', '-bridge'].forEach(function (s) { new Image().src = roadPic(p, s); });
     if (p && p.slot === 'p') turn = turn % p.dirs;
     drawGhost();
     if (!p) {
@@ -419,7 +499,7 @@
     remember();
     a[s] = b[s];
     b[s] = p.code;
-    if (s === 'p') { a.t = b.t; b.t = t; }
+    if (s === 'p') { a.t = q ? align(state, from.k, q, b.t) : 0; b.t = align(state, to, p, t); }
     drawCell(from.k); drawCell(to, s); drawNeeds(); save();
     setSel({ k: to, slot: s });
     if (q) card(p, 'and ' + q.name + ' swapped places.', canDo(p), 'swapped places.'); else showSel();
@@ -429,6 +509,7 @@
     remember();
     c[slot] = null;
     if (slot === 'p') c.t = 0;
+    if (slot === 'g') traffic();
     setSel(null);
     drawCell(k); drawNeeds(); save();
     say(p.name + ' removed.');
@@ -436,7 +517,7 @@
   var turnAt = function (k) {
     var c = state.cells[k], p = pieces[c.p];
     remember();
-    turn = c.t = (c.t + 1) % p.dirs;
+    do turn = c.t = (c.t + 1) % p.dirs; while (align(state, k, p, c.t) !== c.t);
     drawCell(k); save();
   };
   // One tap, click or Enter on a square; slot says which of its pieces the pointer is on, if any.
@@ -451,7 +532,8 @@
       }
       remember();
       c[p.slot] = p.code;
-      if (p.slot === 'p') c.t = turn;
+      if (p.slot === 'p') c.t = align(state, k, p, turn);
+      if (p.slot === 'g') traffic();
       drawCell(k, p.slot); drawNeeds(); save();
       card(p, p.slot === 'p' ? 'is in your city. Tap again to turn it.' : 'is in your city. Tap more squares.', ['done']);
       return;
@@ -506,14 +588,23 @@
       tilesEl.appendChild(ghost);
     }
     ghost.hidden = false;
-    dress(ghost, p, p.slot === 'p' ? t : 0, hot, !!state.cells[hot].b);
+    dress(ghost, p, p.slot === 'p' ? align(state, hot, p, t) : 0, hot);
     ghost.classList.add('ghost');
+  };
+  // The ground under the pointer, as it would join the squares around it.
+  var drawPreview = function () {
+    if (!paints()) return;
+    var v = hot === null ? { src: pieces[tool].src, turns: 0, round: 0 } : look(state, hot, tool);
+    city.style.setProperty('--gprev', 'url(' + v.src + ')');
+    city.style.setProperty('--gturn', v.turns * 90 + 'deg');
+    city.style.setProperty('--ground', radii(v));
   };
   var setHot = function (k) {
     if (k === hot) return;
     if (hot !== null && cells[hot]) cells[hot].classList.remove('hot');
     hot = k;
     if (k !== null) cells[k].classList.add('hot');
+    drawPreview();
     drawGhost();
   };
   var raf = 0, mx = 0, my = 0, press = null, drag = null, skipClick = false, skipPiece = false;
@@ -529,10 +620,14 @@
   city.addEventListener('pointerdown', function (e) {
     skipClick = false;
     if (!e.isPrimary || e.button !== 0) return;
-    var p = pieces[tool], mouse = e.pointerType === 'mouse', a = pick(e.clientX, e.clientY, paints()), mode = '';
+    var p = pieces[tool], mouse = e.pointerType === 'mouse', a = pick(e.clientX, e.clientY, paints()), mode = '', on;
     if (p) mode = p.kind === 'g' || (p.kind === 't' && mouse) ? 'paint' : '';
     else if (tool === 'erase') mode = mouse ? 'rub' : '';
-    else if (mouse && !moving) mode = a && a.slot ? 'lift' : zoom ? 'slide' : '';
+    else if (mouse && !moving) {
+      // The square around a small piece, such as a car on its lane, lifts it too.
+      if (a && !a.slot && !zoom && (on = top(a.k)) !== 'g') a.slot = on;
+      mode = a && a.slot ? 'lift' : zoom ? 'slide' : '';
+    }
     if (!mode || (!a && mode !== 'slide')) return;
     press = { id: e.pointerId, mode: mode, at: a, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, dx: 0, dy: 0, on: false, did: false, last: null, ground: null };
     if (mode === 'lift') {
@@ -599,7 +694,7 @@
       if (!cancelled && to !== null) movePiece(from, to);
       return;
     }
-    if (was.did) { drawNeeds(); save(); say(was.mode === 'paint' ? pieces[tool].name + ' painted.' : 'Rubbed out. Press Undo to bring it back.'); }
+    if (was.did) { traffic(); drawNeeds(); save(); say(was.mode === 'paint' ? pieces[tool].name + ' painted.' : 'Rubbed out. Press Undo to bring it back.'); }
   };
   window.addEventListener('pointerup', function (e) { endPress(e, false); });
   window.addEventListener('pointercancel', function (e) { endPress(e, true); });
@@ -703,7 +798,7 @@
       Array.prototype.forEach.call(panel.querySelectorAll('li'), function (li) {
         var p = pieces[li.firstChild.dataset.code], k = p.kind === 't' ? 'g' : p.kind, r = rank(p, words);
         li.hidden = r < 0 || (!!kind && k !== kind) || (!!need && p.needs.indexOf(need) < 0);
-        li.style.order = r;
+        li.style.order = r > 0 ? r : '';      // else the style sheet's order (a tree and a building first on a small phone)
         if (!li.hidden) { here++; best = Math.min(best, r); }
       });
       panel.hidden = finding ? !here : panel.dataset.world !== world;
@@ -753,24 +848,33 @@
   note.querySelector('button').addEventListener('click', function () { need = ''; drawList(); });
 
   // ---------- Actions ----------
-  // A random city from the world of the chosen ground: one building for each need first, then more, with trees, a pond,
-  // and a few people and vehicles where nothing in front hides them. It is only a start: four needs are left out for the
-  // player to find. A city built by hand stays in My cities; a second random city takes the place of the first.
+  // A random city from the world of the chosen ground: a street with a branch and a bridge over a river, one building for
+  // each need, then more, with trees, and a few people and vehicles where nothing in front hides them. It is only a start:
+  // four needs are left out for the player to find. A city built by hand stays in My cities; a second random city takes the
+  // place of the first.
   var randomCity = function () {
     var w = state.base, L = CODE[w], total = N * N, used = {};
     var mine = Object.keys(pieces).map(function (c) { return pieces[c]; }).filter(function (p) { return p.world === w; });
     var some = function (k) { return shuffle(mine.filter(function (p) { return p.kind === k; })); };
-    var left = shuffle(['homes', 'food', 'health', 'learn', 'lead', 'work', 'safety']).slice(0, 4), again = state.auto || cityEmpty();
+    // A big city keeps its homes: they fill the squares that are left when every other building stands.
+    var left = shuffle(['food', 'health', 'learn', 'lead', 'work', 'safety'].concat(N > 6 ? [] : 'homes')).slice(0, 4), again = state.auto || cityEmpty();
     var buildings = some('b').filter(function (p) { return !p.needs.some(function (x) { return left.indexOf(x) > -1; }); }), tree = some('t')[0];
     remember();
     if (!again) { state = fresh(w, N, state.roads); state.id = newId(); setName(''); }
     state.auto = 1;
     state.cells = blank(N);
-    // The pond: two or three squares near the front, where buildings don't hide it.
-    var a = N - 1 - Math.floor(Math.random() * 2), b = 1 + Math.floor(Math.random() * (N - 3)), flip = Math.random() < .5;
-    var pond = [[a, b], [a, b + 1]].concat(N > 6 ? [[a - 1, b]] : []).map(function (c) { return flip ? c[0] * N + c[1] : c[1] * N + c[0]; });
-    pond.forEach(function (n) { state.cells[n].g = L + '~water'; });
-    var free = shuffle(state.cells.map(function (c, n) { return n; }).filter(function (n) { return pond.indexOf(n) < 0; }));
+    // The street runs along the front, where buildings don't hide it, and the river before it. a: the row, from the back; b: along it.
+    var flip = Math.random() < .5, sq = function (a, b) { return flip ? a * N + b : b * N + a; };
+    var branch = 1 + Math.floor(Math.random() * (N - 2)), street = [], back = [], river = [], x;
+    for (x = 0; x < N; x++) {
+      street.push(sq(N - 2, x));
+      if (N > 8 && x !== branch) back.push(sq(4, x));
+      if (x > (N > 6 ? 0 : 1) && x !== N - 2) (x > N - 2 ? street : back).push(sq(x, branch));
+      if (x !== branch && Math.abs(x - branch) < 3) river.push(sq(N - 1, x));
+    }
+    street.concat(back).forEach(function (n) { state.cells[n].g = L + '~road'; });
+    river.forEach(function (n) { state.cells[n].g = L + '~water'; });
+    var free = shuffle(state.cells.map(function (c, n) { return n; }).filter(function (n) { return !state.cells[n].g; })), room = free.length;
     var put = function (p) { used[p.code] = 1; state.cells[free.pop()].b = p.code; };
     needEls.forEach(function (li) {
       var id = li.dataset.need;
@@ -778,20 +882,22 @@
       var p = buildings.filter(function (x) { return !used[x.code] && x.needs.indexOf(id) > -1; })[0];
       if (p) put(p);
     });
-    buildings.forEach(function (p) { if (!used[p.code] && free.length > total * .36) put(p); });
+    buildings.forEach(function (p) { if (!used[p.code] && free.length > room * .32) put(p); });
     var homes = buildings.filter(function (p) { return p.needs.indexOf('homes') > -1; });
-    while (homes.length && free.length > total * .4) put(homes[Math.floor(Math.random() * homes.length)]);
-    while (free.length > total * .2) state.cells[free.pop()].b = tree.code;
+    while (homes.length && free.length > room * .4) put(homes[Math.floor(Math.random() * homes.length)]);
+    while (free.length > room * .14) state.cells[free.pop()].b = tree.code;
     free.slice(0, N / 2).forEach(function (n) { state.cells[n].g = L + '~plaza'; });
     var open = shuffle(state.cells.map(function (c, n) { return n; }).filter(function (n) {
       var ahead = n + N + 1, hidden = n % N < N - 1 && ahead < total && state.cells[ahead].b;
-      return !hidden && pond.indexOf(n) < 0;
+      return !hidden && street.concat(back, river).indexOf(n) < 0;
     }));
-    some('v').slice(0, N > 6 ? 4 : 2).concat(some('p').slice(0, N > 6 ? 8 : 5)).forEach(function (p) {
-      if (!open.length) return;
-      var c = state.cells[open.pop()];
-      c.p = p.code;
-      c.t = Math.floor(Math.random() * 2);
+    // Vehicles drive on the street (a boat goes on the river), people stand on squares and sidewalks.
+    shuffle(street);
+    some('v').slice(0, N > 6 ? N - 4 : 3).concat(some('p').slice(0, N > 6 ? 8 : 5)).forEach(function (p, n) {
+      var from = /boat/.test(p.code) ? river : p.kind === 'v' || n % 3 === 0 ? street : open, k = from.pop();
+      if (k === undefined) return;
+      state.cells[k].p = p.code;
+      state.cells[k].t = align(state, k, p, Math.floor(Math.random() * p.dirs));
     });
     if (tool !== 'look') setTool('look');
     drawAll(); save();
@@ -809,7 +915,7 @@
     });
     state.n = n;
     state.cells = cs;
-    drawAll(); save(); checkSharp();
+    drawAll(); traffic(); save(); checkSharp();
     say('Your city has ' + n * n + ' squares now.' + (lost ? ' Some pieces did not fit: press Undo to bring them back.' : ''));
   };
   var loadImg = function (src) {
@@ -827,8 +933,9 @@
     var base = bases[st.base], srcOf = function (p, t) { var s = picOf(p, t); return sharp ? big(s) : s; };
     var srcs = roads ? [base.tex, base.road] : [base.tex];
     var want = function (s) { if (srcs.indexOf(s) < 0) srcs.push(s); };
+    var ground = st.cells.map(function (c, n) { return look(st, n, c.g); });
+    ground.forEach(function (v) { [v.src].concat(v.under ? pieces[v.under].src : '', v.wet.map(function (g) { return pieces[g].src; })).forEach(function (s) { if (s) want(s); }); });
     st.cells.forEach(function (c) {
-      if (c.g) want(pieces[c.g].src);
       if (c.b) want(srcOf(pieces[c.b], 0));
       if (c.p) want(srcOf(pieces[c.p], c.t));
     });
@@ -849,6 +956,15 @@
       sky.addColorStop(0, '#e8eff7'); sky.addColorStop(1, '#f7f5f0');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
       var L = 70.71 * k, cell = L / N, rw = roads ? cell * 0.32 : 0;
+      var tile = function (v, x, y) {
+        var img = im[v.src], s = cell - rw;
+        if (!img) return;
+        ctx.save();
+        ctx.translate(x + s / 2, y + s / 2);
+        ctx.rotate(v.turns * Math.PI / 2);
+        ctx.drawImage(img, -s / 2, -s / 2, s, s);
+        ctx.restore();
+      };
       var pattern = function (img, x, y) {
         if (!img) return '#cfc8ba';
         var p = ctx.createPattern(img, 'repeat');
@@ -870,11 +986,68 @@
         ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
         for (var g = 0; g <= N; g++) { ctx.fillRect(g * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, g * cell - rw / 2, L + rw, rw); }
       }
-      st.cells.forEach(function (c, n) {
-        if (!c.g) return;
+      var s = cell - rw, Q = Math.PI / 2, last = [];
+      // The corners of a square, clockwise from the top left, and its outline with some of them rounded off.
+      var CX = [0, 1, 1, 0], CY = [0, 0, 1, 1];
+      var outline = function (x, y, r, bits) {
+        ctx.beginPath();
+        [0, 1, 2, 3].forEach(function (n) {
+          var a = bits >> n & 1 ? r : 0, px = x + CX[n] * s, py = y + CY[n] * s, m = (n + 1) % 4;
+          if (!n) ctx.moveTo(x, y + a);
+          ctx.arcTo(px, py, x + CX[m] * s, y + CY[m] * s, a);
+        });
+        ctx.closePath();
+      };
+      ground.forEach(function (v, n) {
         var x = (n % N) * cell + rw / 2, y = Math.floor(n / N) * cell + rw / 2;
-        ctx.fillStyle = pattern(im[pieces[c.g].src], x, y);
-        ctx.fillRect(x, y, cell - rw, cell - rw);
+        if (v.under) { ctx.fillStyle = pattern(im[pieces[v.under].src], x, y); ctx.fillRect(x, y, s, s); }
+        if (v.kind === 'road') {
+          if (v.shape === '-bridge') last.push([v, x, y]); else tile(v, x, y);
+        } else if (v.src) {
+          outline(x, y, cell * .42, v.round);
+          ctx.fillStyle = pattern(im[v.src], x, y);
+          ctx.fill();
+          if (v.kind === 'water') {
+            // The bank: a pale line along the sides where the water ends.
+            ctx.save();
+            ctx.clip();
+            ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .06;
+            ctx.beginPath();
+            [0, 1, 2, 3].forEach(function (e) {
+              if (v.shut >> e & 1) { ctx.moveTo(x + CX[e] * s, y + CY[e] * s); ctx.lineTo(x + CX[(e + 1) % 4] * s, y + CY[(e + 1) % 4] * s); }
+              if (v.round >> e & 1) { var r = cell * .42, ax = x + (CX[e] ? s - r : r), ay = y + (CY[e] ? s - r : r); ctx.moveTo(ax + r * Math.cos(Q * (e + 2)), ay + r * Math.sin(Q * (e + 2))); ctx.arc(ax, ay, r, Q * (e + 2), Q * (e + 3)); }
+            });
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        if (v.wet.length) last.push([v, x, y]);
+      });
+      // Last, what lies over the squares around it: the inner bends of a river, and bridges with their shadow on the water.
+      last.forEach(function (b) {
+        var v = b[0], x = b[1], y = b[2], r = cell * .3, o = cell * .036, d = cell * .07;
+        if (v.kind === 'road') {
+          ctx.save();
+          ctx.translate(x + s / 2, y + s / 2);
+          ctx.rotate(v.turns * Q);
+          [-1, 1].forEach(function (to) {
+            var g = ctx.createLinearGradient(to * s / 2, 0, to * (s / 2 + d), 0);
+            g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(to > 0 ? s / 2 : -s / 2 - d, -s / 2, d, s);
+          });
+          ctx.restore();
+          tile(v, x, y);
+        }
+        v.wet.forEach(function (g, e) {
+          var place = function (path) { ctx.save(); ctx.translate(x + CX[e] * s, y + CY[e] * s); ctx.scale(CX[e] ? -1 : 1, CY[e] ? -1 : 1); ctx.beginPath(); path(); ctx.restore(); };
+          place(function () { ctx.moveTo(-o, -o); ctx.lineTo(r, -o); ctx.lineTo(r, 0); ctx.arc(r, r, r, -Q, Math.PI, true); ctx.lineTo(-o, r); ctx.closePath(); });
+          ctx.fillStyle = pattern(im[pieces[g].src], x, y);
+          ctx.fill();
+          place(function () { ctx.arc(r, r, r * 1.05, -Q, Math.PI, true); });
+          ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .03;
+          ctx.stroke();
+        });
       });
       ctx.restore();
       // Buildings, people and vehicles, from the back row to the front.
@@ -882,7 +1055,7 @@
       st.cells.forEach(function (c, n) { if (c.b || c.p) order.push(n); });
       order.sort(function (a, b) { return (a % N + Math.floor(a / N)) - (b % N + Math.floor(b / N)) || a - b; });
       order.forEach(function (n) {
-        var c = st.cells[n], i = n % N, j = Math.floor(n / N), p, img, s, w, h, x, y;
+        var c = st.cells[n], i = n % N, j = Math.floor(n / N), p, img, s, w, h, x, y, a;
         if (c.b && (img = im[srcOf(pieces[c.b], 0)])) {
           s = pieces[c.b].kind === 't' ? (roads ? 0.62 : 0.7) : (roads ? 0.7 : 0.8);
           w = s * 96 / N * k; h = w * img.naturalHeight / img.naturalWidth;
@@ -894,8 +1067,9 @@
         if (c.p && (img = im[srcOf(pieces[c.p], c.t)])) {
           p = pieces[c.p];
           w = p.w * 6 / N * k; h = w * img.naturalHeight / img.naturalWidth;
-          x = (M + 50 + (i - j) * 50 / N) * k;
-          y = (PAD + Y0 + (i + j + 1 + (c.b ? 0.78 : 0.2)) * 25 / N) * k - h * (c.t > 1 ? p.feet2 : p.feet);
+          a = stand(st, n, p, c.t);
+          x = (M + 50 + (i + a[0] - j - a[1]) * 50 / N) * k;
+          y = (PAD + Y0 + (i + a[0] + j + a[1] + 1 + a[2]) * 25 / N) * k - h * (c.t > 1 ? p.feet2 : p.feet);
           ctx.save();
           ctx.translate(x, y);
           if (c.t % 2) ctx.scale(-1, 1);
@@ -1073,8 +1247,8 @@
       remember();
       state.roads = !state.roads;
       store.set('atlas.roads', state.roads);
-      drawRoads(); save();
-      say(state.roads ? 'Roads on. Press Roads again to hide them.' : 'Roads off. More room to build.');
+      drawRoads(); drawGround(); save();
+      say(state.roads ? 'A street around every square. Press Street grid again to hide them.' : 'Street grid off. More room to build.');
     },
     challenges: function () {
       $('.b-chal').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });

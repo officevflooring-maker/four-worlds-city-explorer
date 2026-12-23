@@ -11,7 +11,7 @@
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 #   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome and ffmpeg with libwebp.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome and ffmpeg with libwebp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -37,7 +37,7 @@ php -r '
   $draw = fn($name, $code, $png) => ["name" => $name, "path" => "/play/city-builder/#city=" . $code, "w" => 1366, "h" => 700,
     "init" => $catch, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
   if ($what === "all" || $what === "home") $jobs[] = $draw("seven-worlds", HOME_CITY, "seven-worlds.png");
-  if ($what === "all") {
+  if ($what === "all" || $what === "cities") {
     foreach (EXAMPLE_CITIES as $slug => $c) $jobs[] = $draw($slug, $c[4], "map-$slug.png");
     // three of them with a title, for sharing
     $pics = "";
@@ -120,7 +120,7 @@ if [ -f "$TMP/map-riverside.png" ]; then
   ffmpeg -nostdin -loglevel error -y -i "$TMP/builder.png" -vf "scale=1200:630:flags=lanczos" -frames:v 1 -q:v 3 public/assets/og/city-builder.jpg
   for w in 1600 800; do ffmpeg -nostdin -loglevel error -y -i "$TMP/three.png" -vf "scale=$w:-2:flags=lanczos" -c:v libwebp -quality 82 "public/assets/cities/three-cities-$w.webp"; done
   F="fontfile='C\:/Windows/Fonts/georgiab.ttf'"
-  ffmpeg -nostdin -loglevel error -y -f lavfi -i "color=c=0xfbf5e8:s=1200x630" -i "$TMP/map-riverside.png" -filter_complex "[1]scale=1060:-1:flags=lanczos[c];[0][c]overlay=W-w+14:H-h+34,drawtext=$F:text='Design a':fontsize=76:fontcolor=0x17202b:x=48:y=44,drawtext=$F:text='city project':fontsize=76:fontcolor=0x17202b:x=48:y=126,drawtext=$F:text='The Atlas of Cities':fontsize=30:fontcolor=0x23396b:x=50:y=560" -frames:v 1 -q:v 3 public/assets/og/design-a-city-project.jpg
+  ffmpeg -nostdin -loglevel error -y -f lavfi -i "color=c=0xfbf5e8:s=1200x630" -i "$TMP/map-riverside.png" -filter_complex "[1]scale=1060:-1:flags=lanczos[c];[0][c]overlay=W-w+14:H-h+34,drawtext=$F:text='Design a':fontsize=70:fontcolor=0x17202b:x=48:y=34,drawtext=$F:text='city project':fontsize=70:fontcolor=0x17202b:x=48:y=108,drawtext=$F:text='The Atlas of Cities':fontsize=30:fontcolor=0x23396b:x=50:y=560" -frames:v 1 -q:v 3 public/assets/og/design-a-city-project.jpg
 fi
 [ -f "$TMP/bio.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/bio.png" -vf "scale=1200:630" -frames:v 1 -q:v 3 public/assets/og/biomimicry-examples.jpg
 [ -f "$TMP/race.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/race.png" -frames:v 1 -q:v 3 public/assets/og/chariot-race.jpg
