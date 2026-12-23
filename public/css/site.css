@@ -2139,6 +2139,34 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .play-hiero:hover > svg { transform: scale(1.03); }
 .play-scribe { display: none; }
 .play-hiero h2 { margin: 0; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); line-height: 1.12; text-wrap: balance; }
+/* the coat of arms maker: a tile beside the chariot race, and pictures on cards */
+.play-tops-b { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-top: 1rem; }
+.play-tops-b .race-band { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); aspect-ratio: auto; margin-top: 0; }   /* the words beside the picture */
+.play-tops-b .race-band img { position: relative; order: 1; min-height: 236px; object-position: 87% 50%; }
+.play-tops-b .race-band-text { position: relative; padding-right: .6rem; background: #f7e8c4; }
+.play-tops-b .race-band-text > span:not(.btn) { text-wrap: balance; }
+.play-arms { padding-block: 1.2rem 1.4rem; border-color: #b9cf9c; background: linear-gradient(#cfe6f2, #eef5f2 45%, #c9dba9 45%, #dbe8c3); }
+.play-shields, .pa-arms, .wm-arms .wm-pic { display: flex; align-items: center; justify-content: center; }
+.play-shields { width: min(100%, 300px); }
+.play-shields img { width: 26.5%; height: auto; transition: transform .3s; }
+.play-shields img:nth-child(2) { width: 49.5%; margin-inline: -1.25%; }
+.play-arms:hover .play-shields img:nth-child(1) { transform: rotate(-5deg); }
+.play-arms:hover .play-shields img:nth-child(3) { transform: rotate(5deg); }
+.pa-arms { background: linear-gradient(#cfe6f2, #eef5f2 66%, #c9dba9 66%, #dbe8c3); }
+.pa-arms img { width: 27%; max-width: none; height: auto; }
+.pa-arms img:nth-child(2) { width: 45%; margin-inline: -3%; }
+.wm-arms .wm-pic { background: linear-gradient(#cfe6f2, #eef5f2 66%, #c9dba9 66%, #dbe8c3); }
+.wm-arms .wm-pic img { width: 26%; max-width: none; height: auto; }
+.wm-arms .wm-pic img:nth-child(2) { width: 44%; margin-inline: -3%; }
+.arms-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 1rem 1.6rem; padding: 1.4rem 1.7rem; overflow: hidden; border: 1px solid #b9cf9c; border-radius: 26px; background: linear-gradient(#cfe6f2, #eef5f2 72%, #c9dba9 72%, #dbe8c3); color: var(--ink); text-decoration: none; }
+.arms-band-text { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; font-size: 1.08rem; }
+.arms-band-text b { font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem)/1.1 var(--serif); text-wrap: balance; }
+.arms-band-text > span:not(.btn) { text-wrap: balance; }
+.arms-band-text .btn { margin-top: .4rem; }
+.arms-band-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.arms-band-row img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgb(40 60 20 / .25)); transition: transform .3s; }
+.arms-band:hover .arms-band-row img:nth-child(odd) { transform: rotate(-3deg); }
+.arms-band:hover .arms-band-row img:nth-child(even) { transform: rotate(3deg); }
 .pa-hiero { display: grid; place-items: center; background: linear-gradient(#efd9a6, #f7e8c4); }
 .pa-hiero svg { width: 76%; height: auto; }
 /* The chariot race as a band: a piece of the track with the words on the sand (race_band() in build/race.php) */
@@ -2203,9 +2231,20 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .race-band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); aspect-ratio: auto; }
   .race-band img { position: relative; order: 1; height: 176px; object-position: 94% 50%; }
   .race-band-text { position: relative; padding: .8rem .6rem .8rem 1.3rem; background: #f7e8c4; font-size: 1rem; }
+  .play-tops-b .race-band img { height: 100%; min-height: 176px; object-position: 83% 50%; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .play-tops-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  .play-tops-b .race-band { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .play-tops-b .race-band img { order: 0; object-position: 94% 50%; }
 }
 @media (max-width: 640px) {
   .race-band { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .play-tops-b { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .play-tops-b .race-band { grid-template-columns: minmax(0, 1fr); }
+  .play-tops-b .race-band img { order: 0; height: 140px; min-height: 0; object-position: 96% 50%; }
+  .arms-band { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.2rem 1.2rem; background: linear-gradient(#cfe6f2, #eef5f2 72px, #c9dba9 72px, #dbe8c3); }
+  .arms-band-row { order: -1; gap: .3rem; }
   .race-band img { order: 0; height: 140px; object-position: 96% 50%; }
   .race-band-text { padding: .9rem 1.2rem 1.1rem; }
   .play-tops { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
@@ -2474,7 +2513,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .home .shop-cards > li { flex: 0 0 78%; scroll-snap-align: start; }
 }
 /* the logo, search and menu stay on one line on the smallest phones */
-@media (max-width: 345px) { .brand { gap: .4rem; font-size: 1rem; } .footer-sites i { font-size: .8rem; } }
+@media (max-width: 345px) { .brand { gap: .4rem; font-size: 1rem; } .footer-sites i { font-size: .8rem; } .building .b-tools .btn { padding-inline: .7rem; } }
 /* about 44 px high where fingers tap */
 @media (pointer: coarse), (max-width: 720px) {
   .wcard-links { gap: .45rem; }

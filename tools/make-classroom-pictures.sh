@@ -9,8 +9,9 @@
 #   public/assets/og/biomimicry-examples.jpg   the sharing picture of /teachers/biomimicry-examples-for-students/
 #   public/assets/og/hieroglyphs.jpg   the sharing picture of /play/hieroglyphs/
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
+#   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race. Needs php, node, Chrome and ffmpeg with libwebp.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome and ffmpeg with libwebp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -81,6 +82,15 @@ php -r '
       . "<h1>Race a chariot</h1><p>The Atlas of Cities</p><img src=\"file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/race/race-day.svg\">");
     $jobs[] = ["name" => "race", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/race.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "race.png"]]];
   }
+  // the coat of arms its maker begins with, and three shields made with it (build/arms.php writes the pictures)
+  if ($what === "all" || $what === "arms") {
+    $dir = "file:///" . str_replace("\\", "/", getcwd()) . "/public/assets/arms";
+    $pics = "<img style=\"left:612px;top:16px;width:574px\" src=\"$dir/maker.svg\">";
+    foreach ([1, 3, 2] as $k => $i) $pics .= "<img style=\"left:" . (54 + 158 * $k) . "px;top:336px;width:138px\" src=\"$dir/show-$i.svg\">";
+    file_put_contents($argv[1] . "/arms.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:linear-gradient(#cfe6f2,#f4f3e6 72%,#c9dba9 72%,#dbe8c3);color:#17202b;font-family:Georgia,serif;overflow:hidden}h1{position:absolute;left:54px;top:36px;width:500px;margin:0;font-size:86px;line-height:1.04}img{position:absolute}p{position:absolute;left:56px;bottom:34px;margin:0;font-size:34px;font-weight:bold;color:#23396b}</style>"
+      . "<h1>Make your own coat of arms</h1>$pics<p>The Atlas of Cities</p>");
+    $jobs[] = ["name" => "arms", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/arms.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 500], ["shot" => "arms.png"]]];
+  }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
@@ -114,5 +124,6 @@ if [ -f "$TMP/map-riverside.png" ]; then
 fi
 [ -f "$TMP/bio.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/bio.png" -vf "scale=1200:630" -frames:v 1 -q:v 3 public/assets/og/biomimicry-examples.jpg
 [ -f "$TMP/race.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/race.png" -frames:v 1 -q:v 3 public/assets/og/chariot-race.jpg
+[ -f "$TMP/arms.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/arms.png" -frames:v 1 -q:v 3 public/assets/og/coat-of-arms.jpg
 [ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2

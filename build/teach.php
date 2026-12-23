@@ -1140,6 +1140,7 @@ $TEACH = [
   'title' => 'Daily Life in the Middle Ages: Homes, Food, Work and School',
   'h1' => 'What was daily life like in the Middle Ages?',
   'desc' => 'Daily life for ordinary people in the Middle Ages: village farms and town trades, timber and thatch homes, bread and pottage, guilds and apprentices, school and play, with questions.',
+  'next' => ['/play/coat-of-arms/', 'Make one', 'Design your own coat of arms', 'with a shield, an animal and a motto. Then print it or color it in.'],
   'kind' => 'Explainer', 'grades' => '3-8', 'time' => '20-minute read', 'subjects' => 'History, social studies',
   'quick' => 'Most people in medieval Europe were farmers who lived in villages and worked strips of land in big open fields. Others lived in growing market towns as bakers, smiths, weavers and traders. Homes were made of timber, clay and thatch, bread was eaten at every meal, and church bells marked the hours of the day. Most children worked from a young age, and only a few went to school.',
   'sections' => [

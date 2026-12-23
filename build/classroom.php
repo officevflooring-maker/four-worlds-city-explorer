@@ -243,6 +243,7 @@ $SHEETS[] = ['biomimicry-design-sheet', 'Biomimicry', 'Design it like nature', '
   ''];
 
 array_push($SHEETS, ...hg_sheets($nameLine));   // the hieroglyph alphabet and Egyptian numbers (hieroglyphs.php)
+array_push($SHEETS, ...arms_sheets($nameLine));   // two coats of arms to draw and the words of a herald (arms.php)
 
 // The page of printables. First the sheets about planning and comparing cities, in this order and each with a line of its
 // own; then the word sheets and the word searches, one of each for every world.
@@ -260,9 +261,14 @@ const HUB_SHEETS = [
   'biomimicry-design-sheet' => 'From a problem to a tested design, on one page.',
   'hieroglyph-alphabet' => 'Signs from A to Z, a cartouche for your name and six words to read.',
   'egyptian-numbers' => 'Read, write and add with the signs of a scribe.',
+  'coat-of-arms-template' => 'A blank shield, helmet and ribbon to draw on and color in.',
+  'personal-coat-of-arms' => 'A shield in four parts, one for each thing about you.',
+  'read-a-coat-of-arms' => 'Color, draw and describe shields with the words of a herald.',
 ];
+// These have a heading of their own.
 const HUB_SCRIBE = ['hieroglyph-alphabet', 'egyptian-numbers'];
-const HUB_NATURE = ['biomimicry-matching', 'biomimicry-design-sheet'];   // these have a heading of their own
+const HUB_NATURE = ['biomimicry-matching', 'biomimicry-design-sheet'];
+const HUB_ARMS = ['coat-of-arms-template', 'personal-coat-of-arms', 'read-a-coat-of-arms'];
 $sheetBy = array_column($SHEETS, null, 0);
 // A printable as a card: a picture of its page, its name and, when there is one, its line.
 function sheet_card($slug, $name = '') {
@@ -283,9 +289,10 @@ foreach (FACT_SHEETS as $w => $s) {
   $factCards .= '<li class="sheet-card world-' . $w . '"><a href="/worlds/' . $w . '/#dir-h"><span class="sheet-art">' . sheet_pic("fact-$w") . '</span><span class="sheet-t">' . h($WORLDS[$w]['name']) . '</span><span class="what">' . $n . ' sheets</span></a></li>';
 }
 $sheetCards = '<section class="cat" aria-labelledby="k-fact"><h2 id="k-fact">Fact sheets</h2><p>Every place in the atlas prints as a fact sheet with questions, key words and room to write: ' . $factN . ' in all. Open a place and press Print.</p><ul class="sheet-grid sheet-grid-7 sheet-worlds">' . $factCards . '</ul></section>'
-  . '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid sheet-list">' . implode('', array_map('sheet_card', array_diff(array_keys(HUB_SHEETS), HUB_NATURE, HUB_SCRIBE))) . '</ul></section>'
+  . '<section class="cat" aria-labelledby="k-plan"><h2 id="k-plan">Plan and compare cities</h2><ul class="sheet-grid sheet-list">' . implode('', array_map('sheet_card', array_diff(array_keys(HUB_SHEETS), HUB_NATURE, HUB_SCRIBE, HUB_ARMS))) . '</ul></section>'
   . '<section class="cat" aria-labelledby="k-nature"><h2 id="k-nature">Learn from nature</h2><ul class="sheet-grid sheet-list sheet-list-2">' . implode('', array_map('sheet_card', HUB_NATURE)) . '</ul></section>'
-  . '<section class="cat" aria-labelledby="k-scribe"><h2 id="k-scribe">Write like a scribe</h2><ul class="sheet-grid sheet-list sheet-list-2">' . implode('', array_map('sheet_card', HUB_SCRIBE)) . '</ul></section>';
+  . '<section class="cat" aria-labelledby="k-scribe"><h2 id="k-scribe">Write like a scribe</h2><ul class="sheet-grid sheet-list sheet-list-2">' . implode('', array_map('sheet_card', HUB_SCRIBE)) . '</ul></section>'
+  . '<section class="cat" aria-labelledby="k-arms"><h2 id="k-arms">Design a coat of arms</h2><ul class="sheet-grid sheet-list">' . implode('', array_map('sheet_card', HUB_ARMS)) . '</ul></section>';
 foreach ([['vocabulary', 'Key words', 'Match ten words to their meanings. Grades 3 to 8, with an answer key.'],
           ['word-search', 'Word searches', 'Find ten words and read what each one means. Grades 2 to 6, with an answer key.']] as [$kind, $h2, $line])
   $sheetCards .= '<section class="cat" aria-labelledby="k-' . $kind . '"><h2 id="k-' . $kind . '">' . $h2 . '</h2><p>' . $line . '</p><ul class="sheet-grid sheet-grid-7 sheet-worlds">'
@@ -308,7 +315,7 @@ function more_sheets($slug) {
 $sheetCount = count($SHEETS);
 page('/teachers/worksheets/', [
   'title' => 'Free printable city worksheets with answer keys',
-  'desc' => h("$sheetCount free printables for classrooms and homeschool: a city planning sheet, project cards, a poster, biomimicry, hieroglyphs, matching and word searches, with answer keys."),
+  'desc' => h("$sheetCount free printables for classrooms and homeschool: a city planning sheet, project cards, a poster, biomimicry, hieroglyphs, coats of arms, matching and word searches, with answer keys."),
   'class' => 'teachers',
   'body' => <<<HTML
 <div class="wrap">
@@ -337,7 +344,7 @@ foreach ($SHEETS as [$slug, $kind, $h1, $title, $desc, $grades, $time, $sheet, $
     'title' => $title,
     'desc' => $descH,
     'class' => 'teachers worksheet',
-    'css' => in_array($slug, HUB_SCRIBE) ? ['hieroglyphs'] : [],
+    'css' => in_array($slug, HUB_SCRIBE) ? ['hieroglyphs'] : (in_array($slug, HUB_ARMS) ? ['arms'] : []),
     'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li><a href="/teachers/worksheets/">Worksheets</a></li><li aria-current="page">{$h1H}</li></ol></nav>

@@ -202,6 +202,7 @@ const WM_ICONS = [
   'people' => 'M8.5 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM16.7 11.2a3 3 0 1 0 0-6.1 3 3 0 0 0 0 6.1zM1.8 20c0-4.3 2.7-7.3 6.7-7.3s6.7 3 6.7 7.3zM16.8 20c0-2.8-.8-5-2.3-6.6.7-.4 1.4-.6 2.2-.6 3.4 0 5.5 2.7 5.5 7.2z',
   'story'  => 'M11.2 6.3C9 4.9 5.6 4.3 2 4.8v13.7c3.6-.5 7 .1 9.2 1.5zM12.8 6.3c2.2-1.4 5.6-2 9.2-1.5v13.7c-3.6-.5-7 .1-9.2 1.5z',
   'race'   => 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.7a7.3 7.3 0 1 1 0 14.6 7.3 7.3 0 0 1 0-14.6zM11.2 4h1.6v16h-1.6zM4 11.2h16v1.6H4zM6.9 5.8l11.3 11.3-1.1 1.1L5.8 6.9zM17.1 5.8l1.1 1.1L6.9 18.2l-1.1-1.1z',
+  'arms'   => 'M3.6 2.6h16.8v8.4c0 5.300-3.400 8.700-8.400 11-5-2.300-8.400-5.700-8.400-11zM6 5v6c0 .5 0 .9.100 1.300L12 8.400l5.900 3.900c.1-.4.1-.8.1-1.300V5z',
   'write'  => 'M7.6 5.2h7a6.8 6.8 0 0 1 0 13.6h-7a6.8 6.8 0 0 1 0-13.6zm0 2.3a4.5 4.5 0 0 0 0 9h7a4.5 4.5 0 0 0 0-9zM21.1 4.8h2.2v14.4h-2.2zM7 9.6h1.7v4.8H7zM10.3 9.6H12v4.8h-1.7zM13.6 9.6h1.7v4.8h-1.7z',
   'build'  => 'M12 1.9 3 6.8v10.4l9 4.9 9-4.9V6.8zM12 4.3l5.9 3.2L12 10.7 6.1 7.5zM5.1 9.4l5.8 3.1v6.4l-5.8-3.1zM13.1 18.9v-6.4l5.8-3.1v6.4z',
 ];
@@ -307,8 +308,9 @@ function full_world($w) {
   $buildHref = '/play/city-builder/' . ($buildLink ? "#$buildLink" : '');
   $firstHref = "/worlds/$w/" . array_key_first($pages) . '/';
   $btn = fn($href, $icon, $text, $cls = '') => '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a class="wm-btn" href="' . $href . '">' . wm_icon($icon) . '<span>' . h($text) . '</span></a></li>';
-  // two worlds have something of their own to do: names in hieroglyphs, and a chariot race
-  $own = ['egypt' => ['/play/hieroglyphs/', 'write', 'Write your name', 'Hieroglyphs', 'Write your name'], 'roman' => ['/play/chariot-race/', 'race', 'Race a chariot', 'Chariot race', 'Race for your team']][$w] ?? null;
+  // three worlds have something of their own to do: names in hieroglyphs, a chariot race and a coat of arms
+  $own = ['egypt' => ['/play/hieroglyphs/', 'write', 'Write your name', 'Hieroglyphs', 'Write your name'], 'roman' => ['/play/chariot-race/', 'race', 'Race a chariot', 'Chariot race', 'Race for your team'],
+    'medieval' => ['/play/coat-of-arms/', 'arms', 'Design a shield', 'Coat of arms', 'Make your own coat of arms']][$w] ?? null;
   $go = ($story ? $btn($firstHref, 'start', 'Start with part 1', 'wm-main wm-half') : '')
     . ($own ? $btn($own[0], $own[1], $own[2], 'wm-main wm-half') : '')
     . '<li' . ($story || $own ? '' : ' class="wm-main"') . '><button type="button" class="wm-btn hunt-start" hidden>' . wm_icon('hunt') . '<span>Play the map hunt</span></button></li>'
@@ -327,7 +329,7 @@ function full_world($w) {
     . wm_card("/stories/$w/", 'Picture story', 'A story in three chapters', story_img($w, 1, 1, '', '200px'), 'wm-fill')
     . wm_card($buildHref, 'City Builder', $buildText, $cityPic, str_contains($buildPic, '/') ? '' : 'wm-fill')
     . wm_card("/teachers/worksheets/$w-word-search/", 'To print', 'Word search', sheet_pic("$w-word-search"), 'wm-sheet')
-    . ($own ? wm_card($own[0], $own[3], $own[4], $w === 'egypt' ? hg_svg(['a', 't', 'l', 'a', 's']) : race_strip_img(), $w === 'egypt' ? 'wm-hiero' : 'wm-race') : wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four'));
+    . ($own ? wm_card($own[0], $own[3], $own[4], ...['egypt' => [hg_svg(['a', 't', 'l', 'a', 's']), 'wm-hiero'], 'roman' => [race_strip_img(), 'wm-race'], 'medieval' => [arms_trio(), 'wm-arms']][$w]) : wm_card('/compare/', 'Compare', 'Water in seven worlds', $four, 'wm-four'));
   $others = '';
   foreach (WORLD_ORDER as $o) if ($o !== $w) $others .= wm_card("/worlds/$o/", $WORLDS[$o]['short'], $WORLDS[$o]['name'], img($o, $WORLDS[$o]['card'], '', '150px', 'loading="lazy"'), "world-$o");
   $week = key(array_filter(TEACH_UNITS, fn($u) => $u[2] === $w));   // the world's week on the homeschool page
@@ -711,6 +713,7 @@ function people_page($w) {
     $more = '<a class="btn btn-sm" href="/worlds/' . $w . '/#find-' . $file . '">Find them on the map</a>';
     if ($tour && $tour['guide'] === $file) $more .= ' <a class="btn btn-quiet btn-sm" href="/tours/' . $tourSlug . '/">Join their tour</a>';
     if ($w === 'egypt' && $file === 'people-2') $more .= ' <a class="btn btn-quiet btn-sm" href="/play/hieroglyphs/">Write your name like a scribe</a>';
+    if ($w === 'medieval' && $file === 'people-2') $more .= ' <a class="btn btn-quiet btn-sm" href="/play/coat-of-arms/#squire">Paint his shield</a>';
     if ($gear && $file === 'people-6') $more .= ' <a class="btn btn-quiet btn-sm" href="#legionary-gear">See the real gear</a>';
     $links = '';
     foreach ($places as $p) {

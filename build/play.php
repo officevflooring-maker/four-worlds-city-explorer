@@ -106,6 +106,8 @@ foreach ([
   ['Build your own city', '/play/city-builder/', 'Activity', 'Mix buildings from all seven worlds and give your city everything it needs.', 'city builder game make design'],
   ['Write your name in hieroglyphs', '/play/hieroglyphs/', 'Activity', 'Type a name or a secret message and see it in Egyptian signs. Save it, print it or color it in.', 'hieroglyphics hieroglyph alphabet egyptian writing name translator letters code cartouche secret message numbers scribe'],
   ['Chariot race', '/play/chariot-race/', 'Activity', 'Drive four horses around a Roman circus. For 1 to 4 players on one screen.', 'chariot racing race rome roman circus maximus horses driver team red white blue green two players multiplayer game'],
+  ['Coat of arms maker', '/play/coat-of-arms/', 'Activity', 'Design a shield with colors, an animal and a motto. Save it, print it or color it in.', 'coat of arms family crest heraldry shield knight maker generator creator design make your own emblem motto herald medieval blazon lion colors'],
+  ['Parts of a coat of arms quiz', '/play/coat-of-arms/#parts', 'Activity', 'Find the crest, the helmet, the field and the motto.', 'parts of a coat of arms quiz crest torse mantling helmet shield field charge motto heraldry'],
   ['City quiz', '/play/quiz/', 'Activity', 'Ten picture questions about the seven worlds.', 'quiz test game questions'],
   ['World sort', '/play/world-sort/', 'Activity', 'A race against the clock: send each picture home to its world.', 'sort sorting speed race timer game worlds'],
   ['Shadow match', '/play/shadows/', 'Activity', 'Whose shadow is it? Match shadows to buildings, people and vehicles.', 'shadow shadows silhouette shapes match game'],
@@ -209,7 +211,7 @@ const PLAY_GROUPS = [
   'Cards and stamps' => ['/play/hero-cards/', '/play/card-memory/', '/play/memory/', '/play/passport/'],
 ];
 function play_games() {
-  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
+  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/coat-of-arms/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
 }
 $gameCount = count(play_games());   // also on the home page
 
@@ -248,6 +250,7 @@ function play_cards($only, $short = false) {
   $cards = [   // address => [title, one short line, a fact, the picture]
     '/play/city-builder/' => ['Build your own city', 'Mix buildings from all seven worlds.', '10 needs', '<span class="pa pa-build" aria-hidden="true"><span class="pa-ground"></span>' . $b . '</span>'],
     '/play/chariot-race/' => ['Chariot race', 'Drive for Red, White, Blue or Green in a Roman circus.', '1 to 4 players', '<span class="pa pa-race" aria-hidden="true">' . race_strip_img() . '</span>'],
+    '/play/coat-of-arms/' => ['Coat of arms maker', 'Pick a shield, colors, an animal and a motto.', '20 patterns', '<span class="pa pa-arms" aria-hidden="true">' . arms_trio() . '</span>'],
     '/play/shadows/' => ['Shadow match', 'Find the building, person or vehicle that fits the shadow.', '10 shadows', '<span class="pa pa-shadow" aria-hidden="true"><span class="pa-sil">' . thumb_img(thumb('green', 'deer-statue')) . '</span><span class="pa-col">' . thumb_img(thumb('green', 'deer-statue')) . '</span></span>'],
     '/play/zoom/' => ['Zoom detective', 'A close-up slowly zooms out. Name it early to score more.', '10 pictures', '<span class="pa pa-zoom" aria-hidden="true"><span class="pa-zf">' . thumb_img(thumb('medieval', 'windmill')) . '</span></span>'],
     '/play/odd-one-out/' => ['Odd one out', 'Four pictures, and one does not belong. Can you spot it?', '10 puzzles', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $odd . '</span></span>'],
@@ -280,6 +283,7 @@ foreach (PLAY_GROUPS as $name => $list) $playGroups .= '<h2 class="play-group">'
 $hubCity = h('/play/city-builder/#city=' . HOME_CITY);
 $hieroArt = hg_svg(['a', 't', 'l', 'a', 's']);
 $hieroScribe = person_img('egypt', 'people-2', '230px');   // only on tablets, where the tile is tall (site.css)
+$armsArt = arms_trio(false);
 $raceBand = race_band('Race a chariot', 'Drive for Red, White, Blue or Green. 1 to 4 players.', false);
 // More to explore: stories, comparing, tours and printables.
 $cmpArt = '';
@@ -299,7 +303,7 @@ preg_match_all('~<li class="play-card"><a href="([^"]+)">.*?<span class="play-ti
 foreach ($pm as $k => [, $href, $name]) $playList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => html_entity_decode($name, ENT_QUOTES | ENT_HTML5), 'url' => url($href)];
 page('/play/', [
   'title' => "City games for kids: $gameCount free games to play online",
-  'desc' => h("$gameWord free city games for kids: build a city, race a Roman chariot, sort pictures, match shadows, zoom in, spot the odd one out, solve puzzles, quizzes and map hunts. No sign-up."),
+  'desc' => h("$gameWord free city games for kids: build a city, design a coat of arms, race a Roman chariot, match shadows, solve puzzles, quizzes and map hunts. No sign-up."),
   'class' => 'play',
   'js' => ['playhub'],
   'body' => <<<HTML
@@ -317,7 +321,10 @@ page('/play/', [
   </div>
   <a class="play-hiero" href="/play/hieroglyphs/"><span class="play-scribe">{$hieroScribe}</span>{$hieroArt}<h2>Write your name in hieroglyphs</h2><span class="btn">Write my name</span></a>
   </div>
+  <div class="play-tops play-tops-b">
+  <a class="play-hiero play-arms" href="/play/coat-of-arms/"><span class="play-shields">{$armsArt}</span><h2>Make your own coat of arms</h2><span class="btn">Design my shield</span></a>
   {$raceBand}
+  </div>
   {$playGroups}
 </section>
 <section class="wrap section hub-more" aria-labelledby="more-h">

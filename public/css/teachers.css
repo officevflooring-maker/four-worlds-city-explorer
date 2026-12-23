@@ -44,6 +44,7 @@
 .tu-more a:hover .tm-pic { transform: translateY(-3px) rotate(-1.5deg); }
 .tm-pic img { display: block; }
 .tm-sheet img { width: auto; height: 88px; border-radius: 3px; background: #fff; box-shadow: 0 3px 9px rgb(20 32 57 / .24); }
+.tm-arms img { width: 82px; height: 86px; object-fit: contain; }
 .tm-race img { width: 100%; max-width: 128px; height: 78px; object-fit: cover; object-position: 90% 50%; border: 4px solid #fff; border-radius: 6px; box-shadow: 0 3px 9px rgb(20 32 57 / .28); }
 .tm-story img { width: auto; height: 78px; border: 4px solid #fff; border-radius: 6px; box-shadow: 0 3px 9px rgb(20 32 57 / .28); }
 .tm-lens { position: relative; }

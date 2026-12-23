@@ -29,6 +29,7 @@ require __DIR__ . '/hieroglyphs.php';   // the signs, for the name maker and two
 require __DIR__ . '/race.php';          // a Roman circus and its chariots, for the race and the chariot's page
 require __DIR__ . '/crane.php';         // a treadwheel crane that works, for the two crane pages
 require __DIR__ . '/wagon.php';         // the parts of a covered wagon, a quiz about them, and three wagons through time
+require __DIR__ . '/arms.php';          // coats of arms: shields, symbols, the words of a herald, and three printables
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
 function url($path) { return SITE_URL . $path; }
@@ -309,6 +310,7 @@ require __DIR__ . '/herocards.php';    // the cards, for the Play page's picture
 require __DIR__ . '/play.php';
 require __DIR__ . '/hieropage.php';     // write your name in hieroglyphs: after the Play page, whose cards it uses
 require __DIR__ . '/racepage.php';      // the chariot race: after the Play page too
+require __DIR__ . '/armspage.php';      // make your own coat of arms: the same
 hc_page();                             // after play.php, whose game_extras() it uses
 require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
@@ -653,7 +655,7 @@ $urls['/play/passport/'] = '0.5';
 $urls['/play/map-hunt/'] = '0.8';
 $urls['/play/memory/'] = '0.8';
 $urls['/play/word-search/'] = '0.8';
-foreach (['/play/hieroglyphs/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
+foreach (['/play/hieroglyphs/', '/play/coat-of-arms/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
 $urls['/teachers/worksheets/'] = '0.9';
 foreach ($SHEETS as [$slug]) $urls["/teachers/worksheets/$slug/"] = '0.8';
 $urls['/teachers/glossary/'] = '0.8';

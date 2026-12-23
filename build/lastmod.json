@@ -1,7 +1,7 @@
 {
     "/": [
-        "f28687924cebba5999dcab47314f93f2",
-        "2026-12-22"
+        "425dea8f2ab3f6364c1599937bbda1c4",
+        "2026-12-23"
     ],
     "/404.html": [
         "292dad65dbe4f4f3d3f2617acbb32e8a",
@@ -96,68 +96,72 @@
         "2026-12-05"
     ],
     "/play/": [
-        "266fdf77dfb254a2246ba708edb187eb",
-        "2026-12-22"
+        "7c64fc44b89d553d79b2a0c341ab403b",
+        "2026-12-23"
     ],
     "/play/card-memory/": [
-        "eed0c954b53f9fa37805668a0b34f4b9",
-        "2026-12-22"
+        "368e5dbaf48ac64c82b7bb78add507f8",
+        "2026-12-23"
     ],
     "/play/chariot-race/": [
-        "a7e799798a1c26f79b120ade38d3b766",
-        "2026-12-22"
+        "6072c9970af0932975370f5ee5e60fd1",
+        "2026-12-23"
     ],
     "/play/city-builder/": [
-        "308f0a84d0a4b167f9bcd079fecbed7e",
-        "2026-12-22"
+        "dac30aa4018ec42069aa24a375272321",
+        "2026-12-23"
+    ],
+    "/play/coat-of-arms/": [
+        "5d581db2969bb07554eec26480cce302",
+        "2026-12-23"
     ],
     "/play/hero-cards/": [
-        "8ec22aaba9510bb743c1bcdfabe36ffc",
-        "2026-12-22"
+        "1ae0e5ce92fbf56a61c0b9053178717d",
+        "2026-12-23"
     ],
     "/play/hieroglyphs/": [
         "a295d7ea1e1457820de8be2a5dbd40cd",
         "2026-12-22"
     ],
     "/play/map-hunt/": [
-        "aa070f50a2a9aefecfeaf50b4e53c7f4",
-        "2026-12-22"
+        "498a9e7583a53f1f524c899da18723a7",
+        "2026-12-23"
     ],
     "/play/memory/": [
-        "51581910077bbe64fb604ac57fef09cd",
-        "2026-12-22"
+        "6edc706210ec332350782b6522681e3c",
+        "2026-12-23"
     ],
     "/play/odd-one-out/": [
-        "f772d011755db426bd3e8ee749c7adb0",
-        "2026-12-22"
+        "b3d2c24ef495f187ad2d7566c88f0d51",
+        "2026-12-23"
     ],
     "/play/passport/": [
-        "2fe6426ede2d649759e00cf67eddb4a8",
-        "2026-12-22"
+        "7b8ec83778328a225576169828c80b05",
+        "2026-12-23"
     ],
     "/play/puzzle/": [
-        "d2a475864503c12a575842c55609ba7b",
-        "2026-12-22"
+        "d733010564cf1b28cf747e1136668a93",
+        "2026-12-23"
     ],
     "/play/quiz/": [
-        "453962f74af14f3d9ff03938191f1e5a",
-        "2026-12-22"
+        "1099878880abd04461220fa6a80d6951",
+        "2026-12-23"
     ],
     "/play/shadows/": [
-        "a0985a11424ed645330f0f6752c95f8b",
-        "2026-12-22"
+        "b5c4924c610ea5a7c85eb5da98185927",
+        "2026-12-23"
     ],
     "/play/word-search/": [
-        "c6174ae1c49663b00fd12dad0d8eb4a9",
-        "2026-12-22"
+        "c1dd2b60c4670071a58a7d70bc22eaee",
+        "2026-12-23"
     ],
     "/play/world-sort/": [
-        "70d41167cd6507463b7ffafac7ded36a",
-        "2026-12-22"
+        "154b97e21b4cd9ff1093db7e57d3a272",
+        "2026-12-23"
     ],
     "/play/zoom/": [
-        "2f3d9aebfa5aeebb62afd95f84e68981",
-        "2026-12-22"
+        "4d18287085c128b059bd7e963630c8f0",
+        "2026-12-23"
     ],
     "/playset/": [
         "f100a9f9c9a6dd33d8aa6173ce13c228",
@@ -168,8 +172,8 @@
         "2026-12-05"
     ],
     "/search/": [
-        "085caeedc0a97dbe3a6552bbe93c7026",
-        "2026-12-22"
+        "e409eeb4179a1d43eeddca1364b91435",
+        "2026-12-23"
     ],
     "/shop/": [
         "6aad3ea630ae76bd059e7e57b601f1fd",
@@ -220,8 +224,8 @@
         "2026-12-06"
     ],
     "/teachers/": [
-        "32fc5e699ec98075ea1ae48162630832",
-        "2026-12-22"
+        "5684e66385f2298b57555dee6da464de",
+        "2026-12-23"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
         "33ef65cb4d66fa921691d679f8ee2b3f",
@@ -240,8 +244,8 @@
         "2026-12-22"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
-        "39dad86be6b6b069f6827cc1c357d8c4",
-        "2026-12-22"
+        "c7f78d58d541ae97fe4cf467d0841292",
+        "2026-12-23"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
         "7ba3516ac9e092b1dac36a248011ca62",
@@ -280,16 +284,16 @@
         "2026-12-17"
     ],
     "/teachers/homeschool/": [
-        "9439e2c6118d978d5e3d7ca16e831e82",
-        "2026-12-22"
+        "63ff51ae680458ce9678236430c512d3",
+        "2026-12-23"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
         "90f78b5000ff0c730c28d821cd6e2c3f",
         "2026-12-22"
     ],
     "/teachers/how-did-castles-work/": [
-        "eba9973057f8d114a0780eee9051bce5",
-        "2026-12-22"
+        "d1688d6bfb1201549e10bc6734fa70ff",
+        "2026-12-23"
     ],
     "/teachers/how-did-roman-aqueducts-work/": [
         "f6e42a6edd297c2e55238a30bcce1d47",
@@ -344,16 +348,16 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/": [
-        "da586c0ef51a91f907c1f12419cef5ea",
-        "2026-12-22"
+        "a2481d5fb5929f7ba290e4f8b7a7a3dd",
+        "2026-12-23"
     ],
     "/teachers/worksheets/biomimicry-design-sheet/": [
-        "9a074014214ef8b206489d46fa61461a",
-        "2026-12-22"
+        "f824c39ebf090766c1766c085bfd46d5",
+        "2026-12-23"
     ],
     "/teachers/worksheets/biomimicry-matching/": [
-        "91b7688bd7fc7c5a00069b2f2bab87d2",
-        "2026-12-22"
+        "25b924fc24568df25814a1d668cfcd25",
+        "2026-12-23"
     ],
     "/teachers/worksheets/city-builder-challenge-cards/": [
         "2d39c840938795f14389c73b3e1a2edd",
@@ -375,6 +379,10 @@
         "f119323af24e36c236709151f2fa823d",
         "2026-12-22"
     ],
+    "/teachers/worksheets/coat-of-arms-template/": [
+        "3cf0fc23b34929842fcb026f5cfad3b8",
+        "2026-12-23"
+    ],
     "/teachers/worksheets/compare-four-cities-chart/": [
         "f06429793996189aff5a1f5ac8d46fb4",
         "2026-12-22"
@@ -392,8 +400,8 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/egyptian-numbers/": [
-        "0539358eaf2d9b557f16911c445e7578",
-        "2026-12-22"
+        "a4c340b7f16d563497d88b2b029e9866",
+        "2026-12-23"
     ],
     "/teachers/worksheets/future-vocabulary/": [
         "5c5c4b456aab8b9f108cd1cb74073abb",
@@ -420,8 +428,8 @@
         "2026-12-22"
     ],
     "/teachers/worksheets/hieroglyph-alphabet/": [
-        "1262be79447e3e213b6565c854ee605d",
-        "2026-12-22"
+        "473e57af8efe38bd1fdd287c087fafdd",
+        "2026-12-23"
     ],
     "/teachers/worksheets/medieval-vocabulary/": [
         "0965c2c63ac820d9d0d6557fd1ed800d",
@@ -439,9 +447,17 @@
         "7e9babbf86e87b9603839596ad0b4d10",
         "2026-12-22"
     ],
+    "/teachers/worksheets/personal-coat-of-arms/": [
+        "0453085d538cf937c109d7daaa76fb66",
+        "2026-12-23"
+    ],
     "/teachers/worksheets/plan-a-city/": [
         "b10a35a850ce83c2a88c20b0fc5022fa",
         "2026-12-22"
+    ],
+    "/teachers/worksheets/read-a-coat-of-arms/": [
+        "8f9818f910ff7625e2ead66fae7e3e32",
+        "2026-12-23"
     ],
     "/teachers/worksheets/roman-vocabulary/": [
         "bae17e87331e7d29a7ab6b722b02800f",
@@ -1140,8 +1156,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/": [
-        "2e3abb8eee50e71184d24fa8200d80e1",
-        "2026-12-22"
+        "54f2874072cb0899fe718c01ebc81029",
+        "2026-12-23"
     ],
     "/worlds/medieval/abbey/": [
         "6bb5b417c53ddbecca8f33f54f387ca4",
@@ -1220,8 +1236,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/knight-statue/": [
-        "4cd3559b673dc40955f75d3319baf667",
-        "2026-12-22"
+        "9a9b109122f10598cd1e1ebb4fdda4af",
+        "2026-12-23"
     ],
     "/worlds/medieval/manor-house/": [
         "6cdaff1e565174d098c34ff83a8454a9",
@@ -1248,8 +1264,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/people/": [
-        "5744ab8980d633befeaa5adf1aea1d80",
-        "2026-12-22"
+        "cdd3a216e8443a455079fa8fd7f2b16c",
+        "2026-12-23"
     ],
     "/worlds/medieval/royal-castle/": [
         "6b0c8a0f8a2bf1fae031a48ffd13dba1",
@@ -1264,8 +1280,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/tournament-field/": [
-        "33775455bb6cda78eb20e5f4a6648ef2",
-        "2026-12-22"
+        "6c0f50cd97a2ada408176641eacd5ff1",
+        "2026-12-23"
     ],
     "/worlds/medieval/tower-house/": [
         "c490500756f692c50f85a8bc665f302e",
@@ -1276,8 +1292,8 @@
         "2026-12-22"
     ],
     "/worlds/medieval/training-yard/": [
-        "60ca4e75de45e80206c5646ce7325683",
-        "2026-12-22"
+        "d5109bb21b94ba859714af43cb27a065",
+        "2026-12-23"
     ],
     "/worlds/medieval/university/": [
         "6e128738e133b5a008539b0ba8866ee3",
