@@ -378,7 +378,7 @@ function full_world($w) {
     'og' => $w,
     'class' => "world world-$w",
     'css' => ['night'],
-    'js' => ['hunt', 'streets', 'night'],
+    'js' => ['hunt', 'streets', 'dusk', 'night'],
     'body' => <<<HTML
 <section class="wm" id="hunt" aria-label="{$label}: city map">
   <div class="wm-in" data-map>

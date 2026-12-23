@@ -3,8 +3,8 @@
 #   public/assets/sheets/<printable>.webp   a small picture of every printable, the way it comes out of the printer
 #   public/assets/sheets/fact-<world>.webp   the same for one place of each world (FACT_SHEETS in build/teach.php)
 #   public/assets/cities/<city>-*.webp   the City Builder's example cities (EXAMPLE_CITIES in build/cities.php)
-#   public/assets/cities/seven-worlds-*.webp   the city of the home page (HOME_CITY in the same file), also with empty roads: seven-worlds-quiet-*
-#   public/assets/cities/life.webp, life-mask.webp   everyone who moves through it (build/living.php, tools/make-living-city.py)
+#   public/assets/cities/seven-worlds-*.webp   the city of the home page (HOME_CITY in the same file), also with empty roads by day and at night: seven-worlds-quiet-*, seven-worlds-night-*
+#   public/assets/cities/life.webp, life-night.webp, life-mask.webp   everyone who moves through it (build/living.php, tools/make-living-city.py)
 #   public/assets/challenges/<challenge>.webp   the small town of every City Builder challenge (CHALLENGES in the same file)
 #   public/assets/og/city-builder.jpg   the sharing picture of the City Builder and its challenges
 #   public/assets/og/design-a-city-project.jpg   that guide's sharing picture
@@ -35,13 +35,15 @@ php -r '
     ["js" => "document.body.style.cssText=\"padding:38px;background:#fff\";document.querySelectorAll(\".b-hero img,.b-grid img\").forEach(i=>i.loading=\"eager\")", "quiet" => true], ["wait" => 700], ["shot" => "fact-$w.png"]]];
   // the City Builder draws its example cities; each picture is caught before it is saved, without the words and the sky
   $catch = "CanvasRenderingContext2D.prototype.fillText=function(){};HTMLCanvasElement.prototype.toBlob=function(f){window.cityPicture=this.toDataURL();f(null)};"
-    . "(function(p,fill){p.fillRect=function(x,y,w,h){if(w!==this.canvas.width||h!==this.canvas.height)fill.call(this,x,y,w,h)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fillRect);";
+    . "(function(p,fill){p.fillRect=function(x,y,w,h){if(this.canvas.width!==1600||w!==1600)fill.call(this,x,y,w,h)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fillRect);";
+  // at night without the stars and the moon, too: nothing else on that canvas is filled the way it stands
+  $dark = "localStorage.setItem(\"atlas.night\",\"true\");(function(p,fill){p.fill=function(){if(this.canvas.width!==1600||!this.getTransform().isIdentity)fill.apply(this,arguments)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fill);";
   $draw = fn($name, $code, $png, $more = "") => ["name" => $name, "path" => "/play/city-builder/#city=" . $code, "w" => 1366, "h" => 700,
-    "init" => "localStorage.setItem(\"atlas.life\",\"false\");" . $catch . $more, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
+    "init" => "localStorage.setItem(\"atlas.life\",\"false\");localStorage.removeItem(\"atlas.night\");" . $catch . $more, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
   if ($what === "all" || $what === "home") {
     require "build/living.php";
     $jobs[] = $draw("seven-worlds", HOME_CITY, "seven-worlds.png");
-    foreach (living_drawings() as $id => $code) $jobs[] = $draw($id, $code, "$id.png", str_starts_with($id, "front") ? "CanvasRenderingContext2D.prototype.fillRect=function(){};" : "");
+    foreach (living_drawings() as $id => $code) $jobs[] = $draw($id, $code, "$id.png", str_starts_with($id, "front") ? "CanvasRenderingContext2D.prototype.fillRect=function(){};" : (str_ends_with($id, "night") ? $dark : ""));
   }
   if ($what === "all" || $what === "challenges") foreach (CHALLENGES as $id => $c) $jobs[] = $draw("challenge-$id", $c[6], "challenge-$id.png");
   if ($what === "all" || $what === "cities") {
@@ -112,9 +114,9 @@ for f in "$TMP"/fact-*.png; do
   ffmpeg -nostdin -loglevel error -y -i "$f" -vf "scale=408:-1:flags=lanczos" -c:v libwebp -quality 78 "public/assets/sheets/$(basename "$f" .png).webp"
 done
 # the home page's city, cut to its drawing, with nothing behind it, and everyone who moves through it
-[ -f "$TMP/seven-worlds.png" ] && for c in seven-worlds seven-worlds-quiet; do
+[ -f "$TMP/seven-worlds.png" ] && for c in seven-worlds seven-worlds-quiet seven-worlds-night; do
   for w in 1600 1200 900 640; do
-    ffmpeg -nostdin -loglevel error -y -i "$TMP/$c.png" -vf "crop=1600:862:0:46,scale=$w:-2:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "public/assets/cities/$c-$w.webp"
+    ffmpeg -nostdin -loglevel error -y -i "$TMP/$c.png" -vf "crop=1600:862:0:ih-868,scale=$w:-2:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "public/assets/cities/$c-$w.webp"
   done
 done
 [ -f "$TMP/front-down.png" ] && python tools/make-living-city.py "$(cygpath -m "$TMP")"

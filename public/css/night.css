@@ -1,6 +1,7 @@
-/* Night on the world maps (public/js/night.js): stars and the moon, everything in moonlight, and the lights on. The City
-   Builder has its own night in builder.css. On paper it is always day. */
+/* Night on the world maps (public/js/night.js) and at the top of the home page (public/js/life.js): stars and the moon,
+   everything in moonlight, and the lights on. The City Builder has its own night in builder.css. On paper it is always day. */
 .wm-stage .night-btn { right: 58px; }
+.hero3-map .night-btn { right: 46px; }
 .night-btn .i-sun, .night-btn[aria-pressed="true"] .i-moon { display: none; }
 .night-btn[aria-pressed="true"] { color: #a86a00; }
 .night-btn[aria-pressed="true"] .i-sun { display: inline; }
@@ -78,8 +79,49 @@
 body:not(.world-heaven) .mi-dark { background: radial-gradient(circle at 50% 78%, rgb(255 214 130 / .4), transparent 60%), #18244f; }
 body:not(.world-heaven) .mi-dark img:not(.glow) { background: none; filter: brightness(.45) hue-rotate(182deg) sepia(.66) hue-rotate(186deg) saturate(3.67); }
 
-/* Only the map fades from day to night: the rest of the page can be used all the while */
-.dusk, .dusk .site-header { view-transition-name: none; }
-.dusk .wm-stage { view-transition-name: night; }
+/* The top of the home page: all of it gets dark, and the city is another picture (.seven-night), over the one of the day.
+   Its lights go on from the left to the right. There are no stars behind words. */
+.seven-night { display: none; }
+@media screen {
+  .hero3.night { --focus: #ffd257; border-color: #0f1a47; color: #e4eafb;
+    background: radial-gradient(var(--halo, ellipse 46% 52% at 70% 56%), rgb(104 128 232 / .34), transparent 72%), linear-gradient(#0a1031, #15215a 55%, #202f70); }
+  .hero3.night, .night .hero3-map { position: relative; isolation: isolate; }
+  .hero3.night::before, .night .hero3-map::before { position: absolute; z-index: -1; background: url(/assets/night/stars-faint.svg) 50% 0 / max(100%, 900px) auto no-repeat, url(/assets/night/stars.svg) 50% 0 / max(100%, 900px) auto no-repeat; }
+  .night .hero3-map::after { content: ""; position: absolute; z-index: -1; left: var(--mx, 14%); top: var(--my, 3%); width: var(--size, 120px); aspect-ratio: 1; translate: -50% -50%; background: url(/assets/night/moon.svg) 0 0 / 100% 100%; }
+  .night :is(.hero-title, .hero-for) { color: #ffe2a0; }
+  .night .hero-q { color: #fff; }
+  .night .hero-q span { background-image: linear-gradient(90deg, #f2b84b, #ff9468 17%, #ff86a6 33%, #86b4ff 50%, #86d68c 67%, #62d9e0 83%, #c0a8ff); }
+  .night .hero3-text .lead { color: #e4eafb; }
+  .night :is(.hero-free, .seven-note) { color: #c6d0ee; }
+  .night .seven-note a { color: #fff; }
+  .night .seven-night { position: absolute; inset: 0; display: block; opacity: 0; }
+  .night .seven-night.on { opacity: 1; }
+  .night .seven > img:first-child { filter: brightness(.37) hue-rotate(182deg) sepia(.66) hue-rotate(186deg) saturate(3.67); }
+  .falling .seven-night.on { animation: dawn 1.5s ease-in-out .45s backwards; -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 300% 100% no-repeat; }
+  /* Everyone on their way has a light, too: another sheet of pictures, and the beams of the headlights on the road */
+  .night .life:not(.late) { filter: brightness(.55); }
+  .night .life.late .pic { background-image: var(--night); }
+  .night .life .beams { --glow: 255 226 160; }
+  .night .life .cool { --glow: 190 240 255; }
+  .night .life .beams::before { --a: 45deg; content: ""; position: absolute; left: 72%; top: 77%; width: 90%; height: 55%; translate: 0 -50%; background: radial-gradient(farthest-side at 0 50%, rgb(var(--glow) / .9), rgb(var(--glow) / .6) 45%, transparent); transform: scale(1, .5) rotate(var(--a)); transform-origin: 0 50%; }
+  .night .life .rear::before { --a: 225deg; left: 26%; top: 54%; }
+}
+@media screen and (min-width: 861px) {
+  .hero3.night::before { content: ""; inset: 0 0 0 40%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%), linear-gradient(#000 56%, transparent 74%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 14%), linear-gradient(#000 56%, transparent 74%); mask-composite: intersect; }
+}
+/* One below the other: the stars begin under the question, and the moon stands beside it */
+@media screen and (max-width: 860px) {
+  .hero3.night { --halo: ellipse 90% 26% at 50% 42%; }
+  .night .hero3-map { --mx: 86%; --my: -1.5rem; --size: 100px; }
+  @media (min-width: 561px) and (max-width: 700px) { .night .hero3-map { --mx: 93%; } }
+  .night .hero3-map::before { content: ""; inset: -20px -40px 0; -webkit-mask: linear-gradient(transparent, #000 26%, #000 56%, transparent 74%); mask: linear-gradient(transparent, #000 26%, #000 56%, transparent 74%); }
+}
+@keyframes dawn { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .falling .seven-night.on { animation: none; } }
+
+/* Only the map, or the top of the home page, fades from day to night: the rest of the page can be used all the while */
+.dusk, .dusk:not(.dusk-under) .site-header { view-transition-name: none; }
+.dusk :is(.wm-stage, .hero3) { view-transition-name: night; }
 ::view-transition-old(night), ::view-transition-new(night) { animation-duration: .8s; }
 ::view-transition { pointer-events: none; }

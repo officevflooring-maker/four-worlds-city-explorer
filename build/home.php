@@ -18,6 +18,10 @@ foreach ($stats as [$n, $l, $u]) $statsH .= '<li><a href="' . $u . '"><strong>' 
 require __DIR__ . '/living.php';
 $life = living_layer();
 $stop = LIFE_ICON;
+$moon = NIGHT_ICON;
+$citySet = fn($name) => implode(', ', array_map(fn($w) => "/assets/cities/$name-$w.webp {$w}w", [640, 900, 1200, 1600]));
+$cityDay = $citySet('seven-worlds-quiet');
+$cityNight = $citySet('seven-worlds-night');
 // Each world's name stands next to its part of the picture: left and top in percent. Phones show the short name.
 $pins = '';
 foreach (['green' => [69, 7], 'heaven' => [15, 20], 'future' => [88, 18], 'medieval' => [50, 26], 'egypt' => [11, 73], 'modern' => [82, 83], 'roman' => [27, 91]] as $w => [$x, $y])
@@ -139,7 +143,8 @@ page('/', [
   'title' => SITE_NAME . ': how cities work, past, present and imagined',
   'desc' => h(SITE_DESC),
   'class' => 'home',
-  'js' => ['life'],
+  'css' => ['night'],
+  'js' => ['dusk', 'life'],
   'body' => <<<HTML
 <section class="hero3">
   <div class="wrap hero3-inner">
@@ -152,11 +157,12 @@ page('/', [
     </div>
     <div class="hero3-map">
       <div class="seven">
-        <img src="/assets/cities/seven-worlds-quiet-900.webp" srcset="/assets/cities/seven-worlds-quiet-640.webp 640w, /assets/cities/seven-worlds-quiet-900.webp 900w, /assets/cities/seven-worlds-quiet-1200.webp 1200w, /assets/cities/seven-worlds-quiet-1600.webp 1600w" sizes="(min-width: 1500px) 890px, (min-width: 1300px) 800px, (min-width: 861px) 60vw, 72vw" width="1600" height="862" alt="One city drawn as a map, with a piece of all seven worlds: streets meet in front of a castle in the middle, with golden palaces and a forest village behind it, a rocket base, a modern town, an amphitheater, and a pyramid by a river" fetchpriority="high" decoding="async">
+        <img src="/assets/cities/seven-worlds-quiet-900.webp" srcset="{$cityDay}" data-night="{$cityNight}" sizes="(min-width: 1500px) 890px, (min-width: 1300px) 800px, (min-width: 861px) 60vw, 72vw" width="1600" height="862" alt="One city drawn as a map, with a piece of all seven worlds: streets meet in front of a castle in the middle, with golden palaces and a forest village behind it, a rocket base, a modern town, an amphitheater, and a pyramid by a river" fetchpriority="high" decoding="async">
         {$life}
         <ul class="pins" aria-label="The seven worlds">{$pins}</ul>
       </div>
       <button type="button" class="life-stop" hidden>{$stop}</button>
+      <button type="button" class="life-stop night-btn" title="The city at night" aria-label="The city at night" hidden>{$moon}</button>
       <p class="seven-note">We built this city in our own City Builder. <a href="{$homeCity}">Open it and change it</a></p>
     </div>
     <div class="hero3-text">

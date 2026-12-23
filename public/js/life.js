@@ -1,4 +1,5 @@
-// The city at the top of the home page, alive: vehicles drive along its two roads and people walk around its blocks.
+// The city at the top of the home page, alive: vehicles drive along its two roads and people walk around its blocks. At
+// night, too (the second part).
 // living_city() in build/living.php has worked out every run, a straight way from one place to another. Each one is a small
 // element that the browser moves on its own (Web Animations), so no script runs while they are on their way. Everyone comes
 // from one small sheet of pictures, which loads after the page.
@@ -33,10 +34,10 @@
   };
   var start = function () {
     life.runs.forEach(function (v) {
-      var r = { row: v[0], col: v[1], steps: v[2], flip: v[3], x: v[4], y: v[5], x2: v[6], y2: v[7], start: v[8], go: v[9], round: v[10], fade: v[11], sway: v[12] };
+      var r = { row: v[0], col: v[1], steps: v[2], x: v[4], y: v[5], x2: v[6], y2: v[7], start: v[8], go: v[9], round: v[10], fade: v[11], sway: v[12] };
       var el = document.createElement('i'), body = el.appendChild(document.createElement('u')), pic = r.steps > 1 ? body.appendChild(document.createElement('b')) : body, a;
-      pic.style.backgroundImage = 'url(' + box.getAttribute('data-sheet') + ')';
-      if (r.flip) body.className = 'flip';
+      el.className = (v[13] || '') + (v[3] ? ' flip' : '');
+      pic.className = 'pic';
       if (r.steps > 1) {
         pic.style.height = life.rows * 100 + '%';
         a = 'translate(0, ' + -100 * r.row / life.rows + '%)';
@@ -53,6 +54,7 @@
       moves.push([a, r]);
     });
     all.forEach(function (a) { a.currentTime = NOW; });
+    box.style.setProperty('--sheet', 'url(' + box.getAttribute('data-sheet') + ')');
     box.style.webkitMaskImage = box.style.maskImage = 'url(' + box.getAttribute('data-mask') + ')';
     box.classList.add('on');
     button.hidden = false;
@@ -81,4 +83,46 @@
     });
   };
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+})();
+
+// Night: the moon button makes the whole top of the page dark. The city and the sheet with everyone who moves are other
+// pictures then (tools/make-classroom-pictures.sh home), which load at the first need.
+(function () {
+  'use strict';
+  var stage = document.querySelector('.hero3'), button = stage && stage.querySelector('.night-btn');
+  if (!button || !window.Dusk) return;
+  var dusk = Dusk(stage, 'a, button'), day = stage.querySelector('.seven > img'), box = stage.querySelector('.life'), late = null, night = false;
+  var load = function () {
+    if (late) return;
+    late = document.createElement('img');
+    late.className = 'seven-night';
+    late.alt = '';
+    late.sizes = day.sizes;
+    late.addEventListener('load', function () { late.classList.add('on'); });
+    late.addEventListener('animationend', function () { stage.classList.remove('falling'); });
+    late.srcset = day.getAttribute('data-night');
+    day.after(late);
+    var sheet = new Image();
+    sheet.addEventListener('load', function () { box.style.setProperty('--night', 'url(' + sheet.src + ')'); box.classList.add('late'); });
+    sheet.src = box.getAttribute('data-night');
+  };
+  // It gets dark, and then the lights go on (slowly: when the button was pressed).
+  var set = function (slowly) {
+    if (night) load();
+    stage.classList.toggle('night', night);
+    stage.classList.toggle('falling', night && slowly);
+    button.setAttribute('aria-pressed', String(night));
+    button.title = night ? 'Back to day' : 'The city at night';
+  };
+  ['pointerenter', 'focus'].forEach(function (what) { button.addEventListener(what, load); });
+  button.addEventListener('click', function () {
+    night = !night;
+    dusk.keep(night);
+    dusk.fade(function () { set(true); });
+  });
+  // Back from a map or the City Builder, where the night may have begun or ended
+  window.addEventListener('pageshow', function (e) { if (e.persisted && dusk.kept() !== night) { night = !night; set(false); } });
+  night = dusk.kept();
+  set(false);
+  button.hidden = false;
 })();

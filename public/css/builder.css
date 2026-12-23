@@ -544,7 +544,7 @@ html.b-locked { overflow: hidden; }
   .night:has(> .b-mybtn:not([hidden]))::before { --moon: calc(100% - 5.2rem); --moony: 4.2rem; }
 }
 /* Only the map fades from day to night: the rest of the page can be used all the while */
-.dusk, .dusk .site-header { view-transition-name: none; }
+.dusk, .dusk:not(.dusk-under) .site-header { view-transition-name: none; }
 .dusk .b-stage { view-transition-name: night; }
 ::view-transition-old(night), ::view-transition-new(night) { animation-duration: .8s; }
 ::view-transition { pointer-events: none; }

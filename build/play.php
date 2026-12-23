@@ -440,7 +440,7 @@ page('/play/city-builder/', [
   'class' => 'play builder-page',
   'og' => 'city-builder', 'ogAlt' => 'Three cities made in the free City Builder: a castle town, a Roman town and a Mars base',
   'css' => ['builder'],
-  'js' => ['builder'],
+  'js' => ['dusk', 'builder'],
   'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">City builder</li></ol></nav>

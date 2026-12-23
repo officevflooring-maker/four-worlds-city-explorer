@@ -1449,17 +1449,11 @@
     link: copyLink,
     print: function () { window.print(); },
     night: function () {
-      var go = function () { drawNight(true); }, light = state.base === 'heaven', fade;
+      var go = function () { drawNight(true); }, light = state.base === 'heaven';
       late = !late;
       store.set('atlas.night', late);
       // The day fades into the night. Then the windows light up, one after another.
-      if (fading || calm.matches || light || !document.startViewTransition) { if (fading) fading.skipTransition(); go(); }
-      else {
-        document.documentElement.classList.add('dusk');
-        fade = fading = document.startViewTransition(go);
-        fade.ready.catch(function () {});
-        fade.finished.then(function () { fading = null; document.documentElement.classList.remove('dusk'); });
-      }
+      if (dusk) dusk.fade(go, light); else go();
       if (late && light) card(null, '“There will be no more night in the city, and they will have no need for the light of a lamp or of the sun. For the Lord God will shine on them, and they will reign forever and ever.” (Revelation 22:5)', undefined, '“There will be no more night in the city …” (Revelation 22:5)');
       else say(late ? 'Night falls. The windows light up, and the cars turn on their headlights.' : 'Good morning! The sun is up again.');
     },
@@ -1532,7 +1526,8 @@
 
   // ---------- Night: a dark sky, lit windows, street lights and headlights ----------
   // late: the button is on; night: it is dark on the map. With the Heavenly City as the ground it never is (Revelation 22:5).
-  var stage = $('.b-stage'), nightBtn = $('[data-act="night"]'), late = store.get('atlas.night', false) === true, night = false, darkEl = null, fading = null;
+  var stage = $('.b-stage'), nightBtn = $('[data-act="night"]'), late = store.get('atlas.night', false) === true, night = false, darkEl = null;
+  var dusk = window.Dusk && Dusk(nightBtn.parentNode, 'button:not(.bcell)');
   var LAMP = { modern: '255,206,130', green: '255,206,120', future: '140,225,255', heaven: '255,240,205' };      // the color of the lights; the other worlds have torches and lanterns
   var lightsOf = function (p, t) { return t > 1 ? p.lights2 : p.lights; };
   // How much of the headlight beams fits on the map in front of a vehicle that faces way t at (x, y).
@@ -1591,19 +1586,6 @@
     spots.forEach(function (s) { shine(s, [.24, .17, .06, 0].map(function (a) { return 'rgba(' + s[4] + ',' + a * s[3] + ')'; })); });
     return cv;
   };
-  // While the day fades, the map is only a picture that nobody can press. So a press ends the fade, and a click that fell
-  // through it goes to the button that lies there. (When a finger lifts, the browser looks again by itself.)
-  var missed = null;
-  document.addEventListener('pointerdown', function () { missed = fading; if (fading) fading.skipTransition(); }, true);
-  document.addEventListener('click', function (e) {
-    var fade = missed, stage = nightBtn.parentNode;
-    missed = null;
-    if (fade && e.target.contains(stage)) fade.finished.then(function () {
-      var b = document.elementFromPoint(e.clientX, e.clientY);
-      b = b && b.closest('button:not(.bcell)');
-      if (b && stage.contains(b)) b.click();
-    });
-  }, true);
   var drawDark = function () {
     if (!night) { if (darkEl) darkEl.remove(); return; }
     darkEl = darkness(state, 512, darkEl);

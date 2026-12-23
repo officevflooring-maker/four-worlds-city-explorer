@@ -2333,11 +2333,12 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .seven { position: relative; }
 .seven > img { width: 100%; height: auto; }
 /* Everyone who moves through it (life.js). An <i> goes from one place to another; its <u> is one cell of the sheet of
-   pictures, --c wide, with the feet --f down; the <b> of someone on foot is the whole sheet, for their four steps. */
+   pictures (--sheet), --c wide, with the feet --f down; the <b> of someone on foot is the whole sheet, for their four steps. */
 .life { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .6s; pointer-events: none; -webkit-mask: 0 0 / 100% 100% no-repeat; mask: 0 0 / 100% 100% no-repeat; }
 .life.on { opacity: 1; }
 .life i { position: absolute; left: 0; top: 0; width: var(--c); aspect-ratio: 1; margin: calc(var(--f) * -1) 0 0 calc(var(--c) / -2); opacity: 0; }
 .life u { position: absolute; inset: 0; overflow: hidden; background-repeat: no-repeat; }
+.life .pic { background-image: var(--sheet); }
 .life .flip { scale: -1 1; }
 .life b { display: block; width: 400%; background-size: 100% 100%; }
 .life-stop { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--brand); cursor: pointer; }
@@ -2568,6 +2569,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .stats a { justify-content: center; min-height: 44px; }
   .row-sub a, .seven-note a { display: inline-block; padding: .65rem 0; }
 }
+/* the link under the city on its own line, where there is no room for it beside the two buttons */
+@media (max-width: 650px), (min-width: 861px) and (max-width: 1000px) { .seven-note a { display: table; margin-inline: auto; } }
+@media (max-width: 345px) { .seven-note a { translate: -20px 0; } }
 @media (prefers-reduced-motion: reduce) {
   .doors a:hover, .pin:hover, .wcard:hover, .mk-cities a:hover, .gp a:hover, .road a:hover img { transform: none; }
   .wcard:hover .wcard-art { transform: translateX(-50%); }

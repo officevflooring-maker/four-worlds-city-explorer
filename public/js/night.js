@@ -6,12 +6,12 @@
   'use strict';
   var shell = document.querySelector('[data-map]'), button = shell && shell.querySelector('.night-btn');
   if (!button) return;
-  var stage = button.parentNode, map = shell.querySelector('.city'), info = shell.querySelector('.map-info'), about = shell.querySelector('.night-about');
+  if (!window.Dusk) return;
+  var stage = button.parentNode, dusk = Dusk(stage, 'button, label'), map = shell.querySelector('.city'), info = shell.querySelector('.map-info'), about = shell.querySelector('.night-about');
   var world = (/world-(\w+)/.exec(document.body.className) || [])[1], bright = world === 'heaven';
-  var KEY = 'atlas.night', calm = matchMedia('(prefers-reduced-motion: reduce)'), night = false, lit = false, fading = null, card = null, timer = 0;
+  var night = false, lit = false, card = null, timer = 0;
   // The color of the lights, and how bright the street lights at the crossings are; the other worlds have only torches and lanterns.
   var LAMP = { modern: ['255,206,130', .8], green: ['255,206,120', .3], future: ['140,225,255', .8] }[world] || ['255,176,86', 0];
-  var kept = function () { try { return JSON.parse(localStorage.getItem(KEY)) === true; } catch (e) { return false; } };
 
   // The dark over the ground, seen from above: light falls out of the windows and from the street lights. The curb of the
   // Robotic Future is a light itself, so there the dark ends at the street.
@@ -69,15 +69,14 @@
     }
     map.append(box);
   };
-  var set = function (on, slowly) {
-    night = on;
-    if (on && !lit) light();
-    shell.classList.toggle('night', on);
-    shell.classList.toggle('falling', on && slowly);
+  var set = function (slowly) {
+    if (night && !lit) light();
+    shell.classList.toggle('night', night);
+    shell.classList.toggle('falling', night && slowly);
     clearTimeout(timer);
-    if (on && slowly) timer = setTimeout(function () { shell.classList.remove('falling'); }, 2600);
-    button.setAttribute('aria-pressed', String(on));
-    button.title = on ? 'Back to day' : 'The city at night';
+    if (night && slowly) timer = setTimeout(function () { shell.classList.remove('falling'); }, 2600);
+    button.setAttribute('aria-pressed', String(night));
+    button.title = night ? 'Back to day' : 'The city at night';
   };
 
   // The card about nights here stays until you stop at a place on the map (the pointer has to cross the map to get to the
@@ -113,35 +112,18 @@
       timer = setTimeout(function () { stage.classList.remove('glory'); }, 4000);
       return;
     }
-    var on = !night, go = function () { set(on, true); };
-    try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
-    tell(on && !map.classList.contains('hunting'));
+    night = !night;
+    dusk.keep(night);
+    tell(night && !map.classList.contains('hunting'));
     // The day fades into the night. Then the windows light up. (In full screen it changes at once.)
-    if (fading || calm.matches || document.fullscreenElement || !document.startViewTransition) { if (fading) fading.skipTransition(); go(); return; }
-    document.documentElement.classList.add('dusk');
-    var fade = fading = document.startViewTransition(go);
-    fade.ready.catch(function () {});
-    fade.finished.then(function () { if (fading === fade) fading = null; document.documentElement.classList.remove('dusk'); });
+    dusk.fade(function () { set(true); }, !!document.fullscreenElement);
   };
   button.addEventListener('click', press);
-  // While the day fades, the map is only a picture that nobody can press. So a press ends the fade, and a click that fell
-  // through it goes to the button that lies there. (When a finger lifts, the browser looks again by itself.)
-  var missed = null;
-  document.addEventListener('pointerdown', function () { missed = fading; if (fading) fading.skipTransition(); }, true);
-  document.addEventListener('click', function (e) {
-    var fade = missed;
-    missed = null;
-    if (fade && e.target.contains(stage)) fade.finished.then(function () {
-      var b = document.elementFromPoint(e.clientX, e.clientY);
-      b = b && b.closest('button, label');
-      if (b && stage.contains(b)) b.click();
-    });
-  }, true);
-  // Back from the City Builder, where the night may have begun or ended
-  window.addEventListener('pageshow', function (e) { if (e.persisted && !bright && kept() !== night) set(!night); });
+  // Back from the home page or the City Builder, where the night may have begun or ended
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !bright && dusk.kept() !== night) { night = !night; set(false); } });
 
   button.hidden = false;
   if (bright) return;
-  button.setAttribute('aria-pressed', 'false');
-  if (kept()) set(true);
+  night = dusk.kept();
+  set(false);
 })();
