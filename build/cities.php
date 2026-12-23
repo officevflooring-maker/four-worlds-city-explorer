@@ -3,32 +3,71 @@
 // the teacher guides (build/teach.php, build/teachpages.php), the challenge cards (build/classroom.php) and the scripts
 // tools/make-classroom-pictures.sh (pictures of the cities) and tools/challenge-qr.py (a QR code for each challenge).
 
-// id => [title, text, goals, picture, how hard, a question to talk about]. The id is the end of the challenge's link,
+// id => [title, text, goals, how hard, a question to talk about, the text in a few words, the small town in its picture (a code
+// for /play/city-builder/#city=CODE)]. The id is the end of the challenge's link,
 // /play/city-builder/#challenge=ID, which teachers share and QR codes hold: never change one.
-// Goals: ['needs', n] needs met, ['only', world] every piece from one world, ['every', n] buildings from each world,
-// ['max', n] buildings at most, ['nature', n] squares with trees, grass or green places, ['water', n] squares of water.
+// Goals (goal() in public/js/builder.js checks them): ['needs', n] needs met, ['only', world] every piece from one world,
+// ['every', n] buildings from each world, ['max', n] buildings at most, ['nature', n] squares with trees, grass or green
+// places, ['water', n] squares of water, ['homes', n], ['people', n] and ['cars', n] (vehicles) at least, ['street'] every
+// home next to a road, ['near', n] food, learning and nature at most n squares from every home, ['river', n] a river of n
+// squares, ['across'] a river from edge to edge, ['bridges', n] bridges over it, ['dry'] no home next to water, ['ring', n]
+// buildings inside a ring of roads, ['nocars'] no roads and no vehicles.
 const CHALLENGES = [
-  'roman-town'   => ['A Roman town', 'Use only pieces from Ancient Rome and meet all ten needs.', [['only', 'roman'], ['needs', 10]], 'roman/forum',
-    'Easy', 'How does water reach your town, and who is it for?'],
-  'mars-base'    => ['A base on Mars', 'Use only Robotic Future pieces and meet all ten needs.', [['only', 'future'], ['needs', 10]], 'future/pressurized-rover',
-    'Easy', 'Which building would you send first, and why?'],
-  'nile-town'    => ['A town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs.', [['only', 'egypt'], ['needs', 10]], 'egypt/pyramid',
-    'Easy', 'Why did most people in ancient Egypt live close to the river?'],
-  'castle-town'  => ['A castle town', 'Use only Medieval Kingdom pieces and meet all ten needs.', [['only', 'medieval'], ['needs', 10]], 'medieval/royal-castle',
-    'Easy', 'Who lives in the castle, and who lives around it? What do they need from each other?'],
-  'heaven-city'  => ['A heavenly city', 'Use only Heavenly City pieces and meet all ten needs.', [['only', 'heaven'], ['needs', 10]], 'heaven/pearl-gate',
-    'Easy', 'Read Revelation 21 and 22. Which of your pieces does the Bible describe?'],
-  'small-village'=> ['A small village', 'Meet all ten needs with eight buildings or fewer. Trees and ground do not count.', [['needs', 10], ['max', 8]], 'modern/single-family-house',
-    'Tricky', 'Which buildings meet two needs at once? Can you do it with only four?'],
-  'green-city'   => ['A green city', 'Meet all ten needs and give nature at least ten squares.', [['needs', 10], ['nature', 10]], 'modern/community-garden',
-    'Medium', 'Where would trees help people most on a hot day?'],
-  'waterfront'   => ['A waterfront city', 'Add at least four squares of water and meet all ten needs.', [['water', 4], ['needs', 10]], 'roman/lighthouse',
-    'Medium', 'What is good about living by the water? What could go wrong?'],
-  'time-travel'  => ['Time travel town', 'Use at least two buildings from every world and meet all ten needs.', [['every', 2], ['needs', 10]], 'roman/chariot',
-    'Tricky', 'Which need looks most different from world to world?'],
-  'forest-city'  => ['A green forest city', 'Use only Green World pieces. Which need is hardest? Try to meet nine.', [['only', 'green'], ['needs', 9]], 'green/treetop-village',
-    'Medium', 'Which need is missing? What would you invent to meet it?'],
+  'roman-town' => ['A Roman town', 'Use only pieces from Ancient Rome and meet all ten needs.', [['only', 'roman'], ['needs', 10]],
+    'Easy', 'How does water reach your town, and who is it for?', 'Only Roman pieces',
+    'r3;ramphitheater.rforum.rolive-tree.r~road.r~road+rchariot.r~road.rdomus.rolive-tree.r~plaza+rpeople-2'],
+  'castle-town' => ['A castle town', 'Use only Medieval Kingdom pieces and meet all ten needs.', [['only', 'medieval'], ['needs', 10]],
+    'Easy', 'Who lives in the castle, and who lives around it? What do they need from each other?', 'Only medieval pieces',
+    'k3;kroyal-castle.ktown-house.koak-tree.k~road.k~road+khorse-and-rider.k~road.kpeasant-cottage.k~plaza+kvillage-well.koak-tree'],
+  'nile-town' => ['A town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs.', [['only', 'egypt'], ['needs', 10]],
+    'Easy', 'Why did most people in ancient Egypt live close to the river?', 'Only Egyptian pieces',
+    'g3;gpyramid.gdate-palm.gfamily-house.g~road.g~road+gcamel.g~road.g~water.g~water+gsailing-boat.g~water'],
+  'mars-base' => ['A base on Mars', 'Use only Robotic Future pieces and meet all ten needs.', [['only', 'future'], ['needs', 10]],
+    'Easy', 'Which building would you send first, and why?', 'Only Future pieces',
+    'f3;flaunch-pad.fcivic-dome.flight-tree.f~road.f~road+fpressurized-rover.f~road.finflatable-habitat.fgreenhouse-dome.f~plaza+fpeople-1'],
+  'heaven-city' => ['A heavenly city', 'Use only Heavenly City pieces and meet all ten needs.', [['only', 'heaven'], ['needs', 10]],
+    'Easy', 'Read Revelation 21 and 22. Which of your pieces does the Bible describe?', 'Only Heavenly City pieces',
+    'h3;hpalace-of-light.hpearl-gate.hgolden-tree.h~road.h~road+hgolden-chariot.h~road.hgolden-tree.h~plaza+hpeople-1.hgarden-villa'],
+  'forest-city' => ['A green forest city', 'Use only Green World pieces. Which need is hardest? Try to meet nine.', [['only', 'green'], ['needs', 9]],
+    'Medium', 'Which need is missing? What would you invent to meet it?', 'Only Green World pieces',
+    'e3;etreetop-village.eblossom-tree.emushroom-cottage.e~road.e~road+edeer-sleigh.e~road.ehillside-home.e~grass+epeople-1.eblossom-tree'],
+  'green-city' => ['A green city', 'Meet all ten needs and give nature at least ten squares.', [['needs', 10], ['nature', 10]],
+    'Medium', 'Where would trees help people most on a hot day?', '10 squares of nature',
+    'm3;mapartment-building.mstreet-tree.mpark-pond.mstreet-tree.m~grass+mpeople-3.mstreet-tree.mcommunity-garden.mstreet-tree.mplayground'],
+  'waterfront' => ['A waterfront city', 'Add at least four squares of water and meet all ten needs.', [['water', 4], ['needs', 10]],
+    'Medium', 'What is good about living by the water? What could go wrong?', '4 squares of water',
+    'm3;msuburban-house.mapartment-building.mstreet-tree.m~plaza+mpeople-1.m~water.m~water.rlighthouse.m~water+gsailing-boat.m~water'],
+  'small-village' => ['A small village', 'Meet all ten needs with eight buildings or fewer. Trees and ground do not count.', [['needs', 10], ['max', 8]],
+    'Tricky', 'Which buildings meet two needs at once? Can you do it with only four?', '8 buildings at most',
+    'm3;kwindmill.m~grass.mschool.m~grass.m~plaza+kvillage-well.m~grass.msingle-family-house.m~grass+mpeople-4.mstreet-tree'],
+  'time-travel' => ['Time travel town', 'Use at least two buildings from every world and meet all ten needs.', [['every', 2], ['needs', 10]],
+    'Tricky', 'Which need looks most different from world to world?', '2 buildings from every world',
+    'k3;mskyscraper.flaunch-pad.gpyramid.kroyal-castle.k~road+rchariot.ramphitheater.etreetop-village.k~grass+kpeople-1.hgolden-tree'],
+  'home-street' => ['Homes on a street', 'Build at least eight homes, each one next to a road, and meet all ten needs.', [['homes', 8], ['street'], ['needs', 10]],
+    'Easy', 'Who needs to reach your home by road? Think of a fire truck.', '8 homes, each by a road',
+    'm3;msingle-family-house.msuburban-house.molder-home.m~road.m~road+mfamily-car.m~road.msuburban-house.msingle-family-house.mstreet-tree'],
+  'no-cars' => ['A city without cars', 'Use no roads and no vehicles, bring at least eight people and meet all ten needs.', [['nocars'], ['people', 8], ['needs', 10]],
+    'Easy', 'How would people move heavy things, like a bed?', 'No roads, 8 people',
+    'm3;mcultural-center.mcorner-store.mstreet-tree.mmixed-use-building.mplaza-fountain.m~plaza+mpeople-1.m~plaza+mpeople-2.m~plaza+mpeople-6.m~plaza+mpeople-4'],
+  'two-bridges' => ['Two bridges', 'Make a river all the way across the map, with two bridges over it. Meet all ten needs.', [['across'], ['bridges', 2], ['needs', 10]],
+    'Medium', 'What happens in a city when its only bridge has to close?', 'Over one long river',
+    'm5;msuburban-house.m~road.mstreet-tree.m~road.mapartment-building.mstreet-tree.m~road+mtaxi!1.msingle-family-house.m~road.mstreet-tree.m~water.m~road.m~water.m~road.m~water.molder-home.m~road.mstreet-tree.m~road+mfamily-car!3.msuburban-house.mstreet-tree.m~road.mcorner-store.m~road.mstreet-tree'],
+  'flood-safe' => ['Safe from floods', 'Build a river of at least six squares, with no home next to it. Meet all ten needs.', [['river', 6], ['dry'], ['needs', 10]],
+    'Medium', 'What could stand by the river instead of homes?', 'No home by the river',
+    'm3;msingle-family-house.msuburban-house.mstreet-tree.molder-home.mstreet-tree.m~water.mstreet-tree.m~water.m~water'],
+  'ring-road' => ['A ring road', 'Build a road all the way around at least six buildings. Add four vehicles and meet all ten needs.', [['ring', 6], ['cars', 4], ['needs', 10]],
+    'Medium', 'Some big cities have a ring road around them. What is it good for?', 'A road all the way around',
+    'm4;m~road.m~road+mtaxi.m~road.m~road.m~road.mskyscraper.mapartment-building.m~road+mfamily-car!1.m~road+mdelivery-van!3.mstreet-tree.mpark-pond.m~road.m~road.m~road.m~road+mpickup-truck!2.m~road'],
+  'walking-city' => ['A walking city', 'Give each of your six homes food, learning and nature three squares away or closer. Meet all ten needs.', [['homes', 6], ['near', 3], ['needs', 10]],
+    'Tricky', 'What can you walk to from your home? What do you wish was closer?', 'Everything near home',
+    'm3;mschool.mapartment-building.mstreet-tree.mcorner-store.m~plaza+mpeople-1.m~plaza+mpeople-4.msuburban-house.m~plaza+mpeople-2.mplayground'],
 ];
+const CHALLENGE_STARS = ['Easy' => 1, 'Medium' => 2, 'Tricky' => 3];
+// A challenge's small picture, on nothing (tools/make-classroom-pictures.sh challenges).
+function challenge_img($id, $attrs = 'loading="lazy"') {
+  if (!is_file(PUB . "/assets/challenges/$id.webp")) fwrite(STDERR, "no picture of the challenge $id: run tools/make-classroom-pictures.sh challenges\n");
+  return '<img src="/assets/challenges/' . $id . '.webp" width="360" height="214" alt="" decoding="async" ' . $attrs . '>';
+}
 // slug => [name, what it is, one line, alt text of its picture, its code for /play/city-builder/#city=CODE]. The pictures
 // are public/assets/cities/<slug>-*.webp. Riverside is also the example in the guide "Design a city project".
 const EXAMPLE_CITIES = [

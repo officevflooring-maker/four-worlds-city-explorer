@@ -643,6 +643,18 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .day { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: .9rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .day img { width: 84px; height: 84px; object-fit: contain; }
+/* A challenge of the City Builder: its small town beside the text, on a wide screen on top of it, three or two in a row */
+.day-chal { display: block; }
+.day-chal img { float: left; width: 132px; height: auto; margin: .1rem .8rem .2rem 0; }
+.day-link.chal-open { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.day h3 .tag i { margin-left: .3em; color: #b7791f; font-style: normal; letter-spacing: .1em; }
+@media screen and (min-width: 641px) {
+  .days-chal { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .day-chal { display: flex; flex-direction: column; }
+  .day-chal img { float: none; align-self: center; width: 100%; max-width: 230px; margin: 0 0 .5rem; }
+  .day-chal > div { flex: 1; display: flex; flex-direction: column; }
+  .day-link.chal-open { margin-top: auto; padding-top: .3rem; }
+}
 .day h3 { margin: 0 0 .3rem; font-size: 1.12rem; }
 .day h3 .tag { display: block; margin: 0; font-family: var(--sans); }
 .day p { margin: 0 0 .3rem; font-size: .98rem; line-height: 1.5; }
@@ -656,7 +668,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .job .job-ask { margin: 0; color: var(--accent); font-weight: 600; }
 .day .job-ask { color: var(--accent); font-weight: 600; }
 .chal-open { margin-top: .6rem; }
-.day-link.chal-open a { padding: .45rem .95rem; }
+.day-link.chal-open a { display: inline-flex; align-items: center; padding: .45rem .95rem; }
 .trio .place-art .sheet-pic { max-height: 110px; box-shadow: 0 2px 7px rgb(20 32 57 / .2); }
 .trio + p { margin-top: 1rem; }
 /* "Print it": a small picture of each printable that goes with the guide. */
@@ -732,6 +744,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .day, .job { break-inside: avoid; }
   .day { grid-template-columns: 60px minmax(0, 1fr); padding: .5rem .7rem; }
   .day img { width: 60px; height: 60px; }
+  .day-chal img { width: 100px; height: auto; }
   .job img { width: 70px; height: 80px; }
   .need-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); break-inside: avoid; padding: .5rem .8rem; }
   .era-pic { max-width: 84px; }
@@ -1360,11 +1373,12 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .cut-cards b { font: 700 1.1rem/1.2 var(--serif); }
 .cut-cards em { color: #23396b; font-style: normal; font-weight: 700; }
 .chal-cut { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.chal-cut li { display: grid; grid-template-columns: 78px minmax(0, 1fr) 128px; align-items: center; gap: .4rem; padding: .7rem .4rem .7rem .6rem; text-align: left; }
-.chal-cut img { width: 78px; height: 110px; }
-.chal-cut .qr { width: 128px; height: 128px; }
-.chal-cut p { margin: 0; font-size: .9rem; line-height: 1.35; }
-.chal-cut b { display: block; margin-bottom: .2rem; }
+/* 16 on one page: a code is one inch wide, big enough for a phone or tablet to read */
+.chal-cut li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 90px; align-items: center; gap: .45rem; padding: .1rem .3rem; text-align: left; }
+.chal-cut img { width: 92px; height: auto; }
+.chal-cut .qr { width: 90px; height: 90px; }
+.chal-cut p { margin: 0; font-size: .77rem; line-height: 1.2; }
+.chal-cut b { display: block; margin-bottom: .1rem; font-size: .98rem; line-height: 1.1; }
 .rubric { width: 100%; border-collapse: collapse; table-layout: fixed; margin: .6rem 0 1.2rem; font-size: .92rem; line-height: 1.35; }
 .rubric th, .rubric td { border: 1px solid #999; padding: .5rem; text-align: left; vertical-align: top; }
 .rubric thead th { background: #f4f1ea; }
@@ -1431,8 +1445,10 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .design-top { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .cut-cards img { width: 90px; height: 90px; }
   .chal-cut { grid-template-columns: minmax(0, 1fr); }
-  .chal-cut img { width: 78px; }
-  .chal-cut .qr { width: 128px; height: 128px; }
+  .chal-cut li { grid-template-columns: 96px minmax(0, 1fr) 96px; padding: .4rem; }
+  .chal-cut p { font-size: .88rem; line-height: 1.3; }
+  .chal-cut img { width: 96px; height: auto; }
+  .chal-cut .qr { width: 96px; height: 96px; }
   .sheet:has(.rubric) { overflow-x: auto; }
   .rubric { width: 640px; }
   .sheet { padding: 1.2rem 1rem; }

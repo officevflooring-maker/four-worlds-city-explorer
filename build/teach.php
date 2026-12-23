@@ -246,11 +246,11 @@ $TEACH = [
 ],
 
 'city-builder-challenges' => [
-  'title' => '10 City Building Challenges for Students: Free Online Game',
-  'h1' => '10 city building challenges for students',
-  'desc' => 'Ten city building challenges for students, from a Roman town to a base on Mars. Share each one by link or QR code. Free online city builder, no accounts.',
+  'title' => '16 City Building Challenges for Students: Free Online Game',
+  'h1' => '16 city building challenges for students',
+  'desc' => 'Sixteen city building challenges for students, from a Roman town to a city without cars. Share each one by link or QR code. Free online city builder, no accounts.',
   'kind' => 'Online activity', 'grades' => '2-8', 'time' => 'One class period', 'subjects' => 'Social studies, city planning',
-  'quick' => 'Each challenge opens in our free City Builder with a goal, such as a Roman town or a base on Mars that meets all ten needs of a city. A checklist shows what is still missing. Share a challenge by link or QR code, and students can start building. They need no account.',
+  'quick' => 'Each challenge opens in our free City Builder with a goal, such as a Roman town, a base on Mars or two bridges over one long river. A checklist shows what is still missing, and orange signs on the map show what to fix. Share a challenge by link or QR code, and students can start building. They need no account.',
   'og' => 'city-builder', 'ogAlt' => 'A castle town, a Roman town and a Mars base made in the free City Builder',
   'pin' => 'medieval/royal-castle',
   'hero' => ['three-cities', 'Three cities drawn as maps: a Roman town, a castle town and a Mars base.',
@@ -258,10 +258,11 @@ $TEACH = [
   'next' => ['/teachers/design-a-city-project/', 'Longer project', 'Design a city project', 'takes a week: teams plan a city, build it and present it.'],
   'sections' => [
     ['Build a city from one world', ['challenges' => ['castle-town', 'roman-town', 'nile-town', 'mars-base', 'heaven-city', 'forest-city']]],
+    ['Think like a city planner', ['challenges' => ['home-street', 'no-cars', 'two-bridges', 'flood-safe', 'ring-road', 'walking-city']]],
     ['Mix all seven worlds', ['challenges' => ['green-city', 'waterfront', 'small-village', 'time-travel']]],
     ['How to run it in class', ['ordered' => true, 'list' => [
       'Pick one challenge. Share its link, or print the cards and let students scan the code.',
-      'Give students 15 to 20 minutes to build, alone or in pairs. The goals and the checklist change with every piece.',
+      'Give students 15 to 20 minutes to build, alone or in pairs. The goals and the checklist change with every piece, and an orange sign marks a square that breaks a goal.',
       'Stop once in the middle. Ask what is missing, and show the class that tapping a need lists every piece that meets it.',
       'Students name their city. Then they print it, with three questions to answer, or copy its link and hand that in.',
       'Look at a few cities together and talk about the question on the card.',
@@ -273,8 +274,8 @@ $TEACH = [
     ['What do students need?', 'A computer, a tablet or a phone with a web browser. There is nothing to install.'],
     ['How do students hand in their city?', 'They can print it, save a picture of it, or copy its link and paste it into an assignment. The link opens the same city on any device.'],
     ['What if students share a device?', 'A challenge link starts a new city. The one before it is kept under My cities, in the same browser, so each student can come back to their own.'],
-    ['How long does a challenge take?', 'Plan on one class period: 15 to 20 minutes to build, then time to share and talk. The small village and time travel take the most thought.'],
-    ['What do students learn?', 'What every city needs, from water and homes to safety and nature, and how people met those needs in other times and places. They also learn to plan with limits, as city planners do.'],
+    ['How long does a challenge take?', 'Plan on one class period: 15 to 20 minutes to build, then time to share and talk. The ones marked Tricky take the most thought.'],
+    ['What do students learn?', 'What every city needs, from water and homes to safety and nature, and how people met those needs in other times and places. The planner challenges add streets, bridges, floods and walking. Students also learn to plan with limits, as city planners do.'],
   ],
   'links' => [],
   'sources' => [],
@@ -537,7 +538,7 @@ $TEACH = [
       ['/play/city-builder/', 'Free game', 'Build your own city', 'Start with an empty map, on a computer, tablet or phone.', 'modern/town-hall'],
       ['/play/city-builder/#challenge=small-village', 'Challenge', 'A small village', 'Meet every need with eight buildings or fewer.', 'modern/single-family-house'],
       ['/play/city-builder/#challenge=mars-base', 'Challenge', 'A base on Mars', 'Meet every need with Robotic Future pieces only.', 'future/pressurized-rover'],
-    ]], ['btn' => ['/teachers/city-builder-challenges/', 'See all ten challenges']]],
+    ]], ['btn' => ['/teachers/city-builder-challenges/', 'See all 16 challenges']]],
     ['Print it for your class', [], ['cards' => [
       ['/teachers/worksheets/city-needs-matching/', 'Worksheet', 'Match the city needs', 'Ten places, ten needs and an answer key.', 'egypt/scribe-school'],
       ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'sheets/city-needs-poster'],

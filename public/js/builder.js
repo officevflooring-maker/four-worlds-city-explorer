@@ -137,7 +137,7 @@
   var plain = function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } };
   var cleanName = function (s) { return s.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); };
   var decode = function (s) {
-    var m = /^([grkmefh])(6|8|10)?(r?);([^&]*)(?:&name=([^&]*))?/.exec(s || '');
+    var m = /^([grkmefh])([3-68]|10)?(r?);([^&]*)(?:&name=([^&]*))?/.exec(s || '');      // 3 to 5: the small pictures of the challenges
     if (!m) return null;
     var n = Number(m[2]) || 6;
     var st = fresh(LETTER[m[1]], n, m[2] ? !!m[3] : !!store.get('atlas.roads', false));
@@ -301,7 +301,7 @@
   // Puts a piece's picture in a map tile (also used for the see-through one under the pointer).
   var dress = function (li, p, t, k) {
     var s = p.slot === 'p' ? stand(state, k, p, t) : [0, 0];
-    li.className = 'tile' + (p.kind === 't' ? ' tile-tree' : p.slot === 'p' ? ' walker' : /boat$/.test(p.code) && /~water$/.test(state.cells[k].g) ? ' bob' : '');
+    li.className = 'tile' + (p.kind === 't' ? ' tile-tree' : p.slot === 'p' ? ' walker' + (chal && against(p.code, chal) ? ' bad' : '') : /boat$/.test(p.code) && /~water$/.test(state.cells[k].g) ? ' bob' : '');
     li.style.setProperty('--i', k % N + s[0]);
     li.style.setProperty('--j', Math.floor(k / N) + s[1]);
     if (p.slot === 'p') {
@@ -403,9 +403,18 @@
   var chalDone = store.get('atlas.challenges', {}) || {};
   var chal = store.get('atlas.challenge', null);
   if (!CHAL[chal]) chal = null;
+  var FROM = { egypt: 'Egyptian', roman: 'Roman', medieval: 'medieval', modern: 'Modern Town', green: 'Green World', future: 'Future', heaven: 'Heavenly City' };
+  var NEARBY = ['food', 'learn', 'nature'];                           // what a home needs close by in "A walking city"
+  var gives = function (code, need) { return !!code && pieces[code].needs.indexOf(need) > -1; };
+  // Does this piece break the rule of a challenge: one world only, or no roads and no vehicles?
+  var against = function (code, id) {
+    return !!code && CHAL[id].g.some(function (g) { return g[0] === 'only' ? pieces[code].world !== g[1] : g[0] === 'nocars' && (pieces[code].kind === 'v' || /~road$/.test(code)); });
+  };
+  var next4 = function (k) { return [0, 1, 2, 3].map(function (d) { return beside(k, d); }).filter(function (n) { return n > -1; }); };
+  var touches = function (k, kind) { return groundOf(k) === kind || next4(k).some(function (n) { return groundOf(n) === kind; }); };
   var tally = function () {
-    var t = { all: 0, only: {}, b: 0, per: {}, nature: 0, water: 0 };
-    state.cells.forEach(function (c) {
+    var t = { all: 0, only: {}, b: 0, per: {}, nature: 0, people: 0, cars: 0, homes: [], roads: [], water: [] };
+    state.cells.forEach(function (c, k) {
       var ps = [c.g, c.b, c.p].filter(Boolean).map(function (code) { return pieces[code]; });
       ps.forEach(function (p) {
         t.all++;
@@ -413,53 +422,160 @@
         if (p.kind === 'b') { t.b++; t.per[p.world] = (t.per[p.world] || 0) + 1; }
       });
       if (ps.some(function (p) { return p.needs.indexOf('nature') > -1; })) t.nature++;
-      if (c.g && /~water$/.test(c.g)) t.water++;
+      if (c.p) t[pieces[c.p].kind === 'p' ? 'people' : 'cars']++;
+      if (gives(c.b, 'homes')) t.homes.push(k);
+      if (groundOf(k) === 'road') t.roads.push(k);
+      if (groundOf(k) === 'water') t.water.push(k);
     });
+    t.rivers = rivers(t);
     return t;
   };
+  // Rivers and ponds: squares of water that touch, or run on under a bridge. n: how many squares; over: its bridges, a long
+  // one counted once; across: from one edge of the map to the opposite one.
+  var rivers = function (t) {
+    var span = {}, seen = {}, list = [];
+    t.roads.forEach(function (k) { if (look(state, k, state.cells[k].g).shape === '-bridge') span[k] = 1; });
+    t.water.forEach(function (k) {
+      if (seen[k]) return;
+      var r = { n: 0, over: 0 }, edges = 0, todo = [k], x, i, j, d, to;
+      seen[k] = 1;
+      while (todo.length) {
+        x = todo.pop(); i = x % N; j = Math.floor(x / N);
+        r.n++;
+        edges |= (i ? 0 : 1) | (i < N - 1 ? 0 : 2) | (j ? 0 : 4) | (j < N - 1 ? 0 : 8);
+        for (d = 0; d < 4; d++) {
+          to = beside(x, d);
+          if (span[to]) {
+            if (!seen[to] && !span[beside(to, d % 2 ? 2 : 3)]) r.over++;
+            seen[to] = 1;
+            to = beside(to, d);
+          }
+          if (to > -1 && groundOf(to) === 'water' && !seen[to]) { seen[to] = 1; todo.push(to); }
+        }
+      }
+      r.across = (edges & 3) === 3 || (edges & 12) === 12;
+      list.push(r);
+    });
+    return list;
+  };
+  // The buildings inside a ring of roads: those that a walk from outside the map, also across corners, reaches only over a road.
+  var inside = function () {
+    var seen = {}, todo = [[-1, -1]], at = function (i, j) { return (j + 1) * (N + 2) + i + 1; }, x, a, b;
+    while (todo.length) {
+      x = todo.pop();
+      if (x[0] < -1 || x[1] < -1 || x[0] > N || x[1] > N || seen[at(x[0], x[1])] || codeAt(state, x[0], x[1]).slice(2) === 'road') continue;
+      seen[at(x[0], x[1])] = 1;
+      for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if (a || b) todo.push([x[0] + a, x[1] + b]);
+    }
+    return state.cells.filter(function (c, k) { return c.b && pieces[c.b].kind === 'b' && groundOf(k) !== 'road' && !seen[at(k % N, Math.floor(k / N))]; }).length;
+  };
+  // Goal g: is it met, how far along (and in fewer words, for a phone), and the squares that break it, each with the sign it
+  // gets on the map (the icon of a need, or !). Then icons to show after the words.
   var goal = function (g, t) {
-    var n = g[1];
+    var n = g[1], bad = [], x;
+    var of = function (x, what) { return Math.min(x, n) + ' of ' + n + (what ? ' ' + what : ''); };
+    var sign = function (list, icon) { return list.map(function (k) { return [k, icon || '']; }); };
+    var over = function () { return state.cells.map(function (c, k) { return against(c.g, chal) || against(c.b, chal) ? k : -1; }).filter(function (k) { return k > -1; }); };
     switch (g[0]) {
-      case 'needs': return [metCount >= n, 'Meet ' + n + ' needs (now ' + metCount + ')'];
-      case 'only': return [t.all > 0 && t.only[n] === t.all, 'Only pieces from ' + WORLD[n]];
-      case 'every': return [Object.keys(WORLD).every(function (w) { return (t.per[w] || 0) >= n; }), 'At least ' + n + ' buildings from every world'];
-      case 'max': return [t.b > 0 && t.b <= n, 'No more than ' + n + ' buildings (now ' + t.b + ')'];
-      case 'nature': return [t.nature >= n, 'At least ' + n + ' squares of nature (now ' + t.nature + ')'];
-      case 'water': return [t.water >= n, 'At least ' + n + ' squares of water (now ' + t.water + ')'];
+      case 'needs': return [metCount >= n, of(metCount, 'needs')];
+      case 'only': return [t.all > 0 && t.only[n] === t.all, 'Only ' + FROM[n] + ' pieces', / /.test(FROM[n]) ? 'Only ' + FROM[n] : '', sign(over())];
+      case 'every':
+        x = Object.keys(WORLD).filter(function (w) { return (t.per[w] || 0) >= n; }).length;
+        return [x > 6, x + ' of 7 worlds with ' + n + ' buildings'];
+      case 'max': return [t.b > 0 && t.b <= n, (t.b === 1 ? '1 building' : t.b + ' buildings') + ', ' + n + ' at most'];
+      case 'nature': return [t.nature >= n, of(t.nature, 'squares of nature')];
+      case 'water': return [t.water.length >= n, of(t.water.length, 'squares of water')];
+      case 'homes': return [t.homes.length >= n, of(t.homes.length, 'homes')];
+      case 'people': return [t.people >= n, of(t.people, 'people')];
+      case 'cars': return [t.cars >= n, of(t.cars, 'vehicles')];
+      case 'street':
+        if (!state.roads) bad = t.homes.filter(function (k) { return !touches(k, 'road'); });      // the street grid reaches every square
+        return [t.homes.length > 0 && !bad.length, 'Every home by a road', 'All by a road', sign(bad)];
+      case 'near':
+        t.homes.forEach(function (h) {
+          var far = NEARBY.filter(function (need) {
+            return !state.cells.some(function (c, k) { return (gives(c.b, need) || gives(c.g, need)) && Math.abs(k % N - h % N) + Math.abs(Math.floor(k / N) - Math.floor(h / N)) <= n; });
+          });
+          if (far.length) bad.push([h, far[0]]);
+        });
+        return [t.homes.length > 0 && !bad.length, 'Near every home:', 'Near:', bad, NEARBY];
+      case 'river':
+        x = Math.max.apply(null, [0].concat(t.rivers.map(function (r) { return r.n; })));
+        return [x >= n, of(x, 'squares of river'), 'River: ' + of(x)];
+      case 'across': return [t.rivers.some(function (r) { return r.across; }), 'River all the way across', 'River across'];
+      case 'bridges':
+        x = t.rivers.filter(function (r) { return r.across; });
+        x = (x.length ? x : t.rivers).reduce(function (sum, r) { return sum + r.over; }, 0);
+        return [x >= n, of(x, 'bridges')];
+      case 'dry':
+        bad = t.homes.filter(function (k) { return touches(k, 'water'); });
+        return [t.homes.length > 0 && !bad.length, 'No home by the river', 'No home by it', sign(bad, 'water')];
+      case 'ring':
+        x = inside();
+        if (!x) bad = t.roads.filter(function (k) { return next4(k).filter(function (m) { return groundOf(m) === 'road'; }).length < 2; });
+        return [x >= n, of(x, 'buildings inside'), of(x, 'inside'), sign(bad)];
+      case 'nocars':
+        return [t.all > 0 && !t.roads.length && !t.cars && !state.roads, state.roads ? 'Turn the street grid off' : 'No roads or vehicles', state.roads ? 'Street grid off' : 'No roads or cars', sign(over())];
     }
     return [false, ''];
   };
-  var goalsEl = $('.b-goals');
+  var goalsEl = $('.b-goals'), signsEl = city.appendChild(document.createElement('ul')), signsNow = '';
+  signsEl.className = 'city-signs';
+  signsEl.setAttribute('aria-hidden', 'true');
+  // An orange sign over every square that breaks a goal. People and vehicles carry their own (dress), since they move.
+  var drawSigns = function (list) {
+    all('.city-tiles > .walker').forEach(function (li) { var c = state.cells[li.getAttribute('data-k')]; if (li !== ghost && c) li.classList.toggle('bad', !!chal && against(c.p, chal)); });
+    var key = N + '|' + list.map(function (x) { return x + (state.cells[x[0]].b ? 'b' : ''); }).join('|');
+    if (key === signsNow) return;
+    signsNow = key;
+    signsEl.textContent = '';
+    list.forEach(function (x) {
+      var li = signsEl.appendChild(document.createElement('li'));
+      li.style.setProperty('--i', x[0] % N);
+      li.style.setProperty('--j', Math.floor(x[0] / N));
+      if (state.cells[x[0]].b) li.className = 'high';
+      li.innerHTML = x[1] ? '<svg class="ni"><use href="#n-' + x[1] + '"/></svg>' : '!';
+    });
+  };
+  // One goal in the bar over the map.
+  var goalLine = function (r, tens) {
+    var li = document.createElement('li'), bad = r[3] || [], broken = bad.length || (!r[0] && !!$('.walker.bad:not(.ghost)'));
+    var add = function (cls, text) { var x = li.appendChild(document.createElement('span')); x.className = cls; x.textContent = text; return x; };
+    li.className = (r[0] ? 'met' : r[3] && broken ? 'bad' : '') + (tens ? ' g-tens' : '');
+    if (r[2]) { add('g-long', r[1]); add('g-short', r[2]); } else add('', r[1]);
+    if (r[4]) {
+      add('g-icons', '').innerHTML = r[4].map(function (need) { return '<svg class="ni" aria-hidden="true"><use href="#n-' + need + '"/></svg>'; }).join('');
+      add('sr-only', ' ' + r[4].map(function (need) { return NEED[need].toLowerCase(); }).join(', '));
+    }
+    add('sr-only', r[0] ? ' (done)' : ' (not yet' + (bad.length ? ', look at ' + bad.slice(0, 3).map(function (x) { return 'square ' + (x[0] % N + 1) + ', ' + (Math.floor(x[0] / N) + 1); }).join('; ') : '') + ')');
+    return li;
+  };
+  var doneCount = function () { return Object.keys(chalDone).filter(function (id) { return CHAL[id]; }).length; };
   var drawChallenge = function () {
     all('.chal').forEach(function (b) {
       var id = b.dataset.chal;
       b.setAttribute('aria-pressed', String(id === chal));
       b.classList.toggle('done', !!chalDone[id]);
     });
-    $('.chal-n').textContent = Object.keys(chalDone).filter(function (id) { return CHAL[id]; }).length;
+    $('.chal-n').textContent = doneCount();
     goalsEl.hidden = !chal;
     root.classList.toggle('has-goals', !!chal);
-    if (!chal) return;
-    var c = CHAL[chal], t = tally(), ok = true, ul = $('.chal-goals');
+    if (!chal) { drawSigns([]); return; }
+    var c = CHAL[chal], t = tally(), ul = $('.chal-goals'), pic = $('.chal-pic'), from = $('.chal[data-chal="' + chal + '"] img');
+    var list = c.g.map(function (g) { return goal(g, t); }), won = list.every(function (r) { return r[0]; });
     $('.chal-title').textContent = c.t;
+    if (pic && from && pic.getAttribute('src') !== from.getAttribute('src')) pic.src = from.getAttribute('src');
+    drawSigns([].concat.apply([], list.map(function (r) { return r[3] || []; })));
     ul.textContent = '';
-    c.g.forEach(function (g) {
-      var r = goal(g, t), li = document.createElement('li'), st = document.createElement('span');
-      li.className = r[0] ? 'met' : '';
-      li.textContent = r[1];
-      st.className = 'sr-only';
-      st.textContent = r[0] ? ' (done)' : ' (not yet)';
-      li.appendChild(st);
-      ul.appendChild(li);
-      ok = ok && r[0];
-    });
-    goalsEl.classList.toggle('won', ok);
-    if (ok && !opening && !chalDone[chal]) {
+    if (won) ul.appendChild(goalLine([true, 'Challenge complete!', 'Complete!']));
+    else list.forEach(function (r, k) { ul.appendChild(goalLine(r, c.g[k][0] === 'needs' && c.g[k][1] === needEls.length)); });
+    goalsEl.classList.toggle('won', won);
+    if (won && !opening && !chalDone[chal]) {
       chalDone[chal] = 1;
       store.set('atlas.challenges', chalDone);
       setDone('challenge');
       drawChallenge();
-      setTimeout(function () { say('Challenge complete: ' + c.t + '! Pick another challenge.'); }, 0);
+      setTimeout(function () { say('Challenge complete: ' + c.t + '! That makes ' + doneCount() + ' of ' + Object.keys(CHAL).length + '.'); }, 0);
     }
   };
   var setChallenge = function (id) {
@@ -476,6 +592,14 @@
       showWorld(only[1]);
     }
     say('Challenge: ' + CHAL[chal].d);
+  };
+  // From a link or a QR code a challenge starts with a new city, unless it is already under way. From the list it goes on with
+  // the city on the map, unless that breaks its rule from the start.
+  var startChallenge = function (id, linked) {
+    var kept = !cityEmpty() && (linked ? chal !== id : state.cells.some(function (c) { return [c.g, c.b, c.p].some(function (code) { return against(code, id); }); }));
+    var where = kept && newCity();
+    setChallenge(id);
+    if (where) say('Challenge: ' + CHAL[id].d + ' ' + where);
   };
 
   // ---------- Tools ----------
@@ -1233,11 +1357,14 @@
   };
   var newCity = function () {
     if (cityEmpty()) { say('This city is still empty. Pick a piece, then tap a square.'); return; }
+    // Someone else's city is in My cities only once it has been changed.
+    var where = cities().some(function (x) { return x.id === state.id; }) ? 'Your last city is in My cities.' : 'Undo brings the last city back.';
     remember();
     state = fresh(state.base, state.n, state.roads);
     setName('');
     drawAll(); save();
-    say('A new city. Your last one is in My cities.');
+    say('A new city. ' + where);
+    return where;
   };
   var mineTpl = $('.mine-tpl');
   var drawMine = function () {
@@ -1287,12 +1414,12 @@
       remember();
       state.roads = !state.roads;
       store.set('atlas.roads', state.roads);
-      drawRoads(); drawGround(); save();
+      drawRoads(); drawGround(); drawChallenge(); save();
       say(state.roads ? 'A street around every square. Press Street grid again to hide them.' : 'Street grid off. More room to build.');
     },
     challenges: function () {
       $('.b-chal').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-      $('.chal').focus({ preventScroll: true });
+      ($('.chal:not(.done)') || $('.chal')).focus({ preventScroll: true });
     },
     full: function () { setFull(!full); },
     picture: picture,
@@ -1351,10 +1478,11 @@
     }
     if ((b = hit('.pal-kinds .chip'))) { kind = b.dataset.kind; drawList(); return; }
     if ((b = hit('.chal'))) {
-      setChallenge(chal === b.dataset.chal ? null : b.dataset.chal);
+      if (chal === b.dataset.chal) setChallenge(null); else startChallenge(b.dataset.chal);
       if (chal) root.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
       return;
     }
+    if (hit('.chal-what')) { say('Challenge: ' + CHAL[chal].d); return; }
     if (hit('.chal-stop')) { setChallenge(null); say('Challenge stopped. Your city stays as it is.'); return; }
     if (hit('.b-more')) { openMore(!root.classList.contains('opts-open')); return; }
     if ((b = hit('[data-act]')) && actions[b.dataset.act]) actions[b.dataset.act]();
@@ -1669,16 +1797,10 @@
   };
   load();
   // From a building page (#pick=CODE): show that piece's world and pick it, ready to place.
-  // From a teacher's link or QR code (#challenge=ID): start that challenge with a new city, unless it is already under way.
-  // The city that was on the map stays in My cities.
+  // From a teacher's link or QR code (#challenge=ID): start that challenge.
   var fromPage = function () {
     var m = /#pick=([a-z0-9~-]+)/.exec(location.hash), p = m && pieces[m[1]], c = /#challenge=([a-z-]+)/.exec(location.hash);
-    if (c && CHAL[c[1]]) {
-      var kept = chal !== c[1] && !cityEmpty();
-      if (kept) newCity();
-      setChallenge(c[1]);
-      if (kept) say('Challenge: ' + CHAL[chal].d + ' Your last city is in My cities.');
-    }
+    if (c && CHAL[c[1]]) startChallenge(c[1], true);
     if (!p) return;
     showWorld(p.world);
     setTool(p.code);

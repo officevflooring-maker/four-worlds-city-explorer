@@ -50,15 +50,11 @@
 .tm-lens { position: relative; }
 .tm-lens::before { content: ""; position: absolute; left: calc(50% + 24px); top: calc(50% + 21px); width: 34px; height: 11px; border-radius: 6px; background: linear-gradient(#3a4f86, #23396b); transform: rotate(45deg); transform-origin: 0 50%; }
 .tm-lens img { position: relative; width: 78px; height: 78px; object-fit: cover; border: 6px solid #23396b; border-radius: 50%; background: radial-gradient(circle, #fff 45%, #eef3f8); }
-.tm-build { position: relative; }
-.tm-build::before { content: ""; position: absolute; left: 50%; bottom: -17px; width: 74px; height: 74px; background: #c9d6c2 var(--gd, url(/assets/worlds/modern/ground-grass-256.webp)) 0 0 / 37px; transform: translateX(-50%) scaleY(.5) rotate(45deg); box-shadow: 0 0 0 4px #d9d6cf; }
-.world-egypt .tm-build { --gd: url(/assets/worlds/egypt/ground-grass-256.webp); }   /* each world's own ground */
-.world-roman .tm-build { --gd: url(/assets/worlds/roman/ground-grass-256.webp); }
-.world-medieval .tm-build { --gd: url(/assets/worlds/medieval/ground-grass-256.webp); }
-.world-green .tm-build { --gd: url(/assets/worlds/green/ground-grass-256.webp); }
-.world-future .tm-build { --gd: url(/assets/worlds/future/ground-plaza-256.webp); }
-.world-heaven .tm-build { --gd: url(/assets/worlds/heaven/ground-plaza-256.webp); }
+.tm-build { position: relative; }   /* a thing on a square of grass */
+.tm-build::before { content: ""; position: absolute; left: 50%; bottom: -17px; width: 74px; height: 74px; background: #c9d6c2 url(/assets/worlds/medieval/ground-grass-256.webp) 0 0 / 37px; transform: translateX(-50%) scaleY(.5) rotate(45deg); box-shadow: 0 0 0 4px #d9d6cf; }
 .tm-build img { position: relative; width: 82px; height: 82px; object-fit: contain; }
+@media (min-width: 641px) and (max-width: 860px) { .tm-build::before { bottom: -9px; width: 60px; height: 60px; } }   /* many in a row on a tablet: the grass keeps clear of its neighbors */
+.tm-town img { width: 100%; max-width: 148px; height: auto; }   /* the small town of a City Builder challenge */
 .tm-t { font: 700 .98rem/1.2 var(--serif); }
 .tu-more .lc-kind { position: static; padding: 0; background: none; box-shadow: none; }
 
@@ -139,7 +135,6 @@
   .also .la { flex: none; min-height: 0; height: 118px; }
   .tm-t { font-size: .88rem; }
 }
-@media (min-width: 641px) and (max-width: 860px) { .tm-build::before { bottom: -9px; width: 60px; height: 60px; } }   /* seven in a row on a tablet: the town keeps clear of its neighbors */
 @media (max-width: 640px) {
   .th-head { padding-block: .9rem .8rem; }
   .tts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }

@@ -4,6 +4,7 @@
 #   public/assets/sheets/fact-<world>.webp   the same for one place of each world (FACT_SHEETS in build/teach.php)
 #   public/assets/cities/<city>-*.webp   the City Builder's example cities (EXAMPLE_CITIES in build/cities.php)
 #   public/assets/cities/seven-worlds-*.webp   the city at the top of the home page (HOME_CITY in the same file)
+#   public/assets/challenges/<challenge>.webp   the small town of every City Builder challenge (CHALLENGES in the same file)
 #   public/assets/og/city-builder.jpg   the sharing picture of the City Builder and its challenges
 #   public/assets/og/design-a-city-project.jpg   that guide's sharing picture
 #   public/assets/og/biomimicry-examples.jpg   the sharing picture of /teachers/biomimicry-examples-for-students/
@@ -11,7 +12,7 @@
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 #   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome and ffmpeg with libwebp.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms. Needs php, node, Chrome and ffmpeg with libwebp.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -35,8 +36,9 @@ php -r '
   $catch = "CanvasRenderingContext2D.prototype.fillText=function(){};HTMLCanvasElement.prototype.toBlob=function(f){window.cityPicture=this.toDataURL();f(null)};"
     . "(function(p,fill){p.fillRect=function(x,y,w,h){if(w!==this.canvas.width||h!==this.canvas.height)fill.call(this,x,y,w,h)}})(CanvasRenderingContext2D.prototype,CanvasRenderingContext2D.prototype.fillRect);";
   $draw = fn($name, $code, $png) => ["name" => $name, "path" => "/play/city-builder/#city=" . $code, "w" => 1366, "h" => 700,
-    "init" => $catch, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
+    "init" => "localStorage.setItem(\"atlas.life\",\"false\");" . $catch, "steps" => [["wait" => 900], ["click" => "[data-act=picture]"], ["wait" => 3000], ["save" => $png, "from" => "window.cityPicture"]]];
   if ($what === "all" || $what === "home") $jobs[] = $draw("seven-worlds", HOME_CITY, "seven-worlds.png");
+  if ($what === "all" || $what === "challenges") foreach (CHALLENGES as $id => $c) $jobs[] = $draw("challenge-$id", $c[6], "challenge-$id.png");
   if ($what === "all" || $what === "cities") {
     foreach (EXAMPLE_CITIES as $slug => $c) $jobs[] = $draw($slug, $c[4], "map-$slug.png");
     // three of them with a title, for sharing
@@ -94,7 +96,7 @@ php -r '
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
-mkdir -p public/assets/sheets public/assets/cities
+mkdir -p public/assets/sheets public/assets/cities public/assets/challenges
 for f in public/teachers/worksheets/*/index.html; do
   s="$(basename "$(dirname "$f")")"
   [ -f "$TMP/$s.png" ] || continue
@@ -107,6 +109,12 @@ done
 # the home page's city, cut to its drawing, with nothing behind it
 [ -f "$TMP/seven-worlds.png" ] && for w in 1600 1200 900 640; do
   ffmpeg -nostdin -loglevel error -y -i "$TMP/seven-worlds.png" -vf "crop=1600:862:0:46,scale=$w:-2:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "public/assets/cities/seven-worlds-$w.webp"
+done
+# the challenges, all with the front corner of the ground at the same place, and nothing behind them
+for f in "$TMP"/challenge-*.png; do
+  [ -f "$f" ] || continue
+  s="$(basename "$f" .png)"
+  ffmpeg -nostdin -loglevel error -y -i "$f" -vf "format=rgba,pad=1600:1300:0:1300-ih:color=black@0,crop=1600:950:0:344,scale=360:214:flags=lanczos" -c:v libwebp -quality 82 -compression_level 6 "public/assets/challenges/${s#challenge-}.webp"
 done
 if [ -f "$TMP/map-riverside.png" ]; then
   # every city on the same pale sky, 1600 x 900; the empty strip under it held the words

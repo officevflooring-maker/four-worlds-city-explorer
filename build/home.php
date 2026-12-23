@@ -75,7 +75,7 @@ $teachPick = '';
 foreach ([
   'what-does-a-city-need' => ['What does a city need?', '<span class="gp-needs">' . $needPics . '</span>'],
   'design-a-city-project' => ['Design a city project', $cityPic('riverside', 480, 270)],
-  'city-builder-challenges' => ['10 city building challenges', $cityPic('three-cities', 800, 333)],
+  'city-builder-challenges' => ['16 city building challenges', $cityPic('three-cities', 800, 333)],
   'build-a-roman-aqueduct' => ['Build a Roman aqueduct', img('roman', 'aqueduct', '', '270px', 'loading="lazy"')],
 ] as $s => [$t, $pic])
   $teachPick .= '<li class="gp"><a href="/teachers/' . $s . '/"><span class="gp-art">' . $pic . '</span><span class="tag">' . h($TEACH[$s]['kind']) . ' · Grades ' . h($TEACH[$s]['grades']) . '</span><span class="guide-title">' . h($t) . '</span></a></li>';

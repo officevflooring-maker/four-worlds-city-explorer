@@ -11,7 +11,7 @@ const TEACH_UNITS = [
     ['city-needs-poster', 'city-needs-matching', 'modern-vocabulary', 'modern-word-search', 'hunt', 'build:small-village', 'story']],
   'design' => ['Design a city', 'Design a city', '', 'modern/tower-crane',
     ['design-a-city-project', 'city-builder-challenges', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
-    ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:waterfront', 'build:time-travel']],
+    ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:two-bridges', 'build:walking-city']],
   'egypt' => ['Ancient Egypt', 'Ancient Egypt', 'egypt', 'egypt/pyramid',
     ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
     ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
@@ -55,7 +55,7 @@ const LESSON_CARDS = [
   'urban-planning-for-students' => ['Urban planning for students', 'modern', '*mixed-use-building', 'tower-crane'],
   'explore-your-town-scavenger-hunt' => ['Explore your town: a scavenger hunt', 'modern', 'people-6', '*clock-tower', 'people-3'],
   'design-a-city-project' => ['Design a city project', 'city', 'riverside'],
-  'city-builder-challenges' => ['10 city building challenges', 'city', 'palm-bend'],
+  'city-builder-challenges' => ['16 city building challenges', 'city', 'palm-bend'],
   'fantasy-city-worldbuilding' => ['How to design a fantasy city', 'city', 'fern-hollow'],
   'discussion-questions-what-makes-a-good-city' => ['What makes a good place to live?', 'ask', 'modern/people-5', 'roman/people-5', 'modern/people-3'],
   'free-images-for-classroom' => ['Free images for the classroom', 'frames', 'egypt/pharaohs-palace', 'roman/amphitheater', 'green/blossom-tree'],
@@ -164,7 +164,8 @@ function iso_time($t) {
 }
 // Online activities that go with a guide: [link, name, one line].
 const TEACH_PLAY = [
-  'sustainable-city-project-ideas' => ['/play/city-builder/', 'Build your own city', 'Mix nature, homes and work, then check what the city still needs.'],
+  'urban-planning-for-students' => ['/play/city-builder/#challenge=walking-city', 'Plan a walking city', 'Put food, learning and nature close to every home. The map shows which homes are too far away.'],
+  'sustainable-city-project-ideas' => ['/play/city-builder/#challenge=no-cars', 'Build a city without cars', 'No roads and no vehicles. Can your city still meet all ten needs?'],
   'design-a-mars-colony-project' => ['/play/city-builder/#challenge=mars-base', 'Build a base on Mars', 'Use only Robotic Future pieces and meet all ten needs of a city.'],
   'fantasy-city-worldbuilding' => ['/play/city-builder/', 'Build your own city', 'Lay out a green city, or mix all seven worlds into a new one.'],
   'how-did-castles-work' => ['/play/city-builder/#challenge=castle-town', 'Build a castle town', 'Use only Medieval Kingdom pieces and meet all ten needs of a city.'],
@@ -240,13 +241,12 @@ function project_jobs() {
 function challenge_cards($ids) {
   $out = '';
   foreach ($ids as $id) {
-    [$name, $text, , $pic, $level, $ask] = CHALLENGES[$id];
-    [$w, $s] = explode('/', $pic);
+    [$name, $text, , $level, $ask] = CHALLENGES[$id];
     $link = '/play/city-builder/#challenge=' . $id;
-    $out .= '<section class="day" id="' . $id . '">' . img($w, $s, '', '84px', 'loading="lazy"') . '<div><h3><span class="tag">' . h($level) . '</span> ' . h($name) . '</h3><p>' . h($text) . '</p><p class="job-ask">Talk about it: ' . h($ask) . '</p>'
+    $out .= '<section class="day day-chal" id="' . $id . '">' . challenge_img($id) . '<div><h3><span class="tag">' . h($level) . '<i aria-hidden="true">' . str_repeat('★', CHALLENGE_STARS[$level]) . '</i></span> ' . h($name) . '</h3><p>' . h($text) . '</p><p class="job-ask">Talk about it: ' . h($ask) . '</p>'
       . '<p class="day-link chal-open"><a class="btn btn-sm" href="' . $link . '" aria-label="Open the challenge: ' . h($name) . '">Open</a> <button type="button" class="btn btn-sm btn-quiet" data-copy="' . h(url($link)) . '" aria-label="Copy the link to the challenge: ' . h($name) . '" hidden>Copy link</button></p></div></section>';
   }
-  return '<div class="days">' . $out . '</div>';
+  return '<div class="days days-chal" style="--n:' . (count($ids) % 3 ? 2 : 3) . '">' . $out . '</div>';
 }
 // $page: '' on the City Builder's own page.
 function city_cards($page = '/play/city-builder/') {

@@ -43,8 +43,7 @@ foreach (TEACH_UNITS as $id => [$name, $tab, $w, $pic, $slugs, $more]) {
     elseif ($m === 'wagon') $item = ['/worlds/medieval/covered-wagon/#parts', 'Quiz', 'Parts of a covered wagon', '<span class="tm-pic tm-build">' . thumb_img(thumb('medieval', 'covered-wagon')) . '</span>'];
     elseif ($m === 'story') $item = ["/stories/$w/", 'Read', 'Picture-book story', '<span class="tm-pic tm-story">' . story_img($w, 1, 3, '', '(max-width: 640px) 80px, 104px') . '</span>'];
     elseif (str_starts_with($m, 'build:')) {
-      [$bName, , , $bPic] = CHALLENGES[substr($m, 6)];
-      $item = ['/play/city-builder/#challenge=' . substr($m, 6), 'Build', $bName, '<span class="tm-pic tm-build">' . thumb_img(thumb(...explode('/', $bPic))) . '</span>'];
+      $item = ['/play/city-builder/#challenge=' . substr($m, 6), 'Build', CHALLENGES[substr($m, 6)][0], '<span class="tm-pic tm-town">' . challenge_img(substr($m, 6)) . '</span>'];
     } else $item = ["/teachers/worksheets/$m/", 'Print', sheet_label($m), '<span class="tm-pic tm-sheet">' . sheet_pic($m) . '</span>'];
     $extra .= '<li><a href="' . $item[0] . '">' . $item[3] . '<span class="lc-kind">' . $item[1] . '</span><span class="tm-t">' . h($item[2]) . '</span></a></li>';
   }

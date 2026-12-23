@@ -89,10 +89,10 @@ foreach ($weekIds as $k => $id) {
   $days .= $day(3, 'Print', 'With answer keys', $links, '<span class="wd-fan">' . $fan . '</span>');
   // Friday: the map hunt and a building challenge
   $build = substr(current(array_filter($more, fn($m) => str_starts_with($m, 'build:'))), 6);
-  [$bName, , , $bPic] = CHALLENGES[$build];
+  $bName = CHALLENGES[$build][0];
   $bHref = "/play/city-builder/#challenge=$build";
   $days .= $day(4, 'Play', 'Find it, then build it', [["/worlds/$w/#hunt", 'Map hunt'], [$bHref, 'Build ' . lcfirst($bName)], ...(isset($plan['play']) ? [$plan['play']] : [])],
-    '<span class="wd-play">' . $picLink("/worlds/$w/#hunt", 'tm-pic tm-lens', thumb_img(thumb($w, $WORLDS[$w]['card']))) . $picLink($bHref, 'tm-pic tm-build', thumb_img(thumb(...explode('/', $bPic)))) . '</span>');
+    '<span class="wd-play">' . $picLink("/worlds/$w/#hunt", 'tm-pic tm-lens', thumb_img(thumb($w, $WORLDS[$w]['card']))) . $picLink($bHref, 'tm-pic tm-town', challenge_img($build)) . '</span>');
   // Any day
   [$bibleTo, $bibleName, $biblePic] = $plan['bible'];
   $extra = '';

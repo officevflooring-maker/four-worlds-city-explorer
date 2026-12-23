@@ -197,13 +197,12 @@ $SHEETS[] = ['city-project-rubric', 'City project', 'City project rubric', 'City
 
 // The City Builder's challenges to cut out, each with a QR code that opens it (public/assets/qr/, tools/challenge-qr.py).
 $chalSheet = '';
-foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
-  [$cw, $cn] = explode('/', $cp);
+foreach (CHALLENGES as $id => [$ct, $cd]) {
   if (!is_file(PUB . "/assets/qr/$id.svg")) fwrite(STDERR, "no QR code for the challenge $id: run tools/challenge-qr.py\n");
-  $chalSheet .= '<li>' . img($cw, $cn, '', '84px') . '<p><b>' . h($ct) . '</b> ' . h($cd) . '</p><img class="qr" src="/assets/qr/' . $id . '.svg" width="120" height="120" alt="QR code that opens this challenge"></li>';
+  $chalSheet .= '<li>' . challenge_img($id) . '<p><b>' . h($ct) . '</b> ' . h($cd) . '</p><img class="qr" src="/assets/qr/' . $id . '.svg" width="96" height="96" alt="QR code that opens this challenge"></li>';
 }
 $SHEETS[] = ['city-builder-challenge-cards', 'City Builder', 'City Builder challenge cards', 'City Builder challenge cards with QR codes',
-  'Ten free city building challenge cards to print and cut out, from a Roman town to a base on Mars. Each has a QR code that opens it in the free City Builder.',
+  'Sixteen free city building challenge cards to print and cut out, from a Roman town to a city without cars. Each has a QR code that opens it in the free City Builder.',
   '2-8', 'One class period',
   '<h2>City Builder challenges</h2><p class="sheet-do">Cut out the cards. Pick one, scan its code and build.</p><ul class="cut-cards chal-cut">' . $chalSheet . '</ul>'
     . '<p class="sheet-tip">No camera? Go to atlasofcities.org/play/city-builder and pick the challenge under the map.</p>',
@@ -251,7 +250,7 @@ const HUB_SHEETS = [
   'plan-a-city' => 'Draw a city on a grid and list what you build.',
   'city-project-cards' => 'Four team jobs and six surprises to cut out.',
   'city-project-rubric' => 'Five things to look at, 20 points in all.',
-  'city-builder-challenge-cards' => 'Ten challenges to cut out. Scan one to play it.',
+  'city-builder-challenge-cards' => '16 challenges to cut out. Scan one to play it.',
   'city-needs-poster' => 'A picture for every need, for the wall.',
   'city-needs-matching' => 'Match ten places to the need each one meets.',
   'compare-four-cities-chart' => 'How each world gets water, travels and more.',

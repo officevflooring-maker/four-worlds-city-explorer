@@ -40,6 +40,8 @@
 .wd-fan img { width: auto; height: 108px; border-radius: 3px; background: #fff; box-shadow: 0 3px 9px rgb(20 32 57 / .26); }
 .wd-play { align-items: center; gap: 1.3rem; padding: 22px 10px 0 0; }
 .wd-play .tm-pic { margin: 0; }
+.wd-play .tm-lens { flex: none; }
+.wd-play .tm-town img { width: 108px; }
 .wd-play .tm-lens img { width: 70px; height: 70px; border-width: 5px; }
 .wd-play .tm-lens::before { left: calc(50% + 22px); top: calc(50% + 19px); width: 30px; height: 10px; }
 /* the button that ticks a day */
@@ -139,9 +141,8 @@
   .wd-play .tm-lens { height: 58px; }
   .wd-play .tm-lens img { width: 56px; height: 56px; border-width: 4px; }
   .wd-play .tm-lens::before { left: calc(50% + 17px); top: calc(50% + 15px); width: 24px; height: 8px; }
-  .wd-play .tm-build { height: 60px; }
-  .wd-play .tm-build img { width: 58px; height: 58px; }
-  .wd-play .tm-build::before { bottom: -14px; width: 50px; height: 50px; }
+  .wd-play .tm-town { height: 60px; }
+  .wd-play .tm-town img { width: 98px; }
   .wx { grid-template-columns: minmax(0, 1fr); gap: .1rem; margin-inline: -.2rem; padding: .4rem; }
   .tt-go, .wk-go { margin-left: 0; }
   .subjects > .half { grid-column: 1 / -1; }
@@ -185,8 +186,7 @@
   .wd-play { gap: 1.1rem; padding: 0 6px 0 0; }
   .wd-play .tm-lens img { width: 60px; height: 60px; }
   .wd-play .tm-lens::before { left: calc(50% + 19px); top: calc(50% + 16px); width: 24px; height: 9px; }
-  .wd-play .tm-build img { width: 70px; height: 70px; }
-  .wd-play .tm-build::before { bottom: -9px; width: 58px; height: 58px; }
+  .wd-play .tm-town img { width: 86px; }
   .wd-day { position: static; padding: 0; background: none; box-shadow: none; font-size: 1em; font-family: inherit; }
   .wd-day::after { content: ":"; }
   .wd-text { padding: .3rem .2rem .3rem .9rem; }

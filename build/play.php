@@ -404,11 +404,12 @@ foreach (WORLD_ORDER as $n => $w) {
 $needsH = '';
 foreach ($NEEDS as $id => [$label]) $needsH .= '<li class="need" data-need="' . $id . '"><button type="button" class="need-btn" aria-pressed="false">' . need_icon($id) . '<span class="need-name">' . h($label) . '</span><span class="need-by" aria-hidden="true"></span></button></li>';
 $needCount = count($NEEDS);
-// The challenges (CHALLENGES in cities.php): the cards under the map and their goals for builder.js.
+// The challenges (CHALLENGES in cities.php): the tiles under the map, with one to three stars for how hard, and their goals
+// for builder.js.
 $chalCards = '';
-foreach (CHALLENGES as $id => [$ct, $cd, , $cp]) {
-  [$cw, $cn] = explode('/', $cp);
-  $chalCards .= '<li><button type="button" class="chal" data-chal="' . $id . '" aria-pressed="false">' . thumb_img(thumb($cw, $cn), '', 'loading="lazy" draggable="false"') . '<span><strong>' . h($ct) . '</strong><small>' . h($cd) . '</small></span></button></li>';
+foreach (CHALLENGES as $id => [$ct, $cd, , $level, , $few]) {
+  $chalCards .= '<li><button type="button" class="chal" data-chal="' . $id . '" aria-pressed="false" title="' . h($cd) . '">' . challenge_img($id, 'loading="lazy" draggable="false"') . '<strong>' . h($ct) . '</strong><small>' . h($few) . '</small>'
+    . '<span class="chal-stars" title="' . $level . '"><span aria-hidden="true">' . str_repeat('★', CHALLENGE_STARS[$level]) . '</span><span class="sr-only">' . $level . '</span></span></button></li>';
 }
 $chalData = json_encode(array_map(fn($c) => ['t' => $c[0], 'd' => $c[1], 'g' => $c[2]], CHALLENGES), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 $chalCount = count(CHALLENGES);
@@ -425,7 +426,7 @@ $cbFaq = [
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. People walk around your city and cars drive on its roads. Your city can have 36, 64 or 100 squares."],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
@@ -485,7 +486,7 @@ page('/play/city-builder/', [
     </div>
   </div>
   <div class="b-main">
-    <div class="b-goals" hidden><strong class="chal-title"></strong><ul class="chal-goals"></ul><button type="button" class="chal-stop" aria-label="Stop this challenge" title="Stop this challenge">×</button></div>
+    <div class="b-goals" hidden><button type="button" class="chal-what" title="What is this challenge?"><img class="chal-pic" alt="" width="50" height="30"><strong class="chal-title"></strong></button><ul class="chal-goals"></ul><button type="button" class="btn btn-sm chal-more" data-act="challenges">More challenges</button><button type="button" class="chal-stop" aria-label="Stop this challenge" title="Stop this challenge">×</button></div>
     <div class="b-stage">
       <label class="b-name"><span class="sr-only">Name of your city</span><input type="text" id="city-name" maxlength="32" placeholder="Name your city" autocomplete="off" spellcheck="false"></label>
       <button type="button" class="ctrl b-mybtn" data-act="mine" hidden>My cities <span>0</span></button>
@@ -559,7 +560,7 @@ page('/play/city-builder/', [
     <li>Which world's buildings did you use most? Why?</li>
     <li>What would happen if one need was missing for a week?</li>
   </ul>
-  <p>For teachers: <a href="/teachers/city-builder-challenges/">ten challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
+  <p>For teachers: <a href="/teachers/city-builder-challenges/">{$chalCount} challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
 </section>
 <section class="wrap section" aria-labelledby="cbfaq-h">
   <h2 id="cbfaq-h">Questions about the city builder</h2>
