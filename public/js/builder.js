@@ -85,10 +85,13 @@
   };
 
   // ---------- The line under the map: what you picked or tapped, and what you can do with it ----------
+  // short: what a phone shows instead of the text, next to small drawings of the needs the piece meets (see builder.css).
   var acts = all('[data-sel]');
-  var card = function (p, text, show) {
+  var card = function (p, text, show, short) {
+    var picked = !!show && show.indexOf('remove') > -1;
     status.textContent = '';
     infoPic.hidden = !p;
+    root.classList.toggle('has-sel', picked);
     if (p) {
       infoPic.style.backgroundImage = 'url(' + (p.pic ? p.pic.src : p.src) + ')';
       infoPic.classList.toggle('bi-tex', !p.pic);
@@ -96,8 +99,17 @@
       b.textContent = p.name;
       status.append(b, ' ');
     }
-    status.append(text);
-    if (p && p.url && show && show.indexOf('remove') > -1) {
+    if (short === undefined) status.append(text);
+    else {
+      var few = document.createElement('span'), long = document.createElement('span');
+      few.className = 't-short';
+      long.className = 't-long';
+      if (p.needs.length) few.innerHTML = '<span class="sr-only">gives your city ' + needText(p) + '. </span>' + p.needs.map(function (n) { return '<svg class="ni" aria-hidden="true"><use href="#n-' + n + '"/></svg>'; }).join('') + ' ';
+      few.append(short);
+      long.textContent = text;
+      status.append(few, long);
+    }
+    if (p && p.url && picked) {
       var a = document.createElement('a');
       a.href = p.url;
       a.textContent = 'Read about it';
@@ -394,12 +406,12 @@
       say(t === 'erase' ? 'Eraser: tap anything on the map to remove it, or drag over it.' : 'Look: tap anything on the map to read about it, move it or remove it.');
       return;
     }
-    card(p, p.slot === 'p' ? 'from ' + WORLD[p.world] + '. Tap a square to put it there. Tap it again to turn it.'
-      : (p.needs.length ? 'gives your city ' + needText(p) + '. ' : 'from ' + WORLD[p.world] + '. ') + (p.kind === 'g' ? 'Tap squares, or drag to paint.' : 'Tap squares to build it.'), ['done']);
+    var how = p.kind === 'g' ? 'Tap squares, or drag to paint.' : p.slot === 'p' ? 'Tap a square. Tap it again to turn it.' : 'Tap squares to build it.';
+    card(p, (p.needs.length ? 'gives your city ' + needText(p) + '. ' : 'from ' + WORLD[p.world] + '. ') + how, ['done'], p.slot === 'b' ? 'Tap a square.' : how);
   };
   var showSel = function () {
     var p = at(sel);
-    card(p, 'from ' + WORLD[p.world] + (p.needs.length ? '. Gives your city ' + needText(p) : '') + '.', canDo(p));
+    card(p, 'from ' + WORLD[p.world] + (p.needs.length ? '. Gives your city ' + needText(p) : '') + '.', canDo(p), '');
   };
   var movePiece = function (from, to) {
     if (from.k === to) { setSel(from); showSel(); return; }
@@ -410,7 +422,7 @@
     if (s === 'p') { a.t = b.t; b.t = t; }
     drawCell(from.k); drawCell(to, s); drawNeeds(); save();
     setSel({ k: to, slot: s });
-    if (q) card(p, 'and ' + q.name + ' swapped places.', canDo(p)); else showSel();
+    if (q) card(p, 'and ' + q.name + ' swapped places.', canDo(p), 'swapped places.'); else showSel();
   };
   var removeAt = function (k, slot) {
     var c = state.cells[k], p = pieces[c[slot]];
@@ -441,7 +453,7 @@
       c[p.slot] = p.code;
       if (p.slot === 'p') c.t = turn;
       drawCell(k, p.slot); drawNeeds(); save();
-      card(p, p.slot === 'p' ? 'is in your city. Tap again to turn it.' : 'is in your city. Tap more squares, or pick something else.', ['done']);
+      card(p, p.slot === 'p' ? 'is in your city. Tap again to turn it.' : 'is in your city. Tap more squares.', ['done']);
       return;
     }
     slot = slot || top(k);
@@ -657,7 +669,8 @@
   document.addEventListener('keydown', function (e) {
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
     if (e.key === 'Escape') {
-      if (press && press.on) endPress(null, true);
+      if (root.classList.contains('opts-open')) { openMore(false); more.focus(); }
+      else if (press && press.on) endPress(null, true);
       else if (moving) { moving = false; city.classList.remove('moving'); drawGhost(); showSel(); }
       else if (!typing && (tool !== 'look' || sel)) setTool('look');
       else if (full && !document.fullscreenElement && !typing) setFull(false);
@@ -736,6 +749,7 @@
   };
   q.addEventListener('focus', readIndex);
   q.addEventListener('input', function () { need = ''; readIndex(); drawList(); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
   note.querySelector('button').addEventListener('click', function () { need = ''; drawList(); });
 
   // ---------- Actions ----------
@@ -962,6 +976,14 @@
     if (!on) root.scrollIntoView({ block: 'start' });
     checkSharp();
   };
+  // On a small screen the first tap in the builder slides it into place: from there on everything is in view at once.
+  var narrow = matchMedia('(max-width: 1000px)');
+  var settle = function () {
+    if (full || !narrow.matches) return;
+    var box = function (s) { return $(s).getBoundingClientRect(); };
+    var top = box('.b-view').top, pal = box('.b-palette'), under = pal.left < box('.b-view').left + 20;   // under: the pieces lie under the map, not beside it
+    if (top < 0 || box('.b-info').bottom > innerHeight || (under && box('.b-needs').bottom > pal.top + 1)) root.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  };
   document.addEventListener('fullscreenchange', function () { if (full && !document.fullscreenElement) setFull(false); });
 
   // Zoom: small squares on a phone get easier to tap.
@@ -1064,6 +1086,17 @@
     print: function () { window.print(); }
   };
   var more = $('.b-more');
+  var openMore = function (on) { root.classList.toggle('opts-open', on); more.setAttribute('aria-expanded', String(on)); };
+  // The options under More lie over the map: they close once one is chosen, or with a tap beside them (on the map, that
+  // tap does nothing else).
+  document.addEventListener('click', function (e) {
+    if (root.classList.contains('opts-open') && e.target.closest && e.target.closest('.b-view')) { openMore(false); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var hit = function (s) { return e.target.closest && e.target.closest(s); };
+    if (root.classList.contains('opts-open') && !hit('.b-more') && (hit('.b-opts .ctrl, .sw') || !hit('.b-opts'))) openMore(false);
+    if (hit('.piece, .builder-city, .b-tool, .b-hint .btn, .b-opts .ctrl:not([data-act="challenges"]), .sw')) settle();
+  });
   mineDlg.addEventListener('click', function (e) { if (e.target === mineDlg) mineDlg.close(); });   // a tap beside it
   root.addEventListener('click', function (e) {
     var hit = function (s) { return e.target.closest(s); }, b;
@@ -1083,7 +1116,7 @@
       if (s === 'done' || !sel) { setTool('look'); return; }
       if (s === 'turn') { turnAt(k); showSel(); return; }
       if (s === 'remove') removeAt(k, sel.slot);
-      else { moving = true; city.classList.add('moving'); card(at(sel), 'is ready to move. Tap its new square.', ['done']); }
+      else { moving = true; city.classList.add('moving'); card(at(sel), 'is ready to move. Tap its new square.', ['done'], 'Tap its new square.'); }
       cells[k].focus({ preventScroll: true });
       return;
     }
@@ -1103,7 +1136,7 @@
       return;
     }
     if (hit('.chal-stop')) { setChallenge(null); say('Challenge stopped. Your city stays as it is.'); return; }
-    if (hit('.b-more')) { more.setAttribute('aria-expanded', String(root.classList.toggle('opts-open'))); return; }
+    if (hit('.b-more')) { openMore(!root.classList.contains('opts-open')); return; }
     if ((b = hit('[data-act]')) && actions[b.dataset.act]) actions[b.dataset.act]();
   });
   nameEl.addEventListener('input', function () { name = cleanName(nameEl.value); state.auto = 0; save(); });

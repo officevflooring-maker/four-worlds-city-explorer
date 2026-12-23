@@ -237,19 +237,18 @@ html.b-locked { overflow: hidden; }
   .sw { width: 2.4rem; }
 }
 
-/* Tablets held upright and phones: one column. The needs become a strip under the map, then the pieces. */
+/* Tablets, phones and small windows */
 @media (max-width: 1000px) {
-  .builder { --bh: max(252px, min(66cqw, 100svh - 120px)); grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "needs" "pal" "act" "chal"; }
-  .b-opts { display: contents; }
-  .b-fullbtn { margin-left: auto; }
-  .b-view { height: var(--bh); }
+  .builder-page .site-header { position: static; }
+  .builder { scroll-margin-top: 4px; }
   .b-side { display: contents; }
-  .b-needs { grid-area: needs; padding: .35rem .5rem .45rem; }
-  .b-needs h2 { justify-content: flex-start; margin: 0 .1rem .2rem; font-size: 1rem; }
-  .b-score strong { font-size: 1.05rem; }
+  .b-needs { grid-area: needs; flex-direction: row; align-items: center; gap: .6rem; padding: .3rem .35rem .3rem .7rem; }
+  .b-needs h2 { display: block; margin: 0; font-size: 1.05rem; line-height: 1.15; }
+  .b-needs .b-score { display: block; font-size: .82rem; line-height: 1.15; white-space: nowrap; }
+  .b-needs .b-score strong { font-size: 1.05rem; }
   .need-bar { display: none; }
-  .needs { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: auto; gap: .2rem; }
-  .need-btn { flex-direction: column; justify-content: flex-start; gap: 2px; padding: .3rem .1rem; border-color: #ebe5d9; font-size: .74rem; text-align: center; }
+  .needs { flex: 1; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: auto; gap: .2rem; }
+  .need-btn { flex-direction: column; justify-content: flex-start; gap: 2px; min-height: 56px; padding: .25rem .1rem; border-color: #ebe5d9; font-size: .74rem; line-height: 1.05; text-align: center; }
   .need-name { flex: none; }
   .need-by { display: none; }
   .need .ni { width: 22px; height: 22px; }
@@ -257,47 +256,110 @@ html.b-locked { overflow: hidden; }
   .need .need-btn[aria-pressed="true"] { border-color: var(--brand); }
   .b-actions { grid-area: act; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .b-actions .btn:first-child { grid-column: auto; }
-  .builder.b-full { --bh: max(252px, min(80cqw, 100dvh - 420px)); grid-template-rows: repeat(6, max-content); }
-}
-/* The pieces: worlds in a row, two rows of pieces that slide sideways */
-@media (max-width: 1000px) and (min-height: 501px), (max-width: 640px) {
-  .b-palette { contain: none; }
-  .pal-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .pal-body { grid-template-columns: minmax(0, 1fr); }
-  .pal-tabs { flex-direction: row; border-right: 0; border-bottom: var(--edge); }
-  .pal-tab { flex: 1 0 74px; min-height: 58px; border-left: 0; border-bottom: 4px solid transparent; font-size: .78rem; }
-  .pal-panels { flex-direction: row; overflow: auto hidden; }
-  .pal-panel { flex: none; }
-  .pal-grid { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(2, 1fr); grid-auto-columns: 88px; }
-}
-/* Phones, upright or sideways: the options fold under a More button. */
-@media (max-width: 640px), (max-width: 1000px) and (max-height: 500px) {
+  /* The options fold under More and open over the map. */
+  .b-bar { position: relative; z-index: 6; flex-wrap: nowrap; }
   .b-more { display: inline-block; margin-left: auto; }
-  .b-fullbtn { margin-left: 0; }
-  .b-opts { display: none; order: 9; flex: 0 0 100%; justify-content: flex-start; padding: .6rem; border: var(--edge); border-radius: 14px; background: var(--paper); }
+  .b-opts { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); justify-content: flex-start; gap: .6rem .8rem; padding: .7rem; border: var(--edge); border-radius: 14px; background: var(--paper); box-shadow: 0 10px 30px rgb(20 32 57 / .25); }
   .opts-open .b-opts { display: flex; }
   .opts-open .b-more { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .b-label { display: inline; min-width: 3.6rem; }
 }
-/* A phone held sideways: map and pieces side by side */
-@media (min-width: 641px) and (max-width: 1000px) and (max-height: 500px) {
-  .builder, .builder.b-full { --bh: max(210px, 100svh - 136px); grid-template-columns: minmax(0, 1fr) 270px; grid-template-areas: "bar bar" "main pal" "needs needs" "act act" "chal chal"; }
-  .b-view { height: min(var(--bh), 66cqw); }
+/* Wider than high (a phone on its side, a small window): map and pieces side by side, the needs below */
+@media (min-width: 641px) and (max-width: 1000px) and (max-height: 500px), (min-width: 641px) and (max-width: 1000px) and (min-aspect-ratio: 11/10) {
+  .builder, .builder.b-full { --bh: max(210px, 100svh - 128px - var(--extra)); grid-template-columns: minmax(0, 1fr) 270px; grid-template-areas: "bar bar" "main pal" "needs needs" "act act" "chal chal"; }
+  .b-view, .b-full .b-view { height: min(var(--bh), 66cqw); }
   .pal-kinds { display: none; }
 }
+@media (min-width: 641px) and (max-width: 1000px) and (min-height: 501px) and (min-aspect-ratio: 11/10) {
+  .builder, .builder.b-full { --bh: max(210px, 100svh - 172px - var(--extra)); }
+}
+/* Upright: toolbar, map, card, needs and pieces are one screen high, and the pieces stay at the lower edge of the window
+   until the page has scrolled that far. --mapw: how wide the map is, --rest: how high everything is but the map and the
+   pieces themselves, --strip: one, two or three rows of pieces (84px, 5px apart), as many as there is room for. */
+@media (max-width: 1000px) and (min-height: 501px) and (max-aspect-ratio: 1099/1000), (max-width: 640px) {
+  .builder { --mapw: calc(100vw - 34px); --rest: 316px; --dock: 114px; --bh: max(160px, min(var(--mapw) * .66, 100svh - var(--rest) - var(--extra) - 90px)); --strip: 90px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .b-bar { order: 1; }
+  .b-main { order: 2; flex: none; }
+  .b-needs { order: 3; flex: none; }
+  .b-palette { order: 4; flex: none; contain: none; position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -6px 18px rgb(20 32 57 / .12); }
+  .b-actions { order: 5; flex: none; }
+  .b-chal { order: 6; flex: none; }
+  .b-view { height: var(--bh); }
+  .pal-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: .25rem; }
+  .pal-body { display: flex; flex-direction: column; }
+  .pal-tabs { flex: none; flex-direction: row; border-right: 0; border-bottom: var(--edge); }
+  .pal-tab { flex: 1 0 74px; min-height: 56px; border-left: 0; border-bottom: 4px solid transparent; font-size: .78rem; }
+  .pal-panels { flex: none; flex-direction: row; height: var(--strip); overflow: auto hidden; }
+  .pal-panel { flex: none; padding: 3px 5px; }
+  .pal-grid { height: calc(var(--strip) - 6px); grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(auto-fill, 84px); grid-auto-columns: 86px; gap: 5px; }
+  .piece { gap: 1px; padding: 3px 3px 0; overflow: hidden; }
+  .piece img { width: 48px; height: 48px; }
+  .piece-tex { width: 36px; height: 36px; margin: 6px; }
+  .piece > span:not(.piece-tex, .p-needs) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  /* While searching, the name of each world stands at the left of its pieces. */
+  .finding .pal-panel { display: flex; gap: 4px; }
+  .finding .pal-panel[hidden] { display: none; }
+  .finding .pal-h { margin: 0; writing-mode: vertical-rl; rotate: 180deg; text-align: center; font-size: .8rem; line-height: 1.1; }
+  .pal-note { display: flex; align-items: center; gap: .5rem; }
+  .pal-top:has(+ .pal-note:not([hidden])) { display: none; }
+  /* The whole screen: the pieces fill what the map leaves, in rows that scroll down. */
+  .builder.b-full { --bh: max(160px, min(var(--mapw) * .66, 100dvh - var(--rest) - var(--extra) - 180px)); padding-block: 4px 1rem; }
+  .b-full .b-palette { position: static; height: calc(100dvh - var(--bh) - var(--rest) - var(--extra) + var(--dock)); box-shadow: none; }
+  .b-full .pal-body { flex: 1; min-height: 0; }
+  .b-full .pal-panels { flex: 1; flex-direction: column; height: auto; min-height: 0; overflow: hidden auto; }
+  .b-full .pal-grid { height: auto; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); grid-template-rows: none; grid-auto-rows: 84px; grid-auto-columns: auto; }
+}
+@supports (height: round(down, 9px, 2px)) {
+  @media (max-width: 1000px) and (min-height: 501px) and (max-aspect-ratio: 1099/1000), (max-width: 640px) {
+    .builder { --strip: clamp(90px, round(down, 100svh - var(--rest) - var(--extra) - var(--bh) - 1px, 89px) + 1px, 268px); }
+  }
+}
+/* A mouse needs the scroll bar, which takes some of the height. */
+@media (max-width: 1000px) and (pointer: fine) { .builder:not(.b-full) .pal-panels { padding-bottom: 12px; box-sizing: content-box; } }
+/* Phones and low windows: the needs in one line, how many are met and then ten drawings, each with its name once pressed
+   (in the list of pieces) */
+@media (max-width: 640px), (max-width: 1000px) and (max-height: 800px) {
+  .builder { --rest: 280px; }
+  .b-needs { gap: 6px; height: 36px; padding: 0 4px 0 8px; border-radius: 12px; }
+  .b-needs h2 { font-size: .78rem; line-height: 1.1; }
+  .b-needs .b-score { font-size: .74rem; line-height: 1.1; }
+  .b-needs .b-score strong { font-size: .95rem; }
+  .needs { gap: 2px; }
+  .need-btn { justify-content: center; height: 30px; min-height: 0; padding: 0; border-width: 1.5px; border-radius: 9px; }
+  .need .ni { width: 20px; height: 20px; }
+  .need-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 @media (max-width: 640px) {
-  .builder { width: calc(100% - 20px); }
-  .builder-head { padding-block: 0 .4rem; }
-  .builder-head .lead { font-size: .95rem; }
-  .b-bar { gap: .4rem; }
-  .b-bar .ctrl { height: 2.6rem; padding: 0 .8rem; }
-  .b-bar .b-ico { width: 2.6rem; padding: 0; }
-  .b-label { display: inline; flex-basis: 100%; }
+  .builder-page main > .wrap:first-child { display: none; }
+  .builder-head { padding-block: .3rem .35rem; }
+  .builder-head h1 { font-size: 1.35rem; line-height: 1.25; }
+  .builder-head .lead { display: none; }
+  .builder { --mapw: calc(100vw - 22px); --rest: 240px; --dock: 88px; gap: 6px; width: calc(100% - 20px); }
+  .builder.has-goals { --extra: 42px; }
+  .b-bar { gap: .35rem; }
+  .b-set { gap: .35rem; }
+  .b-bar > .b-set { flex-wrap: nowrap; }
+  .b-bar .ctrl { height: 42px; padding: 0 .8rem; }
+  .b-bar .b-ico { width: 42px; padding: 0; }
+  .b-opts .b-label { flex-basis: 100%; }
   .sw { width: 2.6rem; height: 2.6rem; }
-  .b-info { flex-wrap: wrap; align-content: center; min-height: 4.6rem; }
+  .b-main { gap: 6px; }
+  .b-stage { border-radius: 16px; }
+  /* The card: a picture, the name with one short line, and what you can do */
+  .b-info { gap: 8px; min-height: 44px; padding: 2px 6px; }
+  .bi-pic { width: 36px; height: 36px; }
+  .b-status { font-size: .86rem; line-height: 1.25; }
+  .b-status strong { font-size: .98rem; }
+  .b-status .t-long { display: none; }
+  .b-status .ni { width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; color: #2f7d34; }
+  .has-sel .b-status strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bi-acts { gap: 4px; }
   .bi-acts:not(:has(> :not([hidden]))) { display: none; }
-  .bi-acts .ctrl { height: 2.6rem; }
-  .bi-acts:has([data-sel="remove"]:not([hidden])) { flex-basis: 100%; }
-  .bi-acts:has([data-sel="remove"]:not([hidden])) .ctrl { flex: 1; }
+  .bi-acts .ctrl { height: 38px; min-height: 0; padding: 0 .8rem; }
+  .bi-acts .ctrl:has(svg) { display: grid; justify-items: center; align-content: center; gap: 1px; min-width: 48px; padding: 0 4px; border-radius: 12px; font-size: .68rem; line-height: 1; }
+  .bi-acts .ctrl[hidden] { display: none; }
+  .bi-acts svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .b-hint { right: 0; left: 0; justify-items: center; }
   .b-hint p { display: flex; gap: .8rem; padding: .3rem .8rem .3rem .4rem; border-radius: 99px; }
   .b-hint:not([hidden]) ~ .b-zoom { display: none; }
@@ -310,17 +372,37 @@ html.b-locked { overflow: hidden; }
   .mine-open { padding: .35rem .5rem 2.3rem; }
   .mine-open small { padding: 0; }
   .mine-note { padding-inline: .8rem; }
-  /* Ten needs in one line: the drawing alone, with its name once pressed (in the list of pieces) */
-  .need-btn { min-height: 34px; justify-content: center; }
-  .need-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  /* Search and the kinds of piece share one line that slides sideways. */
-  .pal-top { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; }
-  .pal-top input { flex: 0 0 10.6rem; width: auto; }
-  .pal-kinds { flex: none; overflow: visible; }
-  .pal-kinds .chip { padding: .38rem .75rem; }
-  .b-goals { padding-right: 2.4rem; position: relative; }
-  .chal-stop { position: absolute; right: .2rem; top: .2rem; }
+  /* The pieces, from one side of the screen to the other. Search and the kinds of piece share one line that slides sideways. */
+  .b-palette { margin-inline: -10px; border-width: 1px 0; border-radius: 16px 16px 0 0; }
+  .pal-top { display: flex; gap: .3rem; height: 42px; padding: 0 8px; border-bottom: 0; overflow-x: auto; scrollbar-width: none; }
+  .pal-top input { flex: 0 0 10.6rem; width: auto; height: 34px; padding-block: 0; }
+  .pal-kinds { flex: none; flex-wrap: nowrap; overflow: visible; }
+  .pal-kinds .chip { height: 34px; min-height: 0; padding: 0 .75rem; }
+  .pal-note { height: 42px; padding: 0 .8rem; border-bottom: 0; }
+  .pal-note .linkish { white-space: nowrap; }
+  .pal-tab { flex-basis: 68px; min-height: 0; height: 44px; padding: 2px 1px 0; font-size: .72rem; border-bottom-width: 3px; }
+  .pal-tab img { height: 24px; }
+  .pal-grid { grid-auto-columns: calc((100vw - 10px) / 4.4 - 5px); }
+  .piece { font-size: .72rem; }
+  /* A challenge's goals: one line that slides sideways, with its cross always in reach */
+  .b-goals { flex-wrap: nowrap; gap: .7rem; height: 36px; min-height: 0; padding: 0 0 0 .6rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .chal-goals { flex-wrap: nowrap; }
+  .chal-stop { flex: none; position: sticky; right: 0; width: 2.2rem; height: 100%; border-radius: 0; background: inherit; }
 }
+@media (min-width: 641px) { .t-short, .bi-acts svg { display: none; } }
+@media (max-width: 385px) {
+  .b-bar .ctrl { padding: 0 .62rem; font-size: .86rem; }
+  .b-bar .b-ico { width: 38px; min-width: 0; padding: 0; }
+}
+@media (max-width: 345px) {
+  .b-bar, .b-bar .b-set { gap: .25rem; }
+  .b-bar .ctrl { padding: 0 .5rem; font-size: .8rem; }
+  .b-bar .b-ico { width: 34px; }
+  .pal-grid { grid-auto-columns: calc((100vw - 10px) / 3.6 - 5px); }
+  .has-sel .bi-pic { display: none; }
+}
+/* A small phone on its side: nothing sticks, the page scrolls */
+@media (max-width: 640px) and (max-height: 500px) { .b-palette { position: static; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) {
   .builder-city .tile.pop > img { animation: none; }
 }

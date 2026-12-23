@@ -500,9 +500,9 @@ page('/play/city-builder/', [
       <span class="bi-pic" aria-hidden="true" hidden></span>
       <p class="b-status" aria-live="polite">Pick a piece, then tap a square on the map.</p>
       <div class="bi-acts">
-        <button type="button" class="ctrl" data-sel="move" hidden>Move</button>
-        <button type="button" class="ctrl" data-sel="turn" hidden>Turn</button>
-        <button type="button" class="ctrl" data-sel="remove" hidden>Remove</button>
+        <button type="button" class="ctrl" data-sel="move" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>Move</span></button>
+        <button type="button" class="ctrl" data-sel="turn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 2.8v4.6h-4.6"/></svg><span>Turn</span></button>
+        <button type="button" class="ctrl" data-sel="remove" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.2h5V7M6.8 7l1 13.3h8.4l1-13.3M10.3 11v5.5M13.7 11v5.5"/></svg><span>Remove</span></button>
         <button type="button" class="ctrl" data-sel="done" hidden>Done</button>
       </div>
     </div>
@@ -510,7 +510,7 @@ page('/play/city-builder/', [
   <section class="b-palette" aria-label="Pieces">
     <div class="pal-top">
       <label class="sr-only" for="pal-q">Find a piece</label>
-      <input type="search" id="pal-q" placeholder="Find: castle, bread, car…" autocomplete="off" spellcheck="false">
+      <input type="search" id="pal-q" placeholder="Find: castle, bread, car…" autocomplete="off" spellcheck="false" enterkeyhint="search">
       <div class="pal-kinds" role="group" aria-label="Show">
         <button type="button" class="chip" data-kind="" aria-pressed="true">All</button>
         <button type="button" class="chip" data-kind="b" aria-pressed="false">Buildings</button>

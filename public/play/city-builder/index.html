@@ -24,9 +24,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/site.css?v=58f6f258">
-<link rel="stylesheet" href="/css/builder.css?v=fd22aca2">
+<link rel="stylesheet" href="/css/builder.css?v=76d7c59a">
 <script src="/js/site.js?v=015368fd" defer></script>
-<script src="/js/builder.js?v=4d9b8256" defer></script>
+<script src="/js/builder.js?v=5a843cd5" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://atlasofcities.org/"},{"@type":"ListItem","position":2,"name":"Play and create","item":"https://atlasofcities.org/play/"},{"@type":"ListItem","position":3,"name":"City builder","item":"https://atlasofcities.org/play/city-builder/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the city builder free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to play, with no ads."}},{"@type":"Question","name":"Do students need an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone."}},{"@type":"Question","name":"What can I put in my city?","acceptedAnswer":{"@type":"Answer","text":"There are more than 340 pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Your city can have 36, 64 or 100 squares."}},{"@type":"Question","name":"How do I save my city?","acceptedAnswer":{"@type":"Answer","text":"Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it."}},{"@type":"Question","name":"What does a city need in the game?","acceptedAnswer":{"@type":"Answer","text":"The checklist has 10 needs: water, homes, food, health, learning, leaders, places to meet, work and shops, safety, nature. Tap a need to see every piece that meets it."}},{"@type":"Question","name":"Can I use it in class?","acceptedAnswer":{"@type":"Answer","text":"Yes. Students can build a city that meets every need, then try the 10 challenges, such as a Roman town or a base on Mars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Build your own city","description":"An online city builder: place buildings, people and vehicles from seven illustrated worlds and check that the city meets every need.","url":"https://atlasofcities.org/play/city-builder/","inLanguage":"en","learningResourceType":"Interactive resource","isAccessibleForFree":true,"educationalUse":"Discussion, observation","audience":{"@type":"EducationalAudience","educationalRole":"student, teacher, parent"},"about":"City planning and what a city needs","isPartOf":{"@type":"WebSite","name":"The Atlas of Cities","url":"https://atlasofcities.org/"},"image":"https://atlasofcities.org/assets/og/city-builder.jpg?v=21a1e0de"}</script>
@@ -109,9 +109,9 @@
       <span class="bi-pic" aria-hidden="true" hidden></span>
       <p class="b-status" aria-live="polite">Pick a piece, then tap a square on the map.</p>
       <div class="bi-acts">
-        <button type="button" class="ctrl" data-sel="move" hidden>Move</button>
-        <button type="button" class="ctrl" data-sel="turn" hidden>Turn</button>
-        <button type="button" class="ctrl" data-sel="remove" hidden>Remove</button>
+        <button type="button" class="ctrl" data-sel="move" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>Move</span></button>
+        <button type="button" class="ctrl" data-sel="turn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 2.8v4.6h-4.6"/></svg><span>Turn</span></button>
+        <button type="button" class="ctrl" data-sel="remove" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.2h5V7M6.8 7l1 13.3h8.4l1-13.3M10.3 11v5.5M13.7 11v5.5"/></svg><span>Remove</span></button>
         <button type="button" class="ctrl" data-sel="done" hidden>Done</button>
       </div>
     </div>
@@ -119,7 +119,7 @@
   <section class="b-palette" aria-label="Pieces">
     <div class="pal-top">
       <label class="sr-only" for="pal-q">Find a piece</label>
-      <input type="search" id="pal-q" placeholder="Find: castle, bread, car…" autocomplete="off" spellcheck="false">
+      <input type="search" id="pal-q" placeholder="Find: castle, bread, car…" autocomplete="off" spellcheck="false" enterkeyhint="search">
       <div class="pal-kinds" role="group" aria-label="Show">
         <button type="button" class="chip" data-kind="" aria-pressed="true">All</button>
         <button type="button" class="chip" data-kind="b" aria-pressed="false">Buildings</button>
