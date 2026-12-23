@@ -153,11 +153,11 @@ function fit_desc($text, $max = 160) {
 }
 
 // Someone on the streets of a map: where they are when it opens, and their way from there for public/js/streets.js (see
-// streets.php). $fit is how big they are drawn (.decor in site.css), $sway how they go: 1 at a trot, 2 floating.
-function decor_li($kind, $life, $fit, $sway = 0) {
+// streets.php). $fit is how big they are drawn (.decor in site.css), $sway how they go: 1 at a trot, 2 floating. $beams: with headlights.
+function decor_li($kind, $life, $fit, $sway = 0, $beams = false) {
   [[$u, $v, $z, $view], $way, $round] = $life;
   $car = $kind === 'car';
-  $class = "tile decor decor-$kind" . ($car && $view > 1 ? ' rear' : '') . (($car ? $view % 2 : $view === 1 || $view === 2) ? ' flip' : '');
+  $class = "tile decor decor-$kind" . ($car && $view > 1 ? ' rear' : '') . (($car ? $view % 2 : $view === 1 || $view === 2) ? ' flip' : '') . ($beams ? ' beams' : '');
   return '<li class="' . $class . '" style="--u:' . $u . ';--v:' . $v . ';--z:' . $z . $fit . '" data-way="' . json_encode([$round, $sway, $z, $view, ...$way]) . '"';
 }
 
@@ -233,6 +233,29 @@ function wm_card($href, $tag, $title, $pic, $cls = '') {
   return '<li' . ($cls ? ' class="' . $cls . '"' : '') . '><a href="' . $href . '"><span class="wm-pic">' . $pic . '</span><span class="tag">' . h($tag) . '</span><span class="wm-t">' . h($title) . '</span></a></li>';
 }
 
+// Nights in a world, for the card that comes with the moon button on its map (public/js/night.js): the picture, the title, the
+// words, the page and the part of it that say more, and the small line on top. In the Heavenly City it never gets dark; there the button only says why.
+const WORLD_NIGHT = [
+  'egypt'    => ['egypt/house-of-life', 'Hours by the stars', 'Egyptians split the night into 12 hours. Stars that appeared one after another marked the time.', 'egypt/house-of-life', 'Hours by the stars'],
+  'roman'    => ['roman/ox-cart', 'Carts after dark', 'By law, most wagons had to stay out of Rome by day. So they rumbled in at night and kept people awake.', 'roman/ox-cart', 'Carts at night'],
+  'medieval' => ['medieval/watchtower', 'Cover the fire!', 'In the evening a bell rang the curfew, from the French for “cover the fire”. Then watchmen walked the streets.', 'medieval/watchtower', 'The night watch'],
+  'modern'   => ['modern/skyscraper', 'Where are the stars?', 'City lights hide them. More than a third of all people cannot see the Milky Way from home.', 'green/domed-observatory', 'The lost night sky'],
+  'green'    => ['green/firefly-tower', 'Living light', 'Fireflies, many deep-sea creatures and some fungi make their own light. Scientists have made plants that glow, too.', 'green/firefly-tower', 'Nature\'s own light'],
+  'future'   => ['future/power-tower', 'Two weeks of night', 'On most of the Moon, one night lasts about two weeks. A city there would need power all the way through it.', 'future/power-tower', 'Why not just solar?'],
+  'heaven'   => ['heaven/pearl-gate', 'No night here', '“…the city has no need of sun or moon to shine on it, because the glory of God illuminates the city, and the Lamb is its lamp.”', 'heaven/pearl-gate', 'Everything new', 'Revelation 21:23'],
+];
+function night_card($w) {
+  global $WORLD_DATA;
+  [$pic, $title, $text, $page, $part, $tag] = WORLD_NIGHT[$w] + ['', '', '', '', '', 'At night'];
+  [$pw, $slug] = explode('/', $pic);
+  $lights = "/assets/worlds/$pw/lights-$slug.webp";
+  $more = $WORLD_DATA[strtok($page, '/')]['pages'][substr(strrchr($page, '/'), 1)];
+  $n = array_search($part, array_column($more['sections'], 0));
+  if ($n === false) fwrite(STDERR, "WORLD_NIGHT $w: no part \"$part\" on $page\n");
+  return '<template class="night-about"><div class="mi mi-night"><span class="mi-dark">' . img($pw, $slug, '', '(min-width: 900px) and (min-height: 800px) 190px, 96px')
+    . (is_file(PUB . $lights) ? '<img class="glow" src="' . $lights . '" alt="">' : '') . '</span><div><p class="mi-cat">' . h($tag) . '</p><p class="mi-name">' . h($title) . '</p><p>' . h($text) . '</p>'
+    . '<p class="mi-go"><a href="/worlds/' . $page . '/#s' . ($n + 1) . '">' . h($more['name']) . '</a></p></div></div></template>';
+}
 function full_world($w) {
   global $WORLDS, $WORLD_DATA, $PHOTOS;
   $W = $WORLDS[$w];
@@ -254,10 +277,10 @@ function full_world($w) {
   foreach ($D['map'] as $s => $slug) {
     $i = $s % 6; $j = intdiv($s, 6);
     if ($slug === 'tree') {
-      $map .= '<li class="tile tile-tree" style="--i:' . $i . ';--j:' . $j . '" aria-hidden="true">' . img($w, $D['tree'], '', $tileSizes) . '</li>';
+      $map .= '<li class="tile tile-tree" style="--i:' . $i . ';--j:' . $j . '" aria-hidden="true"' . lights_attr('data-lights', $w, $D['tree']) . '>' . img($w, $D['tree'], '', $tileSizes) . '</li>';
       continue;
     }
-    $map .= '<li class="tile" style="--i:' . $i . ';--j:' . $j . '"' . $tileData($slug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $slug . '/">'
+    $map .= '<li class="tile" style="--i:' . $i . ';--j:' . $j . '"' . $tileData($slug) . lights_attr('data-lights', $w, $slug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $slug . '/">'
       . img($w, $slug, art_alt($w, $slug), $tileSizes, 'draggable="false"')
       . '<span class="tile-label">' . h($pages[$slug]['name']) . '</span></a></li>';
   }
@@ -272,8 +295,9 @@ function full_world($w) {
   foreach (array_keys($VEHICLES[$w] ?? []) as $vslug) {
     [$width, $front, $rear] = VEHICLE_FIT["$w/$vslug"];
     $view = fn($side, $class) => img($w, $side . $vslug, art_alt($w, $side . $vslug), '(min-width: 900px) 90px, 9vw', 'class="' . $class . '" draggable="false" loading="lazy"');
-    $map .= decor_li('car', $life[$vslug], ";--w:$width;--f:$front;--r:$rear", ['trot' => 1, 'float' => 2][explode(' ', VEHICLE_GO["$w/$vslug"])[2] ?? ''] ?? 0)
-      . $tileData($vslug) . '><a class="tile-btn" href="/worlds/' . $w . '/' . $vslug . '/">' . $view('', 'v-front') . $view('rear-', 'v-rear') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
+    [$where, , $gait] = explode(' ', VEHICLE_GO["$w/$vslug"]) + ['', '', ''];
+    $map .= decor_li('car', $life[$vslug], ";--w:$width;--f:$front;--r:$rear", ['trot' => 1, 'float' => 2][$gait] ?? 0, in_array($w, ['modern', 'future']) && $where !== 'air')
+      . $tileData($vslug) . lights_attr('data-lights', $w, $vslug) . lights_attr('data-lights2', $w, "rear-$vslug") . '><a class="tile-btn" href="/worlds/' . $w . '/' . $vslug . '/">' . $view('', 'v-front') . $view('rear-', 'v-rear') . '<span class="tile-label">' . h($pages[$vslug]['name']) . '</span></a></li>';
   }
   // The groups to light up on the map: every building group shown on it, plus people and vehicles.
   $onMap = [];
@@ -343,6 +367,9 @@ function full_world($w) {
   $sister = sister_box($D);
   [$asideH, $asideP] = array_map('h', $D['aside']);
   $stop = LIFE_ICON;
+  $moon = NIGHT_ICON;
+  $nightCard = night_card($w);
+  $moonTitle = $w === 'heaven' ? 'Is there a night here?' : 'The city at night';
   $itemList = [];
   foreach (array_keys($pages) as $k => $slug) $itemList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => $pages[$slug]['name'], 'url' => url("/worlds/$w/$slug/")];
   page("/worlds/$w/", [
@@ -350,7 +377,8 @@ function full_world($w) {
     'desc' => h($D['desc']),
     'og' => $w,
     'class' => "world world-$w",
-    'js' => ['hunt', 'streets'],
+    'css' => ['night'],
+    'js' => ['hunt', 'streets', 'night'],
     'body' => <<<HTML
 <section class="wm" id="hunt" aria-label="{$label}: city map">
   <div class="wm-in" data-map>
@@ -373,6 +401,8 @@ function full_world($w) {
         <label class="ctrl toggle"><input type="checkbox" id="show-labels"> Names</label>
       </div>
       <button type="button" class="life-stop" hidden>{$stop}</button>
+      <button type="button" class="life-stop night-btn" title="{$moonTitle}" aria-label="{$moonTitle}" hidden>{$moon}</button>
+      {$nightCard}
       <div class="map-view">
         <div class="city city-6" style="--tex:url({$groundTex});--roadtex:url({$roadTex});--n:6;--y0:10">
           <div class="city-ground" aria-hidden="true"></div>

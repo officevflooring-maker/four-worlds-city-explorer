@@ -223,7 +223,7 @@ LIGHTS = {
     'modern/pickup-truck': 'beam 302 318 21 17 0 w, beam 450 286 9 22 0 w, beam 307 367 10 7 0 w, beam 459 331 7 9 0 w, beam 25 173 6 17 0 r',
     'modern/rear-pickup-truck': 'beam 288 320 15 21 0 r, beam 457 288 8 21 0 r, beam 272 158 18 4 -14 r',
     'modern/delivery-van': 'beam 299 323 27 11 20 w, beam 439 300 9 20 0 w, beam 297 385 8 7 0 w, beam 454 356 5 7 0 w, beam 39 195 5 25 0 r',
-    'modern/rear-delivery-van': 'beam 291 326 12 32 0 r, beam 444 284 6 29 0 r, beam 369 207 14 4 -12 r, beam 312 399 8 4 -8 r, beam 434 365 6 5 -20 r',
+    'modern/rear-delivery-van': 'beam 291 326 12 32 0 r, beam 444 284 6 29 0 r, beam 369 207 14 4 -12 r',
 }
 COLORS = {'': (1, .84, .5), 'w': (1, .95, .8), 'b': (.8, .95, 1), 'o': (1, .72, .36), 'r': (1, .16, .1), 'y': (1, .86, .45)}
 # The light in the windows: electric, and from candles, oil lamps and fires.

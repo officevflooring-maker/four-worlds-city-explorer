@@ -53,6 +53,11 @@ function img($world, $name, $alt, $sizes, $attrs = '') {
   return sprintf('<img src="/assets/worlds/%s/%s" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" decoding="async"%s>',
     $world, $set[$first][0], implode(', ', $srcset), $sizes, $first, $ratioH, h($alt), $attrs ? " $attrs" : '');
 }
+// At night: an attribute with the picture of a place's lights (tools/make-night.py), if it has one.
+function lights_attr($attr, $world, $name) {
+  $src = "/assets/worlds/$world/lights-$name.webp";
+  return is_file(PUB . $src) ? " $attr=\"$src\"" : '';
+}
 // A world picture cut down to its drawing, so it fills its frame instead of floating in empty space.
 // The bounds come from tools/art-bounds.py (build/art-bounds.json); a picture that already fills its square is left whole.
 // $boxPx and $boxVw are how wide the frame is drawn on wide and narrow screens (for the browser's choice of size).

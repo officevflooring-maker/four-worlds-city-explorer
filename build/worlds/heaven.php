@@ -889,7 +889,7 @@ $HEAVEN = [
 // ---------------- 10. Everything new ----------------
 'pearl-gate' => [
   'name' => 'Pearl gate', 'latin' => 'Revelation 21–22', 'cat' => 'new', 'src' => 'art/town_1.png', 'part' => [35, 'Everything new'],
-  'summary' => 'A gate made of one giant pearl, open day and night. The Bible ends with God making all things new, and an invitation to everyone: "Come!"',
+  'summary' => 'A gate made of one giant pearl that is never shut. The Bible ends with God making all things new, and an invitation to everyone: "Come!"',
   'facts' => ['Read it' => 'Revelation 21:1–5, 21:21–27 and 22:17', 'Where' => 'The new Jerusalem, the city of God', 'Key words' => '"Behold, I make all things new"', 'Real world' => 'Pearls grow inside oysters and mussels'],
   'sections' => [
     ['Everything new', HEAVEN_GOSPEL, [
@@ -901,7 +901,7 @@ $HEAVEN = [
       'Jesus once said: "The kingdom of heaven is like a merchant in search of fine pearls. When he found one very precious pearl, he went away and sold all he had and bought it" (Matthew 13:45–46).',
     ]],
     ['The gate', HEAVEN_PAINTING, [
-      'A giant shining pearl stands in a white marble wall between two golden towers. The gate is open all day and all night, and every visitor is greeted by name.',
+      'A giant shining pearl stands in a white marble wall between two golden towers. The gate is never shut, and every visitor is greeted by name.',
     ]],
     ['How pearls grow', HEAVEN_REAL, [
       'A pearl forms inside an oyster or a mussel when something gets in that the animal cannot push out. The animal covers it, layer by layer, with nacre, the same shiny material that lines its shell. A pearl takes years to grow, which is one reason pearls have always been precious.',

@@ -362,11 +362,6 @@ $needSprite .= '</svg>';
 function tiny_src($w, $name) {
   return is_file(PUB . "/assets/worlds/$w/$name-240.webp") ? "/assets/worlds/$w/$name-240.webp" : small_src($w, $name);
 }
-// At night: the picture of a piece's lights (tools/make-night.py), if it has one.
-function lights_attr($attr, $w, $name) {
-  $src = "/assets/worlds/$w/lights-$name.webp";
-  return is_file(PUB . $src) ? " $attr=\"$src\"" : '';
-}
 $tabs = '';
 $panels = '';
 $grounds = '';
@@ -421,6 +416,7 @@ $chalData = json_encode(array_map(fn($c) => ['t' => $c[0], 'd' => $c[1], 'g' => 
 $chalCount = count(CHALLENGES);
 $cityCards = city_cards('');
 $pieceRound = floor($pieceCount / 10) * 10;
+$moonIcon = NIGHT_ICON;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
 $cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Press the moon to see your city at night. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
@@ -497,7 +493,7 @@ page('/play/city-builder/', [
     <div class="b-stage">
       <label class="b-name"><span class="sr-only">Name of your city</span><input type="text" id="city-name" maxlength="32" placeholder="Name your city" autocomplete="off" spellcheck="false"></label>
       <button type="button" class="ctrl b-mybtn" data-act="mine" hidden>My cities <span>0</span></button>
-      <button type="button" class="ctrl b-ico b-nightbtn" data-act="night" aria-pressed="false" aria-label="Night" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/><path class="i-sun" d="M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></button>
+      <button type="button" class="ctrl b-ico b-nightbtn" data-act="night" aria-pressed="false" aria-label="Night" title="Night">{$moonIcon}</button>
       <div class="b-view">
         <div class="city builder-city world-modern no-roads" style="--tex:url({$modernTex});--roadtex:url({$modernRoad});--n:6;--y0:12">
           <div class="city-ground"><div class="bcells" role="group" aria-label="City squares. Use the arrow keys to move and Enter to build."></div></div>

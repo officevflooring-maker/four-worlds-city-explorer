@@ -1591,11 +1591,18 @@
     spots.forEach(function (s) { shine(s, [.24, .17, .06, 0].map(function (a) { return 'rgba(' + s[4] + ',' + a * s[3] + ')'; })); });
     return cv;
   };
-  // While the day fades, the map is only a picture that nobody can press. So a press ends the fade; on the button it counts.
-  document.addEventListener('pointerdown', function (e) {
-    if (!fading) return;
-    var b = nightBtn.getBoundingClientRect(), hit = !e.target.closest('button') && e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom;
-    if (hit) actions.night(); else fading.skipTransition();
+  // While the day fades, the map is only a picture that nobody can press. So a press ends the fade, and a click that fell
+  // through it goes to the button that lies there. (When a finger lifts, the browser looks again by itself.)
+  var missed = null;
+  document.addEventListener('pointerdown', function () { missed = fading; if (fading) fading.skipTransition(); }, true);
+  document.addEventListener('click', function (e) {
+    var fade = missed, stage = nightBtn.parentNode;
+    missed = null;
+    if (fade && e.target.contains(stage)) fade.finished.then(function () {
+      var b = document.elementFromPoint(e.clientX, e.clientY);
+      b = b && b.closest('button:not(.bcell)');
+      if (b && stage.contains(b)) b.click();
+    });
   }, true);
   var drawDark = function () {
     if (!night) { if (darkEl) darkEl.remove(); return; }

@@ -11,6 +11,9 @@
 // The pause button of everything that moves, here and on the home page (.life-stop).
 const LIFE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="i-play" d="M8 5.2v13.6l11-6.8z"/></svg>';
 
+// The button that turns day into night, on the world maps and in the City Builder: a moon by day, a sun at night.
+const NIGHT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/><path class="i-sun" d="M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>';
+
 const STREET_ROUND = 50;      // seconds for a round
 
 // The way of the first, second, ... person of a world, and how many seconds of it are behind them when the page opens: then

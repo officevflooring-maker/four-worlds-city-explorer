@@ -38,6 +38,7 @@ $EGYPT_SOURCES = [
   'bm-cat'        => 'British Museum, the Gayer-Anderson cat',
   'whe-deir'      => 'World History Encyclopedia, "Deir el-Medina"',
   'whe-life'      => 'World History Encyclopedia, "House of Life"',
+  'lombardi'      => 'Michael A. Lombardi (US National Institute of Standards and Technology), "Why is a minute divided into 60 seconds, an hour into 60 minutes, yet there are only 24 hours in a day?", Scientific American (2007)',
   'zinn'          => 'Katharina Zinn, "Libraries, Pharaonic Egypt", The Encyclopedia of Ancient History (2013)',
   'ramesseum'     => 'Egyptian Ministry of Tourism and Antiquities, announcement of a House of Life found at the Ramesseum, Luxor (2025)',
   'merer'         => 'Pierre Tallet and colleagues, the Wadi al-Jarf papyri ("the diary of Merer"), found in 2013',
@@ -334,12 +335,16 @@ $EGYPT = [
     ['A school found in 2025', [
       'In 2025, Egyptian archaeologists announced that they had found a House of Life at the Ramesseum, the memorial temple of Ramesses II at Luxor. Among the finds were students\' drawings and pieces of school equipment, showing that teaching went on right next to the temple.',
     ]],
+    ['Hours by the stars', [
+      'Egyptians split the night into 12 hours. Certain stars appeared one after another, and each new one meant that another hour had begun. Water clocks measured the hours of the night too.',
+      'Daylight had 12 hours as well, and 12 and 12 make the 24 hours of our day. But an hour was not always the same: in summer, an hour of daylight was longer than in winter.',
+    ]],
   ],
   'art' => 'The illustration shows a two-story sandstone hall with columns, a rooftop terrace and shelves of scrolls. Real Houses of Life stood inside temple grounds and were mostly built of mud brick.',
   'look' => ['Find the shelves of scrolls.', 'Where could people study in the fresh air?'],
   'questions' => ['Why might a temple want a place for books and learning?', 'How was knowledge kept before printing?', 'Where is knowledge kept in your town?'],
-  'words' => ['Scroll' => 'A long roll of papyrus with writing on it.', 'Remedy' => 'A medicine or treatment.', 'Ritual' => 'A ceremony done in a set way.'],
-  'sources' => ['whe-life', 'zinn', 'ramesseum', 'brit-papyrus'],
+  'words' => ['Scroll' => 'A long roll of papyrus with writing on it.', 'Remedy' => 'A medicine or treatment.', 'Ritual' => 'A ceremony done in a set way.', 'Water clock' => 'A bowl or jar that shows the time by how much water has dripped out.'],
+  'sources' => ['whe-life', 'zinn', 'lombardi', 'ramesseum', 'brit-papyrus'],
   'related' => ['scribe-school', 'great-library', 'hall-of-columns'],
 ],
 

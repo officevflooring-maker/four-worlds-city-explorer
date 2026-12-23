@@ -1,0 +1,85 @@
+/* Night on the world maps (public/js/night.js): stars and the moon, everything in moonlight, and the lights on. The City
+   Builder has its own night in builder.css. On paper it is always day. */
+.wm-stage .night-btn { right: 58px; }
+.night-btn .i-sun, .night-btn[aria-pressed="true"] .i-moon { display: none; }
+.night-btn[aria-pressed="true"] { color: #a86a00; }
+.night-btn[aria-pressed="true"] .i-sun { display: inline; }
+
+/* Each world's sky: where the middle of the moon stands (in % of the map's width, from the left and from the top), and the
+   lights far away in its landscape. On the Moon you see Earth instead, and a town's lights hide the faint stars. */
+.wm-in { --moon: url(/assets/night/moon.svg); --faint: url(/assets/night/stars-faint.svg); --size: max(11cqw, 52px); }
+.world-egypt { --mx: 7; --my: 3.2; --far: url(/assets/night/far-egypt.svg); }
+.world-roman { --mx: 17; --my: 3.6; --far: url(/assets/night/far-roman.svg); }
+.world-medieval { --mx: 31; --my: 3; --far: url(/assets/night/far-medieval.svg); }
+.world-modern { --mx: 23; --my: 3.2; --far: url(/assets/night/far-modern.svg); }
+.world-green { --mx: 15; --my: 3.8; --far: url(/assets/night/far-green.svg); }
+.world-future { --mx: 27; --my: 2.9; --far: url(/assets/night/far-future.svg); }
+.world-modern .wm-in { --faint: none; }
+.world-future .wm-in { --moon: url(/assets/night/earth.svg); }
+
+@media screen {
+  .wm-in.night { --moonlight: brightness(.37) hue-rotate(182deg) sepia(.66) hue-rotate(186deg) saturate(3.67); --dark: color-mix(in srgb, var(--land) 13%, #0a1538); --drop: 0px; }
+  .wm-in.night:not(:fullscreen) .wm-stage, .wm-in.night:fullscreen { background: linear-gradient(#060c26, #16255a 14%, var(--dark) 36%); }
+  .night .wm-sky { isolation: isolate; }
+  .night .wm-sky::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--moon) calc(var(--mx) * 1cqw - var(--size) / 2) calc(var(--my) * 1cqw - var(--size) / 2 + var(--drop)) / var(--size) var(--size) no-repeat, var(--faint) 50% 0 / 100% auto no-repeat, url(/assets/night/stars.svg) 50% 0 / 100% auto no-repeat;
+    -webkit-mask: linear-gradient(#000 calc(7cqw + var(--drop)), transparent calc(10cqw + var(--drop))); mask: linear-gradient(#000 calc(7cqw + var(--drop)), transparent calc(10cqw + var(--drop))); }
+  .night .wm-sky::after { content: ""; position: absolute; left: var(--hx); top: calc(var(--hy) * 1cqw + var(--drop)); width: var(--hw); aspect-ratio: var(--hr); background: var(--far) 0 0 / 100% 100%; }
+  .night .wm-sky img { filter: brightness(.3) hue-rotate(182deg) sepia(.66) hue-rotate(186deg) saturate(3.67); }
+
+  /* The dark lies over the ground (a canvas), and the pictures of the places are in moonlight until you point at them. */
+  .night-dark { position: absolute; left: calc(var(--edge) * -1); top: calc(var(--edge) * -1); width: calc(100% + 2 * var(--edge)); height: calc(100% + 2 * var(--edge)); }
+  .night :where(.tile-btn, .tile-tree) > :is(img, .pace) { filter: var(--moonlight); }
+  .night .tile-btn > :is(img, .pace) { transition: transform .2s; }
+  .night .decor-person > .tile-btn > :is(img, .pace) { filter: brightness(.62) saturate(.85); }
+  .night .decor-car > .tile-btn > img { filter: brightness(.5) saturate(.9); }
+  .night .tile > .tile-btn:is(:hover, :focus-visible) > :is(img, .pace) { filter: drop-shadow(0 0 1cqw rgb(255 214 130 / .8)) brightness(1.05); }
+
+  /* Lit windows, lamps and headlights: a second picture over the place's own */
+  .tile .glow { position: absolute; inset: 0; height: 100%; opacity: 0; }
+  .tile .glow.on { opacity: 1; }
+  .falling .tile .glow.on { animation: lights .45s ease-out var(--late, 0s) backwards; }
+  .wm-in .city .tile .glow { filter: none !important; }
+
+  /* Fireflies over the Green World, and beacons on the hills of the Robotic Future. They wait when everyone is stopped. */
+  .fireflies i { position: absolute; z-index: 43; left: var(--x); top: var(--y); width: max(.36cqw, 2.5px); aspect-ratio: 1; border-radius: 50%; background: #f8ffc0; box-shadow: 0 0 .5cqw .2cqw rgb(214 255 90 / .75), 0 0 1.5cqw .6cqw rgb(190 255 80 / .3); pointer-events: none; animation: firefly var(--t) ease-in-out var(--w) infinite; }
+  .world-future .night .wm-sky::after { animation: beacon 3s ease-in-out infinite; }
+  .wm-stage:has(> .life-stop.paused) .fireflies i, .wm-stage:has(> .life-stop.paused) .wm-sky::after { animation-play-state: paused; }
+
+  /* On the ground around someone: a lantern's light, or the beams of the headlights */
+  .night .map-view { overflow-clip-margin: 14px; }      /* so the light at the front corner of the map is not cut off */
+  .night .decor { --glow: 255 226 160; }
+  .world-future .night .decor { --glow: 190 240 255; }
+  .night .decor::after { content: ""; position: absolute; z-index: -1; left: -12%; top: 97%; width: 124%; height: 60%; translate: 0 -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow) / .5), rgb(var(--glow) / .26) 50%, transparent); pointer-events: none; transition: opacity .3s; }
+  .night .decor-car::after { top: calc(var(--f) * 100%); }
+  .night .decor-car.rear::after { top: calc(var(--r) * 100%); }
+  .night .decor.away::after { opacity: 0; }
+  .night .decor.beams::after { --x: 1; --a: 45deg; left: 76%; top: 70%; width: 105%; height: 64%; border-radius: 0; background: radial-gradient(farthest-side at 0 50%, rgb(var(--glow) / .85), rgb(var(--glow) / .4) 50%, transparent);
+    transform: scale(var(--x), .5) rotate(var(--a)); transform-origin: 0 50%; }
+  .night .decor.beams.flip::after { --x: -1; left: 24%; }
+  .night .decor.beams.rear::after { --a: 225deg; left: 22%; top: 42%; }
+  .night .decor.beams.rear.flip::after { left: 78%; }
+}
+@media screen and (min-width: 900px) { .wm-in.night { --drop: max(0px, (100cqh - 62cqw) / 2); } }
+.wm-in:not(.night) :is(.night-dark, .tile .glow, .fireflies) { display: none; }
+@keyframes lights { from { opacity: 0; } }
+@keyframes beacon { 50% { opacity: .3; } }
+@keyframes firefly { 0%, 100% { opacity: 0; } 14% { opacity: 1; } 28% { opacity: .1; } 42% { opacity: 1; translate: 1.4cqw -1cqw; } 58% { opacity: 0; } 72% { opacity: .9; translate: .4cqw -2cqw; } }
+@media (prefers-reduced-motion: reduce) { .falling .tile .glow.on, .fireflies i, .world-future .night .wm-sky::after { animation: none; } }
+
+/* The Heavenly City never gets dark. Its moon button lets the light grow for a moment. */
+.glory::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 78% at 50% 40%, #fff3c8, rgb(255 236 176 / .8) 45%, rgb(255 236 176 / 0)); mix-blend-mode: overlay; opacity: 0; animation: glory 4s ease-in-out; }
+@keyframes glory { 35%, 65% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .glory::after { content: none; } }
+
+/* The card about nights in this world stands over the one that was there */
+.map-info:has(> .mi-night) > :not(.mi-night) { display: none; }
+.mi-dark { position: relative; flex: none; border-radius: 10px; }
+.mi-dark .glow { position: absolute; inset: 0; background: none; }
+body:not(.world-heaven) .mi-dark { background: radial-gradient(circle at 50% 78%, rgb(255 214 130 / .4), transparent 60%), #18244f; }
+body:not(.world-heaven) .mi-dark img:not(.glow) { background: none; filter: brightness(.45) hue-rotate(182deg) sepia(.66) hue-rotate(186deg) saturate(3.67); }
+
+/* Only the map fades from day to night: the rest of the page can be used all the while */
+.dusk, .dusk .site-header { view-transition-name: none; }
+.dusk .wm-stage { view-transition-name: night; }
+::view-transition-old(night), ::view-transition-new(night) { animation-duration: .8s; }
+::view-transition { pointer-events: none; }

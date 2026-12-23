@@ -637,7 +637,7 @@ $GREEN = [
       '"The heavens declare the glory of God; the skies proclaim the work of His hands" (Psalm 19:1). Another psalm says that God "determines the number of the stars; He calls them each by name" (Psalm 147:4).',
     ]],
     ['The lost night sky', GREEN_REAL, [
-      'Bright outdoor lights make the sky glow, hiding all but the brightest stars. Many people living in cities have never seen the Milky Way. This light pollution also confuses wildlife: migrating birds can be drawn to lit buildings, newly hatched sea turtles may head toward lights instead of the sea, and many insects circle lamps until they are exhausted.',
+      'Bright outdoor lights make the sky glow, hiding all but the brightest stars. In 2016, scientists mapped this glow for the whole world. It hid the Milky Way from more than a third of all people, and from nearly 8 out of 10 in North America. Light pollution also confuses wildlife: migrating birds can be drawn to lit buildings, newly hatched sea turtles may head toward lights instead of the sea, and many insects circle lamps until they are exhausted.',
     ]],
     ['Bringing back the dark', GREEN_REAL, [
       'DarkSky International, founded in 1988, works to reduce light pollution. In 2001, Flagstaff, Arizona, became the first International Dark Sky City, thanks to rules on outdoor lighting. Simple changes help:',

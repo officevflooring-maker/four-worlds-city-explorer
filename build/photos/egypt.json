@@ -263,16 +263,6 @@
     ],
     "house-of-life": [
         {
-            "img": "house-of-life-1",
-            "file": "File:Luxor Ramesseum R02.jpg",
-            "search": "Ramesseum",
-            "author": "Marc Ryckaert",
-            "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-            "page": "https://commons.wikimedia.org/wiki/File:Luxor_Ramesseum_R02.jpg",
-            "desc": "Luxor (Egypt): the Ramesseum"
-        },
-        {
             "img": "house-of-life-2",
             "file": "File:Ebers-Kalender – Universitätsbibliothek Leipzig.png",
             "search": "Ebers Papyrus Leipzig",
@@ -281,6 +271,16 @@
             "licenseUrl": "",
             "page": "https://commons.wikimedia.org/wiki/File:Ebers-Kalender_%E2%80%93_Universit%C3%A4tsbibliothek_Leipzig.png",
             "desc": "Verso of Papyrus Ebers, upside down (text upright)"
+        },
+        {
+            "img": "house-of-life-1",
+            "file": "File:Luxor Ramesseum R02.jpg",
+            "search": "Ramesseum",
+            "author": "Marc Ryckaert",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Luxor_Ramesseum_R02.jpg",
+            "desc": "Luxor (Egypt): the Ramesseum"
         }
     ],
     "great-library": [
