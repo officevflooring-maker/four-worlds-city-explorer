@@ -109,13 +109,22 @@
 /* Without roads each square has more room, so buildings and trees are drawn bigger. */
 .builder-city.no-roads { --s: .8; }
 .builder-city.no-roads .tile-tree { --s: .7; }
-.builder-city .tile { z-index: calc((var(--i) + var(--j)) * 2 + 1); transition: none; }
+.builder-city .tile { z-index: calc((var(--i) + var(--j)) * 4); transition: none; }
 .builder-city .tile > img { pointer-events: auto; cursor: pointer; }
 /* A person or a vehicle: --w wide on a 6 x 6 map (in % of its width), feet or wheels at --b of the picture's height,
    standing at --f of the square (0 is its middle, 1 its front corner). */
 .builder-city .walker { width: calc(var(--w) * 6cqw / var(--n)); left: calc((50 + (var(--i) - var(--j)) * 50 / var(--n)) * 1cqw); top: calc((var(--y0) + (var(--i) + var(--j) + 1 + var(--f)) * 25 / var(--n)) * 1cqw);
-  transform: translate(-50%, calc(var(--b) * -100%)); z-index: calc((var(--i) + var(--j)) * 2 + 2); }
-.walker.flip > img { scale: -1 1; }
+  transform: translate(-50%, calc(var(--b) * -100%)); z-index: calc((var(--i) + var(--j)) * 4 + 2); }
+.walker.flip > img, .walker.flip > .steps { scale: -1 1; }
+/* On the way (builder.js, "Life"): the four steps of someone walking lie over the still picture, which stays for the
+   pointer to find. A drone has a shadow under it. */
+.walker.live { will-change: translate; }
+.steps { position: absolute; inset: 0; background: 0 0 / 400% 100% no-repeat; opacity: 0; pointer-events: none; }
+.steps-on > .steps { opacity: 1; }
+.steps-on > img { opacity: 0; }
+.walker.flies::after { content: ""; position: absolute; z-index: -1; left: 18%; top: calc(var(--b) * 100% - 26% + var(--h)); width: 64%; height: 28%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .5), rgb(0 0 0 / .32) 55%, transparent); }
+.alive .bob > img { animation: bob 3.4s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 3%; rotate: 1.2deg; } }
 .builder-city .tile.sel > img { filter: drop-shadow(0 0 .3cqw #fff) drop-shadow(0 0 .3cqw var(--gold)) drop-shadow(0 0 1cqw var(--gold)); }
 .builder-city .tile.lifted { opacity: .3; }
 .builder-city .tile.ghost { opacity: .65; }
@@ -139,6 +148,11 @@
 .b-zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; display: grid; gap: .3rem; }
 .b-zoom .ctrl { width: 2.4rem; min-width: 0; height: 2.4rem; font-size: 1.35rem; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
 .b-zoom .ctrl:last-child { order: -1; }
+.b-zoom .b-life { order: -2; margin-bottom: .3rem; }
+/* Where the map fills its box, a third button on top would cover the city's right corner: it goes beside the lower one. */
+@container (max-width: 560px) { .b-zoom .b-life { position: absolute; right: calc(100% + .3rem); bottom: 0; margin: 0; } }
+.b-life .i-play { fill: currentColor; stroke-linejoin: round; }
+.b-life:not(.paused) .i-play, .b-life.paused .i-pause { display: none; }
 .b-hint { position: absolute; left: .7rem; bottom: .7rem; z-index: 2; display: grid; justify-items: start; gap: .5rem; pointer-events: none; }
 .b-hint p { display: grid; gap: .3rem; margin: 0; padding: .5rem .9rem .5rem .6rem; border-radius: 14px; background: rgb(255 255 255 / .92); box-shadow: 0 2px 10px rgb(0 0 0 / .12); font-weight: 700; line-height: 1.3; }
 .b-hint b { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .3rem; border-radius: 50%; background: var(--gold); color: var(--night); font-size: .9rem; }

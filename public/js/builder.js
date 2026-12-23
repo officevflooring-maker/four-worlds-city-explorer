@@ -36,7 +36,12 @@
       code: d.code, kind: d.kind, world: w, src: d.src, rear: d.rear, name: b.textContent, needs: d.needs ? d.needs.split(' ') : [], pic: b.querySelector('img'), btn: b,
       slot: d.kind === 'g' ? 'g' : d.kind === 'p' || d.kind === 'v' ? 'p' : 'b', dirs: d.kind === 'v' ? 4 : d.kind === 'p' ? 2 : 1
     };
-    if (p.slot === 'p') { p.w = fit[0] * (p.kind === 'p' ? 1.4 : 1.3); p.feet = fit[1]; p.feet2 = fit[2] || fit[1]; }
+    if (p.slot === 'p') {
+      var go = (d.go || 'walk .45').split(' ');
+      p.w = fit[0] * (p.kind === 'p' ? 1.4 : 1.3); p.feet = fit[1]; p.feet2 = fit[2] || fit[1];
+      p.how = go[0]; p.speed = Number(go[1]); p.sway = go[2] || '';      // how it gets around (VEHICLE_GO in build/vehicles.php)
+      p.walk = d.walk;
+    }
     p.url = d.kind === 'p' ? '/worlds/' + w + '/people/#' + slug : p.slot === 'g' || d.kind === 't' ? '' : '/worlds/' + w + '/' + slug + '/';
     p.title = ' ' + norm(p.name) + ' ';
     p.words = p.title + norm(WORLD[w] + ' ' + document.getElementById('pal-tab-' + w).textContent + ' ' + KINDS[d.kind] + ' ' + p.needs.map(function (n) { return NEED[n]; }).join(' ')) + ' ';
@@ -168,7 +173,7 @@
   var drawUndo = function () { undoBtn.disabled = !past.length; redoBtn.disabled = !next.length; };
   var snap = function () { state.name = name; return JSON.stringify(state); };
   // Before every change: keeps the city as it is for Undo. auto: a random city nobody has changed yet.
-  var remember = function () { if (!state.id) state.id = newId(); past.push(snap()); if (past.length > 80) past.shift(); next = []; state.auto = 0; drawUndo(); };
+  var remember = function () { arrive(); if (!state.id) state.id = newId(); past.push(snap()); if (past.length > 80) past.shift(); next = []; state.auto = 0; drawUndo(); };
 
   // ---------- How ground squares join: a road into bends, crossings and bridges, water into ponds and rivers ----------
   // The sides of a square in the map's plane, clockwise from the top; as a sum: 1 top, 2 right, 4 bottom, 8 left.
@@ -214,6 +219,7 @@
     return !open || (open & 5 && open & 10) ? t : open & 5 ? t | 1 : t & 2;
   };
   var traffic = function () { state.cells.forEach(function (c, k) { if (c.p) { var t = align(state, k, pieces[c.p], c.t); if (t !== c.t) { c.t = t; drawTile(k, 'p'); } } }); };
+  var LANE = [[0, .165], [-.165, 0], [0, -.165], [.165, 0]];     // the right lane for each way someone faces
   // Where someone stands: squares to the right and down from the middle (in the map's plane), and how far to the front.
   // In front of a building; on a road, vehicles keep to the right lane and people to the sidewalk.
   var stand = function (st, k, p, t) {
@@ -223,7 +229,7 @@
     if (p.kind === 'p') return [0, 0, .84];
     v = look(st, k, c.g);
     if (v.shape === '-bend' || !(v.open & (t % 2 ? 5 : 10))) return [0, 0, .2];
-    return [[0, .165], [-.165, 0], [0, -.165], [.165, 0]][t].concat(.2);
+    return LANE[t].concat(.2);
   };
 
   // ---------- Drawing ----------
@@ -284,6 +290,7 @@
         w.style.backgroundImage = 'url(' + pieces[code].src + ')';
       });
       if (c.p) drawTile(k, 'p');
+      if (c.b && /boat$/.test(c.b)) drawTile(k, 'b');
     });
   };
   var label = function (k) {
@@ -293,17 +300,29 @@
   };
   // Puts a piece's picture in a map tile (also used for the see-through one under the pointer).
   var dress = function (li, p, t, k) {
-    var img = li.firstChild, src = picOf(p, t), s = p.slot === 'p' ? stand(state, k, p, t) : [0, 0];
-    if (hi) src = big(src);
-    li.className = 'tile' + (p.kind === 't' ? ' tile-tree' : p.slot === 'p' ? ' walker' + (t % 2 ? ' flip' : '') : '');
+    var s = p.slot === 'p' ? stand(state, k, p, t) : [0, 0];
+    li.className = 'tile' + (p.kind === 't' ? ' tile-tree' : p.slot === 'p' ? ' walker' : /boat$/.test(p.code) && /~water$/.test(state.cells[k].g) ? ' bob' : '');
     li.style.setProperty('--i', k % N + s[0]);
     li.style.setProperty('--j', Math.floor(k / N) + s[1]);
     if (p.slot === 'p') {
       li.style.setProperty('--w', p.w);
-      li.style.setProperty('--b', t > 1 ? p.feet2 : p.feet);
       li.style.setProperty('--f', s[2]);
+      li.at = [k % N + s[0] + s[2] / 2, Math.floor(k / N) + s[1] + s[2] / 2];      // where the feet are, in squares
     }
+    face(li, p, t);
+  };
+  var face = function (li, p, t) {
+    var img = li.firstChild, src = picOf(p, t);
+    if (hi) { src = big(src); if (p.rear) new Image().src = big(picOf(p, t > 1 ? 0 : 2)); }      // the other side is ready for a turn
+    li.t = t;
+    if (p.slot === 'p') { li.classList.toggle('flip', t % 2 === 1); li.style.setProperty('--b', t > 1 ? p.feet2 : p.feet); }
     if (img.getAttribute('src') !== src) img.src = src;
+  };
+  // The marks of the piece you tapped or are dragging.
+  var marks = function (li, k, slot) {
+    var is = function (s) { return !!s && s.k === k && s.slot === slot; };
+    if (is(sel)) li.classList.add('sel');
+    if (is(lift)) li.classList.add('lifted');
   };
   var drawTile = function (k, slot, pop) {
     var c = state.cells[k], id = slot + k, li = tileEls[id], p = c[slot] && pieces[c[slot]];
@@ -320,7 +339,7 @@
       tilesEl.insertBefore(li, ghost);
     }
     dress(li, p, c.t, k);
-    if (sel && sel.k === k && sel.slot === slot) li.classList.add('sel');
+    marks(li, k, slot);
     if (pop) { void li.offsetWidth; li.classList.add('pop'); }
   };
   var drawCell = function (k, pop, many) {     // many: more squares follow, the ground comes last
@@ -359,9 +378,11 @@
     if (n === needEls.length && !opening) setDone('planner');
     drawChallenge();
     drawHint();
+    wake();
   };
   var drawAll = function () {
     setSel(null);
+    rest();
     if (cells.length !== state.n * state.n) buildCells();
     setBase(state.base);
     drawRoads();
@@ -464,6 +485,7 @@
     sel = s;
     moving = false;
     city.classList.remove('moving');
+    wake();
     if (!s) return;
     if (s.slot === 'g') cells[s.k].classList.add('sel');
     else if (tileEls[s.slot + s.k]) tileEls[s.slot + s.k].classList.add('sel');
@@ -494,7 +516,9 @@
     card(p, 'from ' + WORLD[p.world] + (p.needs.length ? '. Gives your city ' + needText(p) : '') + '.', canDo(p), '');
   };
   var movePiece = function (from, to) {
+    arrive();
     if (from.k === to) { setSel(from); showSel(); return; }
+    if (from.slot === 'p' && walking(to)) arrive(to);       // whoever passes there makes room
     var a = state.cells[from.k], b = state.cells[to], s = from.slot, p = pieces[a[s]], q = b[s] && pieces[b[s]], t = a.t;
     remember();
     a[s] = b[s];
@@ -523,6 +547,8 @@
   // One tap, click or Enter on a square; slot says which of its pieces the pointer is on, if any.
   var useCell = function (k, slot) {
     var c = state.cells[k], p = pieces[tool];
+    arrive();
+    if (p && p.slot === 'p' && walking(k)) arrive(k);
     if (moving && sel) { movePiece(sel, k); return; }
     if (p) {
       if (c[p.slot] === p.code) {
@@ -535,7 +561,7 @@
       if (p.slot === 'p') c.t = align(state, k, p, turn);
       if (p.slot === 'g') traffic();
       drawCell(k, p.slot); drawNeeds(); save();
-      card(p, p.slot === 'p' ? 'is in your city. Tap again to turn it.' : 'is in your city. Tap more squares.', ['done']);
+      card(p, 'is in your city. ' + (p.slot !== 'p' ? 'Tap more squares.' : p.how === 'road' && groundOf(k) !== 'road' ? 'It drives once it is on a road.' : p.how === 'water' && groundOf(k) !== 'water' ? 'It sails once it is on water.' : 'Tap again to turn it.'), ['done']);
       return;
     }
     slot = slot || top(k);
@@ -566,9 +592,10 @@
   var pick = function (x, y, groundOnly) {
     var els = document.elementsFromPoint(x, y);
     for (var i = 0; i < els.length; i++) {
-      var el = els[i];
+      var el = els[i], li = el.parentNode;
       if (el.classList.contains('bt-img')) {
-        if (!groundOnly && solid(el, x, y)) return { k: Number(el.parentNode.getAttribute('data-k')), slot: el.parentNode.getAttribute('data-slot') };
+        // Someone on the way is in nobody's way: a new piece goes on the square behind them.
+        if (!groundOnly && !(li.go && li.go.live && pieces[tool]) && solid(el, x, y)) return { k: Number(li.getAttribute('data-k')), slot: li.getAttribute('data-slot'), go: li.go };
         continue;
       }
       var cell = el.closest && el.closest('.bcell');
@@ -611,7 +638,7 @@
   city.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse' || (press && press.on)) return;
     mx = e.clientX; my = e.clientY;
-    if (!raf) raf = requestAnimationFrame(function () { raf = 0; var a = pick(mx, my, paints()); setHot(a ? a.k : null); });
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; var a = pick(mx, my, paints()); setHot(a ? (a.go && a.go.live ? a.go.at : a.k) : null); });
   });
   city.addEventListener('pointerleave', function () { if (!press && !drag) setHot(null); });
 
@@ -619,8 +646,13 @@
   // ground (and, with a mouse, trees) paints one square after another.
   city.addEventListener('pointerdown', function (e) {
     skipClick = false;
+    byKeys = false;
     if (!e.isPrimary || e.button !== 0) return;
+    arrive();
     var p = pieces[tool], mouse = e.pointerType === 'mouse', a = pick(e.clientX, e.clientY, paints()), mode = '', on;
+    // Someone you press stops at once, or a finger would miss them.
+    held = (a && a.go) || null;
+    heldTill = performance.now() + 800;
     if (p) mode = p.kind === 'g' || (p.kind === 't' && mouse) ? 'paint' : '';
     else if (tool === 'erase') mode = mouse ? 'rub' : '';
     else if (mouse && !moving) {
@@ -672,6 +704,7 @@
     if (press.mode === 'slide') { view.scrollLeft -= dx; view.scrollTop -= dy; press.px = e.clientX; press.py = e.clientY; return; }
     // A quick stroke skips squares: look at every few pixels on the way.
     var steps = press.mode === 'lift' ? 1 : Math.max(1, Math.ceil((Math.abs(dx) + Math.abs(dy)) / 8));
+    if (press.mode !== 'lift') arrive();
     for (var s = 1; s <= steps; s++) {
       a = pick(press.px + dx * s / steps - press.dx, press.py + dy * s / steps - press.dy, press.mode !== 'rub');
       if (press.mode !== 'lift') stroke(a);
@@ -731,31 +764,35 @@
     skipPiece = true;
     setTimeout(function () { skipPiece = false; }, 60);
     if (k === null) return;       // dropped outside the map: the piece stays picked
-    if (state.cells[k][d.p.slot] !== d.p.code) useCell(k);
+    arrive();
+    if (state.cells[k][d.p.slot] !== d.p.code || (d.p.slot === 'p' && walking(k))) useCell(k);
     setTool('look');
     if (d.p.slot !== 'g') { setSel({ k: k, slot: d.p.slot }); showSel(); }
   });
 
   var focusCell = function (k) {
+    byKeys = true;                // with the arrow keys everyone stands still
+    arrive();
     cells.forEach(function (c, n) { c.tabIndex = n === k ? 0 : -1; });
     cells[k].focus({ preventScroll: true });
     setHot(k);
   };
   city.addEventListener('click', function (e) {
     if (skipClick) { skipClick = false; return; }
+    arrive();
     var cell = e.target.closest('.bcell');
     var a = e.detail === 0 && cell ? { k: Number(cell.dataset.k), slot: null } : pick(e.clientX, e.clientY, paints());
     if (!a) return;
     cells.forEach(function (c, n) { c.tabIndex = n === a.k ? 0 : -1; });
     useCell(a.k, a.slot);
   });
-  city.addEventListener('focusin', function (e) { var cell = e.target.closest('.bcell'); if (cell && cell.matches(':focus-visible')) setHot(Number(cell.dataset.k)); });
-  city.addEventListener('focusout', function () { setHot(null); });
+  city.addEventListener('focusin', function (e) { var cell = e.target.closest('.bcell'); if (cell && cell.matches(':focus-visible')) { byKeys = true; setHot(Number(cell.dataset.k)); } });
+  city.addEventListener('focusout', function (e) { byKeys = byKeys && city.contains(e.relatedTarget); setHot(null); wake(); });
   city.addEventListener('keydown', function (e) {
     var cell = e.target.closest('.bcell');
     if (!cell || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = Number(cell.dataset.k), i = k % N, j = Math.floor(k / N);
-    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (top(k)) removeAt(k, top(k)); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); arrive(); if (top(k)) removeAt(k, top(k)); return; }
     var d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
     if (!d) return;
     e.preventDefault();
@@ -1087,6 +1124,7 @@
   };
   // Saves the city on the map as a PNG file.
   var picture = function () {
+    arrive();
     say('Making your picture\u2026');
     paint(state, 1600, true).then(function (out) {
       var o = out.getContext('2d'), W = out.width, k = W / 106;
@@ -1112,6 +1150,7 @@
     });
   };
   var copyLink = function () {
+    arrive();
     var link = location.origin + location.pathname + '#city=' + encode(state, name);
     var fallback = function () { window.prompt('Copy this link to share your city:', link); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1122,14 +1161,15 @@
   // the new one off the list (Redo puts it back).
   var step = function (from, to, text) {
     if (!from.length) return;
-    var s = JSON.parse(from.pop());
+    var s = JSON.parse(from.pop()), was = s.n === state.n ? folk.map(function (w) { return [w.code, off(w)]; }) : [];
+    arrive();
     to.push(snap());
     if (s.id !== state.id) {
       setName(s.name);
       if (from === past) store.set(LIST, cities().filter(function (x) { return x.id !== state.id; }));
     }
     state = s;
-    drawAll(); save(); checkSharp();
+    drawAll(); glide(was); save(); checkSharp();
     say(text);
   };
 
@@ -1257,7 +1297,13 @@
     full: function () { setFull(!full); },
     picture: picture,
     link: copyLink,
-    print: function () { window.print(); }
+    print: function () { window.print(); },
+    life: function () {
+      alive = !alive;
+      store.set('atlas.life', alive);
+      drawLife(); wake();
+      say(alive ? 'Everyone is on the move again.' : 'Everyone stands still.');
+    }
   };
   var more = $('.b-more');
   var openMore = function (on) { root.classList.toggle('opts-open', on); more.setAttribute('aria-expanded', String(on)); };
@@ -1317,6 +1363,288 @@
   nameEl.addEventListener('change', function () { nameEl.value = name; });
   nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameEl.blur(); });
   window.addEventListener('resize', checkSharp);
+
+  // ---------- Life: people walk, and vehicles drive on the roads ----------
+  // The city keeps one square for everyone (state.cells); on the map they only look as if they were on their way from it.
+  // arrive() gives them the square they have reached. It runs before every change, and before a picture or a link is made.
+  // Everyone's own journey is in li.go. at: the square they are on; t: the way they face; x, y: where their feet are, in
+  // squares; live: on the way. People: next, the square they walk to; cross, the road they walk over. Vehicles: from and to,
+  // the ways they come and go; u, how far they are over their square (0 to 1); pace, their part of full speed.
+  var WAYS = [[1, 0], [0, 1], [-1, 0], [0, -1]];                      // the ways to go, as t: right, down, left, up in the map's plane
+  var GAP = .68, STOP = .62;                                          // between two vehicles, and where one stops before a crossing
+  var LONG = { 1: .62, 2: 1.3, 3: .95 };                              // the way around a corner to the right, back, and to the left, in squares
+  var lifeBtn = $('[data-act="life"]'), kept = store.get('atlas.life', null), alive = kept === null ? !calm.matches : !!kept;
+  var stirred = false, shown = true, beating = 0, resting = 0, then = 0, gap = 0, folk = [], held = null, heldTill = 0, byKeys = false;
+  var beside = function (k, d) { var i = k % N + WAYS[d][0], j = Math.floor(k / N) + WAYS[d][1]; return i < 0 || j < 0 || i >= N || j >= N ? -1 : j * N + i; };
+  var groundOf = function (k) { return (state.cells[k].g || '').slice(2); };
+  var around = function (w, k) { return [0, 1, 2, 3].filter(function (d) { var n = beside(k, d); return n > -1 && open(w.p, n); }); };
+  // Cars need a road and boats need water; a drone flies over everything; people, animals and carts go wherever it is open.
+  var open = function (p, k) {
+    var g = groundOf(k);
+    return p.how === 'air' || (!state.cells[k].b && (p.how === 'road' ? g === 'road' : p.how === 'water' ? g === 'water' : g !== 'water'));
+  };
+  // Someone can move if there is a square to go to; a vehicle has to stand on the right ground for it, too.
+  var can = function (w) { return (w.p.kind === 'p' || open(w.p, w.k)) && around(w, w.k).length > 0; };
+  var walking = function (k) { var li = tileEls['p' + k]; return !!(li && li.go && li.go.live); };
+  // The road square that someone on foot crosses from square k that way (their path runs along the front sidewalks).
+  var crossing = function (k, d) { var x = d < 2 ? beside(k, d) : k; return groundOf(x) === 'road' && look(state, x, state.cells[x].g).open & (d % 2 ? 2 : 4) ? x : -1; };
+  var busy = function (x) { return folk.some(function (o) { return o.live && o.p.kind === 'v' && o.p.how !== 'air' && (o.at === x || (o.u > .3 && o.pace > 0 && beside(o.at, o.to) === x)); }); };
+  // Where to go next from square k when coming that way: mostly straight on, back only from a dead end.
+  var choose = function (w, k, t) {
+    var foot = w.p.kind === 'p', road = groundOf(k) === 'road', sum = 0, r;
+    var ways = around(w, k).map(function (d) {
+      var n = beside(k, d), g = groundOf(n), x = foot ? crossing(k, d) : -1, f = d === t ? 3 : 1;
+      if (d === (t + 2) % 4) f = foot ? .08 : .0001;
+      if (g === 'road' || g === 'plaza') f *= foot ? 2.5 : 6;
+      if (!foot && road && g !== 'road' && w.p.how === 'land') f = 1e-7;      // a cart stays on the road
+      if (foot && folk.some(function (o) { return o !== w && o.p.kind === 'p' && (o.at === n || o.next === n); })) f *= .3;
+      if (x > -1 && busy(x)) f = 0;                                            // look both ways first
+      sum += f;
+      return [d, f];
+    });
+    r = Math.random() * sum;
+    for (var i = 0; i < ways.length; i++) if (ways[i][1] && (r -= ways[i][1]) <= 0) return ways[i][0];
+    return -1;
+  };
+  // How far vehicle w can go on its square, with n as the next one (1 or more: on to n). It keeps behind the one ahead, lets
+  // people cross, and waits while someone else turns on a crossing.
+  var limit = function (w, n) {
+    var far = 9;
+    folk.forEach(function (o) {
+      var from = o.live ? o.from : o.li.t, to = o.live ? o.to : from, u = o.live ? o.u : .5;
+      if (o === w || o.p.how === 'air') return;
+      if (o.p.kind === 'p') { if (o.live && o.cross === n && n > -1) far = Math.min(far, STOP); return; }
+      if (o.at === w.at) { if (from === w.from && u > w.u) far = Math.min(far, u - GAP); }
+      else if (o.at === n) {
+        if (from === w.to) far = Math.min(far, 1 + u - GAP);
+        else if (from !== (w.to + 2) % 4 || (to - from + 4) % 4 > 1) far = Math.min(far, STOP);
+      }
+    });
+    return far;
+  };
+  // Where a vehicle is on its way over a square: straight on, around a corner, or around and back in the other lane.
+  var along = function (w) {
+    var i = w.at % N + .1, j = Math.floor(w.at / N) + .1, a = WAYS[w.from], b = WAYS[w.to], p = LANE[w.from], q = LANE[w.to], u = w.u, v = 1 - u;
+    var ax = i - a[0] / 2 + p[0], ay = j - a[1] / 2 + p[1], bx = i + b[0] / 2 + q[0], by = j + b[1] / 2 + q[1], cx = i + p[0] + q[0], cy = j + p[1] + q[1];
+    if (w.to === w.from) return [ax * v + bx * u, ay * v + by * u];
+    if ((w.to + 2) % 4 !== w.from) return [ax * v * v + 2 * cx * v * u + bx * u * u, ay * v * v + 2 * cy * v * u + by * u * u];
+    cx = a[0] * .75; cy = a[1] * .75;
+    return [ax * v * v * v + 3 * (ax + cx) * v * v * u + 3 * (bx + cx) * v * u * u + bx * u * u * u, ay * v * v * v + 3 * (ay + cy) * v * v * u + 3 * (by + cy) * v * u * u + by * u * u * u];
+  };
+  // Where someone on foot goes on a square: the place they would stand on, give or take a step.
+  var spot = function (w, k) { var s = stand(state, k, w.p, 0), f = s[2] > .3 ? .3 : 1; return [k % N + s[0] + s[2] / 2 + w.jx * f, Math.floor(k / N) + s[1] + s[2] / 2 + w.jy * f]; };
+  // The pictures for the way: the four steps of a person (tools/make-walks.py), or a vehicle from both sides.
+  var ready = function (w) {
+    if (!w.pics) w.pics = (w.p.kind === 'v' ? [w.p.src, w.p.rear] : w.p.walk ? [w.p.walk] : []).map(function (s) { var im = new Image(); im.src = s; return im; });
+    return w.pics.every(function (im) { return im.complete; });
+  };
+  // From one place to another, softly (s runs from 1 to 0).
+  var slide = function (w, from, to) { w.sx = from[0] - to[0]; w.sy = from[1] - to[1]; w.s = 1; w.x = to[0]; w.y = to[1]; };
+  var off = function (w) { var s = w.s * w.s * (3 - 2 * w.s); return [w.x + w.sx * s, w.y + w.sy * s]; };
+  var begin = function (li, k) {
+    var c = state.cells[k];
+    if (li.childNodes.length > 1) li.lastChild.remove();
+    li.go = { li: li, code: c.p, p: pieces[c.p], k: k, at: k, live: false, wait: .7 + Math.random() * .9, s: 0, h: 0, sx: 0, sy: 0, x: li.at[0], y: li.at[1], pace: 0, dist: Math.random(), jx: Math.random() * .16 - .08, jy: Math.random() * .16 - .08 };
+    return li.go;
+  };
+  var stroll = function (w) {      // on foot to the next square
+    var d = choose(w, w.at, w.d), s;
+    w.cross = -1; w.next = w.at; w.u = 0;
+    if (d < 0) { w.rest = .5; return; }
+    w.back = w.at; w.d = d; w.next = beside(w.at, d); w.cross = crossing(w.at, d);
+    s = spot(w, w.next);
+    w.way = [w.x, w.y, s[0], s[1]];
+    w.far = Math.max(.2, Math.hypot(s[0] - w.x, s[1] - w.y));
+    w.t = d === 1 || d === 2 ? 1 : 0;
+  };
+  var setOff = function (w) {
+    if (!can(w) || !ready(w)) return false;
+    var t = state.cells[w.k].t;
+    w.at = w.k; w.t = t; w.rest = 0; w.cross = w.next = -1; w.late = 0; w.pace = 0;
+    if (w.p.kind === 'p') { w.d = t; stroll(w); }
+    else {
+      w.from = t; w.to = choose(w, w.at, t);
+      if (w.to < 0) return false;
+      w.u = w.to === t ? .5 : w.to === (t + 2) % 4 ? .3 : .35;
+      slide(w, off(w), along(w));
+    }
+    return w.live = true;
+  };
+  var halt = function (w) {
+    var was = off(w);
+    arrive();
+    w.at = w.k; w.live = false; w.cross = w.next = -1; w.pace = 0; w.wait = .4 + Math.random() * .6;
+    slide(w, was, w.li.at);
+  };
+  var stopped = function (w) {
+    var is = function (s) { return !!s && s.slot === 'p' && s.k === w.k; };
+    return !alive || byKeys || is(sel) || is(lift);
+  };
+  var walk = function (w, dt) {
+    if (w.rest > 0) { if ((w.rest -= dt) <= 0) stroll(w); return; }
+    if (w.next !== w.at && !open(w.p, w.next)) { stroll(w); return; }          // someone built there meanwhile
+    w.u = Math.min(1, w.u + w.p.speed * dt / w.far);
+    w.dist += w.p.speed * dt;
+    w.x = w.way[0] + (w.way[2] - w.way[0]) * w.u;
+    w.y = w.way[1] + (w.way[3] - w.way[1]) * w.u;
+    if (w.u > .5) w.at = w.next;
+    if (w.u < 1) return;
+    w.cross = -1;
+    if (Math.random() < (groundOf(w.at) === 'plaza' ? .35 : .08)) w.rest = 1 + Math.random() * 2.5; else stroll(w);
+  };
+  var drive = function (w, dt) {
+    var n = beside(w.at, w.to), turn = (w.to - w.from + 4) % 4, far, s;
+    if (!open(w.p, w.at)) { halt(w); return; }                                  // no road under it any more
+    if (n < 0 || !open(w.p, n)) {
+      if (turn !== 2 && w.u < .5) { s = off(w); w.to = choose(w, w.at, w.from); if (w.to < 0) w.to = (w.from + 2) % 4; slide(w, s, along(w)); }
+      else if (w.u > .9) { s = off(w); w.from = w.to; w.to = (w.to + 2) % 4; w.u = .5; slide(w, s, along(w)); }
+      n = beside(w.at, w.to); turn = (w.to - w.from + 4) % 4;
+    }
+    far = w.p.how === 'air' || w.late > 3 ? 9 : limit(w, n);
+    s = Math.max(0, Math.min(1, (far - w.u) * 5));
+    w.late = far < 1 && w.pace < .05 ? w.late + dt : far < 1 || w.late > 3 ? w.late : 0;
+    w.pace = s < w.pace ? s : Math.min(s, w.pace + dt * 2);
+    w.u += w.p.speed * w.pace * dt / (LONG[turn] || 1);
+    w.dist += w.p.speed * w.pace * dt;
+    if (w.u >= 1 && n > -1 && open(w.p, n)) {
+      w.u -= 1; w.at = n; w.from = w.to; w.late = 0;
+      w.to = choose(w, n, w.from);
+      if (w.to < 0) w.to = (w.from + 2) % 4;
+      turn = (w.to - w.from + 4) % 4;
+    }
+    s = along(w);
+    w.x = s[0]; w.y = s[1];
+    w.t = !turn || w.u < (turn === 2 ? .36 : .5) ? w.from : turn === 2 && w.u < .64 ? (w.from + 3) % 4 : w.to;
+  };
+  var move = function (w, dt) {
+    if (stopped(w)) { if (w.live) halt(w); return; }
+    if (!w.live) { if ((w.wait -= gap) <= 0 && !setOff(w)) w.wait = .5; return; }
+    if (held === w && (press || then < heldTill)) { w.pace = 0; if (w.p.kind === 'p') w.rest = .1; return; }
+    stirred = true;
+    if (w.p.kind === 'p') walk(w, dt); else drive(w, dt);
+  };
+  // Puts someone where they are now. False if they stand on their square.
+  var put = function (w) {
+    var li = w.li, foot = w.p.kind === 'p', on = foot && w.live, steps = on && !(w.rest > 0), up = 0, a, b, z;
+    li.classList.toggle('live', w.live || w.s > 0);
+    li.classList.toggle('steps-on', on && !!w.p.walk);
+    li.classList.toggle('flies', w.h > 0);
+    if (!w.live && !w.s && !w.h) { if (li.style.translate) { li.style.translate = li.style.zIndex = ''; w.z = null; } return false; }
+    if (w.live && li.t !== w.t) face(li, w.p, w.t);
+    if (on) {
+      if (li.childNodes.length < 2 && w.p.walk) { a = li.appendChild(document.createElement('span')); a.className = 'steps'; a.style.backgroundImage = 'url(' + w.p.walk + ')'; w.step = -1; }
+      a = steps ? Math.floor(w.dist / .13) % 4 : 1;                                    // 1: the feet side by side
+      if (a !== w.step && w.p.walk) { w.step = a; li.lastChild.style.backgroundPosition = a * 100 / 3 + '% 0'; }
+      if (steps) up = Math.abs(Math.sin(w.dist / .26 * Math.PI)) * .12;
+    } else if (w.p.sway === 'trot') up = Math.abs(Math.sin(then / 1000 * 2.6 * Math.PI + w.k)) * .16 * w.pace;
+    else if (w.p.sway === 'float' && w.live) up = Math.sin(then / 600 + w.k) * .2;
+    a = off(w); b = a[1] - li.at[1]; a = a[0] - li.at[0];
+    li.style.translate = ((a - b) * 50 / N).toFixed(3) + 'cqw ' + ((a + b) * 25 / N - (up + w.h * 10) * 6 / N).toFixed(3) + 'cqw';
+    if (w.h) li.style.setProperty('--h', (w.h * 60 / N).toFixed(2) + 'cqw');
+    // Who is in front: someone on the front sidewalk passes before the squares behind it, a car on the far lane behind one on the near lane.
+    a = w.at % N + Math.floor(w.at / N);
+    if (steps && w.next !== w.back) { b = function (k) { return k % N + Math.floor(k / N); }; a = Math.min(b(w.back), b(w.next)) + 1; }
+    z = w.h ? 900 : a * 4 + (foot ? 3 : w.t % 3 ? 1 : 2);
+    if (z !== w.z) li.style.zIndex = w.z = z;
+    return true;
+  };
+  var beat = function (now) {
+    var dt = Math.min(.06, gap = Math.max(0, now - then) / 1000), more = false;      // gap: seconds since the last time
+    beating = 0;
+    then = now;
+    folk = [];
+    state.cells.forEach(function (c, k) { var li = c.p && tileEls['p' + k]; if (li) folk.push(li.go && li.go.code === c.p ? li.go : begin(li, k)); });
+    folk.forEach(function (w) { move(w, dt); });
+    folk.forEach(function (w) {
+      var fly = w.p.how === 'air' && w.live ? 1 : 0;
+      w.s = Math.max(0, w.s - dt / .5);
+      w.h = Math.abs(fly - w.h) < .01 ? fly : w.h + (fly - w.h) * Math.min(1, dt * 2.5);
+      more = put(w) || more;
+    });
+    lifeBtn.hidden = !folk.some(function (w) { return w.live || can(w); }) && !tilesEl.querySelector('.bob');
+    if (more) wake();
+    else if (folk.length && alive) resting = setTimeout(wake, 250);
+  };
+  var wake = function () {
+    clearTimeout(resting);
+    if (beating || !shown || document.hidden) return;
+    then = Math.max(then, performance.now() - 300);
+    beating = requestAnimationFrame(beat);
+  };
+  // Everyone's square becomes the one they are on. keep: a square to leave free, for a new piece.
+  var arrive = function (keep) {
+    var on, taken = {}, to = [];
+    if (!stirred && keep === undefined) return;
+    stirred = false;
+    on = folk.filter(function (w) { return w.live && tileEls['p' + w.k] === w.li; });
+    if (!on.length) return;
+    state.cells.forEach(function (c, k) { if (c.p) taken[k] = 1; });
+    on.forEach(function (w) { delete taken[w.k]; });
+    if (keep !== undefined) taken[keep] = 1;
+    // First those who are still on their own square, then the others; of two on one square, such as two cars side by side,
+    // the second takes the nearest free one.
+    [true, false].forEach(function (same) { on.forEach(function (w, n) { if ((w.at === w.k) === same && !taken[w.at]) taken[to[n] = w.at] = 1; }); });
+    on.forEach(function (w, n) {
+      if (to[n] !== undefined) return;
+      var line = [w.at], seen = {}, k, d, m, best = -1;
+      seen[w.at] = 1;
+      while (line.length && best < 0) {
+        k = line.shift();
+        if (!taken[k]) { best = k; break; }
+        for (d = 0; d < 4; d++) if ((m = beside(k, d)) > -1 && !seen[m] && open(w.p, m)) { seen[m] = 1; line.push(m); }
+      }
+      for (k = 0; best < 0; k++) if (!taken[k]) best = k;
+      taken[to[n] = best] = 1;
+    });
+    on.forEach(function (w) { var c = state.cells[w.k]; c.p = null; c.t = 0; delete tileEls['p' + w.k]; });
+    on.forEach(function (w, n) {
+      var k = to[n], c = state.cells[k], was = w.k;
+      c.p = w.code;
+      c.t = align(state, k, w.p, w.t);
+      w.k = k;
+      tileEls['p' + k] = w.li;
+      w.li.setAttribute('data-k', k);
+      dress(w.li, w.p, c.t, k);
+      marks(w.li, k, 'p');
+      put(w);
+      on[n] = was;
+    });
+    on.concat(to).forEach(function (k) { cells[k].setAttribute('aria-label', label(k)); });
+  };
+  // After Undo and Redo everyone glides back to the place they had then.
+  var glide = function (was) {
+    if (calm.matches) return;
+    state.cells.forEach(function (c, k) {
+      var li = c.p && tileEls['p' + k], best = -1, near = 99;
+      if (!li) return;
+      was.forEach(function (o, n) { var d = o && o[0] === c.p ? Math.hypot(o[1][0] - li.at[0], o[1][1] - li.at[1]) : 99; if (d < near) { near = d; best = n; } });
+      if (best < 0 || near < .02) return;
+      slide(begin(li, k), was[best][1], li.at);
+      put(li.go);
+      was[best] = null;
+    });
+  };
+  // Everyone at once back on their square: another city, or a page to print.
+  var rest = function () {
+    Object.keys(tileEls).forEach(function (id) {
+      var li = tileEls[id];
+      if (!li.go) return;
+      li.go = null;
+      li.style.translate = li.style.zIndex = '';
+      li.classList.remove('live', 'steps-on', 'flies');
+    });
+  };
+  var drawLife = function () {
+    city.classList.toggle('alive', alive);
+    lifeBtn.classList.toggle('paused', !alive);
+    lifeBtn.title = alive ? 'Stop everyone' : 'Let everyone move';
+    lifeBtn.setAttribute('aria-label', lifeBtn.title);
+  };
+  drawLife();
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('beforeprint', function () { arrive(); rest(); });
+  window.addEventListener('afterprint', wake);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; wake(); }).observe(view);
 
   // ---------- Start: a shared link first, then the city last on the map in this browser ----------
   var fromLink = function () { var h = /#city=(.*)$/.exec(location.hash); return h ? h[1] : ''; };

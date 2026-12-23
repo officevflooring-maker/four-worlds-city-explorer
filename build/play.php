@@ -104,7 +104,7 @@ foreach ($COMPARE as [$key, $label, $question, $cells]) {
 }
 foreach ([
   ['Play and create', '/play/', 'Activity', 'Free games: build a city, sort pictures, match shadows, solve puzzles, quizzes and more.', 'games play fun kids'],
-  ['Build your own city', '/play/city-builder/', 'Activity', 'Mix buildings from all seven worlds and give your city everything it needs.', 'city builder game make design'],
+  ['Build your own city', '/play/city-builder/', 'Activity', 'Mix buildings from all seven worlds and give your city everything it needs.', 'city builder game make design roads cars people'],
   ['Write your name in hieroglyphs', '/play/hieroglyphs/', 'Activity', 'Type a name or a secret message and see it in Egyptian signs. Save it, print it or color it in.', 'hieroglyphics hieroglyph alphabet egyptian writing name translator letters code cartouche secret message numbers scribe'],
   ['Chariot race', '/play/chariot-race/', 'Activity', 'Drive four horses around a Roman circus. For 1 to 4 players on one screen.', 'chariot racing race rome roman circus maximus horses driver team red white blue green two players multiplayer game'],
   ['Coat of arms maker', '/play/coat-of-arms/', 'Activity', 'Design a shield with colors, an animal and a motto. Save it, print it or color it in.', 'coat of arms family crest heraldry shield knight maker generator creator design make your own emblem motto herald medieval blazon lion colors'],
@@ -315,7 +315,7 @@ page('/play/', [
   <div class="play-big">
     <div class="play-big-text">
       <h2>Build your own city</h2>
-      <p>Mix buildings from all seven worlds. The builder checks the ten things every city needs, like clean water, food and homes.</p>
+      <p>Mix buildings from all seven worlds, lay roads, and watch people walk and cars drive. The builder checks the ten things every city needs.</p>
       <p class="play-big-go"><a class="btn btn-big" href="/play/city-builder/" data-mine="city-builder">Start building</a> <a class="btn btn-quiet" href="/teachers/city-builder-challenges/">Try a challenge</a></p>
     </div>
     <a class="play-big-pic" href="{$hubCity}"><img src="/assets/cities/seven-worlds-900.webp" srcset="/assets/cities/seven-worlds-640.webp 640w, /assets/cities/seven-worlds-900.webp 900w, /assets/cities/seven-worlds-1200.webp 1200w" sizes="(min-width: 1240px) 430px, (min-width: 1001px) 36vw, (min-width: 641px) 56vw, 92vw" width="1600" height="862" alt="A city with a piece of all seven worlds: streets meet in front of a castle in the middle, with golden palaces and a forest village behind it, a rocket base, a modern town, an amphitheater, and a pyramid by a river" fetchpriority="high" decoding="async"><span>Open this city</span></a>
@@ -388,11 +388,12 @@ foreach (WORLD_ORDER as $n => $w) {
     $pname = preg_replace('/ \([^)]*\)$/', '', $r['name']);   // "Snack bar (thermopolium)" is just "Snack bar" here
     if (empty($r['vehicle'])) { $li .= $piece($L . $slug, 'b', $pname, tiny_src($w, $slug), $pic($slug), needs_of("$w/$slug")); continue; }
     // A vehicle turns four ways: its front and back views, and both mirrored. data-fit: width on the map and where the wheels touch (VEHICLE_FIT).
-    $cars .= $piece($L . $slug, 'v', $pname, tiny_src($w, $slug), $pic($slug), [], ' data-rear="' . tiny_src($w, "rear-$slug") . '" data-fit="' . implode(' ', VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1]) . '"');
+    $cars .= $piece($L . $slug, 'v', $pname, tiny_src($w, $slug), $pic($slug), [], ' data-rear="' . tiny_src($w, "rear-$slug") . '" data-fit="' . implode(' ', VEHICLE_FIT["$w/$slug"] ?? [6, 1, 1]) . '" data-go="' . (VEHICLE_GO["$w/$slug"] ?? 'road 1') . '"');
   }
   $folk = '';
   foreach ($PEOPLE[$w] ?? [] as $file => [$pname]) {
-    $folk .= $piece($L . $file, 'p', $pname, "/assets/worlds/$w/$file-256.webp", $pic($file), [], ' data-fit="' . (4.8 * (PEOPLE_SCALE[$w] ?? 1)) . ' .98"');
+    $walk = is_file(PUB . "/assets/worlds/$w/walk-$file.webp") ? ' data-walk="/assets/worlds/' . $w . '/walk-' . $file . '.webp"' : '';   // four steps (tools/make-walks.py)
+    $folk .= $piece($L . $file, 'p', $pname, "/assets/worlds/$w/$file-256.webp", $pic($file), [], ' data-fit="' . (4.8 * (PEOPLE_SCALE[$w] ?? 1)) . ' .98"' . $walk);
   }
   $on = $w === 'modern';
   $tabs .= '<button type="button" role="tab" class="pal-tab world-' . $w . '" id="pal-tab-' . $w . '" aria-controls="pal-' . $w . '" aria-selected="' . ($on ? 'true' : 'false') . '"' . ($on ? '' : ' tabindex="-1"') . '>'
@@ -415,13 +416,13 @@ $cityCards = city_cards('');
 $pieceRound = floor($pieceCount / 10) * 10;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
-$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
+$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
   ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
-  ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. Your city can have 36, 64 or 100 squares."],
+  ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. People walk around your city and cars drive on its roads. Your city can have 36, 64 or 100 squares."],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town or a base on Mars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
@@ -431,7 +432,7 @@ foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '
 $cbFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $cbFaq)];
 page('/play/city-builder/', [
   'title' => 'Build your own city online: free city builder, no sign-up',
-  'desc' => h("Build a city online, free: place houses, castles, people and cars from seven worlds, name your city, and give it all $needCount things a city needs. No sign-up."),
+  'desc' => h("Build a city online, free: lay roads, place houses and castles from seven worlds, and watch people walk and cars drive. Can you give it all $needCount things a city needs? No sign-up."),
   'class' => 'play builder-page',
   'og' => 'city-builder', 'ogAlt' => 'Three cities made in the free City Builder: a castle town, a Roman town and a Mars base',
   'css' => ['builder'],
@@ -442,7 +443,7 @@ page('/play/city-builder/', [
 </div>
 <section class="wrap builder-head">
   <h1>Build your own city</h1>
-  <p class="lead">Mix seven worlds and meet every need.</p>
+  <p class="lead">Mix seven worlds and watch your city come to life.</p>
 </section>
 {$needSprite}
 <div class="builder" data-builder>
@@ -496,7 +497,7 @@ page('/play/city-builder/', [
       </div>
       <div class="b-hint" hidden><p><span><b>1</b> Pick a piece</span> <span><b>2</b> Tap a square</span></p><button type="button" class="btn btn-sm" data-act="random">Start with a random city</button></div>
       <p class="b-done" role="status" hidden></p>
-      <div class="b-zoom" role="group" aria-label="Zoom"><button type="button" class="ctrl b-ico" data-zoom="-1" aria-label="Zoom out" disabled>−</button><button type="button" class="ctrl b-ico" data-zoom="1" aria-label="Zoom in">+</button></div>
+      <div class="b-zoom" role="group" aria-label="Map"><button type="button" class="ctrl b-ico b-life" data-act="life" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="i-play" d="M8 5.2v13.6l11-6.8z"/></svg></button><button type="button" class="ctrl b-ico" data-zoom="-1" aria-label="Zoom out" disabled>−</button><button type="button" class="ctrl b-ico" data-zoom="1" aria-label="Zoom in">+</button></div>
     </div>
     <div class="b-info">
       <span class="bi-pic" aria-hidden="true" hidden></span>

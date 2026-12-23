@@ -175,7 +175,7 @@ page('/', [
     <div class="mk">
       <div class="mk-text">
         <h2 id="play-h">Build your own city</h2>
-        <p>Mix buildings from all seven worlds. The builder checks the ten things every city needs, like clean water, food and homes.</p>
+        <p>Mix buildings from all seven worlds, lay roads, and watch people walk and cars drive. The builder checks the ten things every city needs.</p>
         <p class="mk-go"><a class="btn btn-big" href="/play/city-builder/">Start building</a> <a class="btn btn-quiet" href="/teachers/city-builder-challenges/">Try a challenge</a></p>
         <p class="mk-or">Or open one of these cities and change it.</p>
       </div>

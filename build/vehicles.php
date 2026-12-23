@@ -26,6 +26,25 @@ const VEHICLE_FIT = [
   'medieval/covered-wagon'   => [6.4, .91, .92], 'medieval/horse-and-rider' => [5.6, .95, .97],
   'medieval/hay-cart'        => [6.2, .89, .88], 'medieval/donkey-cart'   => [6.0, .85, .86],
 ];
+// How each vehicle gets around in the City Builder (public/js/builder.js). Where it goes: road (only on roads), land (over
+// open ground too), water, or air (over everything); how fast, in squares a second; and how it goes up and down on the way:
+// trot (an animal, or people on foot) or float.
+const VEHICLE_GO = [
+  'roman/ox-cart'            => 'land .5 trot',   'roman/chariot'          => 'land 1 trot',
+  'roman/donkey-cart'        => 'land .55 trot',  'roman/litter'           => 'land .45 trot',
+  'modern/family-car'        => 'road 1.15',      'modern/taxi'            => 'road 1.2',
+  'modern/pickup-truck'      => 'road 1.1',       'modern/delivery-van'    => 'road 1',
+  'green/deer-sleigh'        => 'land .8 trot',   'green/flower-cart'      => 'land .55 trot',
+  'green/mushroom-carriage'  => 'land .6 trot',
+  'future/hover-car'         => 'road 1.3 float', 'future/pressurized-rover' => 'land .9',
+  'future/cargo-pod'         => 'road 1 float',   'future/drone-taxi'      => 'air 1 float',
+  'egypt/chariot'            => 'land 1 trot',    'egypt/camel'            => 'land .5 trot',
+  'egypt/ox-cart'            => 'land .45 trot',  'egypt/stone-sledge'     => 'land .25',
+  'heaven/golden-chariot'    => 'land .9 trot',   'heaven/cloud-carriage'  => 'land .6 float',
+  'heaven/swan-boat'         => 'water .4 float', 'heaven/fruit-donkey'    => 'land .45 trot',
+  'medieval/covered-wagon'   => 'land .55 trot',  'medieval/horse-and-rider' => 'land .9 trot',
+  'medieval/hay-cart'        => 'land .5 trot',   'medieval/donkey-cart'   => 'land .55 trot',
+];
 
 $VEHICLE_SOURCES = [
   'roman' => [
