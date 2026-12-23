@@ -18,6 +18,7 @@
     ones.forEach(function (o, k) { o.classList.toggle('on', k === at); });
     faces.forEach(function (a, k) { if (k === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     $('.pp-at').textContent = at + 1 + ' of ' + N;
+    if (window.atlasWalk) faces.forEach(function (a, k) { window.atlasWalk(a.querySelector('img'), k === at ? 3300 : 0); });      // a few steps (site.js)
     if (!go) return;
     if (location.hash !== '#' + ones[at].id) history.replaceState(null, '', '#' + ones[at].id);
     ones[at].querySelector('h2').focus({ preventScroll: true });

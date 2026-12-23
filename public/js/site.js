@@ -715,6 +715,37 @@
   }
 
 
+  // ---------- People walk when you point at them ----------
+  // Everyone has a small sheet with their four steps, each the size and place of the still picture (tools/make-walks.py).
+  // atlasWalk(img, 3000) lets someone walk for three seconds; without a time they walk on, and 0 stops them. Tiny pictures
+  // stand still, and so do big ones: the sheet is too small for those.
+  var PERSON = /^(.*\/assets\/worlds\/\w+\/)((?:people|worker)-\d)-\d+\.webp/, still = matchMedia('(prefers-reduced-motion: reduce)'), over = null;
+  var walk = window.atlasWalk = function (img, ms) {
+    var m = PERSON.exec(img.currentSrc || img.src), w = img.offsetWidth, sheet;
+    clearTimeout(img.walking);
+    if (!m || ms === 0 || still.matches || w < 40 || w > 240 || Math.abs(w - img.offsetHeight) > 1) { img.walking = 0; img.classList.remove('walks'); return; }
+    img.walking = -1;
+    img.timed = ms > 0;
+    sheet = new Image();
+    sheet.onload = function () {
+      if (!img.walking) return;
+      img.style.setProperty('--steps', 'url(' + sheet.src + ')');
+      img.classList.add('walks');
+      if (ms) img.walking = setTimeout(walk, ms, img, 0);
+    };
+    sheet.src = m[1] + 'walk-' + m[2] + '.webp';
+  };
+  var point = function (at) {      // at: the link or button under the pointer, or with the keyboard on it
+    if (at === over) return;
+    [over, at].forEach(function (box, on) {
+      if (box) box.querySelectorAll('img').forEach(function (img) { if (PERSON.test(img.currentSrc || img.src) && (on || !img.timed)) walk(img, on ? undefined : 0); });
+    });
+    over = at;
+  };
+  document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'touch') point(e.target.closest('a, button')); });
+  document.documentElement.addEventListener('pointerleave', function () { point(null); });
+  document.addEventListener('focusin', function (e) { if (e.target.matches('a:focus-visible, button:focus-visible')) point(e.target); });
+
   // ---------- Counting, without knowing who ----------
   // Tells our own server (src/worker.js) that this page was opened, and when a Buy or download button is clicked,
   // so we can see which pages are useful. It sends the page address and the website the visit came from. No cookie,
