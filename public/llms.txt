@@ -74,5 +74,6 @@ Each world has one page per building, with an illustration, how it worked, key w
 - [Question bank](https://atlasofcities.org/teachers/question-bank/): questions for warm-ups, discussions and writing.
 - [Compare the worlds](https://atlasofcities.org/compare/): how each city meets the same needs.
 - [City builder](https://atlasofcities.org/play/city-builder/): build a city from the buildings of all seven worlds.
+- [Class map](https://atlasofcities.org/teachers/class-map/): paste the City Builder links of a class and see every student's city on one map.
 - [Games](https://atlasofcities.org/play/): quizzes, map hunts, memory match, word search and more.
 - [Free illustrations](https://atlasofcities.org/artwork/): every picture, free to reuse under CC BY 4.0.

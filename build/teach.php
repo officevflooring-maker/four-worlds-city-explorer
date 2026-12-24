@@ -223,7 +223,7 @@ $TEACH = [
       ['/play/city-builder/', 'Online', 'Use the City Builder', 'Free, with no account. A checklist shows what the city still needs.', 'cities/riverside'],
     ]], [
       'Color the map by use, as city planners do, and add a key. Yellow for homes, red for shops, blue for schools and public buildings and green for parks is easy to read.',
-    ]],
+    ], ['draw' => 'class_band']],
     ['Rubric', ['Five things to look at, four points each, 20 points in all.'], ['table' => 'city-rubric'], ['btn' => ['/teachers/worksheets/city-project-rubric/', 'Print the rubric']]],
     ['Math and science in the project', [], ['list' => [
       'Scale: a square 100 meters wide covers 10,000 square meters, or one hectare.',
@@ -268,14 +268,14 @@ $TEACH = [
       'Give students 15 to 20 minutes to build, alone or in pairs. The goals and the checklist change with every piece, and an orange sign marks a square that breaks a goal.',
       'Stop once in the middle. Ask what is missing, and show the class that tapping a need lists every piece that meets it.',
       'Students name their city. Then they print it, with three questions to answer, or copy its link and hand that in.',
-      'Look at a few cities together and talk about the question on the card.',
-    ]]],
+      'Paste all the links into the class map. Show the cities one by one, and talk about the question on the card.',
+    ]], ['draw' => 'class_band']],
     ['Example cities', ['Open one on the big screen to show how the City Builder works. Students can change it too: it becomes their own copy.'], ['cities' => true]],
   ],
   'faq' => [
     ['Is the City Builder free?', 'Yes. It is free, with no ads, and students do not need an account.'],
     ['What do students need?', 'A computer, a tablet or a phone with a web browser. There is nothing to install.'],
-    ['How do students hand in their city?', 'They can print it, save a picture of it, or copy its link and paste it into an assignment. The link opens the same city on any device.'],
+    ['How do students hand in their city?', 'They can print it, save a picture of it, or copy its link and paste it into an assignment. The link opens the same city on any device, and the class map shows the cities of a whole class together.'],
     ['What if students share a device?', 'A challenge link starts a new city. The one before it is kept under My cities, in the same browser, so each student can come back to their own.'],
     ['How long does a challenge take?', 'Plan on one class period: 15 to 20 minutes to build, then time to share and talk. The ones marked Tricky take the most thought.'],
     ['What do students learn?', 'What every city needs, from water and homes to safety and nature, and how people met those needs in other times and places. The planner challenges add streets, bridges, floods and walking. Students also learn to plan with limits, as city planners do.'],
@@ -524,7 +524,7 @@ $TEACH = [
       ['/play/city-builder/', 'Free game', 'Build your own city', 'Start with an empty map, on a computer, tablet or phone.', 'modern/town-hall'],
       ['/play/city-builder/#challenge=small-village', 'Challenge', 'A small village', 'Meet every need with eight buildings or fewer.', 'modern/single-family-house'],
       ['/play/city-builder/#challenge=mars-base', 'Challenge', 'A base on Mars', 'Meet every need with Robotic Future pieces only.', 'future/pressurized-rover'],
-    ]], ['btn' => ['/teachers/city-builder-challenges/', 'See all 16 challenges']]],
+    ]], ['btn' => ['/teachers/city-builder-challenges/', 'See all 16 challenges']], ['draw' => 'class_band']],
     ['Print it for your class', [], ['cards' => [
       ['/teachers/worksheets/city-needs-matching/', 'Worksheet', 'Match the city needs', 'Ten places, ten needs and an answer key.', 'egypt/scribe-school'],
       ['/teachers/worksheets/city-needs-poster/', 'Poster', '10 things every city needs', 'One page for the wall, with a picture for each need.', 'sheets/city-needs-poster'],

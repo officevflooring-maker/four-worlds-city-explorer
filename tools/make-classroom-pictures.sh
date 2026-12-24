@@ -13,10 +13,12 @@
 #   public/assets/og/chariot-race.jpg   the sharing picture of /play/chariot-race/
 #   public/assets/og/coat-of-arms.jpg   the sharing picture of /play/coat-of-arms/
 #   public/assets/og/mosaic.jpg   the sharing picture of /play/mosaic/
+#   public/assets/classmap/<n>-*.webp, <n>-night-*.webp   the cities of the example class on the class map (CLASS_CITIES in build/cities.php), on nothing
+#   public/assets/classmap/map-*.webp and public/assets/og/class-map.jpg   all of them on one map, and the same with a title, for sharing
 #   public/assets/units/<week>-plan.webp, -try.webp, -mine.webp   the three sheets every unit study prints of its own page (build/unitpages.php)
 #   public/assets/og/unit-<week>.jpg   the sharing picture of that unit study
 # Run it after adding or changing a printable or an example city: build the site, run this, then build the site again.
-# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms, "... mosaic" only the Roman mosaic, "... units" only the unit studies. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
+# "bash tools/make-classroom-pictures.sh sheets" makes only the first kind, "... cities" only the example cities and their share pictures, "... home" only the home page's city, "... challenges" only the challenges, "... names" only the hieroglyphs, "... race" only the chariot race, "... arms" only the coat of arms, "... mosaic" only the Roman mosaic, "... units" only the unit studies, "... class" only the class map. Needs php, node, Chrome, ffmpeg with libwebp, and for the home page's city python with Pillow and numpy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PORT=8127
@@ -135,6 +137,29 @@ php -r '
       . "<img class=\"p\" src=\"$here$art[1]-1200.webp\"><h1>" . str_replace(" Unit Study", "<br>Unit Study", $h1[1]) . "</h1><p>Five days, free to print</p>$pics<p class=\"n\">The Atlas of Cities</p>");
     $jobs[] = ["name" => "unit-og-$id", "path" => "$tmp/unit-$id.html", "w" => 1200, "h" => 630, "steps" => [["wait" => 700], ["shot" => "unit-og-$id.png"]]];
   }
+  // the example class of the class map: its page has the pieces and the painter, so it paints every city by day and at night
+  if ($what === "all" || $what === "class") {
+    $steps = [["wait" => 800], ["js" => "window.done={};(async()=>{const d=JSON.parse(document.getElementById(\"cm-data\").textContent),W={g:\"egypt\",r:\"roman\",k:\"medieval\",m:\"modern\",e:\"green\",f:\"future\",h:\"heaven\"},P={};"
+      . "d.pieces.forEach(x=>{if(x.length>3)P[x[0]]=CityPaint.piece({code:x[0],kind:x[1],src:x[3],needs:x[4],fit:x[5],go:x[6],rear:x[7],lights:x[8],lights2:x[9]},W[x[0][0]],x[2])});"
+      . "const A=CityPaint(P,d.bases,()=>false,w=>{const e=document.body.appendChild(document.createElement(\"div\"));e.className=\"world-\"+w;e.innerHTML=\"<div class=city></div>\";const c=getComputedStyle(e.firstChild),v=[\"--road\",\"--curb\"].map(n=>c.getPropertyValue(n).trim());e.remove();return v},{});"
+      . "let n=0;for(const c of [...document.querySelectorAll(\".cm-city\")].map(e=>e.dataset.code)){n++;for(const q of [\"\",\"-night\"])done[n+q]=(await A.paint(A.read(c).state,1040,true,!!q,true)).toDataURL()}})();0", "quiet" => true], ["wait" => 25000]];
+    foreach (range(1, count(CLASS_CITIES)) as $n) foreach (["", "-night"] as $q) $steps[] = ["save" => "class-$n$q.png", "from" => "done[\"$n$q\"]"];
+    $jobs[] = ["name" => "class", "path" => "/teachers/class-map/", "w" => 1366, "h" => 700, "init" => "localStorage.clear()", "steps" => $steps];
+    // 14 cities stand in rows of four and three; P is half the width of a plot (build/classmap.php)
+    $P = 150;
+    $roads = $pics = "";
+    for ($c = -650; $c <= 1450; $c += 100) $roads .= "M0 {$c}l1400 700M0 " . ($c + 700) . "l1400 -700";
+    $n = 0;
+    for ($r = 0; $n < count(CLASS_CITIES); $r++) for ($c = 0; $c < 4 - $r % 2 && $n < count(CLASS_CITIES); $c++) {
+      $n++;
+      $pics .= "<img style=\"left:" . (2 * $c + .1 + $r % 2) * $P . "px;bottom:" . (500 - (.4 + .9925 + $r / 2) * $P) . "px\" src=\"file:///" . str_replace("\\", "/", $argv[1]) . "/class-$n.png\">";
+    }
+    file_put_contents($argv[1] . "/class.html", "<!doctype html><meta charset=\"utf-8\"><style>body{position:relative;margin:0;width:1200px;height:630px;background:#fbf5e8;color:#17202b;font-family:Georgia,serif;overflow:hidden}h1{margin:0;padding:34px 0 0 44px;font-size:70px;line-height:1}p{position:absolute;right:26px;bottom:20px;margin:0;padding:6px 18px;border-radius:99px;background:rgb(255 255 255/.94);font-size:26px;font-weight:bold;color:#23396b}"
+      . "div{position:absolute;left:0;bottom:0;width:1200px;height:500px;background:#c4dba0;overflow:hidden}svg{position:absolute;left:0;top:" . .4 * $P . "px;width:" . 14 * $P . "px;height:" . 14 * $P . "px;overflow:visible}path{fill:none;stroke:#eadfc2;stroke-width:14}path+path{stroke:#b3a78f;stroke-width:9.4}path+path+path{stroke:#f7f1df;stroke-width:1;stroke-dasharray:6 5.18}img{position:absolute;width:" . 1.8 * $P . "px}</style>"
+      . "<h1>Your whole class on one map</h1><div><svg viewBox=\"0 0 1400 1400\"><path d=\"$roads\"/><path d=\"$roads\"/><path d=\"$roads\"/></svg>$pics</div><p>The Atlas of Cities</p>");
+    $jobs[] = ["name" => "class-og", "path" => "file:///" . str_replace("\\", "/", $argv[1]) . "/class.html", "w" => 1200, "h" => 630, "dpr" => 2, "steps" => [["wait" => 900], ["shot" => "class-og.png"],
+      ["js" => "document.querySelectorAll(\"h1,p\").forEach(e=>e.remove());document.body.style.height=\"500px\"", "quiet" => true], ["size" => [1200, 500]], ["wait" => 300], ["shot" => "class-map.png"]]];
+  }
   file_put_contents($argv[1] . "/steps.json", json_encode(["base" => "http://127.0.0.1:'$PORT'", "jobs" => $jobs]));
 ' "$(cygpath -m "$TMP")" "${1:-all}"
 node tools/browser.mjs "$(cygpath -m "$TMP/steps.json")" | grep -v " saved " || true
@@ -187,4 +212,13 @@ for f in "$TMP"/unit-og-*.png; do
   for own in plan try mine; do ffmpeg -nostdin -loglevel error -y -i "$TMP/unit-$s-$own.png" -vf "scale=408:-1:flags=lanczos" -c:v libwebp -quality 78 "public/assets/units/$s-$own.webp"; done
 done
 [ -f "$TMP/names.png" ] && ffmpeg -nostdin -loglevel error -y -i "$TMP/names.png" -frames:v 1 -q:v 3 public/assets/og/hieroglyphs.jpg
+if [ -f "$TMP/class-1.png" ]; then
+  mkdir -p public/assets/classmap
+  for f in "$TMP"/class-[0-9]*.png; do
+    s="$(basename "$f" .png)"
+    for w in 520 260; do ffmpeg -nostdin -loglevel error -y -i "$f" -vf "scale=$w:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "public/assets/classmap/${s#class-}-$w.webp"; done
+  done
+  for w in 1200 640; do ffmpeg -nostdin -loglevel error -y -i "$TMP/class-map.png" -vf "scale=$w:-1:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "public/assets/classmap/map-$w.webp"; done
+  ffmpeg -nostdin -loglevel error -y -i "$TMP/class-og.png" -vf "scale=1200:630:flags=lanczos" -frames:v 1 -q:v 5 public/assets/og/class-map.jpg
+fi
 ls -la public/assets/sheets public/assets/cities | awk '{print $5, $9}' | tail -n +2

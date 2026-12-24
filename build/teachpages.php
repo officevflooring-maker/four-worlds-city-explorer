@@ -278,6 +278,11 @@ function challenge_cards($ids) {
   }
   return '<div class="days days-chal" style="--n:' . (count($ids) % 3 ? 2 : 3) . '">' . $out . '</div>';
 }
+// The way to the class map (classmap.php), with its example class on the picture.
+function class_band() {
+  return '<a class="class-band" href="/teachers/class-map/"><img src="/assets/classmap/map-640.webp" srcset="/assets/classmap/map-640.webp 640w, /assets/classmap/map-1200.webp 1200w" sizes="(min-width: 800px) 640px, 92vw" width="1200" height="500" alt="" loading="lazy" decoding="async">'
+    . '<span class="cb-text"><strong>Your whole class on one map</strong><span>Students copy the links of their cities. You paste them all, and every city gets its place.</span><span class="btn btn-sm">Open the class map</span></span></a>';
+}
 // $page: '' on the City Builder's own page.
 function city_cards($page = '/play/city-builder/') {
   $out = '';

@@ -91,6 +91,7 @@ $also = '<ul class="also">'
   . '<li><a href="/tours/"><span class="la la-guides">' . $three . '</span><span class="lc-text"><span class="guide-title">' . $tourCount . ' guided tours</span><span>A walk through each world, with a question at every stop.</span></span></a></li>'
   . '<li><a href="/stories/"><span class="la la-pic">' . story_img('medieval', 1, 3, '', '200px') . '</span><span class="lc-text"><span class="guide-title">Picture-book stories</span><span>A painted story in three chapters for every world.</span></span></a></li></ul>';
 $promo = shop_cards('', ['bundle', 'classroom-pack', 'wordwall', 'bingo']);
+$classBand = class_band();
 page('/teachers/', [
   'title' => 'Free Lessons for Teachers and Homeschool: Rome, Cities, Mars',
   'desc' => h("$teachCount free lessons for public school, private school and homeschool: design a city, the pyramids, Roman aqueducts, castles, the story of Jesus, Mars and more."),
@@ -112,6 +113,7 @@ page('/teachers/', [
 </div>
 <section class="wrap section tools" aria-labelledby="tools-h">
   <h2 id="tools-h">For any lesson</h2>
+  {$classBand}
   {$tools}
   {$also}
 </section>

@@ -1,6 +1,6 @@
 <?php
 // The City Builder's challenges and the example cities people can open and change. Used by the City Builder (build/play.php),
-// the teacher guides (build/teach.php, build/teachpages.php), the challenge cards (build/classroom.php) and the scripts
+// the class map (build/classmap.php), the teacher guides (build/teach.php, build/teachpages.php), the challenge cards (build/classroom.php) and the scripts
 // tools/make-classroom-pictures.sh (pictures of the cities) and tools/challenge-qr.py (a QR code for each challenge).
 
 // id => [title, text, goals, how hard, a question to talk about, the text in a few words, the small town in its picture (a code
@@ -89,6 +89,25 @@ const EXAMPLE_CITIES = [
   'fern-hollow' => ['Fern Hollow', 'A green forest village', 'Homes in the trees, a market and a spring. One need is missing: can you spot it?',
     'A forest village drawn as a map: tree houses and pink blossom trees along stone paths, a mushroom cottage, a fountain on a square, and a small home by the water.',
     'e6;egreat-tree-hall.eblossom-tree.etreetop-village.e~road.espire-house.eweather-tower.etree-library.ecouncil-terrace.eblossom-tree.e~road.e~grass+epeople-1.eblossom-tree.ecanopy-market.e~plaza+espring-circle.e~plaza+epeople-2.e~road.ewoodworking-workshop.eforest-gym.e~road.e~road+eflower-cart.e~road.e~road.eblossom-tree.egreen-roof-cottage.emushroom-cottage.eblossom-tree.eflower-meadow.e~road+epeople-3.e~water.e~water.eleafy-cottage.edeer-statue.enatural-cottage.e~road.e~water.e~grass+ehillside-home&name=Fern%20Hollow'],
+];
+// The example class on the class map (/teachers/class-map/, build/classmap.php), from the back row to the front: name => the
+// slug of an example city above, or a code. Their pictures are public/assets/classmap/<n>-*.webp, by day and at night
+// ("bash tools/make-classroom-pictures.sh class" makes them again).
+const CLASS_CITIES = [
+  'Oakwell' => 'oakwell',
+  'Maple Town' => 'm6;mcommunity-center.mplaza-fountain+mpeople-5!1.mwarehouse.mclock-tower.mstadium.mstreet-tree.mbuilding-materials.fmission-control.m~plaza.mgathering-circle+mpeople-1!1.gcat-statue.mstreet-tree.mtower-crane.frobotics-factory.mpublic-art.gmarket.m~road.mcommunity-garden+mworker-1.mstreet-tree.mstreet-tree.rcircus.ewild-grove.m~road.m~plaza.m~road.m~road+mworker-2!1.m~road+mpickup-truck.m~road.m~road+mtaxi!3.m~road+mfamily-car!2.m~plaza.mcapitol.m~water.m~water.m~road+mpeople-4!1.m~water',
+  'Palm Bend' => 'palm-bend',
+  'Cherry Hill' => 'e6;espire-house.enatural-cottage.egrand-tree-hall.emushroom-cottage.e~road+edeer-sleigh!3.e~water.e~plaza.egreat-tree-hall+epeople-2!1.ebuilding-materials.eblossom-tree.e~road+emushroom-carriage!1.e~water.ewaterfall-tower.ewild-grove.e~road.e~road.e~road+eflower-cart!1.e~road.e~plaza.egathering-circle.egreen-roof-cottage.egarden-court.e~road.e~water.eblossom-tree.eliving-crane.emarket-hall.espring-circle.e~road+epeople-5.e~water.e~plaza.eblossom-tree.eflower-meadow+epeople-4.eopen-air-theater+epeople-6.e~road+eworker-1.eblossom-tree',
+  'Red Valley' => 'red-valley',
+  'Time Town' => 'k6;enatural-cottage.koak-tree.koak-tree.mplace-of-worship.ewaterfall-tower.koak-tree.etree-tower-home.kbuilding-materials.fwater-recycler.rcircus.rcity-walls.k~plaza+kpeople-3!1.k~plaza.karchery-butts.k~road.kbell-tower.rlighthouse.kherb-garden+kpeople-6.molder-home.koak-tree+kworker-2.k~road.egrand-tree-hall.ktournament-field.growing-pool.k~road+kdonkey-cart!2.k~road+kcovered-wagon.k~road.k~road+kworker-1.k~road+khay-cart.k~road.k~water.k~water.k~road+kpeople-1.k~water.k~water.k~plaza',
+  'Aurelia' => 'aurelia',
+  'City of Light' => 'h6;hprayer-chapel.hgolden-track.hgolden-tree.hspring-pool.h~plaza.h~plaza+hpeople-3.h~plaza.hlily-garden.htree-of-life.hrainbow-pavilion.hsky-bridge.hgolden-tree+hpeople-5!1.hgarden-of-light.hsharing-pavilion.hgolden-tree.h~road.hpearl-gate.hgolden-tree.hbuilding-materials.hdove-statue.hlantern-circle+hworker-1.h~road.hlight-crane.hangel-statue.h~road+hfruit-donkey.h~road+hcloud-carriage!2.h~road.h~road+hgolden-chariot!1.h~road+hworker-2.h~road.hhall-of-treasures.h~water.h~water.h~road+hpeople-4.h~water.h~water',
+  'Riverside' => 'riverside',
+  'Nile View' => 'g6;g~plaza.fairlock-hangar.gboat-workshop.rtemple.gdate-palm.gpyramid.glotus-pavilion.fcentrifuge-arena.gdate-palm.gtwin-colossi.gsphinx.eliving-crane.gcaravan-camp.g~road.kabbey.gwatchtower.gsailing-boat.g~plaza.gdate-palm.g~road.gdate-palm+gpeople-4!1.eweather-tower.glotus-pool+gpeople-6!1.g~plaza.g~road+gox-cart.g~road+gchariot!2.g~road+gpeople-2.g~road+gcamel!2.g~road+gworker-1.g~road.g~water.g~road.g~water.g~water.gcat-statue.egreat-tree-hall+gpeople-1!1',
+  'Castle Rock' => 'k6;ktower-house.kgreat-hall.kbuilding-materials.koak-tree.k~plaza+kworker-1!1.kshepherds-cottage+kworker-2.kpeasant-cottage.kroyal-castle.koak-tree.ktown-house.kmarket-cross.k~plaza.kuniversity.kknight-statue.koak-tree.k~road.kscriptorium.k~plaza.kvillage-school.kchapel.kcrane.k~road.kvillage-well+kpeople-2.kabbey.k~road+kdonkey-cart.k~road+kpeople-1!1.k~road+kcovered-wagon.k~road.k~road+kpeople-6.k~road.koak-tree.k~water.k~water.k~road+khay-cart!3.k~water.k~water',
+  'Mixville' => 'e6;efirefly-tower.fpublic-plaza.ggreat-library.mpark-pond+epeople-5.e~road.korchard.foxygen-factory.eweather-tower.fbuilding-materials.eblossom-tree.e~road+eworker-1.e~water.edomed-observatory.mpark-pond.e~plaza.egreat-tree-hall.e~road.e~water.eblossom-tree.e~plaza.e~road.e~road.e~road+eworker-2!1.e~road+eflower-cart.rpublic-fountain.eblossom-tree.kvillage-well.kgreat-hall+epeople-6.e~road+emushroom-carriage!1.e~water.eblossom-tree.rtemple-of-vesta.gscribe-school+epeople-2.e~plaza.e~road+edeer-sleigh!1.e~water',
+  'Lighthouse Bay' => 'm6;mstreet-tree.mcommunity-center.molder-home.mstadium.mplayground+mworker-1!1.m~plaza+mpeople-3.mhealth-clinic.mplaza-fountain.mrecreation-center.mfire-lookout.msuburban-house.m~plaza.mlighthouse.mplace-of-worship.msingle-family-house.mpark-pond.m~road.mpublic-art.mapartment-building.mstreet-tree+mpeople-1.mstreet-tree.m~plaza.m~road.mstreet-tree.m~road+mpeople-5.m~road+mworker-2.m~road.m~road+mfamily-car!2.m~road+mtaxi.m~road.mgathering-circle.mmemorial.m~water.m~water.m~road+mdelivery-van!3.m~water',
+  'Fern Hollow' => 'fern-hollow',
 ];
 // The city at the top of the home page: a piece of all seven worlds, drawn by the City Builder. The pictures are
 // public/assets/cities/seven-worlds-*.webp, and seven-worlds-quiet-*.webp with empty roads for the home page, where everyone

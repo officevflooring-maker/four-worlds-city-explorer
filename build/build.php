@@ -326,6 +326,7 @@ require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
 require __DIR__ . '/homeschool.php';
 require __DIR__ . '/unitpages.php';      // a page for each of its weeks
+require __DIR__ . '/classmap.php';      // every student's city on one map: after the Play page, whose pieces it uses
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------
@@ -658,6 +659,7 @@ $urls['/stories/'] = '0.8';
 foreach (array_keys($STORIES) as $w) $urls["/stories/$w/"] = '0.7';
 $urls['/teachers/'] = '0.9';
 $urls['/teachers/homeschool/'] = '0.9';
+$urls['/teachers/class-map/'] = '0.8';
 foreach (UNIT_STUDIES as [$path]) $urls[$path] = '0.9';
 foreach (array_keys($TEACH) as $slug) $urls["/teachers/$slug/"] = '0.8';
 $urls['/play/'] = '0.8';
@@ -728,6 +730,7 @@ $llm .= "\n## Classroom tools and games\n\n"
   . '- [Question bank](' . url('/teachers/question-bank/') . "): questions for warm-ups, discussions and writing.\n"
   . '- [Compare the worlds](' . url('/compare/') . "): how each city meets the same needs.\n"
   . '- [City builder](' . url('/play/city-builder/') . "): build a city from the buildings of all seven worlds.\n"
+  . '- [Class map](' . url('/teachers/class-map/') . "): paste the City Builder links of a class and see every student's city on one map.\n"
   . '- [Games](' . url('/play/') . "): quizzes, map hunts, memory match, word search and more.\n"
   . '- [Free illustrations](' . url('/artwork/') . "): every picture, free to reuse under CC BY 4.0.\n";
 file_put_contents(PUB . '/llms.txt', $llm);

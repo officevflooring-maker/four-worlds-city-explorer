@@ -107,6 +107,7 @@ foreach ($COMPARE as [$key, $label, $question, $cells]) {
 foreach ([
   ['Play and create', '/play/', 'Activity', 'Free games: build a city, sort pictures, match shadows, solve puzzles, quizzes and more.', 'games play fun kids'],
   ['Build your own city', '/play/city-builder/', 'Activity', 'Mix buildings from all seven worlds and give your city everything it needs.', 'city builder game make design roads cars people'],
+  ['Class map: every city on one map', '/teachers/class-map/', 'Activity', 'Paste the City Builder links of your students and see the whole class on one map.', 'class map classroom students cities links gallery walk show big screen teacher collect share google classroom my cities'],
   ['Write your name in hieroglyphs', '/play/hieroglyphs/', 'Activity', 'Type a name or a secret message and see it in Egyptian signs. Save it, print it or color it in.', 'hieroglyphics hieroglyph alphabet egyptian writing name translator letters code cartouche secret message numbers scribe'],
   ['Chariot race', '/play/chariot-race/', 'Activity', 'Drive four horses around a Roman circus. For 1 to 4 players on one screen.', 'chariot racing race rome roman circus maximus horses driver team red white blue green two players multiplayer game'],
   ['Coat of arms maker', '/play/coat-of-arms/', 'Activity', 'Design a shield with colors, an animal and a motto. Save it, print it or color it in.', 'coat of arms family crest heraldry shield knight maker generator creator design make your own emblem motto herald medieval blazon lion colors'],
@@ -377,12 +378,15 @@ $tabs = '';
 $panels = '';
 $grounds = '';
 $pieceCount = 0;
+$cityPieces = [];
 foreach (WORLD_ORDER as $n => $w) {
   $L = WORLD_LETTER[$w];
   $D = $WORLD_DATA[$w];
   $li = '';
-  $piece = function ($code, $kind, $name, $src, $pic, $needs = [], $more = '') use (&$pieceCount) {
+  $piece = function ($code, $kind, $name, $src, $pic, $needs = [], $more = '') use (&$pieceCount, &$cityPieces) {
     $pieceCount++;
+    preg_match_all('~ data-([a-z0-9]+)="([^"]*)"~', $more, $m);
+    $cityPieces[$code] = ['kind' => $kind, 'name' => $name, 'src' => $src, 'needs' => implode(' ', $needs)] + array_combine($m[1], $m[2]);   // for the class map (classmap.php)
     return '<li><button type="button" class="piece" data-code="' . $code . '" data-kind="' . $kind . '" data-src="' . $src . '"' . ($needs ? ' data-needs="' . implode(' ', $needs) . '"' : '') . $more . '>'
       . $pic . '<span>' . h($name) . '</span></button></li>';
   };
@@ -440,8 +444,9 @@ $cbFaq = [
   ['Can I see my city at night?', 'Yes. Press the moon on the map. The sky turns dark, windows and street lights light up, and the cars turn on their headlights. A picture you save then shows your city at night, too.'],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
+$classBand = class_band();
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
 $cbFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $cbFaq)];
@@ -451,7 +456,7 @@ page('/play/city-builder/', [
   'class' => 'play builder-page',
   'og' => 'city-builder', 'ogAlt' => 'Three cities made in the free City Builder: a castle town, a Roman town and a Mars base',
   'css' => ['builder'],
-  'js' => ['dusk', 'builder'],
+  'js' => ['dusk', 'citypaint', 'builder'],
   'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/play/">Play</a></li><li aria-current="page">City builder</li></ol></nav>
@@ -551,7 +556,7 @@ page('/play/city-builder/', [
   <dialog class="b-mine" aria-labelledby="mine-h">
     <div class="mine-top"><h2 id="mine-h">My cities</h2><button type="button" class="ctrl b-ico" data-act="closemine" aria-label="Close" title="Close">×</button></div>
     <ul class="mine-list"><li><button type="button" class="mine-new" data-act="fresh"><b aria-hidden="true">+</b>New city</button></li></ul>
-    <p class="mine-note">Kept in this browser only. To open a city on another device, copy its link.</p>
+    <p class="mine-note">Kept in this browser only. To open a city on another device, copy its link. <a href="/teachers/class-map/#mine">See them all on one map</a></p>
     <template class="mine-tpl"><li class="mine"><button type="button" class="mine-open"><span class="mine-pic"></span><em>On the map</em><strong></strong><small></small></button><button type="button" class="mine-del">Delete</button></li></template>
   </dialog>
   <div class="b-sheet-q">
@@ -575,7 +580,11 @@ page('/play/city-builder/', [
     <li>Which world's buildings did you use most? Why?</li>
     <li>What would happen if one need was missing for a week?</li>
   </ul>
-  <p>For teachers: <a href="/teachers/city-builder-challenges/">{$chalCount} challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
+</section>
+<section class="wrap section b-class" aria-labelledby="class-h">
+  <h2 id="class-h">For your class</h2>
+  {$classBand}
+  <p><a href="/teachers/city-builder-challenges/">{$chalCount} challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
 </section>
 <section class="wrap section" aria-labelledby="cbfaq-h">
   <h2 id="cbfaq-h">Questions about the city builder</h2>
