@@ -15,6 +15,9 @@ $ART_COUNT = count(glob(__DIR__ . '/../public/assets/artwork/*/*-thumb.webp'));
 $TEACH_SOURCES = [
   'brit-aqueduct' => 'Encyclopaedia Britannica, "Aqueduct"',
   'frontinus'     => 'Frontinus, The Aqueducts of Rome (about AD 97)',
+  'natgeo-aqueduct' => 'National Geographic History, "Aqueducts: Quenching Rome\'s Thirst" (2016)',
+  'penn-aqueduct' => 'Kenneth D. Matthews on how Roman aqueducts were built, Penn Museum, Expedition magazine (1970)',
+  'wiki-aqueduct' => 'Wikipedia, "List of aqueducts in the city of Rome" and "Pont du Gard"',
   'vitruvius'     => 'Vitruvius, On Architecture (1st century BC)',
   'teachengineering' => 'TeachEngineering (University of Colorado Boulder), "Do as the Romans: Construct an Aqueduct!"',
   'sh-insula'     => 'Smarthistory, "Roman domestic architecture: the insula"',
@@ -283,32 +286,24 @@ $TEACH = [
 'build-a-roman-aqueduct' => [
   'title' => 'Roman Aqueduct Model for Kids: Build One That Really Works',
   'h1' => 'Build a Roman aqueduct model: a STEM project for kids',
-  'desc' => 'How kids can build a Roman aqueduct model that really carries water, with cardboard, tape and books: the challenge, materials, steps and the science.',
+  'desc' => 'How kids can build a Roman aqueduct model that really carries water: six steps in pictures with cardboard, tape and books, what to fix, and a test sheet.',
+  'css' => ['aqueduct-guide'], 'wide' => ['aqueduct_challenge', 'challenge', 'The challenge'],
   'next' => ['/teachers/how-did-roman-aqueducts-work/', 'Read first', 'How did Roman aqueducts work?', 'The real thing, explained for kids, before you build.'],
   'kind' => 'Project', 'grades' => '4-8', 'time' => '2 to 3 class periods', 'subjects' => 'Science, engineering, history, math',
   'quick' => 'Teams build a channel from cardboard, tape and plastic that carries water from a high "spring" to a cup in the "city" using only gravity. The challenge is to keep a gentle, steady slope across a gap, just as Roman engineers did.',
   'sections' => [
-    ['The challenge', [
-      'Your city is on the other side of a valley. Using only gravity, carry one cup of water from the spring to the city, without losing more than a quarter of it. The channel must cross a gap of at least 30 centimeters (about a foot) on supports.',
-    ]],
-    ['Materials for each team', [], ['list' => [
-      'Cardboard tubes, card or foam board, and paper cups',
-      'Plastic wrap or foil to waterproof the channel',
-      'Masking tape, scissors and rulers',
-      'Books or boxes to build different heights',
-      'A measuring cup, a tray to catch spills and water',
-    ]]],
-    ['Steps', [], ['list' => [
-      'Plan: sketch the route, mark the start height and end height, and decide where supports go.',
-      'Build the channel: fold card into a U-shape and line it with plastic wrap.',
-      'Build supports: stack books or make cardboard arches to hold the channel across the gap.',
-      'Set the slope: lower the channel a little at each support. Too steep and water splashes out; too flat and it stops.',
-      'Test: pour exactly one cup into the spring end and measure how much reaches the city.',
-      'Improve: change one thing at a time and test again. Record every result.',
+    ['Materials for each team', [], ['draw' => 'aqueduct_needs']],
+    ['Six steps', [], ['draw' => 'aqueduct_steps']],
+    ['What went wrong?', [], ['table' => [
+      ['What you see', 'Why', 'Try this'],
+      ['The water stops', 'The channel is flat, or it sags', 'Raise the spring a little, or add a support'],
+      ['It splashes over the side', 'It runs too fast', 'Lower the spring, or make the walls higher'],
+      ['It drips at a joint', 'There is a gap under the tape', 'Lay the upper piece over the lower one, then tape'],
+      ['The bridge wobbles', 'Its feet are too narrow', 'Tape them to the tray, or add books'],
     ]]],
     ['The real science: a gentle slope', [
-      'Roman aqueducts worked by gravity alone. Engineers surveyed the land and kept a very slight, steady downhill slope (the gradient). The aqueduct that carried water about 50 kilometers to the Roman city of Nîmes, including the famous Pont du Gard bridge, drops only around 12 meters along its whole length.',
-      'Most of a Roman aqueduct ran underground. Arches were used only where the channel had to cross a valley while keeping its slope. Students can calculate the gradient of their model: the drop in height divided by the length of the channel.',
+      'Measure how far your channel goes down, and divide that by its length. This is its slope. 1 centimeter down in 30 is 1/30.',
+      'The Romans needed far less. The aqueduct to Nîmes, with the famous Pont du Gard, is about 50 kilometers long and drops only around 12 meters: 1 centimeter for every 40 meters.',
     ]],
     ['Discussion questions', [], ['list' => [
       'Why did the Romans keep most aqueducts underground?',
@@ -406,47 +401,38 @@ $TEACH = [
 'how-did-roman-aqueducts-work' => [
   'title' => 'How Did Roman Aqueducts Work? Explained for Kids',
   'h1' => 'How did Roman aqueducts work?',
-  'desc' => 'How Roman aqueducts worked, explained for kids and students: a very gentle slope, gravity, hidden channels, bridges of arches and pipes in the city.',
+  'desc' => 'How Roman aqueducts worked, explained for kids in pictures: the parts from the spring to the city with a quiz, how they were built, and a free game.',
+  'og' => 'aqueduct', 'ogAlt' => 'A Roman aqueduct from the side: water runs from a spring in the hills through a tunnel and over a bridge of arches to a city.',
+  'css' => ['crane', 'aqueduct-guide'], 'js' => ['parts'], 'wide' => ['aqueduct_parts', 'parts', 'The parts of an aqueduct'],
   'kind' => 'Explainer', 'grades' => '4-12', 'time' => '10-minute read', 'subjects' => 'History, science',
   'quick' => 'Roman aqueducts used gravity. Engineers built a channel that sloped very gently downhill from a spring or river in the hills to the city. Most of it ran underground; arches carried it across valleys. In the city, the water was split into pipes for fountains, baths and some homes.',
   'next' => ['/teachers/build-a-roman-aqueduct/', 'Make one', 'Build a Roman aqueduct model', 'that really carries water, with cardboard, tape and books.'],
   'sections' => [
     ['Explained for kids', [
-      'Think of an aqueduct as a very long, very gentle water slide. Water always runs downhill, so the Romans found a spring high in the hills and built a channel that sloped down, a tiny bit at a time, all the way to the city.',
-      'The channel was covered, like a long stone pipe, and most of it was hidden underground. Where it met a valley, the Romans built a bridge of arches to carry it across without losing its slope. Where it met a hill, they dug a tunnel through it.',
-      'In the city, the water filled a tank and was shared out into pipes: for the public fountains, where everyone collected water, for the baths, and for the homes of people who paid for it.',
+      'An aqueduct is a very long, very gentle water slide. Water always runs downhill. So the Romans built a covered stone channel that went down a tiny bit at a time, from a spring in the hills all the way to the city.',
     ]],
-    ['The parts of an aqueduct', [], ['list' => [
-      'Source: a spring, river or lake higher than the city.',
-      'Channel: the covered stone waterway, lined with waterproof mortar.',
-      'Arches: a bridge that carries the channel across a valley.',
-      'Tunnel: the way through a hill.',
-      'Settling tank: a pool where mud sinks to the bottom.',
-      'Castellum: the building in the city that splits the water into pipes.',
-    ]]],
-    ['Step by step', [], ['list' => [
-      'Find a source: a spring, river or lake higher than the city.',
-      'Survey the route so that it slopes downhill all the way, following the land\'s contours.',
-      'Dig a covered channel, lined with waterproof mortar, mostly below ground.',
-      'Cross valleys on arched bridges and tunnel through hills, keeping the slope.',
-      'Let mud settle out in tanks along the way.',
-      'Divide the water in a distribution building (castellum) into pipes for fountains, baths and paying customers.',
-    ]]],
-    ['How gentle was the slope?', [
-      'Very gentle. The aqueduct to Nîmes in France, which crosses the Pont du Gard, runs for about 50 kilometers but drops only around 12 meters in total. Keeping such a precise slope over long distances was a remarkable feat of surveying.',
+    ['How the Romans built one', [], ['draw' => 'aqueduct_how']],
+    ['How gentle was the slope?', [], ['draw' => 'aqueduct_slope'], [
+      'The aqueduct to Nîmes in France is about 50 kilometers (31 miles) long and drops only around 12 meters (40 feet). Picture a football field with one end about an inch lower.',
     ]],
-    ['How many aqueducts did Rome have?', [
-      'The first, the Aqua Appia, was built in 312 BC. By the 3rd century AD, the city of Rome was served by eleven major aqueducts. Around AD 97, the water commissioner Frontinus wrote a book describing how they were run and the problems of leaks and water theft.',
-    ]],
+    ['Where did the water run?', ['Around Rome, about nine of every ten miles were in the ground. There the water stayed clean and cool, and nobody had to build a bridge.'], ['draw' => 'aqueduct_ten']],
+    ['Who got the water?', [], ['cards' => [
+      ['/worlds/roman/public-fountain/', 'First', 'Fountains', 'Open to everyone, day and night.', 'roman/public-fountain'],
+      ['/worlds/roman/public-baths/', 'Then', 'Baths', 'Warm rooms and cold pools for the whole city.', 'roman/public-baths'],
+      ['/worlds/roman/domus/', 'Last', 'Some homes', 'Their owners paid by the size of the pipe.', 'roman/domus'],
+    ], 'keep' => true]],
+    ['Rome\'s eleven aqueducts', ['Together they were more than 300 miles (about 500 km) long. Around AD 97 Frontinus was in charge of them. He wrote a book about leaks, repairs and people who stole water.'], ['draw' => 'aqueduct_rome']],
   ],
   'faq' => [
+    ['What is an aqueduct?', 'A channel that brings water from far away. The word comes from Latin: aqua means water, and ducere means to lead.'],
     ['How do Roman aqueducts work, in simple words for kids?', 'Water runs downhill. The Romans built a long covered channel from a spring in the hills that sloped down a tiny bit all the way to the city, so the water flowed there on its own.'],
     ['Did Roman aqueducts use pumps?', 'No. They relied on gravity and a carefully planned downhill slope.'],
     ['Why were most aqueducts underground?', 'An underground channel kept the water clean and cool, protected it from enemies and was cheaper than building arches.'],
+    ['How long did it take to build one?', 'The aqueduct to Nîmes took about 15 years, with 800 to 1,000 workers. When it was finished, the water needed about 27 hours to get to the city.'],
     ['Are any Roman aqueducts still standing?', 'Yes. The Pont du Gard in France and the aqueduct of Segovia in Spain are among the best preserved, and parts of Rome\'s aqueducts survive in the Park of the Aqueducts.'],
   ],
   'links' => ['roman/aqueduct', 'roman/public-fountain', 'roman/public-baths', 'modern/water-system'],
-  'sources' => ['brit-aqueduct', 'frontinus', 'vitruvius'],
+  'sources' => ['brit-aqueduct', 'frontinus', 'vitruvius', 'natgeo-aqueduct', 'penn-aqueduct', 'wiki-aqueduct'],
 ],
 
 'ancient-rome-vs-modern-cities' => [

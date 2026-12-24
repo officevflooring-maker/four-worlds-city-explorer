@@ -31,6 +31,10 @@
     var go = document.querySelector('.btn[data-mine="city-builder"]');
     var cities = get('atlas.cities');
     if (go && Array.isArray(cities) && cities.some(function (c) { return c && !c.auto; })) go.textContent = 'Go on building';
+    // The aqueduct opens at the first of its eight lands that is not built yet.
+    var water = document.querySelector('.btn[data-mine="aqueduct"]'), lands = (get('atlas.aqueduct') || {}).lands || {}, n = 0;
+    while (n < 8 && Array.isArray(lands[n])) n++;
+    if (water && n) water.textContent = n < 8 ? 'Go on with land ' + (n + 1) : 'Build one more';
   };
   draw();
   window.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });   // back from a game

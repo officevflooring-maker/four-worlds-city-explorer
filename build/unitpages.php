@@ -58,7 +58,7 @@ const UNIT_PAGES = [
     'subj' => ['History', 'Geography, reading', 'Science, history', 'Vocabulary, art', 'Map skills, design'],
     'see' => ['Seven laps, four teams', 'The hall has an opening in its roof', 'Two wheels, often four horses'],
     'learn' => ['how-did-roman-aqueducts-work', 'daily-life-in-ancient-rome'],
-    'print' => ['Ten words to match', 'Ten hidden words', 'Color every tile'],
+    'print' => ['Ten words to match', 'Ten parts to name', 'Color every tile'],
     'game' => ['/play/chariot-race/', '1 to 4 players'],
     'ask' => [['people-3', 'Why do you think fans felt so loyal to a team color?'], ['guide', 'Which Roman invention do you think mattered most?'], ['people-1', 'Where does the water in your home come from?'],
       ['people-2', 'What picture would you choose for your floor?'], ['people-6', 'How does water reach your town, and who is it for?']],
@@ -275,7 +275,7 @@ foreach (array_keys(HOME_WEEKS) as $k => $id) {
   foreach ($plan['print'] as $s) {
     $hasKey = current(array_filter($SHEETS, fn($r) => $r[0] === $s))[8] !== '';
     $keys += (int) $hasKey;
-    $css = in_array($s, HUB_SCRIBE) ? 'hieroglyphs' : (in_array($s, HUB_ARMS) ? 'arms' : (in_array($s, HUB_MOSAIC) ? 'mosaic' : ''));   // the printable's own style sheet
+    $css = in_array($s, HUB_SCRIBE) ? 'hieroglyphs' : (in_array($s, HUB_ARMS) ? 'arms' : (in_array($s, HUB_MOSAIC) ? 'mosaic' : (in_array($s, HUB_AQUEDUCT) ? 'aqueduct-guide' : '')));   // the printable's own style sheet
     $pack .= '<li><label><input type="checkbox" checked data-sheet="' . $s . '"' . ($css ? ' data-css="/css/' . $css . '.css"' : '') . ($hasKey ? ' data-key' : '') . '><span class="pk-pic">' . sheet_pic($s) . '</span><span class="pk-t">' . h($sheetName($s)) . '</span></label></li>';
   }
   $packN = 3 + count($plan['print']) + $keys;

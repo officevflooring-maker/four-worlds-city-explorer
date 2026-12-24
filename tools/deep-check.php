@@ -29,7 +29,7 @@ foreach ($pages as $file) {
   if (preg_match('/\b(\w+) \1\b/i', $text, $x) && !in_array(strtolower($x[1]), ['that', 'had', 'very'])) report($p, "doubled word: \"$x[0]\"");
   if (preg_match('/ ,|\.\.(?!\.)| \.(?=\s)/', $text, $x)) report($p, "odd punctuation: \"$x[0]\"");
 
-  if (preg_match('#<figcaption>\s*<span#', $html)) report($p, 'photo with empty caption');
+  if (preg_match('#<figcaption>\s*<span class="credit"#', $html)) report($p, 'photo with empty caption');
   if (preg_match('#<title>([^<]*)</title>#', $html, $t)) {
     $title = html_entity_decode($t[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $core = explode(' | ', $title)[0];

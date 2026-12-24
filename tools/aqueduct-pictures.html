@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pictures of a Roman aqueduct</title>
+<!-- The finished pictures of the aqueduct game, the two aqueduct guides and the printables, drawn with public/js/aqueductart.js.
+     tools/make-aqueduct-pictures.sh opens this page once for each of them: ?scene=NAME&at=http://127.0.0.1:8127 -->
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; }
+  text { font-family: Georgia, serif; font-weight: 700; }
+</style>
+<body>
+<script>
+const Q = new URLSearchParams(location.search), S = {};
+let A;
+document.head.append(Object.assign(document.createElement('base'), { href: Q.get('at') + '/' }));
+const svg = (W, H, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${inner}</svg>`;
+// Someone who stands at (x, y), h pixels tall.
+const man = (name, x, y, h, flip) => { const z = h / 460, w = 512 * z; return `<image href="/assets/worlds/roman/${name}-512.webp" width="${w}" height="${w}" transform="translate(${x} ${y - 500 * z})${flip ? ' scale(-1 1)' : ''}" x="${-w / 2}"/>`; };
+// The layers of one land; more: what else to draw after a layer, by its name.
+function scene(land, h, o, more = {}) {
+  const P = A.plan(land, { at: 99, ...o }), d = P.at ? A.water(P, h, P.at) : '';
+  let out = A.DEFS(P);
+  for (const n of Object.keys(A.LAYERS)) if (!(o.skip || []).includes(n)) out += '<g>' + A.LAYERS[n](P, h).replace('class="aq-water" d=""', `class="aq-water" d="${d}"`).replace('class="aq-shine" d=""', `class="aq-shine" d="${d}"`) + '</g>' + (more[n] ? more[n](P) : '');
+  return svg(o.W, o.H, out);
+}
+const best = L => A.best(L).h;
+const near = (W, H, s, o) => ({ W, H, s, left: -140, right: -140, top: 40, bottom: 20, band: 22 * s, city: 0, bay: 43 * s, pipe: 17 * s, skip: ['spring', 'city', 'house'], ...o });
+
+// The game with everything built (for a browser without JavaScript).
+S.game = [1180, 400, () => scene(A.LANDS[5], best(A.LANDS[5]), A.size(1180, 400, 20))];
+
+// Three ways across the land, close up.
+S.ditch = [720, 440, () => scene({ g: [15, 13, 12, 11, 9], end: 9 }, [14, 12.4, 11.2, 9.9, 8], near(720, 440, 1.75, { top: 30, bottom: 30 }), {
+  pipe: P => man('worker-1', 150, P.gy(150) + 5, 128) + man('people-3', 332, P.gy(332) + 5, 104) + man('people-1', 402, P.gy(402) + 5, 128) + man('people-5', 610, P.gy(610) + 5, 126, 1),
+})];
+S.arches = [720, 440, () => scene({ g: [21, 13, 4, 5, 15], end: 15, river: 2 }, [19, 18, 17, 16, 15], near(720, 440, 1.5, { top: 60, bottom: 14 }), {
+  pipe: P => man('people-2', 60, P.Y(18.17) - 8, 92) + man('worker-2', 545, P.Y(16.26) - 8, 94, 1),
+})];
+S.tunnel = [720, 440, () => scene({ g: [9, 17, 21, 20, 10], end: 8 }, [11, 10, 9, 8, 7], near(720, 440, 1.6, { top: 86, bottom: 14 }), {
+  pipe: P => man('worker-2', 172, P.gy(172) + 4, 100) + man('worker-1', 424, P.gy(424) + 4, 100, 1) + man('people-6', 548, P.gy(548) + 4, 112, 1),
+})];
+// The whole way, for the numbers of the guide: two halves that fit together (on phones one stands below the other).
+const WAY = { g: [21, 20, 19.4, 21, 23.2, 22.6, 19, 9, 4, 4.6, 11.4], end: 12, river: 8.4 }, WAY_H = [21, 20.3, 19.5, 18.6, 17.7, 16.8, 15.9, 14.9, 13.9, 13, 12];
+const WAY_O = { W: 1180, H: 400, s: 1, left: 100, right: 340, top: 40, bottom: 14, band: 16, city: 56, bay: 43, pipe: 17 };
+// The settling tank: a deep box of stone in the channel, where the water stands nearly still and the mud sinks.
+const tank = (P, h) => {
+  const x = P.X(1.15), w = P.cw * .82, y = A.channel(P, h)(x + w / 2), s = P.s;
+  let mud = '';
+  for (let i = 0; i < 16; i++) mud += `<circle cx="${x + 12 * s + (i * 37 % 100) / 100 * (w - 24 * s)}" cy="${y + (6 + i * 29 % 40) * s}" r="${(1 + i % 3 * .5) * s}" fill="#7a5433"/>`;
+  return `<path d="M${x} ${y - 13 * s}h${w}v${84 * s}h${-w}z" fill="url(#aq-stone)" stroke="#8a6234" stroke-width="${1.4 * s}"/><path d="M${x + 9 * s} ${y - 6 * s}h${w - 18 * s}v${68 * s}h${18 * s - w}z" fill="#46331f"/><path d="M${x + 9 * s} ${y - 1.5 * s}h${w - 18 * s}v${63.500 * s}h${18 * s - w}z" fill="#4aa3d2"/><path d="M${x + 9 * s} ${y - 1.5 * s}h${w - 18 * s}" stroke="#d3effb" stroke-width="${2 * s}"/>`
+    + `<path d="M${x + 9 * s} ${y + 62 * s}v${-13 * s}q${(w - 18 * s) * .25} ${-5 * s} ${(w - 18 * s) * .5} ${-1 * s}t${(w - 18 * s) * .5} ${-1 * s}v${15 * s}z" fill="#8a6234"/>${mud}<path d="M${x - 4 * s} ${y - 20 * s}h${w + 8 * s}v${8 * s}h${-w - 8 * s}z" fill="#ecd6a9" stroke="#8a6234" stroke-width="${s}"/>`;
+};
+const half = x => () => scene(WAY, WAY_H, WAY_O, { spring: P => tank(P, WAY_H) }).replace('viewBox="0 0 1180 400" width="1180"', `viewBox="${x} 0 590 400" width="590"`);
+S['way-1'] = [590, 400, half(0)];
+S['way-2'] = [590, 400, half(590)];
+
+// How it was built. First the spring, a brook without a channel.
+S.find = [720, 440, () => scene({ g: [15.5, 13, 10, 8, 7], end: 7 }, [15.5, 13, 11, 9, 7.6], { W: 720, H: 440, s: 2.3, left: 292, right: -130, top: 64, bottom: 26, band: 50, city: 0, bay: 90, pipe: 30, skip: ['bridge', 'pipe', 'water', 'city', 'house'] }, {
+  earth: P => { let d = ''; for (let x = P.left - 14; x <= 730; x += 14) d += (d ? 'L' : 'M') + x + ' ' + (P.gy(x) - 7); return `<path d="${d}" fill="none" stroke="#3f93bd" stroke-width="15" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#a5d9ee" stroke-width="4" stroke-dasharray="34 26" stroke-linecap="round" transform="translate(0 -3)"/>`; },
+  spring: P => man('people-6', 560, P.gy(560) - 8, 156, 1) + man('people-4', 392, P.gy(392) - 8, 150, 1),
+}).replace(/<g transform="[^"]*"><g class="aq-gate">.*?<\/g><path[^>]*\/><\/g>/, '')];
+// Then the way is measured: a table that shows what is level, and a man with a pole.
+S.survey = [720, 440, () => scene({ g: [13.5, 12.4, 11.6, 10, 8.4], end: 8 }, [13, 12, 11, 10, 8], near(720, 440, 1.8, { top: 40, bottom: 30, skip: ['spring', 'city', 'house', 'bridge', 'pipe', 'water'] }), {
+  earth: P => { const y = P.gy(330), z = 1.12, top = y - 161 * z + 6 + 41 * z; return `<path d="M200 ${top}H662" stroke="#c8241a" stroke-width="3.500" stroke-dasharray="11 9"/><image href="/assets/aqueduct/level.svg" x="${330 - 130 * z}" y="${y - 161 * z + 6}" width="${260 * z}" height="${180 * z}"/>` + man('people-6', 118, P.gy(118) + 5, 160)
+    + `<path d="M634 ${P.gy(634) + 2}V${top - 34}" stroke="#6b4a2c" stroke-width="7" stroke-linecap="round"/><path d="M634 ${P.gy(634) - 20}V${top - 30}" stroke="#f3e0b8" stroke-width="7" stroke-dasharray="17 17"/><circle cx="634" cy="${top}" r="9" fill="none" stroke="#c8241a" stroke-width="4"/>` + man('people-2', 590, P.gy(590) + 5, 152, 1); },
+})];
+// At the end the water is shared out.
+S.share = [720, 440, () => scene({ g: [9, 7.5, 6, 4.5, 3], end: 3.6 }, [9, 7.7, 6.3, 4.9, 3.6], { W: 720, H: 440, s: 1.72, left: -120, right: 612, top: 60, bottom: 34, band: 30, city: 92, bay: 74, pipe: 29, skip: ['spring'] }, {
+  house: P => man('people-1', 268, P.gy(700) - 8, 116) + man('people-3', 392, P.gy(700) - 4, 92, 1),
+})];
+
+// How steep: the same stretch of channel three times.
+const slope = (h, more, o = {}) => () => scene({ g: h.map(v => v + .2), end: h[4] }, h, near(480, 230, 2.300, { left: -100, right: -100, top: 10, bottom: 10, ...o }), { water: more });
+const still = html => html.replace(/<path class="aq-shine"[^>]*>/, '');
+S.flat = [480, 230, () => still(slope([11, 11, 11, 11, 11], P => { const y = P.Y(11); let out = `M-6 ${y + 11}V${y + 2}`; for (let i = 0; i < 25; i++) out += `q11 ${-5 - i * 7 % 5 * 1.500} 22 0`; return `<path d="${out}V${y + 11}Z" fill="#80552f"/>`; })())];
+S.gentle = [480, 230, slope([12.6, 11.8, 11, 10.2, 9.4], () => '')];
+S.steep = [480, 230, slope([20, 15.5, 11, 6.5, 2], P => {
+  // where the water broke through: a hole in the stone and a wet patch in the ground
+  const x = 300, y = P.Y(20) + (x + 100) / P.cw * 4.5 * P.u;
+  return `<path d="M${x - 24} ${y - 4}C${x - 20} ${y + 30} ${x - 34} ${y + 44} ${x - 8} ${y + 52}S${x + 40} ${y + 62} ${x + 46} ${y + 40} ${x + 34} ${y + 26} ${x + 26} ${y + 8}Z" fill="#4aa3d2"/><path d="M${x - 8} ${y + 8}q-6 20 4 34M${x + 10} ${y + 12}q0 18 12 30" fill="none" stroke="#d3effb" stroke-width="2.500" stroke-linecap="round"/>`
+    + [[-34, 24, 20], [38, 14, -24], [6, 70, 12]].map(([a, b, r]) => `<path d="M-9-5l16-3 4 9-15 6z" fill="#e3c691" stroke="#8a6234" transform="translate(${x + a} ${y + b}) rotate(${r})"/>`).join('');
+})];
+// The picture of the cards.
+S.card = [640, 456, () => scene({ g: [21, 18, 9, 4, 11, 9], end: 10, river: 3 }, [20, 18, 16, 14, 12, 10], { W: 640, H: 456, s: .95, left: 62, right: 206, top: 96, bottom: 12, band: 16, city: 54, bay: 41, pipe: 17 })];
+// The band that leads to the game: its words stand on the left of it.
+S.band = [840, 240, () => scene({ g: [22, 16, 7, 4, 6, 17, 18, 11, 9], end: 10, river: 3 }, [22, 20.5, 19, 17.5, 16, 14.5, 13, 11.5, 10], { W: 840, H: 240, s: .8, left: 46, right: 196, top: 24, bottom: 6, band: 12, city: 42, bay: 33, pipe: 14 })];
+// For sharing.
+S.og = [1200, 630, () => scene(A.LANDS[3], best(A.LANDS[3]), { ...A.size(1200, 630, 214), left: 96, right: 290 }, { house: () => `<text x="600" y="92" font-size="76" text-anchor="middle" fill="#3a2413">Build a Roman aqueduct</text><text x="600" y="146" font-size="34" text-anchor="middle" fill="#23396b">A free game from The Atlas of Cities</text>` })];
+
+document.head.append(Object.assign(document.createElement('script'), { src: '/js/aqueductart.js', onload() {
+  A = window.Aqueduct;
+  const [W, H, draw] = S[Q.get('scene')];
+  document.body.style.width = W + 'px';
+  document.body.innerHTML = draw();
+} }));
+</script>

@@ -17,7 +17,7 @@ const TEACH_UNITS = [
     ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
   'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
     ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
-    ['roman-vocabulary', 'roman-word-search', 'roman-mosaic-template', 'mosaic-symmetry', 'mosaic', 'race', 'hunt', 'build:roman-town', 'story']],
+    ['roman-vocabulary', 'roman-word-search', 'aqueduct-parts', 'roman-mosaic-template', 'aqueduct', 'mosaic', 'race', 'hunt', 'build:roman-town', 'story']],
   'middle-ages' => ['The Middle Ages', 'Middle Ages', 'medieval', 'medieval/royal-castle',
     ['how-did-castles-work', 'daily-life-in-a-medieval-town', 'medieval-market-day-lesson'],
     ['medieval-vocabulary', 'medieval-word-search', 'coat-of-arms-template', 'arms', 'crane', 'wagon', 'hunt', 'build:castle-town', 'story']],
@@ -57,8 +57,9 @@ const TEACH_GROUPS = [
 
 // Every guide's card: [its short title, the kind of picture, the pictures in it]. The kinds: a world (its land and sky, and the
 // pictures that stand there from left to right, the main one with a *), 'two' worlds side by side, 'city' (a city of the
-// City Builder), 'needs' (six small places), 'ask' (people with a question), 'frames' (pictures in frames) and 'nature' (a
-// biomimicry drawing). "world/name" is a picture from another world.
+// City Builder), 'needs' (six small places), 'ask' (people with a question), 'frames' (pictures in frames), 'nature' (a
+// biomimicry drawing) and 'picture' (any picture of /assets/, with its width and height). "world/name" is a picture from
+// another world.
 const LESSON_CARDS = [
   'what-does-a-city-need' => ['What does a city need?', 'needs', 'roman/public-fountain', 'medieval/windmill', 'modern/apartment-building', 'modern/corner-store', 'modern/health-clinic', 'modern/park-pond'],
   'how-local-government-works' => ['How does local government work?', 'modern', 'people-2', '*town-hall', 'people-1'],
@@ -73,9 +74,9 @@ const LESSON_CARDS = [
   'how-were-the-pyramids-built' => ['How were the pyramids built?', 'egypt', '*pyramid', 'stone-sledge'],
   'daily-life-in-ancient-egypt' => ['Daily life in ancient Egypt', 'egypt', 'people-1', '*market', 'people-3'],
   'daily-life-in-ancient-rome' => ['Daily life in ancient Rome', 'roman', 'people-5', '*apartment-block', 'people-3'],
-  'how-did-roman-aqueducts-work' => ['How did Roman aqueducts work?', 'roman', '*aqueduct'],
+  'how-did-roman-aqueducts-work' => ['How did Roman aqueducts work?', 'picture', 'aqueduct/arches-480.webp', 480, 294],
   'roman-engineering-lesson' => ['Roman engineering: arches, roads and domes', 'roman', 'triumphal-arch', '*pantheon'],
-  'build-a-roman-aqueduct' => ['Build a Roman aqueduct', 'roman', 'worker-1', '*crane'],
+  'build-a-roman-aqueduct' => ['Build a Roman aqueduct', 'picture', 'aqueduct/model.svg', 640, 456],
   'ancient-rome-vs-modern-cities' => ['Ancient Rome vs modern cities', 'two', 'roman/forum', 'modern/skyscraper'],
   'how-did-castles-work' => ['How did castles work?', 'medieval', '*royal-castle', 'people-2'],
   'daily-life-in-a-medieval-town' => ['Daily life in the Middle Ages', 'medieval', 'people-1', '*bakery', 'people-3'],
@@ -109,6 +110,7 @@ function card_art($kind, ...$pics) {
   }
   if ($kind === 'two') return '<span class="la la-two">' . implode('', array_map(fn($p) => card_art(strtok($p, '/'), '*' . $p), $pics)) . '</span>';
   if ($kind === 'city') return '<span class="la la-pic"><img src="/assets/cities/' . $pics[0] . '-480.webp" width="480" height="270" alt="" decoding="async" loading="lazy"></span>';
+  if ($kind === 'picture') return '<span class="la la-pic"><img src="/assets/' . $pics[0] . '" width="' . $pics[1] . '" height="' . $pics[2] . '" alt="" decoding="async" loading="lazy"></span>';
   if ($kind === 'nature') return '<span class="la la-nature">' . nature_img($pics[0]) . '</span>';
   return '<span class="la la-' . $kind . '">' . implode('', array_map(fn($p) => $one($p, '', CARD_SIDE), $pics)) . '</span>';
 }
@@ -195,6 +197,8 @@ const TEACH_PLAY = [
   'how-did-castles-work' => ['/play/city-builder/#challenge=castle-town', 'Build a castle town', 'Use only Medieval Kingdom pieces and meet all ten needs of a city.'],
   'daily-life-in-ancient-rome' => ['/play/city-builder/#challenge=roman-town', 'Build a Roman town', 'Use only pieces from Ancient Rome and meet all ten needs of a city.'],
   'daily-life-in-ancient-egypt' => ['/play/city-builder/#challenge=nile-town', 'Build a town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs of a city.'],
+  'how-did-roman-aqueducts-work' => ['/play/aqueduct/', 'Build an aqueduct', 'Draw the channel over valleys and through hills. Will the water arrive?'],
+  'build-a-roman-aqueduct' => ['/play/aqueduct/', 'Build one on the screen first', 'Eight lands that show what a good slope does.'],
   'medieval-market-day-lesson' => ['/tours/medieval-market-town/', 'A medieval market town', 'A guided tour of the town, with a question at every stop, to start the lesson.'],
   'ancient-rome-vs-modern-cities' => ['/play/quiz/', 'City quiz', 'The "Same job, different world" quiz matches Roman buildings with modern ones.'],
   'discussion-questions-what-makes-a-good-city' => ['/play/city-builder/', 'Build your own city', 'Build a city first, then use these questions to talk about it.'],
@@ -209,7 +213,7 @@ const FUTURE_SHEETS = ['future-vocabulary', 'future-word-search'];
 const GUIDE_SHEETS = [
   'design-a-city-project' => ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-needs-poster'],
   'city-builder-challenges' => ['city-builder-challenge-cards', 'plan-a-city', 'city-needs-poster'],
-  'build-a-roman-aqueduct' => ROMAN_SHEETS, 'roman-engineering-lesson' => ROMAN_SHEETS, 'daily-life-in-ancient-rome' => [...ROMAN_SHEETS, 'roman-mosaic-template', 'mosaic-symmetry'], 'how-did-roman-aqueducts-work' => ROMAN_SHEETS,
+  'build-a-roman-aqueduct' => ['aqueduct-model-test', 'draw-an-aqueduct', 'aqueduct-parts'], 'roman-engineering-lesson' => [...ROMAN_SHEETS, 'draw-an-aqueduct'], 'daily-life-in-ancient-rome' => [...ROMAN_SHEETS, 'roman-mosaic-template', 'mosaic-symmetry'], 'how-did-roman-aqueducts-work' => ['aqueduct-parts', 'draw-an-aqueduct', 'roman-vocabulary'],
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
   'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
   'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => [...MEDIEVAL_SHEETS, 'coat-of-arms-template', 'read-a-coat-of-arms'], 'daily-life-in-a-medieval-town' => [...MEDIEVAL_SHEETS, 'personal-coat-of-arms', 'coat-of-arms-template'],
@@ -232,6 +236,7 @@ function sheet_label($slug) {
     'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature',
     'hieroglyph-alphabet' => 'Hieroglyph alphabet', 'egyptian-numbers' => 'Egyptian numbers',
     'coat-of-arms-template' => 'Coat of arms template', 'personal-coat-of-arms' => 'Personal coat of arms', 'read-a-coat-of-arms' => 'Read a coat of arms',
+    'aqueduct-parts' => 'Label an aqueduct', 'draw-an-aqueduct' => 'Draw an aqueduct', 'aqueduct-model-test' => 'Aqueduct model test',
     'roman-mosaic-template' => 'Roman mosaic to color', 'blank-mosaic-template' => 'Blank mosaic template', 'mosaic-symmetry' => 'Finish the mosaic'];
   return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
 }
@@ -350,7 +355,8 @@ $slugsT = array_keys($TEACH);
 foreach ($slugsT as $k => $slug) {
   $t = $TEACH[$slug];
   $body = '';
-  $toc = '<li><a href="#answer">Quick answer</a></li>';
+  // 'wide' => [function, address, name]: a big picture across the page, right under the quick answer.
+  $toc = '<li><a href="#answer">Quick answer</a></li>' . (isset($t['wide']) ? '<li><a href="#' . $t['wide'][1] . '">' . h($t['wide'][2]) . '</a></li>' : '');
   foreach ($t['sections'] as $n => $sec) {
     $id = 's' . ($n + 1);
     $toc .= '<li><a href="#' . $id . '">' . h($sec[0]) . '</a></li>';
@@ -382,6 +388,8 @@ foreach ($slugsT as $k => $slug) {
         $body .= nature_cards($part['nature']);
       } elseif (isset($part['tests'])) {
         $body .= nature_tests();
+      } elseif (isset($part['draw'])) {
+        $body .= $part['draw']();      // a row of pictures from a function (aqueduct.php)
       } elseif (isset($part['btn'])) {
         $body .= '<p class="read-btn"><a class="btn btn-quiet" href="' . $part['btn'][0] . '">' . h($part['btn'][1]) . '</a></p>';
       } elseif (isset($part['cards'])) {
@@ -450,6 +458,8 @@ foreach ($slugsT as $k => $slug) {
     $tiles .= '<figure class="guide-hero"><a href="' . h($href) . '"><img src="/assets/cities/' . $pic . '-1600.webp" srcset="/assets/cities/' . $pic . '-800.webp 800w, /assets/cities/' . $pic . '-1600.webp 1600w" sizes="(min-width: 960px) 900px, 94vw" width="' . $pw . '" height="' . $ph . '" alt="' . h($alt) . '" fetchpriority="high"></a>'
       . '<figcaption>' . h($cap) . ' <a href="' . h($href) . '">' . h($label) . '</a></figcaption></figure>';
   }
+  if (isset($t['wide'])) $tiles .= '</section>' . $t['wide'][0]() . '<section class="wrap guide-head guide-more">';
+  $listen = isset($t['wide']) ? '#' . $t['wide'][1] . ' :is(h2, p:not(.pq-say), li), ' : '';
   $try = isset(TEACH_PLAY[$slug]) ? '<p class="try-it"><span class="badge badge-art">Try it online</span> <a href="' . TEACH_PLAY[$slug][0] . '">' . h(TEACH_PLAY[$slug][1]) . '</a>. ' . h(TEACH_PLAY[$slug][2]) . '</p>' : '';
   if (isset(GUIDE_SHEETS[$slug]) && empty($t['tiles'])) $try .= '<div class="try-it print-row"><span class="badge badge-art">Print it</span><ul>'
     . implode('', array_map(fn($s) => '<li><a href="/teachers/worksheets/' . $s . '/">' . sheet_pic($s) . '<span>' . h(sheet_label($s)) . '</span></a></li>', GUIDE_SHEETS[$slug])) . '</ul></div>';
@@ -462,6 +472,8 @@ foreach ($slugsT as $k => $slug) {
     'class' => 'teachers guide',
     'og' => $t['og'] ?? null,         // a share picture of its own (public/assets/og/); without one, page() takes a building's
     'ogAlt' => $t['ogAlt'] ?? null,
+    'css' => $t['css'] ?? [],
+    'js' => $t['js'] ?? [],
     'body' => <<<HTML
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers &amp; Homeschool</a></li><li aria-current="page">{$h1}</li></ol></nav>
@@ -476,7 +488,7 @@ foreach ($slugsT as $k => $slug) {
   <p class="share-note">Free to print and share for teaching, in a classroom or a <a href="{$atHome}">homeschool</a>. Please credit The Atlas of Cities.</p>
 </section>
 <div class="wrap b-layout">
-  <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, .b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p:not(.day-link, .read-btn), .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>
+  <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, {$listen}.b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p:not(.day-link, .read-btn), .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>
   <article class="b-body">
     {$body}
     <section class="read" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions students and teachers ask</h2>{$faq}</section>
