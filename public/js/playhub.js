@@ -35,6 +35,10 @@
     var water = document.querySelector('.btn[data-mine="aqueduct"]'), lands = (get('atlas.aqueduct') || {}).lands || {}, n = 0;
     while (n < 8 && Array.isArray(lands[n])) n++;
     if (water && n) water.textContent = n < 8 ? 'Go on with land ' + (n + 1) : 'Build one more';
+    // The water works open at the first of its six waters that is not clean yet.
+    var works = document.querySelector('.btn[data-mine="clean-water"]'), clean = (get('atlas.water') || {}).done || {}, w = 0;
+    ['river', 'lake', 'well', 'glacier', 'storm', 'sea'].some(function (id) { if (!Array.isArray(clean[id])) return true; w++; });
+    if (works && w) works.textContent = w < 6 ? 'Go on with water ' + (w + 1) : 'Try a mystery water';
   };
   draw();
   window.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });   // back from a game

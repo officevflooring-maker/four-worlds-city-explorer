@@ -7,6 +7,7 @@
 // Steps: {"js": "code", "label": "..", "quiet": true}   {"eq": "code", "is": value, "label": ".."}   {"has": "code", "in": "text"}
 //   {"click": "selector"}   {"tap": [x, y]}   {"key": "Enter"}   {"type": "text"}   {"drag": [[x, y], [x, y]]}   {"wait": 300}
 //   {"shot": "file.png", "full": true, "scale": 0.5, "clip": {x, y, width, height}}   {"print": "file.pdf"}   {"media": "print"}
+//   "clear": true with a shot leaves the page's background out (for pictures on nothing)
 //   {"size": [w, h]}   {"save": "file.png", "from": "code that gives a data: address"}
 // Files are saved next to steps.json. It prints what the page itself complains about, and ends with code 2 when a check fails.
 import { spawn } from 'node:child_process';
@@ -123,6 +124,7 @@ for (const j of cfg.jobs) {
         opt.clip = { x: 0, y: 0, width: w, height: H, scale: s.scale || 1 }; opt.captureBeyondViewport = true;
       }
       if (s.clip) { opt.clip = { scale: 1, ...s.clip }; opt.captureBeyondViewport = true; }
+      if (s.clear) await p.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
       const r = await p.send('Page.captureScreenshot', opt);
       writeFileSync(join(out, s.shot), Buffer.from(r.data, 'base64'));
       console.log(`[${j.name}] saved ${s.shot}`);

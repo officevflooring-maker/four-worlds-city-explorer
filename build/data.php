@@ -50,7 +50,7 @@ $COMPARE = [
     'heaven' => ['fountain-of-life', 'Fountain of life', 'Here the water never runs out and never makes anyone sick. What would it take to make that true everywhere?'],
     'roman'  => ['aqueduct', 'Aqueduct', 'Water travels downhill along a channel. What happens if the slope is wrong?'],
     'medieval' => ['village-well', 'Village well', 'Every bucket was wound up by hand. Who do you think fetched the water, and how often?'],
-    'modern' => ['plaza-fountain', 'Plaza fountain', 'Most of a modern water system is hidden. What pipes, pumps or treatment might be out of sight?', 'water-system'],
+    'modern' => ['water-system', 'Water system', 'Most of a modern water system is hidden under the ground. What would happen if it stopped for a day?'],
     'green'  => ['spring-circle', 'Spring circle', 'The spring is protected by stones. What could harm a water source?'],
     'future' => ['indoor-farm', 'Indoor farm', 'Indoor farms could reuse water. Is that worth the energy they need?'],
   ]],

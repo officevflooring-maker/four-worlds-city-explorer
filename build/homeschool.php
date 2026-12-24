@@ -21,7 +21,7 @@ const HOME_WEEKS = [
   'middle-ages' => ['see' => ['*tournament-field', 'peasant-cottage', 'horse-and-rider'], 'learn' => ['how-did-castles-work', 'medieval-market-day-lesson'],
     'print' => ['medieval-vocabulary', 'medieval-word-search', 'coat-of-arms-template'], 'play' => ['/play/coat-of-arms/', 'Make a coat of arms'], 'bible' => ['kingdom', 'The kingdom Jesus taught about', 'shepherds-cottage']],
   'cities' => ['see' => ['*skyscraper', 'single-family-house', 'taxi'], 'learn' => ['what-does-a-city-need', 'explore-your-town-scavenger-hunt'],
-    'print' => ['modern-vocabulary', 'city-needs-matching', 'modern-word-search'], 'bible' => ['your-town', 'Jesus in your town', 'place-of-worship']],
+    'print' => ['modern-vocabulary', 'city-needs-matching', 'clean-water-diagram'], 'play' => ['/play/clean-water/', 'Clean river water'], 'bible' => ['your-town', 'Jesus in your town', 'place-of-worship']],
   'nature' => ['see' => ['*treetop-village', 'hillside-home', 'deer-sleigh'], 'learn' => ['biomimicry-examples-for-students', 'sustainable-city-project-ideas'],
     'learnNote' => 'Grades 4-12, 6 projects to try',
     'print' => ['green-vocabulary', 'biomimicry-matching', 'green-word-search'], 'bible' => ['creation', 'God made everything', 'garden-court']],

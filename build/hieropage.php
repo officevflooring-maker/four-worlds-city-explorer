@@ -51,6 +51,7 @@ $hgStage = hg_svg(['s', 'a', 'm', 'w', 'y', 'l'], 'Samuel in hieroglyphs: folded
 $hgSprite = hg_sprite();
 $hgStyle = hg_style();
 $scribe = img('egypt', 'people-2', '', '(min-width: 901px) 560px, 280px', 'fetchpriority="low"');
+$gc = classroom_btn('/play/hieroglyphs/');
 page('/play/hieroglyphs/', [
   'title' => 'Write your name in hieroglyphics: free Egyptian alphabet',
   'desc' => h('Type your name and see it in Egyptian hieroglyphs. Save it, print it or color it in. With an A to Z chart, Egyptian numbers and a code to crack. Free, no sign-up.'),
@@ -127,7 +128,7 @@ page('/play/hieroglyphs/', [
 </section>
 
 <section class="wrap section hub-more hg-more" aria-labelledby="more-h">
-  <div class="sec-row"><h2 id="more-h">More from Ancient Egypt</h2></div>
+  <div class="sec-row"><h2 id="more-h">More from Ancient Egypt</h2>{$gc}</div>
   <ul class="play-cards hub-cards">{$hgMore}</ul>
 </section>
 </div>

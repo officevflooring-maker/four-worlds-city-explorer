@@ -1,7 +1,7 @@
 // The site's small server side (Cloudflare Worker). Every page, picture and script is still a plain file in public/,
 // served by Cloudflare without this code: wrangler.jsonc sends only three kinds of address here.
 //
-//   /c/...      counting. public/js/site.js tells us "this page was opened" and "this Buy button was clicked".
+//   /c/...      counting. public/js/site.js tells us "this page was opened" and "this Buy or share button was clicked".
 //               We keep a number per day and page, and the website a visit came from. No cookies, no IP addresses,
 //               nothing about the visitor or their device.
 //   /stats/KEY/ the owner's private page with those numbers. KEY is in the database (settings: stats_key).
@@ -38,7 +38,7 @@ const bump = (env, table, col, value) =>
 
 /* ---------- counting ---------- */
 // POST /c/v  {p: "/worlds/roman/", r: "pinterest.com"}   a page was opened
-// POST /c/e  {n: "buy-city-builders"}                    a button was clicked
+// POST /c/e  {n: "buy-city-builders"}                    a button was clicked ("share-play-city-builder": Share to Google Classroom)
 async function count(request, env, ctx, kind) {
   if (request.method !== 'POST') return text('', 405);
   let data;
@@ -109,7 +109,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^share-/, 'Shared to Google Classroom: ');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length

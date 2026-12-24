@@ -114,6 +114,7 @@
 .pp-do { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1rem 0 0; padding: 0; }
 .pp-do > li > * { display: flex; align-items: center; gap: .9rem; width: 100%; height: 100%; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--muted); font: .92rem/1.3 var(--sans); text-align: left; text-decoration: none; cursor: pointer; transition: box-shadow .2s, transform .2s; }
 .pp-do > li:has(> [hidden]) { display: none; }
+.pp-do + .gc-p { margin-top: 1rem; text-align: center; }
 .pp-do > li > :hover { box-shadow: 0 10px 24px rgb(0 0 0 / .13); transform: translateY(-2px); }
 .pp-do b { display: block; color: var(--ink); font: 700 1.1rem/1.2 var(--serif); }
 .pp-sheet { display: grid; flex: none; grid-template-columns: repeat(2, 1fr); align-content: space-evenly; justify-items: center; width: 62px; height: 80px; padding: 3px; border-radius: 3px; background: #fff; box-shadow: 0 2px 8px rgb(20 32 57 / .3); }

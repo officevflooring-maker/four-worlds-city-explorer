@@ -8,7 +8,7 @@
 const TEACH_UNITS = [
   'cities' => ['How cities work', 'How cities work', 'modern', 'modern/town-hall',
     ['what-does-a-city-need', 'how-local-government-works', 'how-do-cities-get-clean-water', 'urban-planning-for-students', 'explore-your-town-scavenger-hunt'],
-    ['city-needs-poster', 'city-needs-matching', 'modern-vocabulary', 'modern-word-search', 'hunt', 'build:small-village', 'story']],
+    ['city-needs-poster', 'city-needs-matching', 'clean-water-diagram', 'modern-vocabulary', 'modern-word-search', 'water', 'hunt', 'build:small-village', 'story']],
   'design' => ['Design a city', 'Design a city', '', 'modern/tower-crane',
     ['design-a-city-project', 'city-builder-challenges', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
     ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:two-bridges', 'build:walking-city']],
@@ -63,7 +63,7 @@ const TEACH_GROUPS = [
 const LESSON_CARDS = [
   'what-does-a-city-need' => ['What does a city need?', 'needs', 'roman/public-fountain', 'medieval/windmill', 'modern/apartment-building', 'modern/corner-store', 'modern/health-clinic', 'modern/park-pond'],
   'how-local-government-works' => ['How does local government work?', 'modern', 'people-2', '*town-hall', 'people-1'],
-  'how-do-cities-get-clean-water' => ['How do cities get clean water?', 'modern', '*plaza-fountain', 'people-3'],
+  'how-do-cities-get-clean-water' => ['How do cities get clean water?', 'picture', 'water/card-640.webp', 640, 456],
   'urban-planning-for-students' => ['Urban planning for students', 'modern', '*mixed-use-building', 'tower-crane'],
   'explore-your-town-scavenger-hunt' => ['Explore your town: a scavenger hunt', 'modern', 'people-6', '*clock-tower', 'people-3'],
   'design-a-city-project' => ['Design a city project', 'city', 'riverside'],
@@ -198,6 +198,7 @@ const TEACH_PLAY = [
   'daily-life-in-ancient-rome' => ['/play/city-builder/#challenge=roman-town', 'Build a Roman town', 'Use only pieces from Ancient Rome and meet all ten needs of a city.'],
   'daily-life-in-ancient-egypt' => ['/play/city-builder/#challenge=nile-town', 'Build a town on the Nile', 'Use only Ancient Egypt pieces and meet all ten needs of a city.'],
   'how-did-roman-aqueducts-work' => ['/play/aqueduct/', 'Build an aqueduct', 'Draw the channel over valleys and through hills. Will the water arrive?'],
+  'how-do-cities-get-clean-water' => ['/play/clean-water/', 'Clean the water', 'Put the machines in the right order and turn brown river water into tap water.'],
   'build-a-roman-aqueduct' => ['/play/aqueduct/', 'Build one on the screen first', 'Eight lands that show what a good slope does.'],
   'medieval-market-day-lesson' => ['/tours/medieval-market-town/', 'A medieval market town', 'A guided tour of the town, with a question at every stop, to start the lesson.'],
   'ancient-rome-vs-modern-cities' => ['/play/quiz/', 'City quiz', 'The "Same job, different world" quiz matches Roman buildings with modern ones.'],
@@ -217,7 +218,7 @@ const GUIDE_SHEETS = [
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
   'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
   'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => [...MEDIEVAL_SHEETS, 'coat-of-arms-template', 'read-a-coat-of-arms'], 'daily-life-in-a-medieval-town' => [...MEDIEVAL_SHEETS, 'personal-coat-of-arms', 'coat-of-arms-template'],
-  'how-local-government-works' => MODERN_SHEETS, 'how-do-cities-get-clean-water' => MODERN_SHEETS,
+  'how-local-government-works' => MODERN_SHEETS, 'how-do-cities-get-clean-water' => ['clean-water-diagram', 'water-treatment-steps', 'water-filter-experiment'],
   'what-does-a-city-need' => ['city-needs-matching', 'city-needs-poster', 'plan-a-city'],   // shown as cards on the page itself
   'urban-planning-for-students' => ['plan-a-city', 'city-project-cards', 'city-needs-poster'],
   'explore-your-town-scavenger-hunt' => ['city-needs-poster', 'modern-word-search'],
@@ -237,6 +238,7 @@ function sheet_label($slug) {
     'hieroglyph-alphabet' => 'Hieroglyph alphabet', 'egyptian-numbers' => 'Egyptian numbers',
     'coat-of-arms-template' => 'Coat of arms template', 'personal-coat-of-arms' => 'Personal coat of arms', 'read-a-coat-of-arms' => 'Read a coat of arms',
     'aqueduct-parts' => 'Label an aqueduct', 'draw-an-aqueduct' => 'Draw an aqueduct', 'aqueduct-model-test' => 'Aqueduct model test',
+    'clean-water-diagram' => 'Label the clean water', 'water-treatment-steps' => 'Water treatment steps', 'water-filter-experiment' => 'Water filter experiment',
     'roman-mosaic-template' => 'Roman mosaic to color', 'blank-mosaic-template' => 'Blank mosaic template', 'mosaic-symmetry' => 'Finish the mosaic'];
   return $names[$slug] ?? $WORLDS[strtok($slug, '-')]['name'] . (str_ends_with($slug, '-vocabulary') ? ' vocabulary' : ' word search');
 }
@@ -471,6 +473,7 @@ foreach ($slugsT as $k => $slug) {
   // A guide that pairs with another guide: 'next' => [link, badge, link text, rest of the line].
   if (!empty($t['next'])) $try .= '<p class="try-it"><span class="badge badge-art">' . h($t['next'][1]) . '</span> <a href="' . $t['next'][0] . '">' . h($t['next'][2]) . '</a> ' . h($t['next'][3]) . '</p>';
   if (!empty($t['sister'])) $try .= '<p class="try-it"><span class="badge badge-belief">More Bible lessons</span> <a href="' . SISTER_URL . '">Every Stone Speaks</a>, our sister site: ' . h($t['sister']) . '</p>';
+  $gc = classroom_line("/teachers/$slug/");
   page("/teachers/$slug/", [
     'title' => $t['title'],
     'desc' => h($t['desc']),
@@ -490,7 +493,7 @@ foreach ($slugsT as $k => $slug) {
   <div class="quick-answer" id="answer"><h2>Quick answer</h2><p>{$quick}</p></div>
   {$tiles}
   {$try}
-  <p class="share-note">Free to print and share for teaching, in a classroom or a <a href="{$atHome}">homeschool</a>. Please credit The Atlas of Cities.</p>
+  {$gc}<p class="share-note">Free to print and share for teaching, in a classroom or a <a href="{$atHome}">homeschool</a>. Please credit The Atlas of Cities.</p>
 </section>
 <div class="wrap b-layout">
   <aside class="b-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{$toc}</ol><p><button type="button" class="btn btn-quiet btn-sm" data-listen="h1, #answer p, {$listen}.b-body > .read:not(#pages):not(.sources-box) h2, .b-body > .read:not(#pages):not(.sources-box) h3, .b-body > .read:not(#pages):not(.sources-box) p:not(.day-link, .read-btn), .b-body > .read:not(#pages):not(.sources-box) li:not(.place)" hidden aria-pressed="false">Listen</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print this page</button></p></aside>

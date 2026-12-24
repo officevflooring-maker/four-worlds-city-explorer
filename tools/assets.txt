@@ -52,7 +52,6 @@ modern|art|town_3.png|capitol|tile
 modern|art|family_2.png|health-clinic|tile
 modern|art|town_2.png|clock-tower|tile
 modern|ground|tex_cross.png|streets-crosswalks|tile
-modern|ground|tex_water.png|water-system|tile
 modern|art|growth_3.png|lighthouse|tile
 modern|art|nt_tower.png|fire-lookout|tile
 modern|art|knowledge_1.png|public-library|tile

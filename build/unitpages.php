@@ -102,11 +102,11 @@ const UNIT_PAGES = [
     'goals' => [['town-hall', 'Name ten things a city needs'], ['plaza-fountain', 'Tell how dirty water gets clean'], ['public-library', 'Find these places in your town'], ['skyscraper', 'Put five moments in order']],
     'subj' => ['Social studies', 'Geography, reading', 'Science, civics', 'Vocabulary, civics', 'Map skills, design'],
     'see' => ['Steel frames and safe elevators', 'A home for one household', 'Named after the taximeter'],
-    'print' => ['Ten words to match', 'What does each place do?', 'Ten hidden words'],
-    'game' => ['/play/quiz/', 'Pick a topic'],
+    'print' => ['Ten words to match', 'What does each place do?', 'Twelve parts to name'],
+    'game' => ['/play/clean-water/', 'Six waters to clean'],
     'ask' => [['people-2', 'What would you put at the top of a skyscraper?'], ['guide', 'If you could change one street, what would you change?'], ['people-5', 'What does your own street need most?'],
       ['people-3', 'Which of the ten words fits your own home?'], ['people-6', 'Which buildings meet two needs at once?']],
-    'try' => ['Clean the water', 'Can sand and stones clean muddy water?', ['A plastic bottle', 'Cotton balls', 'Clean sand', 'Small stones', 'Muddy water', 'Scissors'],
+    'try' => ['Make a water filter', 'Can sand and stones clean muddy water?', ['A plastic bottle', 'Cotton balls', 'Clean sand', 'Small stones', 'Muddy water', 'Scissors'],
       ['Cut the bottle in half. Set the top upside down in the bottom.', 'Fill the top: cotton first, then sand, then small stones.', 'Pour in muddy water, slowly. Look at what drips out.'],
       'Each layer catches smaller bits of dirt, so the water comes out clearer. It is still not safe to drink, because germs are too small for this filter. A city filters its water too, and then kills the germs.',
       ['/teachers/how-do-cities-get-clean-water/', 'How do cities get clean water?'], 'Cut the bottle for younger children. Nobody drinks the water.'],
@@ -275,8 +275,8 @@ foreach (array_keys(HOME_WEEKS) as $k => $id) {
   foreach ($plan['print'] as $s) {
     $hasKey = current(array_filter($SHEETS, fn($r) => $r[0] === $s))[8] !== '';
     $keys += (int) $hasKey;
-    $css = in_array($s, HUB_SCRIBE) ? 'hieroglyphs' : (in_array($s, HUB_ARMS) ? 'arms' : (in_array($s, HUB_MOSAIC) ? 'mosaic' : (in_array($s, HUB_AQUEDUCT) ? 'aqueduct-guide' : '')));   // the printable's own style sheet
-    $pack .= '<li><label><input type="checkbox" checked data-sheet="' . $s . '"' . ($css ? ' data-css="/css/' . $css . '.css"' : '') . ($hasKey ? ' data-key' : '') . '><span class="pk-pic">' . sheet_pic($s) . '</span><span class="pk-t">' . h($sheetName($s)) . '</span></label></li>';
+    $css = implode(' ', array_map(fn($c) => "/css/$c.css", sheet_css($s)));   // the printable's own style sheets
+    $pack .= '<li><label><input type="checkbox" checked data-sheet="' . $s . '"' . ($css ? ' data-css="' . $css . '"' : '') . ($hasKey ? ' data-key' : '') . '><span class="pk-pic">' . sheet_pic($s) . '</span><span class="pk-t">' . h($sheetName($s)) . '</span></label></li>';
   }
   $packN = 3 + count($plan['print']) + $keys;
 
@@ -320,6 +320,7 @@ foreach (array_keys(HOME_WEEKS) as $k => $id) {
   $from = 'Free to print and share. The Atlas of Cities, atlasofcities.org' . $path;
   $sheetTop = '<div class="wk-paper wk-top up-name"><p>Name</p><p>Date</p></div>';
 
+  $gc = classroom_btn($path);
   page($path, [
     'title' => $U['title'],
     'desc' => h($U['desc']),
@@ -340,7 +341,7 @@ foreach (array_keys(HOME_WEEKS) as $k => $id) {
     <h1>{$h1}</h1>
     <p class="lead">{$lead}</p>
     <ul class="hs-facts"><li>Free</li><li>Ages 8 to 14 (grades 3 to 8)</li><li>5 days</li><li>30 to 45 minutes a day</li></ul>
-    <p class="up-go"><a class="btn" href="#week">Start with Monday</a> <a class="btn btn-quiet" href="#print">Print it all</a></p>
+    <p class="up-go"><a class="btn" href="#week">Start with Monday</a> <a class="btn btn-quiet" href="#print">Print it all</a>{$gc}</p>
   </div>
   <p class="up-pic">{$hero}</p>
 </section>

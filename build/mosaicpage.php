@@ -87,6 +87,7 @@ $moMore = play_card('/worlds/roman/villa/', 'Country villa', $romePic('villa'), 
   . play_card('/worlds/roman/public-baths/', 'Public baths', $romePic('public-baths'), 'Warm rooms, cold pools and floors with fish and dolphins.')
   . play_card('/play/chariot-race/', 'Chariot race', '<span class="pa pa-race" aria-hidden="true"><img src="/assets/race/race-day.svg" alt="" loading="lazy" decoding="async"></span>', 'Seven laps around the circus. Pick a color and steer.');
 
+$gc = classroom_btn('/play/mosaic/');
 page('/play/mosaic/', [
   'title' => 'Roman mosaic maker: design your own mosaic online, free',
   'desc' => h('Make a Roman mosaic online: lay colored stones, swap colors, pick a dolphin, a knot or a Greek key border, see your floor in a villa, then save it, print it or color it in. No sign-up.'),
@@ -138,7 +139,7 @@ page('/play/mosaic/', [
 </section>
 
 <section class="wrap section hub-more" aria-labelledby="more-h">
-  <div class="sec-row"><h2 id="more-h">More from Ancient Rome</h2></div>
+  <div class="sec-row"><h2 id="more-h">More from Ancient Rome</h2>{$gc}</div>
   <ul class="play-cards hub-cards">{$moMore}</ul>
 </section>
 </div>

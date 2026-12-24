@@ -109,6 +109,7 @@ $caMore = play_card('/worlds/medieval/tournament-field/', 'Tournament field', $k
   . play_card("/tours/$caTour/", $caTourData['h1'], '<span class="pa pa-tour" aria-hidden="true">' . person_img('medieval', $caTourData['guide'], '110px') . '</span>', 'A short tour with a guide and a question at every stop.')
   . play_card('/teachers/worksheets/coat-of-arms-template/', 'A blank one to print', '<span class="pa pa-print" aria-hidden="true">' . sheet_pic('coat-of-arms-template') . sheet_pic('read-a-coat-of-arms') . '</span>', 'Draw your own on paper, or color shields like a herald.');
 
+$gc = classroom_btn('/play/coat-of-arms/');
 page('/play/coat-of-arms/', [
   'title' => 'Coat of arms maker for kids: design your own shield',
   'desc' => h('Design your own coat of arms: pick a shield, a pattern, colors, an animal and a motto. Save it, print it or color it in. With a heralds\' game and eight famous shields. Free, no sign-up.'),
@@ -161,7 +162,7 @@ page('/play/coat-of-arms/', [
 </section>
 
 <section class="wrap section hub-more" aria-labelledby="more-h">
-  <div class="sec-row"><h2 id="more-h">More from the Medieval Kingdom</h2></div>
+  <div class="sec-row"><h2 id="more-h">More from the Medieval Kingdom</h2>{$gc}</div>
   <ul class="play-cards hub-cards">{$caMore}</ul>
 </section>
 </div>

@@ -1,0 +1,235 @@
+/* Clean the water (/play/clean-water/). The land is an SVG, the machines and their water are drawn on a canvas on top of it, both
+   by waterart.js in the size of the stage. */
+.wa { --h: clamp(300px, 100vh - 316px, 430px); --h: clamp(300px, 100svh - 316px, 430px); padding-block: 10px 6px; scroll-margin-top: 62px; }
+.wa-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; min-height: 44px; margin-bottom: 8px; }
+.wa-head h1 { margin: 0; font-size: 2rem; }
+.wa-name { display: flex; align-items: center; gap: 8px; }
+.wa-name p { margin: 0; min-width: 11.4rem; text-align: center; line-height: 1.15; }
+.wa-name p span { display: block; color: var(--muted); font-size: .9rem; }
+.wa-name p b { font: 700 1.15rem/1.15 var(--serif); }
+.wa-name .chip { margin-left: 8px; }
+.wa-name.any .ctrl { visibility: hidden; }
+.wa .ctrl { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.4rem; }
+.wa .chip:disabled, .wa .btn:disabled { opacity: .45; cursor: default; }
+
+.wa-stage { position: relative; height: var(--h); overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px rgb(60 80 90 / .4); background: linear-gradient(#a9d3ee, #e6f2ef 48%, #8d6240 48%, #6f4a30); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.wa-stage[data-k="storm"] { background: linear-gradient(#6f7d88, #bcc6c9 48%, #8d6240 48%, #6f4a30); }
+.wa-land, .wa-works { position: absolute; left: 0; top: 0; display: block; }
+.wa-works { width: 100%; height: 100%; }
+.wa-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 60%; }
+.wa-nojs { margin: 12px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+
+/* The place for the next machine, and the town that gets its colors with the water. */
+.wa-slot { opacity: .55; }
+.wa-slot.next { opacity: 1; }
+.wa-stage.wet .wa-slot { opacity: 0; transition: opacity .5s; }
+.wa-slot.next path { animation: wa-beat 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes wa-beat { 50% { transform: scale(1.22); } }
+.wa-rain { animation: wa-rain .5s linear infinite; }
+@keyframes wa-rain { from { transform: translate(5px, -16px); } to { transform: translate(-5px, 16px); } }
+.wa-tank { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; }
+.wa-wet { opacity: 0; }
+.wa-pipe { transition: stroke .5s .9s; }
+.wa-stage.wet .wa-pipe { stroke: #7cc6e4; }
+.wa-stage.wet .wa-tank { transform: none; transition: transform 1.3s .8s ease-out; }
+.wa-stage.wet .wa-wet { opacity: 1; transition: opacity .9s 1.5s; }
+.wa-run { stroke-dasharray: 100; animation: wa-run .9s ease-in both; }
+@keyframes wa-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.wa-shine { animation: wa-flow 1.1s linear infinite; }
+@keyframes wa-flow { to { stroke-dashoffset: -23; } }
+
+.wa-talk { position: absolute; top: 10px; left: 14.5%; display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 12px; width: min(56%, 640px); min-height: 78px; padding: 8px 18px 8px 10px; border-radius: 16px; background: rgb(255 253 247 / .96); box-shadow: 0 0 0 1px rgb(60 80 90 / .3), 0 4px 14px rgb(20 40 60 / .22); -webkit-user-select: text; user-select: text; }
+.wa-face { align-self: end; display: block; width: 78px; height: auto; margin: -22px 0 -8px -12px; }
+.wa-say { margin: 0; font-size: 1.06rem; line-height: 1.38; }
+.wa-stars { display: flex; gap: 4px; margin: 0 0 3px; }
+.wa-stars i, .wa-mini-stars i, .wa-goal::before { display: block; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.200l3 6.400 7 .9-5.100 4.800 1.300 6.900L12 17.800l-6.200 3.400 1.300-6.900L2 9.500l7-.9z' fill='%23e9e6de' stroke='%239a968a' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.wa-stars i.got, .wa-mini-stars i.got, .wa-goal::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.200l3 6.400 7 .9-5.100 4.800 1.300 6.900L12 17.800l-6.200 3.400 1.300-6.900L2 9.500l7-.9z' fill='%23f2b52b' stroke='%237a5310' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.wa-stars i.got { animation: wa-pop .5s calc(var(--i) * .22s) cubic-bezier(.3, 1.8, .6, 1) both; }
+@keyframes wa-pop { from { transform: scale(0) rotate(-40deg); } to { transform: none; } }
+
+/* The test of the water, the coins. */
+.wa-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 22px; min-height: 60px; margin-top: 8px; }
+.wa-test { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+.wa-test li { position: relative; display: grid; grid-template-columns: 50px auto; align-items: center; gap: 9px; min-width: 178px; padding: 4px 14px 4px 8px; border: 2px solid #c8705f; border-radius: 14px; background: #fff6f3; }
+.wa-test li[data-ok="1"] { border-color: #5fa574; background: #f0f9f1; }
+.wa-test li::after { content: ''; position: absolute; right: -7px; top: -7px; width: 24px; height: 24px; border: 2px solid #fff; border-radius: 50%; background: #c8241a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%; }
+.wa-test li[data-ok="1"]::after { background: #1f7a3f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100%; }
+.wa-test p { margin: 0; line-height: 1.2; white-space: nowrap; }
+.wa-test b { font: 700 1.25rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.wa-test small { display: block; color: var(--muted); font-size: .84rem; }
+.wa-glass { display: grid; justify-items: center; height: 50px; }
+.wa-glass svg { width: auto; height: 50px; }
+.wa-lens { width: 50px; height: 50px; }
+.wa-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .4rem; margin: 0; line-height: 1.15; }
+.wa-sum > b { font: 700 1.9rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.wa-coin { display: inline-grid; place-items: center; width: 27px; height: 27px; border: 2px solid #8a5f0c; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe08a, #f0b22a 62%); color: #3f2a02; font: 700 .95rem/1 var(--sans); }
+.wa-goal { display: inline-flex; align-items: center; gap: .3rem; margin-left: .7rem; color: var(--muted); white-space: nowrap; }
+.wa-goal::before { content: ''; width: 60px; height: 18px; background-size: 20px 18px; background-repeat: repeat-x; }
+.wa-goal b { color: var(--ink); }
+.wa-bar .btn { white-space: nowrap; }
+
+.wa-tools:not([hidden]) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.wa-tools button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; min-height: 84px; padding: 8px 9px; border: 2px solid #9fb3c8; border-bottom-width: 4px; border-radius: 15px; background: var(--paper); color: var(--ink); font: 400 1rem/1.2 var(--sans); text-align: left; cursor: pointer; touch-action: manipulation; }
+.wa-tools .wa-icon { width: 58px; height: auto; }
+.wa-tools b { display: block; font: 700 1.04rem/1.12 var(--serif); }
+.wa-tools small { display: block; margin-top: 3px; color: var(--muted); font-size: .86rem; line-height: 1.2; }
+.wa-tools .wa-coin { position: absolute; right: -6px; top: -8px; }
+@media (hover: hover) { .wa-tools button:hover { border-color: var(--accent); background: #f3f8fe; } .wa-tools button:hover .wa-icon { transform: scale(1.06); } }
+.wa-tools button:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.wa-icon { transition: transform .15s; }
+
+/* It is clean: a card from real life and the way on, in the place of the machines. */
+.wa-done:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; min-height: 88px; margin-top: 10px; }
+.wa-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 7px 16px 7px 7px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); animation: wa-rise .5s ease-out; }
+@keyframes wa-rise { from { transform: translateY(12px); opacity: 0; } }
+.wa-fact img { display: block; width: 132px; height: 88px; border-radius: 10px; object-fit: cover; }
+.wa-fact p { margin: 0; font-size: 1rem; line-height: 1.36; }
+.wa-fact p b { display: block; color: var(--accent); font: 700 1.05rem/1.3 var(--serif); }
+.wa-fact small { display: block; margin-top: 1px; color: var(--muted); font-size: .76rem; line-height: 1.25; }
+.wa-go { display: flex; gap: 10px; }
+.wa-go .btn { white-space: nowrap; }
+.wa-go .btn-big::after { content: ' \203a'; }
+
+.wa-all:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 1.4rem; margin-top: 14px; padding: 1.1rem 1.4rem; border: 1px solid var(--cream-line); border-radius: 18px; background: var(--cream); }
+.wa-all h2 { margin: 0; font-size: 1.6rem; }
+.wa-all p { margin-top: 0; }
+
+/* The six waters. */
+.wa-waters { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; }
+.wa-waters:empty { min-height: 176px; }
+.wa-waters button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0 0 8px; overflow: hidden; border: 2px solid var(--line); border-radius: 13px; background: var(--paper); color: var(--ink); font: 400 .98rem/1.2 var(--sans); text-align: left; cursor: pointer; }
+.wa-waters svg { display: block; width: 100%; height: auto; }
+.wa-waters b { flex: 1; padding: 7px 9px 4px; font-weight: 600; }
+.wa-waters button[aria-current] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@media (hover: hover) { .wa-waters button:hover { border-color: var(--accent); } }
+.wa-mini-stars { display: flex; gap: 2px; padding-left: 8px; }
+.wa-mini-stars i { width: 18px; height: 18px; }
+.wa-any { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.6rem; margin-top: 14px; padding: .9rem 1.3rem 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.wa-any h2 { margin: 0; font-size: 1.35rem; }
+.wa-any p { margin: .1rem 0 0; color: #2f3a48; }
+
+.wa-ways ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin: 0; padding: 0; }
+.wa-ways li { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.wa-ways img { display: block; width: 100%; height: auto; }
+.wa-ways div { padding: .8rem 1.1rem 1rem; }
+.wa-ways h3 { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 .6rem; margin: 0; font-size: 1.35rem; }
+.wa-ways h3 span { color: var(--accent); font: 600 .98rem/1.2 var(--sans); }
+.wa-ways p { margin: .3rem 0 0; }
+
+@media (max-width: 1130px) {
+  .wa-talk { width: 51%; }
+  .wa-tools small { display: none; }
+  .wa-tools button { min-height: 76px; }
+  .wa-test li { min-width: 0; }
+}
+@media (max-width: 940px) {
+  .wa { --h: clamp(280px, 100vh - 338px, 430px); --h: clamp(280px, 100svh - 338px, 430px); }
+  .wa-bar { flex-wrap: wrap; }
+  .wa-test { flex: 1 0 100%; }
+  .wa-test li { flex: 1; }
+  .wa-tools button { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1px; min-height: 0; padding: 6px 4px 4px; text-align: center; }
+  .wa-tools b { font-size: .95rem; }
+  .wa-talk { left: 10px; right: 23%; width: auto; }
+  .wa[data-state="won"] .wa-talk { top: auto; right: 10px; bottom: 10px; }   /* the tower fills up in the sky */
+  .wa-waters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wa-go { flex-direction: column-reverse; }
+}
+@media (max-width: 760px) {
+  .wa { --h: clamp(230px, 100vh - 418px, 380px); --h: clamp(230px, 100svh - 418px, 380px); padding-top: 4px; }   /* the stage and all six machines in one view */
+  .wa-head { gap: 2px 20px; margin-bottom: 5px; }
+  .wa-head h1 { font-size: 1.5rem; }
+  .wa-name { width: 100%; gap: 4px; }
+  .wa-name p { flex: 1; min-width: 0; }
+  .wa-name .chip { margin-left: 2px; }
+  .wa-talk { top: 7px; left: 7px; right: 7px; grid-template-columns: 44px minmax(0, 1fr); gap: 9px; min-height: 66px; padding: 5px 11px 5px 6px; border-radius: 13px; }
+  .wa-face { width: 52px; margin: -4px 0 -5px -5px; }
+  .wa-say { font-size: .95rem; line-height: 1.32; }
+  .wa[data-state="won"] .wa-talk { bottom: 7px; }
+  .wa[data-state="won"] :is(.wa-sum, [data-back]) { display: none; }   /* the guide says what it cost, and the fact and the way on move up */
+  .wa-stars { margin-bottom: 1px; }
+  .wa-stars i { width: 22px; height: 22px; }
+  .wa-bar { margin-top: 6px; gap: 6px 10px; }
+  .wa-test { gap: 8px; }
+  .wa-test li { grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 4px 6px; border-radius: 12px; }
+  .wa-test li::after { right: -5px; top: -6px; width: 21px; height: 21px; }
+  .wa-test p { font-size: .88rem; }
+  .wa-test b { display: block; font-size: 1.12rem; }
+  .wa-test small { display: none; }
+  .wa-glass, .wa-glass svg, .wa-lens { height: 40px; }
+  .wa-lens { width: 40px; margin-left: -1px; }
+  .wa-test li > svg { width: 38px; height: 40px; }
+  .wa-sum > b { font-size: 1.6rem; }
+  .wa-goal { margin-left: .4rem; font-size: .95rem; }
+  .wa-goal::before { width: 45px; height: 14px; background-size: 15px 14px; }
+  .wa-bar .btn { padding: .55rem .8rem; }
+  .wa-tools:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .wa-tools button { border-radius: 13px; }
+  .wa-tools .wa-icon { width: 50px; }
+  .wa-tools .wa-coin { right: -4px; top: -6px; width: 25px; height: 25px; font-size: .9rem; }
+  .wa-done:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .wa-go { flex-direction: row; justify-content: space-between; }
+  .wa-go .btn-big { margin-left: auto; }
+  .wa-fact { gap: 10px; padding-right: 12px; }
+  .wa-fact img { width: 104px; height: 88px; }
+  .wa-fact p { font-size: .95rem; }
+  .wa-go .btn { padding-inline: 1.1rem; }
+  .wa-all:not([hidden]) { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+  .wa-waters { gap: 8px; }
+  .wa-waters button { font-size: .86rem; padding-bottom: 6px; border-radius: 11px; }
+  .wa-waters b { padding: 5px 6px 3px; }
+  .wa-mini-stars { gap: 1px; padding-left: 5px; }
+  .wa-mini-stars i { width: 16px; height: 16px; }
+}
+@media screen and (max-width: 560px) {   /* the machines as a list: the picture on the left */
+  .wa-ways ul { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .wa-ways li { display: grid; grid-template-columns: 40% minmax(0, 1fr); align-items: stretch; border-radius: 14px; }
+  .wa-ways img { height: 100%; object-fit: cover; }
+  .wa-ways div { padding: .6rem .8rem .7rem; }
+  .wa-ways h3 { font-size: 1.15rem; line-height: 1.2; }
+  .wa-ways h3 span { font-size: .9rem; }
+  .wa-ways p { margin-top: .15rem; font-size: .95rem; line-height: 1.4; }
+}
+@media (max-height: 500px) and (min-width: 700px) {   /* a phone on its side: everything but the title in one view */
+  .wa { --h: clamp(196px, 100vh - 184px, 300px); --h: clamp(196px, 100svh - 184px, 300px); scroll-margin-top: 0; }
+  .wa-talk { min-height: 56px; padding-block: 4px; }
+  .wa-face { width: 60px; margin-top: -8px; margin-bottom: -4px; }
+  .wa-bar { flex-wrap: nowrap; min-height: 0; margin-top: 6px; }
+  .wa-test { flex: 0 1 auto; }
+  .wa-test li { grid-template-columns: 34px auto; gap: 6px; padding: 2px 18px 2px 5px; }
+  .wa-test b { display: block; font-size: 1.1rem; }
+  .wa-test p { font-size: .88rem; }
+  .wa-test small { display: none; }
+  .wa-glass, .wa-glass svg, .wa-lens { height: 38px; }
+  .wa-lens { width: 38px; }
+  .wa-test li > svg { width: 34px; height: 38px; }
+  .wa-tools:not([hidden]) { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 8px; }
+  .wa-tools .wa-icon { width: 48px; }
+  .wa-tools b { font-size: .92rem; }
+}
+@media (max-width: 440px) {   /* the coins and the button stay in one row: the picture of a coin says it */
+  .wa-sum > span:not(.wa-goal) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wa-bar { gap: 6px; }
+  .wa-bar .btn { padding-inline: .7rem; }
+}
+@media (max-width: 375px) { .wa-tools b { font-size: .88rem; letter-spacing: -.01em; } }
+@media (max-width: 345px) {
+  .wa-goal { font-size: .88rem; }
+  .wa-bar .btn { padding-inline: .5rem; font-size: .95rem; }
+  .wa-test { gap: 6px; }
+  .wa-test li { grid-template-columns: 27px minmax(0, 1fr); gap: 5px; padding-inline: 4px; }
+  .wa-test li > svg, .wa-lens { width: 27px; }
+  .wa-lens { height: 27px; }
+  .wa-glass svg { width: 27px; height: auto; }
+  .wa-glass { align-items: center; }
+  .wa-test p { font-size: .82rem; }
+  .wa-test b { font-size: 1rem; }
+  .wa-tools b { font-size: .8rem; }
+}
+@media (min-width: 561px) and (max-width: 900px) { .wa-ways ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .wa-slot.next path, .wa-rain, .wa-run, .wa-shine, .wa-stars i.got, .wa-fact { animation: none; }
+  .wa-stage.wet :is(.wa-pipe, .wa-tank, .wa-wet), .wa-icon { transition: none; }
+}
+@media print {
+  .wa-bar, .wa-any, .wa-all, .wa-waters, .wa-tools, .wa-name .ctrl, .wa-name .chip { display: none !important; }
+}

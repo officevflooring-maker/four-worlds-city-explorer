@@ -1,0 +1,201 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pictures of a water works</title>
+<!-- The finished pictures of the clean water game, the guide "How do cities get clean water?" and the printables, drawn with
+     public/js/waterart.js. tools/make-water-pictures.sh opens this page once for each of them: ?scene=NAME&at=http://127.0.0.1:8129 -->
+<style>
+  body { margin: 0; background: #fff; }
+  #pic { position: relative; overflow: hidden; background: linear-gradient(#a9d3ee, #e6f2ef 60%); }
+  #pic > * { position: absolute; left: 0; top: 0; display: block; }
+  text { font-family: Georgia, serif; font-weight: 700; }
+</style>
+<body><div id="pic"></div>
+<script>
+const Q = new URLSearchParams(location.search), S = {}, box = document.getElementById('pic');
+document.head.append(Object.assign(document.createElement('base'), { href: Q.get('at') + '/' }));
+let A, W, H;
+const f = v => Math.round(v * 10) / 10;
+const W0 = id => A.WATERS.find(w => w.id === id);
+// The layers of a picture: svg(…) below, paint(g => …) on a canvas, svg(…) above.
+const svg = (inner, w = W) => box.insertAdjacentHTML('beforeend', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" width="${w}" height="${H}">${inner}</svg>`);
+const paint = fn => { const c = document.createElement('canvas'), d = devicePixelRatio; c.width = W * d; c.height = H * d; c.style.cssText = `width:${W}px;height:${H}px`; const g = c.getContext('2d'); g.scale(d, d); fn(g); box.append(c); };
+const pic = (name, x, y, w, flip, world = 'modern') => `<image href="/assets/worlds/${world}/${name}.webp" width="${w}" height="${w}" ${flip ? `transform="translate(${x + w} ${y}) scale(-1 1)"` : `x="${x}" y="${y}"`}/>`;
+// Someone who stands at (x, y), h pixels tall.
+const man = (name, x, y, h, flip) => { const z = h / 460, w = 512 * z; return `<image href="/assets/worlds/modern/${name}-512.webp" width="${w}" height="${w}" transform="translate(${x} ${y - 500 * z})${flip ? ' scale(-1 1)' : ''}" x="${-w / 2}"/>`; };
+// A whole water works with its water, as in the game. plan: the machines; o.P: other sizes; o.T: the clock.
+function works(id, plan, o = {}) {
+  const w = W0(id), P = { ...A.plan(W, H), ...(o.P || {}) }, T = o.T || 7.3;
+  let s = A.start(w);
+  svg(A.land(P, w, { full: 1, wet: 1, bare: o.bare, townless: o.townless }), Math.max(W, P.total));
+  if (!o.bare) box.querySelectorAll('.wa-slot').forEach((q, i) => { if (i < plan.length || o.noslots) q.style.display = 'none'; });
+  if (!o.bare && A.done(plan.reduce((q, t) => A.use(q, t).s, s))) box.querySelector('.wa-lead').innerHTML = A.lead(P, plan.length);
+  const list = plan.map((t, i) => { const u = A.use(s, t), c = Object.assign(A.cell(t, s, u.s, w.mud, i + 3, o.rich || 1), A.spot(P, i), { enter: i && plan[i - 1] === 'filter' ? 'low' : 'high' }); s = u.s; return c; });
+  paint(g => { list.forEach(c => A.paint(g, c, T)); if (o.plates) { A.plate(g, P.src * .52, P.bottom + 13 * P.s, P.s, A.start(w), 'Arial'); list.forEach(c => A.plate(g, c.x + c.w / 2, P.bottom + 13 * P.s, P.s, c.b, 'Arial')); } });
+  return P;
+}
+// One machine, close up, in the ground.
+function one(tool, a, b, mud, o = {}) {
+  const s = 1.62, G = 50, P = { W, H, s, G, src: 0, slot: 0, n: 0, town: 0, total: W, top: G + 4 * s, bottom: H - 14 };
+  svg(A.land(P, { id: 'none', mud, fine: a.fine, sand: a.sand, big: 0, salt: 0, germs: 0 }, { bare: 1, townless: 1, sourceless: 1 }));
+  const c = Object.assign(A.cell(tool, a, b, mud, o.seed || 5, 2.7), { x: 74, w: W - 148, top: P.top, bottom: P.bottom, s, first: true, far: 60, open: true, enter: o.enter || 'high' });
+  paint(g => { A.paint(g, c, o.T || 7.3); (o.more || (() => {}))(g, P); });
+}
+const RIVER = [134, 96, 48], ST = (o) => ({ big: 0, sand: 0, fine: 0, floc: 0, salt: 0, germs: 0, made: true, guard: false, ...o });
+
+// The game with a finished water works (for a browser without JavaScript).
+S.game = [1180, 350, () => works('river', ['screen', 'clump', 'rest', 'filter', 'germ'], { plates: 1, noslots: 1 })];
+S.band = [840, 250, () => works('river', ['screen', 'clump', 'rest', 'filter', 'germ'], { noslots: 1, P: { s: .8, G: 118, src: 92, slot: 96, town: 268, top: 121, bottom: 240, n: 5, total: 840 } })];
+S.card = [640, 456, () => works('river', ['screen', 'clump', 'rest', 'filter'], { bare: 1, townless: 1, rich: 1.4, P: { s: 1.5, G: 196, src: 130, slot: 168, town: 0, top: 202, bottom: 430, n: 4, total: 900 } })];
+S.og = [1200, 630, () => works('river', ['screen', 'clump', 'rest', 'filter', 'germ'], { rich: 1.4, noslots: 1, P: { s: 1.36, G: 300, src: 150, slot: 146, town: 320, top: 305, bottom: 588, n: 5, total: 1200 } })];
+
+// The six machines.
+S['m-screen'] = [480, 270, () => one('screen', ST({ big: 1, sand: 30, fine: 50, made: false }), ST({ sand: 30, fine: 50 }), RIVER)];
+S['m-clump'] = [480, 270, () => one('clump', ST({ sand: 6, fine: 50, made: false }), ST({ sand: 6, floc: 49, fine: .5 }), RIVER)];
+S['m-rest'] = [480, 270, () => one('rest', ST({ sand: 30, floc: 49, fine: .5 }), ST({ sand: .5, floc: 1, fine: .5 }), RIVER)];
+S['m-filter'] = [480, 270, () => one('filter', ST({ sand: 1, floc: 5, fine: 5 }), ST({ fine: .1 }), RIVER)];
+S['m-salt'] = [480, 270, () => one('salt', ST({ salt: 1, fine: .1 }), ST({ fine: .1 }), [48, 128, 142])];
+S['m-germ'] = [480, 270, () => one('germ', ST({ germs: 1, fine: .1 }), ST({ fine: .1, guard: true }), RIVER, { more: g => { A.lens(g, 124, 204, 42, ST({ germs: 1, fine: .1 }), RIVER, 4); A.lens(g, 356, 204, 42, ST({ fine: .1 }), RIVER, 4); } })];
+
+// How cloudy is it? Three glasses with a star behind them.
+const STAGES = [ST({ sand: 30, fine: 50, made: false }), ST({ floc: 1.5, sand: .6, fine: .5 }), ST({ fine: .1 })];
+const inside = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+S['m-test'] = [480, 270, () => {
+  svg(room(206) + STAGES.map((s, i) => inside(52 + i * 134, 60, A.glass(s, RIVER, 124))).join(''));
+  paint(g => STAGES.forEach((s, i) => A.plate(g, 114 + i * 134, 240, 2.1, s, 'Arial')));
+}];
+
+// The waters where they come from.
+for (const id of ['river', 'lake', 'well', 'glacier', 'storm', 'sea']) S[id] = [480, 320, () => {
+  const w = W0(id), more = { well: { s: 1.5, G: 140 }, glacier: { s: 1.3, G: 186 } }[id] || {}, P = { W, H, s: 1.9, G: 168, src: 484, slot: 0, n: 0, town: 0, total: W, top: 176, bottom: 300, ...more };
+  if (id === 'storm') box.style.background = 'linear-gradient(#6f7d88, #bcc6c9 60%)';
+  svg(A.land(P, w, { bare: 1, townless: 1 }));
+}];
+
+// ---------- For the guide ----------
+// From the river to the tap and back, in two halves that fit together (on phones one stands below the other).
+const WAY = { s: 1.05, G: 190, top: 194, bottom: 376 };
+S['way-1'] = [590, 400, () => works('river', ['screen', 'clump', 'rest', 'filter', 'germ'], { bare: 1, townless: 1, P: { ...WAY, src: 108, slot: 97, town: 0, n: 5, total: 593 } })];
+S['way-2'] = [590, 400, () => {
+  const s = 1.05, G = 190, P = { W, H, ...WAY, src: 0, slot: 0, n: 0, town: 0, total: W }, clean = { id: 'river', big: 0, sand: 0, fine: 1.2, salt: 0, germs: 0, mud: [104, 140, 66] }, R = { ...P, id: 'r', src: 74 }, back = A.source(R, clean), y = G + 34 * s;
+  svg(A.land(P, clean, { bare: 1, townless: 1, sourceless: 1 }) + A.DEFS(R, clean)
+    + `<g transform="translate(${W} 0) scale(-1 1)">${back.back}${back.front}</g>`
+    // the clean pipes
+    + `<g fill="none" stroke-linejoin="round"><path d="M0 ${G + 35 * s}H48V${G - 20}M48 ${G + 4}V${G + 58}H318M150 ${G + 58}V${G - 10}M228 ${G + 58}V${G - 10}M318 ${G + 58}V${G - 10}" stroke="#5f6b73" stroke-width="11"/><path d="M0 ${G + 35 * s}H48V${G - 20}M48 ${G + 4}V${G + 58}H318M150 ${G + 58}V${G - 10}M228 ${G + 58}V${G - 10}M318 ${G + 58}V${G - 10}" stroke="#7cc6e4" stroke-width="6.500"/></g>`
+    // the drains
+    + `<g fill="none" stroke-linejoin="round"><path d="M126 ${G - 8}V${G + 136}L385 361M204 ${G - 8}V336M294 ${G - 8}V348" stroke="#4a4f45" stroke-width="13"/><path d="M126 ${G - 8}V${G + 136}L385 361M204 ${G - 8}V336M294 ${G - 8}V348" stroke="#93906c" stroke-width="7.500"/></g>`
+    + A.tower(48, G, 1.12, .86)
+    + pic('apartment-building-480', 252, G - 122, 132) + pic('older-home-240', 92, G - 88, 92) + pic('single-family-house-240', 172, G - 88, 100) + man('people-1', 98, G - 1, 36) + man('people-6', 385, G - 1, 36, 1));
+  const foul = [112, 108, 74], a = ST({ sand: 90, floc: 40, fine: 60, germs: 1 }), b = ST({ floc: 24, fine: 26 }), d = ST({ floc: .6, fine: .3 });
+  paint(g => {
+    const place = (tool, p, q, x, o) => Object.assign(A.cell(tool, p, q, foul, o.seed, 1), { x, w: 66, top: WAY.top, bottom: WAY.bottom, s: .96, ...o });
+    A.paint(g, place('rest', a, b, 392, { seed: 5, enter: 'low', first: true, far: 11 }), 7.3);
+    A.paint(g, place('air', b, d, 458, { seed: 8, enter: 'high', open: true }), 7.3);
+  });
+}];
+
+// The tower at night, in the morning and without power.
+function towers(mode) {
+  const G = 206, s = 1.3, P = { W, H, s, G, src: 0, slot: 0, n: 0, town: 0, total: W, top: 0, bottom: H }, dark = mode === 'night', off = mode === 'power', tx = 176, py = G + 58;
+  if (dark) box.style.background = 'linear-gradient(#0b1836, #35557f 62%)';
+  if (off) box.style.background = 'linear-gradient(#7d8b96, #d3dadb 62%)';
+  const q = A.dice(12);
+  svg((dark ? Array.from({ length: 34 }, (_, i) => `<circle cx="${f(q() * W)}" cy="${f(q() * 96)}" r="${1 + i % 3 * .5}" fill="#fff" opacity=".85"/>`).join('') + '<path d="M66 18a26 26 0 1 0 24 40A30 30 0 0 1 66 18Z" fill="#fdf0c0"/>' : '')
+    + (mode === 'morning' ? '<circle cx="66" cy="92" r="30" fill="#ffe28a"/><circle cx="66" cy="92" r="46" fill="#ffe28a" opacity=".35"/>' : '') + A.land(P, W0('river'), { bare: 1, townless: 1, sourceless: 1 }));
+  const far = box.querySelector('.wa-far');
+  if (dark) far.style.filter = 'brightness(.42) saturate(.75)';
+  if (off) far.style.filter = 'saturate(.55) brightness(.92)';
+  if (dark) svg(`<rect y="${G - 22}" width="${W}" height="${H}" fill="#081328" opacity=".5"/>`);
+  const pipe = `M-6 ${py}H452M${tx} ${G + 6}V${py}M300 ${py}V${G - 6}M414 ${py}V${G - 6}`, hs = dark ? ' style="filter:brightness(.4) saturate(.8)"' : off ? ' style="filter:brightness(.82) saturate(.65)"' : '';
+  svg(A.DEFS(P, W0('river')) + `<g fill="none" stroke-linejoin="round"><path d="${pipe}" stroke="#5f6b73" stroke-width="15"/><path d="${pipe}" stroke="#7cc6e4" stroke-width="9"/></g>`
+    + A.tower(tx, G, 1.56, { night: 1, morning: .34, power: .66 }[mode])
+    // the pump
+    + `<g transform="translate(56 ${py})"><path d="M-30 30h60v9h-60z" fill="#6d7c86"/><circle r="27" fill="${off ? '#a3a9ac' : '#e0a531'}" stroke="${off ? '#5f6b73' : '#8a6112'}" stroke-width="3"/><path d="M0-15a15 15 0 0 1 13 22M0 15a15 15 0 0 1-13-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${off ? '<path d="M-20-20L20 20M20-20L-20 20" stroke="#c8241a" stroke-width="8" stroke-linecap="round"/>' : ''}</g>`
+    + `<g${hs}>${pic('single-family-house-240', 246, G - 104, 118)}${pic('older-home-240', 362, G - 100, 110)}</g>`
+    // lights, arrows, what the people do
+    + (dark ? '<g fill="#ffd86b"><path d="M283 150h9v10h-9zM318 154h8v9h-8zM399 146h8v10h-8z"/></g>' : '')
+    + arrow(dark ? `M${tx + 62} 118V62` : `M${tx + 62} 62V118`, dark ? '#9fe0fa' : '#1d6f9c')
+    + (mode === 'morning' ? `<g fill="#3fa3d1" stroke="#fff" stroke-width="2">${[[270, 78], [300, 66], [330, 80], [392, 70], [422, 58], [450, 74]].map(([x, y]) => `<path d="M${x} ${y}c-9 12-11 17-11 22a11 11 0 0 0 22 0c0-5-2-10-11-22z"/>`).join('')}</g>` : '')
+    + (off ? `<g stroke-linecap="round" fill="none"><path d="M352 ${G - 4}V36" stroke="#5b4630" stroke-width="8"/><path d="M328 50H376" stroke="#5b4630" stroke-width="7"/><path d="M332 47Q250 66 236 46M372 47Q400 70 412 104" stroke="#2f3a42" stroke-width="2.500"/></g><path d="M430 24L406 62h16l-9 32 31-44h-17l11-26z" fill="#ffd23f" stroke="#7a5310" stroke-width="2.500" stroke-linejoin="round"/><path d="M398 30L450 88" stroke="#c8241a" stroke-width="8" stroke-linecap="round"/>` : ''));
+}
+const arrow = (d, col) => `<path d="${d}" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${col}" stroke-width="9" stroke-linecap="round" fill="none" marker-end="url(#tip-${col.slice(1)})"/><marker id="tip-${col.slice(1)}" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.200" markerHeight="3.200" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+for (const m of ['night', 'morning', 'power']) S['t-' + m] = [480, 330, () => towers(m)];
+S['c-tower'] = [640, 456, () => {
+  const G = 300, s = 1.8, P = { W, H, s, G, src: 0, slot: 0, n: 0, town: 0, total: W, top: 0, bottom: H }, pipe = `M-6 ${G + 82}H590M156 ${G + 6}V${G + 82}M330 ${G + 82}V${G - 6}M560 ${G + 82}V${G - 6}`;
+  svg(A.land(P, W0('river'), { bare: 1, townless: 1, sourceless: 1 }) + `<g fill="none" stroke-linejoin="round"><path d="${pipe}" stroke="#5f6b73" stroke-width="19"/><path d="${pipe}" stroke="#7cc6e4" stroke-width="12"/></g>` + A.tower(156, G, 2.08, .84) + pic('apartment-building-480', 440, G - 190, 206) + pic('single-family-house-480', 252, G - 136, 154) + man('people-1', 262, G + 2, 58));
+}];
+
+// The picture of the place "Water system" (/worlds/modern/water-system/): a piece of the town, cut open, on a clear background.
+S.place = [960, 960, () => {
+  box.style.background = document.body.style.background = 'transparent';
+  const G = 478, B = 872, L = 26, R = 934, q = A.dice(31), shape = `M${L} ${G}H${R}V${B - 50}Q${R} ${B} ${R - 50} ${B}H${L + 50}Q${L} ${B} ${L} ${B - 50}Z`;
+  const stones = Array.from({ length: 46 }, () => { const r = 5 + q() * 9; return `<ellipse cx="${f(L + q() * (R - L))}" cy="${f(G + 24 + q() * (B - G))}" rx="${f(r)}" ry="${f(r * .62)}" fill="${q() < .5 ? '#c4a279' : '#58402c'}" opacity=".6"/>`; }).join('');
+  const pipe = `M190 ${G - 9}V${G + 52}H892V807H862M478 ${G + 52}V${G - 8}M770 ${G + 52}V${G - 8}`;
+  svg(`<defs><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87848"/><stop offset="1" stop-color="#7c5534"/></linearGradient><clipPath id="block"><path d="${shape}"/></clipPath></defs><g clip-path="url(#block)"><path d="${shape}" fill="url(#soil)"/><path d="M0 ${B - 120}C220 ${B - 170} 400 ${B - 70} 600 ${B - 120}S860 ${B - 90} 960 ${B - 140}V960H0Z" fill="#5d3f2a" opacity=".5"/>${stones}<path d="M0 ${G + 9}H960" stroke="#5f4026" stroke-width="18"/></g><path d="M${L - 4} ${G + 3}q-6-22 14-24H${R - 10}q20 2 14 24q-3 8-14 6H${L + 8}q-10 2-12-6z" fill="#6f9f3c"/><path d="M${L + 6} ${G - 14}H${R - 6}" stroke="#b3d06a" stroke-width="7" stroke-linecap="round"/>`
+    + `<g fill="none" stroke-linejoin="round"><path d="${pipe}" stroke="#5f6b73" stroke-width="29"/><path d="${pipe}" stroke="#7cc6e4" stroke-width="18"/></g>`);
+  let s = ST({ sand: 24, fine: 50, made: false });
+  const list = ['clump', 'rest', 'filter'].map((t, i) => { const u = t === 'filter' ? ST({ fine: .1 }) : A.use({ ...s, big: 0 }, t).s, c = Object.assign(A.cell(t, s, u, RIVER, i + 4, 2.2), { x: 66 + i * 262, w: 262, top: 606, bottom: 834, s: 1.7, first: !i, far: 40, open: i === 2, enter: 'high' }); s = u; return c; });
+  paint(g => list.forEach(c => A.paint(g, c, 7.3)));
+  svg(A.DEFS({ G, s: 2.7, H, W }, W0('river')) + A.tower(190, G - 12, 2.72, .84) + pic('apartment-building-960', 598, G - 322, 344) + pic('single-family-house-960', 326, G - 268, 300) + man('people-1', 330, G - 4, 104));
+}];
+
+// 82 jugs of a gallon, and someone who shows how high they stand (a jug is about 10 inches tall). Ten of them are another color.
+S.use = [960, 330, () => {
+  const jug = (x, y, gold) => `<g transform="translate(${x} ${y})"><path d="M3 46V20q0-6 5-8l6-3V5h10v4l5 3q6 2 6 8v26q0 2-2 2H5q-2 0-2-2z" fill="${gold ? '#f2b52b' : '#9bd6ee'}" stroke="${gold ? '#7a5310' : '#2f7396'}" stroke-width="2"/><path d="M24 17q6 1 6 7t-6 7z" fill="#eaf4f9" stroke="${gold ? '#7a5310' : '#2f7396'}" stroke-width="2"/><path d="M12.500 1h13v5h-13z" fill="${gold ? '#7a5310' : '#1d5f86'}"/><path d="M8 24v18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`;
+  let out = '', n = 0;
+  [17, 16, 15, 14, 13, 7].forEach((many, row) => { for (let i = 0; i < many; i++) out += jug(34 + row * 21 + i * 42 + (row === 5 ? 42 * 2.5 : 0), 252 - row * 48, !row && i < 10), n++; });
+  if (n !== 82) throw new Error(n + ' jugs');
+  svg(`<path d="M0 0H${W}V${H}H0z" fill="#eaf4f9"/><path d="M0 300H${W}V${H}H0z" fill="#cfe0e8"/><path d="M0 300H${W}" stroke="#b4cbd6" stroke-width="2"/>` + out + man('people-3', 856, 312, 292, 1));
+}];
+
+// After the drain.
+const FOUL = [112, 108, 74];
+S['d-screen'] = [480, 330, () => one('screen', ST({ big: 1, sand: 60, fine: 70, made: false, trash: 1 }), ST({ sand: 60, fine: 70 }), FOUL)];
+S['d-rest'] = [480, 330, () => one('rest', ST({ sand: 60, floc: 70, fine: 12 }), ST({ floc: 6, fine: 12 }), FOUL)];
+S['d-air'] = [480, 330, () => one('air', ST({ floc: 24, fine: 26 }), ST({ floc: .6, fine: .4 }), FOUL)];
+S['d-germ'] = [480, 330, () => one('germ', ST({ germs: 1, fine: .3 }), ST({ fine: .1 }), FOUL)];
+
+// ---------- The filter from plastic bottles ----------
+function room(y) { return `<radialGradient id="wall" cx=".5" cy=".42" r=".72"><stop offset="0" stop-color="#fffbf2"/><stop offset=".45" stop-color="#fdf5e4"/><stop offset="1" stop-color="#f1e2c4"/></radialGradient><path d="M0 0H${W}V${H}H0z" fill="url(#wall)"/><path d="M0 ${y}H${W}V${H}H0z" fill="#c18e5b"/><path d="M-10 ${y + 22}q${W * .3} 7 ${W * .6} 0t${W * .6} 3M-40 ${y + 44}q${W * .3} -7 ${W * .6} 0t${W * .7} 2" fill="none" stroke="#a87442" stroke-width="2.500" opacity=".6"/><path d="M0 ${y}H${W}v5H0z" fill="#dcb07d"/>`; }
+let ids = 0;
+const WHOLE = 'M-38 0V-122C-38-152-13-156-13-176V-196H13V-176C13-156 38-152 38-122V0Q38 5 33 5H-33Q-38 5-38 0Z', OPEN = 'M-38 0V-118H38V0Q38 5 33 5H-33Q-38 5-38 0Z', TURNED = 'M-38-196V-76C-38-46-13-42-13-22V0H13V-22C13-42 38-46 38-76V-196Z';
+// A see-through bottle on (x, y). shape: one of the three above; full: 0 to 1; layers inside it from the bottom up: [height, fill, dots].
+function bottle(x, y, shape, o = {}) {
+  const id = 'b' + ++ids, tall = shape === OPEN ? 118 : 196, top = -tall * (o.full || 0), wave = `M-60 ${top}q30-5 60 0t60 0V20H-60Z`;
+  return `<g transform="translate(${x} ${y})${o.turn ? ` rotate(${o.turn} 0 -98)` : ''}"><clipPath id="${id}"><path d="${shape}"/></clipPath><path d="${shape}" fill="#fff" fill-opacity=".6"/><g clip-path="url(#${id})">${o.full ? `<path d="${wave}" fill="#7cc6e4"/><path d="${wave}" fill="${o.color || 'none'}"/><path d="M-60 ${top}q30-5 60 0t60 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>` : ''}${o.inside || ''}</g>`
+    + `<path d="${shape}" fill="none" stroke="#6f95a8" stroke-width="3.500" stroke-linejoin="round"/><path d="M-27-${shape === TURNED ? 180 : 14}V-${shape === TURNED ? 96 : 100}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>${o.cap ? '<path d="M-16-208h32v16h-32z" fill="#c0392b" stroke="#7a1f16" stroke-width="2"/>' : ''}${o.over || ''}</g>`;
+}
+const MUD = 'rgba(124,86,42,.86)', bitsIn = (n, x0, x1, y0, y1, r, fill, seed = 5) => { const q = A.dice(seed); let o = ''; for (let i = 0; i < n; i++) o += `<circle cx="${f(x0 + q() * (x1 - x0))}" cy="${f(y0 + q() * (y1 - y0))}" r="${f(r * (.6 + q() * .8))}" fill="${fill}"/>`; return o; };
+const flocs = (n, y0, y1, seed = 9) => { const q = A.dice(seed); let o = ''; for (let i = 0; i < n; i++) { const x = -29 + q() * 58, y = y0 + q() * (y1 - y0); o += `<g transform="translate(${f(x)} ${f(y)}) rotate(${i * 71 % 360})">${[['#5f4220', 4.4, 5.2], ['#a9783f', 3.500, 4.900]].map(([c, r, d]) => [0, 1, 2, 3, 4, 5].map(k => `<circle cx="${f(Math.cos(k * 1.05) * d)}" cy="${f(Math.sin(k * 1.05) * d * .8)}" r="${f(r * (.8 + k % 3 * .16))}" fill="${c}"/>`).join('') + `<circle r="4" fill="${c}"/>`).join('')}</g>`; } return o; };
+const LAYERS = () => `<path d="M-40-40H40V-82H-40Z" fill="#8d887e"/>${(() => { const q = A.dice(21); let o = ''; for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) o += `<ellipse cx="${f(-36 + i * 14 + r % 2 * 7)}" cy="${f(-28 - r * 11.500)}" rx="8" ry="6.200" fill="${['#c9c4b8', '#aaa498', '#ddd8cc'][Math.floor(q() * 3)]}" stroke="#6f6b63" stroke-width="1.200"/>`; return o; })()}<path d="M-40-80H40V-118H-40Z" fill="#c79b5c"/>${bitsIn(60, -38, 38, -116, -82, 2, '#8a6230')}<path d="M-40-117H40V-154H-40Z" fill="#ecd7a4"/>${bitsIn(70, -38, 38, -152, -119, 1.100, '#b98f54')}`;
+const PAPER = '<path d="M-17-24H17L14 5Q0 11-14 5Z" fill="#fff" stroke="#a9a08c" stroke-width="2"/><path d="M-6-20L-5 3M5-20L4 3" stroke="#d5cdba" stroke-width="2"/><path d="M-18-17H18" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>';
+const filterStand = (x, y, k, cup = {}, top = '') => `<g transform="translate(${x} ${y}) scale(${k})">${bottle(0, 0, OPEN, cup)}${bottle(0, -84, TURNED, { inside: LAYERS() + top, over: PAPER })}</g>`;
+const spoon = (x, y, turn, load = '') => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0-8V-112" stroke="#8e9aa2" stroke-width="8" stroke-linecap="round"/><ellipse rx="15" ry="21" fill="#c3ccd1" stroke="#7d8a92" stroke-width="2.500"/>${load}</g>`;
+const clock = (x, y, r, text) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6" stroke="#4f5d66" stroke-width="6"/><path d="M${x} ${y - r + 9}v5M${x} ${y + r - 14}v5M${x - r + 9} ${y}h5M${x + r - 14} ${y}h5" stroke="#4f5d66" stroke-width="3"/><text x="${x}" y="${y + 13}" text-anchor="middle" font-size="38" style="font-family:Arial" fill="#17202b">${text}</text>`;
+const pot = (x, y, w, h, fill, extra = '') => `<path d="M${x - w / 2} ${y - h}H${x + w / 2}L${x + w * .4} ${y}H${x - w * .4}Z" fill="#fdf6e6" stroke="#b9a988" stroke-width="3" stroke-linejoin="round"/><path d="M${x - w / 2 + 3} ${y - h}Q${x} ${y - h - w * .42} ${x + w / 2 - 3} ${y - h}Z" fill="${fill}" stroke="rgba(60,40,20,.5)" stroke-width="2"/>${extra}`;
+const jar = (x, y) => `<path d="M${x - 40} ${y - 84}h80v78q0 8-8 8h-64q-8 0-8-8z" fill="#f4f6fd" stroke="#8a93b0" stroke-width="3"/><path d="M${x - 44} ${y - 104}h88v22h-88z" fill="#6f7fc0" stroke="#46548c" stroke-width="3"/><text x="${x}" y="${y - 26}" text-anchor="middle" font-size="27" style="font-family:Arial" fill="#2f3b6e">Alum</text>`;
+const moves = '<path d="M-68-150q-14 52 0 104M-88-136q-12 38 0 76M68-150q14 52 0 104M88-136q12 38 0 76" fill="none" stroke="#c0672c" stroke-width="6" stroke-linecap="round"/>';
+
+S['lab-1'] = [480, 310, () => svg(room(252) + pot(82, 262, 104, 70, '#a39d91') + pot(400, 262, 104, 70, '#ecd7a4') + filterStand(240, 270, .9))];
+S['lab-2'] = [480, 310, () => svg(room(252) + pot(94, 268, 116, 74, '#7a5024') + `<g transform="translate(300 254) rotate(14 0 -98)">${bottle(0, 0, WHOLE, { full: .74, color: MUD, cap: 1, inside: bitsIn(46, -36, 36, -140, 0, 3, '#4a3013') + bitsIn(14, -30, 30, -146, -60, 5, 'rgba(255,255,255,.55)', 8) })}${moves}</g>`)];
+S['lab-3'] = [480, 310, () => svg(room(252) + jar(92, 268) + spoon(286, 200, 18) + bottle(262, 268, OPEN, { full: .82, color: 'rgba(124,86,42,.6)', inside: bitsIn(22, -34, 34, -90, 0, 2.200, '#4a3013') + flocs(9, -86, -8) }) + clock(404, 96, 50, '5'))];
+S['lab-4'] = [480, 310, () => svg(room(252) + bottle(130, 268, OPEN, { full: .82, color: 'rgba(124,86,42,.5)', inside: flocs(16, -84, -4) }) + arrow('M196 200H262', '#c0672c') + bottle(330, 268, OPEN, { full: .82, color: 'rgba(124,96,52,.12)', inside: '<path d="M-40 6V-20Q-10-34 14-22T40-24V6Z" fill="#7b5426"/>' + flocs(9, -26, -4, 4) }) + clock(424, 70, 46, '20'))];
+S['lab-5'] = [480, 310, () => svg(room(252) + filterStand(190, 270, .74, { full: .34, color: 'rgba(124,96,52,.03)' }, '<path d="M-40-153H40V-176Q0-182-40-176Z" fill="#8fc6dc"/>') + `<path d="M190 206v26" stroke="#7cc6e4" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 10"/><path d="M194 80Q196 38 258 42" fill="none" stroke="#8fc6dc" stroke-width="11" stroke-linecap="round"/>` + `<g transform="translate(320 148) rotate(-68 0 -60)">${bottle(0, 0, OPEN, { inside: '<path d="M-14-122L44-60V10H-44V-14Z" fill="#8fc6dc"/><path d="M-44 10V-22L-20 10Z" fill="#7b5426"/>' })}</g>`)];
+// What a team needs.
+const tile = inner => () => svg(`<path d="M0 0H${W}V${H}H0z" fill="#e3f1f7"/>${inner()}`);
+S['n-bottles'] = [300, 190, tile(() => `<g transform="translate(48 172) scale(.68)">${bottle(0, 0, WHOLE, { cap: 1 })}</g>` + [[116, TURNED], [184, OPEN], [252, OPEN]].map(([x, kind]) => `<g transform="translate(${x} 172) scale(.68)">${bottle(0, 0, kind, {})}</g>`).join(''))];
+S['n-dirt'] = [300, 190, tile(() => pot(150, 160, 124, 78, '#7a5024'))];
+S['n-alum'] = [300, 190, tile(() => `<g transform="translate(-6 0)">${jar(118, 162)}</g>${spoon(212, 134, 12)}${`<ellipse cx="212" cy="131" rx="12" ry="13" fill="#fff"/>`}`)];
+S['n-sand'] = [300, 190, tile(() => pot(58, 156, 82, 56, '#a39d91') + pot(150, 156, 82, 56, '#c79b5c') + pot(242, 156, 82, 56, '#ecd7a4'))];
+S['n-filter'] = [300, 190, tile(() => '<path d="M52 72Q112 48 172 72L148 140Q112 154 76 140Z" fill="#fff" stroke="#a9a08c" stroke-width="3"/><path d="M52 72Q112 96 172 72" fill="none" stroke="#a9a08c" stroke-width="3"/><path d="M74 81L88 144M96 84L102 146M128 84L122 146M150 81L136 144" stroke="#d5cdba" stroke-width="3"/><ellipse cx="232" cy="112" rx="30" ry="22" fill="none" stroke="#c0392b" stroke-width="7"/>')];
+S['n-tools'] = [300, 190, tile(() => clock(212, 96, 46, '') + '<path d="M212 98V70M212 98L232 108" stroke="#33424c" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke-linecap="round"><path d="M70 40L104 126M110 40L76 126" stroke="#8e9aa2" stroke-width="11"/><circle cx="66" cy="144" r="17" stroke="#c0392b" stroke-width="9"/><circle cx="114" cy="144" r="17" stroke="#c0392b" stroke-width="9"/></g><circle cx="90" cy="90" r="4" fill="#4f5d66"/>')];
+S['lab-6'] = [480, 310, () => svg(room(252) + inside(48, 122, A.glass(STAGES[0], RIVER, 124)) + inside(200, 122, A.glass(ST({ floc: .7, fine: .8 }), RIVER, 124)) + `<g transform="translate(400 92)"><circle r="58" fill="#fff" stroke="#c8241a" stroke-width="13"/><g transform="translate(-24 -33) scale(1.100)"><path d="M6 6h32l-4 46H10z" fill="#9fd6ea" stroke="#33424c" stroke-width="4" stroke-linejoin="round"/></g><path d="M-40-40L40 40" stroke="#c8241a" stroke-width="13"/></g>`)];
+
+(async () => {
+  await new Promise(r => { const js = document.createElement('script'); js.src = Q.get('at') + '/js/waterart.js'; js.onload = r; document.head.append(js); });
+  A = window.WaterArt;
+  const name = Q.get('scene');
+  [W, H] = S[name];
+  box.style.cssText = `width:${W}px;height:${H}px`;
+  S[name][2]();
+})();
+</script>

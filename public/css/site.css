@@ -345,6 +345,19 @@ details summary { cursor: pointer; font-weight: 700; color: var(--accent); paddi
 .b-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
 .b-tools:not(:has(> :not([hidden]))) { display: none; }
 .btn-sm { padding: .45rem .95rem; font-size: .92rem; }
+/* "Share to Google Classroom" (classroom_btn() in build.php). Google asks for its icon untouched, on the left and at least 32 pixels
+   wide, words in Roboto Bold (Chromebooks and Android have it; other computers use the site's own letters), darker under the mouse. */
+.btn.gc { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem 1.15rem .3rem .8rem; background: var(--paper); font-family: Roboto, var(--sans); font-weight: 700; }
+.btn.gc.btn-sm { gap: .5rem; padding: .15rem .8rem .15rem .55rem; }
+.gc img { flex: none; width: 32px; height: 32px; }
+.gc-p, .game-about .gc-p { margin: .8rem 0 0; }
+p:has(> .gc):not(.gc-p) { display: flex; flex-wrap: wrap; gap: .5rem; }   /* in a row with other buttons: all of them equally high */
+p:has(> .gc) > .btn { display: inline-flex; align-items: center; }
+@media (hover: hover) {
+  .btn.gc:hover { filter: none; box-shadow: 0 4px 12px rgb(0 0 0 / .14); }
+  .gc:hover img { filter: brightness(.8); }
+}
+@media print { .btn.gc, .gc-p { display: none; } }
 .reading { border-radius: 6px; background: color-mix(in srgb, var(--gold) 28%, transparent); box-shadow: 0 0 0 .3em color-mix(in srgb, var(--gold) 28%, transparent); }
 .city .tile.found { z-index: 46; }
 .city .tile.found :is(img, .pace) { filter: drop-shadow(0 0 .5cqw #fff) drop-shadow(0 0 1.6cqw var(--gold)); animation: found 1.4s ease-in-out 3; }
@@ -609,6 +622,10 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .guide-head { padding-block: 1rem 1.5rem; max-width: 900px; }
 .guide-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.2rem; }
 .share-note { margin: .8rem 0 0; color: var(--muted); font-size: .95rem; }
+.guide-head > .gc-p { display: inline-block; vertical-align: middle; }   /* in one line with the note, where there is room */
+.gc-p + .share-note { display: inline-block; vertical-align: middle; }
+@media (min-width: 700px) { .guide-head > .gc-p { margin-right: 1rem; } .gc-p + .share-note { max-width: calc(100% - 300px); line-height: 1.4; } }
+@media print { .guide-head > .gc-p { display: none; } .gc-p + .share-note { max-width: none; } }
 .week-plan { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 1rem; }
 .week-plan li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
 .week-plan b { display: block; font-family: var(--serif); font-size: 1.12rem; margin-bottom: .25rem; }
@@ -691,8 +708,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .day-link.chal-open a { display: inline-flex; align-items: center; padding: .45rem .95rem; }
 .trio .place-art .sheet-pic { max-height: 110px; box-shadow: 0 2px 7px rgb(20 32 57 / .2); }
 .trio + p { margin-top: 1rem; }
-/* "Print it": a small picture of each printable that goes with the guide. */
-.print-row ul { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: .5rem 0 0; padding: 0; }
+/* "Print it": a small picture of each printable that goes with the guide, all in one row. On phones four of them make two rows, and
+   three stand side by side with the picture on top. */
+.print-row ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .6rem 1.2rem; margin: .5rem 0 0; padding: 0; }
 .print-row a { display: flex; align-items: center; gap: .6rem; min-height: 44px; line-height: 1.25; }
 .print-row img { flex: none; width: 44px; height: auto; border-radius: 2px; background: #fff; box-shadow: 0 1px 5px rgb(20 32 57 / .28); }
 @media screen and (max-width: 760px) {
@@ -703,7 +721,12 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .day-link { margin-bottom: -.4rem; }
   .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .job { padding: .7rem .6rem; }
-  .print-row ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .8rem; }
+  .print-row ul { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .8rem; }
+  .print-row ul:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+}
+@media screen and (min-width: 360px) and (max-width: 640px) {
+  .print-row ul:has(> :nth-child(3):last-child) a { flex-direction: column; gap: .35rem; font-size: .95rem; text-align: center; }
+  .print-row ul:has(> :nth-child(3):last-child) img { width: 58px; }
 }
 /* The biomimicry examples: all of them as small pictures, then a card for each with the drawing next to its sentence. */
 .nature-tiles { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; padding: 0; }
@@ -750,7 +773,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .trio.keep:has([src*="/nature/"]) .place-art { margin-bottom: .5rem; }
 }
 @media screen and (max-width: 359px) {
-  .print-row ul { grid-template-columns: minmax(0, 1fr); }
+  .print-row ul, .print-row ul:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
   .nature-tiles a { padding: .2rem .1rem .4rem; font-size: .7rem; }
 }
 @media print {
@@ -777,7 +800,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .guide-meta:not(.tour-meta) { grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.6rem; }
   .guide-meta:not(.tour-meta) > :nth-child(3) { grid-column: 1 / -1; }
 }
-@media print { .guide-grid, #pages, section:has(> .guide-grid) { display: none; } }
+@media print { .guide-grid, #pages, section:has(> .guide-grid), .guide section:has(> #more-h) { display: none; } }
 .teach-box { background: var(--cream); border: 1px solid var(--cream-line); border-radius: var(--radius); padding: 1rem 1.3rem; }
 
 .band { background: var(--paper); border-block: 1px solid var(--line); padding-block: clamp(2rem, 1.2rem + 3vw, 3.5rem); }
@@ -2004,7 +2027,8 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .story-more a { display: grid; gap: .4rem; color: var(--ink); font-weight: 700; text-decoration: none; }
 .story-more img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 @media (max-width: 900px) {
-  .story-panels, .story-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-panels { gap: .8rem; }
+  .story-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
@@ -2236,6 +2260,8 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .aqueduct-band { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); aspect-ratio: auto; border-color: #a98a5a; background: #f7e8c4; }   /* the words beside the picture, on a phone under it */
 .aqueduct-band img { position: relative; order: 1; height: 236px; }
 .aqueduct-band .race-band-text { position: relative; padding: 1rem .8rem 1rem 1.7rem; }
+.water-band { border-color: #7fb4cc; background: #e1f1f8; }
+.water-band .race-band-text { background: #e1f1f8; }
 .pa-aqueduct { background: #a5d3e8; }
 .pa-aqueduct img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; }
 .pa-race { background: #e6c88f; }

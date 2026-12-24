@@ -115,6 +115,7 @@ foreach ([
   ['Roman mosaic maker', '/play/mosaic/', 'Activity', 'Lay colored stones, pick a picture and a border, and see your floor in a villa. Save it, print it or color it in.', 'roman mosaic mosaics maker generator creator design make your own floor tiles tesserae pattern patterns dolphin border guilloche meander greek key solomons knot symmetry art stones villa pompeii cave canem template color'],
   ['What is under a Roman mosaic?', '/play/mosaic/#layers', 'Activity', 'Stones, lime, crushed tile, mortar, tiles: the layers of a floor, with a quiz.', 'how were roman mosaics made layers floor tesserae mortar statumen rudus nucleus quiz'],
   ['Build an aqueduct', '/play/aqueduct/', 'Activity', 'Bring water from the spring to a Roman city: draw the channel, build arches, dig tunnels.', 'roman aqueduct aqueducts game build engineer water channel arches bridge tunnel slope gravity pont du gard rome stem online construct'],
+  ['Clean the water', '/play/clean-water/', 'Activity', 'Turn river, lake, well and sea water into clean tap water: pick the machines and put them in the right order.', 'clean water treatment plant game drinking water purification filter filtration sand screen coagulation flocculation sedimentation settling disinfection chlorine reverse osmosis desalination germs turbidity river lake well sea salt stem science'],
   ['City quiz', '/play/quiz/', 'Activity', 'Ten picture questions about the seven worlds.', 'quiz test game questions'],
   ['World sort', '/play/world-sort/', 'Activity', 'A race against the clock: send each picture home to its world.', 'sort sorting speed race timer game worlds'],
   ['Shadow match', '/play/shadows/', 'Activity', 'Whose shadow is it? Match shadows to buildings, people and vehicles.', 'shadow shadows silhouette shapes match game'],
@@ -218,7 +219,7 @@ const PLAY_GROUPS = [
   'Cards and stamps' => ['/play/hero-cards/', '/play/card-memory/', '/play/memory/', '/play/passport/'],
 ];
 function play_games() {
-  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
+  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
 }
 $gameCount = count(play_games());   // also on the home page
 
@@ -260,6 +261,7 @@ function play_cards($only, $short = false) {
     '/play/coat-of-arms/' => ['Coat of arms maker', 'Pick a shield, colors, an animal and a motto.', '20 patterns', '<span class="pa pa-arms" aria-hidden="true">' . arms_trio() . '</span>'],
     '/play/mosaic/' => ['Roman mosaic maker', 'Lay colored stones, and pick a picture and a border.', '14 pictures', '<span class="pa pa-mosaic" aria-hidden="true">' . mosaic_trio() . '</span>'],
     '/play/aqueduct/' => ['Build an aqueduct', 'Bring the water down through hills and over valleys.', '8 lands', '<span class="pa pa-aqueduct" aria-hidden="true">' . aqueduct_img('card', '', '(min-width: 900px) 280px, 46vw') . '</span>'],
+    '/play/clean-water/' => ['Clean the water', 'Put the machines in the right order and watch the mud disappear.', '6 waters', '<span class="pa pa-aqueduct" aria-hidden="true">' . water_img('card', '', '(min-width: 900px) 280px, 46vw') . '</span>'],
     '/play/shadows/' => ['Shadow match', 'Find the building, person or vehicle that fits the shadow.', '10 shadows', '<span class="pa pa-shadow" aria-hidden="true"><span class="pa-sil">' . thumb_img(thumb('green', 'deer-statue')) . '</span><span class="pa-col">' . thumb_img(thumb('green', 'deer-statue')) . '</span></span>'],
     '/play/zoom/' => ['Zoom detective', 'A close-up slowly zooms out. Name it early to score more.', '10 pictures', '<span class="pa pa-zoom" aria-hidden="true"><span class="pa-zf">' . thumb_img(thumb('medieval', 'windmill')) . '</span></span>'],
     '/play/odd-one-out/' => ['Odd one out', 'Four pictures, and one does not belong. Can you spot it?', '10 puzzles', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $odd . '</span></span>'],
@@ -285,7 +287,7 @@ function play_cards($only, $short = false) {
 require __DIR__ . '/cardmemory.php';   // Card memory: its small cards are on the hub
 
 // ---------- The Play page ----------
-$gameWord = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'][$gameCount - 10] ?? (string)$gameCount;
+$gameWord = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'][$gameCount - 10] ?? (string)$gameCount;
 $playGroups = '';
 foreach (PLAY_GROUPS as $name => $list) $playGroups .= '<h2 class="play-group">' . h($name) . '</h2><ul class="play-cards hub-cards">' . play_cards($list) . '</ul>';
 // The top picture is the city of the home page; it opens in the builder.
@@ -296,6 +298,7 @@ $armsArt = arms_trio(false);
 $mosaicArt = mosaic_trio(false);
 $raceBand = race_band('Race a chariot', 'Drive for Red, White, Blue or Green. 1 to 4 players.', false);
 $aqueductBand = aqueduct_band('Build an aqueduct', 'Bring the water to the city, over valleys and through hills.', false);
+$waterBand = water_band('Clean the water', 'The river is brown, and the town is thirsty. Which machine comes first?');
 // More to explore: stories, comparing, tours and printables.
 $cmpArt = '';
 foreach ([['roman', 'aqueduct'], ['egypt', 'lotus-pool'], ['future', 'water-recycler'], ['heaven', 'fountain-of-life']] as [$w, $s]) $cmpArt .= '<span>' . thumb_img(thumb($w, $s)) . '</span>';
@@ -314,7 +317,7 @@ preg_match_all('~<li class="play-card"><a href="([^"]+)">.*?<span class="play-ti
 foreach ($pm as $k => [, $href, $name]) $playList[] = ['@type' => 'ListItem', 'position' => $k + 1, 'name' => html_entity_decode($name, ENT_QUOTES | ENT_HTML5), 'url' => url($href)];
 page('/play/', [
   'title' => "City games for kids: $gameCount free games to play online",
-  'desc' => h("$gameWord free city games for kids: build a city, design a coat of arms, lay a Roman mosaic, bring water to Rome, race a chariot, solve puzzles, quizzes and map hunts. No sign-up."),
+  'desc' => h("$gameWord free city games for kids: build a city, design a coat of arms, lay a Roman mosaic, clean river water, race a chariot, solve puzzles and quizzes. No sign-up."),
   'class' => 'play',
   'js' => ['playhub'],
   'body' => <<<HTML
@@ -338,6 +341,7 @@ page('/play/', [
   {$aqueductBand}
   {$raceBand}
   </div>
+  {$waterBand}
   {$playGroups}
 </section>
 <section class="wrap section hub-more" aria-labelledby="more-h">
@@ -444,7 +448,7 @@ $cbFaq = [
   ['Can I see my city at night?', 'Yes. Press the moon on the map. The sky turns dark, windows and street lights light up, and the cars turn on their headlights. A picture you save then shows your city at night, too.'],
   ['How do I save my city?', 'Every city you build is kept in this browser, under My cities, so it is still there next time. You can also copy its link to share it or open it on another device, save a picture of it, or print it.'],
   ['What does a city need in the game?', "The checklist has $needCount needs: " . strtolower(implode(', ', array_map(fn($n) => $n[0], $NEEDS))) . '. Tap a need to see every piece that meets it.'],
-  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. Each challenge has a link and a QR code to share with a class. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
+  ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. The Share to Google Classroom button below puts the game in your class, and each challenge has a link and a QR code of its own. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $classBand = class_band();
 $cbFaqH = '';
@@ -764,7 +768,7 @@ function game_extras($self, $how, $learn, $howTitle = 'How to play', $learnTitle
   for ($k = 1; $k <= 6; $k++) $next[] = $games[(($at === false ? -1 : $at) + $k) % count($games)];
   return '<section class="wrap section game-about" aria-labelledby="how-h"><div class="game-about-grid">'
     . '<div><h2 id="how-h">' . h($howTitle) . '</h2><p>' . h($how) . '</p></div>'
-    . '<div><h2>' . h($learnTitle) . '</h2><p>' . h($learn) . '</p></div></div>'
+    . '<div><h2>' . h($learnTitle) . '</h2><p>' . h($learn) . '</p>' . ($self ? classroom_line($self) : '') . '</div></div>'
     . '<div class="sec-row row-sub"><h2>More games</h2><p class="sec-go"><a href="/play/">See all ' . count($games) . ' games <span aria-hidden="true">&rarr;</span></a></p></div>'
     . '<ul class="play-cards play-row">' . play_cards($next, true) . '</ul></section>';
 }

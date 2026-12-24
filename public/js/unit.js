@@ -31,16 +31,16 @@
     return new Promise(function (ok) { el.addEventListener(on, ok); el.addEventListener('error', ok); });
   };
   var get = function (p) {
-    var slug = p.getAttribute('data-sheet'), css = p.getAttribute('data-css');
+    var slug = p.getAttribute('data-sheet');
     if (got[slug]) return got[slug];
-    var style = Promise.resolve();
-    if (css && !document.querySelector('link[href^="' + css + '"]')) {
+    var style = Promise.all((p.getAttribute('data-css') || '').split(' ').filter(function (css) { return css && !document.querySelector('link[href^="' + css + '"]'); }).map(function (css) {
       var link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = css;
-      style = loaded(link, 'load');
+      var ready = loaded(link, 'load');
       document.head.appendChild(link);
-    }
+      return ready;
+    }));
     got[slug] = fetch('/teachers/worksheets/' + slug + '/').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();

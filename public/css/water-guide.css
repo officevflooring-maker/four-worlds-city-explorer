@@ -1,0 +1,89 @@
+/* The guide "How do cities get clean water?" and its three printables (build/water.php). It comes after crane.css (the numbers and the
+   quiz) and aqueduct-guide.css (the two halves, .aq-cards, .aq-needs and the .aqs printables), whose looks it shares. */
+.wg-way, .wg-steps, .teachers .aq-cards { --accent: #1d6f9c; }
+.wg-way .pq-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.wg-word { display: inline-block; margin: 0 0 .3rem !important; padding: .1rem .55rem; border-radius: 999px; background: #dff0f8; color: #174f70; font-weight: 600; font-size: .92rem !important; }
+
+/* Three or four pictures in a row. Three of them are a list on phones, with the picture on the left. */
+.wg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+.wg-4 .aq-card > div { padding: .55rem .7rem .7rem; }
+.wg-4 h3 { font-size: 1.04rem; }
+.wg-need { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; max-width: 215px; margin: .5rem 0 0 !important; }   /* the river needs all five */
+.wg-need span { display: grid; justify-items: center; }
+.wg-need .wa-icon { display: block; width: 100%; height: auto; }
+.wg-need i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* How long it takes to sink one foot. */
+.read .wg-sink { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; margin: .7rem 0 1rem; padding: 0; }
+.read .wg-sink li { display: flex; flex-direction: column; align-items: center; margin: 0; padding: .7rem .3rem .65rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); text-align: center; line-height: 1.25; }
+.wg-sink svg { display: block; width: 74px; height: auto; margin-bottom: .45rem; }
+.wg-sink b { font: 700 1.14rem/1.2 var(--serif); }
+.wg-sink span { font-size: .97rem; }
+
+/* 82 jugs. */
+.wg-use { margin: .7rem 0 1rem; }
+.wg-use img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.wg-use figcaption { display: grid; grid-template-columns: 1.1fr 1fr; gap: .3rem 1.4rem; margin-top: .55rem; line-height: 1.35; }
+.wg-use figcaption p { position: relative; margin: 0; padding-left: 1.7rem; }
+.wg-use figcaption p::before { content: ""; position: absolute; left: 0; top: .18rem; width: 1.1rem; height: 1.1rem; border: 2px solid #2f7396; border-radius: 5px; background: #9bd6ee; }
+.wg-use figcaption .wg-ten::before { border-color: #7a5310; background: #f2b52b; }
+
+.wg-needs img { border-radius: 9px; }
+
+@media (max-width: 1000px) {
+  .wg-way .pq-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wg-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 640px) {
+  .wg-way .pq-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 600px) {
+  .aq-cards.wg-3 { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .wg-3 .aq-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wg-3 .aq-card img { height: 100%; object-fit: cover; }
+  .aq-cards.wg-3 > .aq-card > div { align-self: center; padding: .6rem .8rem; }
+  .aq-cards.wg-3 h3 { font-size: 1.1rem; }
+  .read .wg-sink { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wg-use figcaption { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Printables ---------- */
+.aqs-row ol:has(li:nth-child(6)) { gap: .85rem; }
+.wgs-order { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 0 0 1rem; padding: 0; }
+.wgs-order li { overflow: hidden; border: 1.500px solid #8a8f96; border-radius: 10px; break-inside: avoid; }
+.wgs-order img { display: block; width: 100%; aspect-ratio: 1.52; height: auto; object-fit: cover; }
+.wgs-order div { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: center; gap: .2rem .7rem; padding: .6rem .7rem .8rem; }
+.wgs-order i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 2px solid #333; border-radius: 50%; font: 700 1.3rem/1 var(--sans); }
+.wgs-order p { margin: 0; line-height: 1.25; }
+.wgs-order span { grid-column: 1 / -1; height: 2.1rem; border-bottom: 1.500px solid #555; }
+.wgs-order b { grid-column: 1 / -1; text-align: center; }
+.wgs-bottles { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin: 0 0 .8rem; padding: 0; text-align: center; }
+.wgs-bottles svg { display: block; width: 100%; max-width: 150px; height: auto; margin: 0 auto .2rem; }
+.wgs-rate { table-layout: fixed; }
+.sheet .wgs-rate td { height: 3.2rem; }
+.wgs-rate th:first-child { width: 30%; }
+.wgs-rate th:nth-child(2) { width: 27%; }
+.wgs-drops { white-space: nowrap; }
+.wgs-drops svg { width: 20px; height: 26px; margin-right: 7px; vertical-align: middle; }
+.wgs-no { margin: 1rem 0 0; padding: .5rem .9rem; border: 2px solid #b3261e; border-radius: 10px; }
+@media screen and (max-width: 700px) {
+  .wgs-order { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .wgs-order div { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: .5rem .5rem .7rem; text-align: center; }
+  .wgs-order span { width: 100%; }
+  .wgs-bottles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wgs-drops svg { width: 15px; height: auto; margin-right: 3px; }
+}
+
+@media print {
+  .wg-way .pq-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wg-word { margin: 0 0 .1rem !important; padding: 0 .4rem; font-size: 8.500pt !important; }
+  .wg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wg-need { max-width: 170px; }
+  .read .wg-sink { gap: .4rem; }
+  .read .wg-sink li { padding: .3rem; font-size: 9pt; break-inside: avoid; }
+  .wg-sink svg { width: 52px; margin-bottom: .2rem; }
+  .wg-use { break-inside: avoid; }
+  .wg-use img { width: 78%; margin: 0 auto; }
+  .wg-word, .wg-use figcaption p::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

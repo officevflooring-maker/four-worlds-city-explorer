@@ -259,6 +259,7 @@ foreach ($TOURS as $slug => $t) {
   $wcity = str_ends_with($WORLDS[$w]['name'], 'City') ? $wname : $wname . ' city';   // "Heavenly City", not "Heavenly City city"
   $count = count($t['stops']);
   $cert = tour_certificate($t, $gname);
+  $gc = classroom_line("/tours/$slug/");
   page("/tours/$slug/", [
     'title' => $t['title'],
     'desc' => h($t['desc']),
@@ -273,7 +274,7 @@ foreach ($TOURS as $slug => $t) {
     <p class="tag">{$wname} · Guided tour</p>
     <h1>{$h1}</h1>
     <p class="lead">{$theme}.</p>
-    <dl class="facts guide-meta tour-meta"><div><dt>Stops</dt><dd>{$count}</dd></div><div><dt>Time</dt><dd>{$t['time']}</dd></div><div><dt>Grades</dt><dd>{$t['grades']}</dd></div></dl>
+    <dl class="facts guide-meta tour-meta"><div><dt>Stops</dt><dd>{$count}</dd></div><div><dt>Time</dt><dd>{$t['time']}</dd></div><div><dt>Grades</dt><dd>{$t['grades']}</dd></div></dl>{$gc}
   </div>
   <figure class="guide-bubble"><div class="guide-pic">{$guideImg}</div><figcaption><strong>Your guide: {$gnameH}</strong> <span class="what">{$groleH}</span><span class="bubble">{$intro}</span></figcaption></figure>
 </section>

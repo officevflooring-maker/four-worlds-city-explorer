@@ -15,6 +15,9 @@ if (preg_match("~const GAME_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1
 // our Etsy shop's listings (the Buy buttons while SHOP_VIA is 'etsy') and our Pinterest page
 $linksOut[] = 'https://www.etsy.com/listing/';
 if (preg_match("~const PINTEREST_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];
+// "Share to Google Classroom": only with the address of the page it stands on (checked below)
+$share = 'https://classroom.google.com/share?url=';
+$linksOut[] = $share . rawurlencode($site);
 $fail = 0; $n = 0; $pages = 0;
 $exists = [];
 // /buy/SLUG/ is the Stripe store's checkout (src/store.js), served by the Worker, not a file: fine for any product it sells
@@ -51,6 +54,8 @@ foreach ($files as $p) {
     $ext = count(array_filter($a[1], fn($u) => !array_filter($linksOut, fn($ok) => strpos($u, $ok) !== false)));
     if ($ext) { echo "OUTLINK $p ($ext)\n"; $fail = 1; }
   }
+  preg_match_all('~' . preg_quote($share, '~') . '([^"]*)~', $h, $a);
+  foreach ($a[1] as $to) if (rawurldecode($to) !== $site . substr($p, 0, -strlen('index.html'))) { echo "SHARE   $p -> $to\n"; $fail = 1; }
 }
 echo "pages: $pages, references checked: $n, problems: $fail\n";
 exit($fail);

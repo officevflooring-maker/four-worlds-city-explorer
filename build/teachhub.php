@@ -41,6 +41,7 @@ foreach (TEACH_UNITS as $id => [$name, $tab, $w, $pic, $slugs, $more]) {
     elseif ($m === 'arms') $item = ['/play/coat-of-arms/', 'Play', 'Coat of arms maker', '<span class="tm-pic tm-arms">' . arms_img('maker') . '</span>'];
     elseif ($m === 'mosaic') $item = ['/play/mosaic/', 'Play', 'Roman mosaic maker', '<span class="tm-pic tm-mosaic">' . mosaic_img('star') . '</span>'];
     elseif ($m === 'aqueduct') $item = ['/play/aqueduct/', 'Play', 'Build an aqueduct', '<span class="tm-pic tm-race">' . aqueduct_img('card', '', '(max-width: 640px) 80px, 104px') . '</span>'];
+    elseif ($m === 'water') $item = ['/play/clean-water/', 'Play', 'Clean the water', '<span class="tm-pic tm-race">' . water_img('card', '', '(max-width: 640px) 80px, 104px') . '</span>'];
     elseif ($m === 'crane') $item = ['/worlds/medieval/crane/#lift', 'Play', 'Work a treadwheel crane', '<span class="tm-pic tm-build">' . thumb_img(thumb('medieval', 'crane')) . '</span>'];
     elseif ($m === 'wagon') $item = ['/worlds/medieval/covered-wagon/#parts', 'Quiz', 'Parts of a covered wagon', '<span class="tm-pic tm-build">' . thumb_img(thumb('medieval', 'covered-wagon')) . '</span>'];
     elseif ($m === 'story') $item = ["/stories/$w/", 'Read', 'Picture-book story', '<span class="tm-pic tm-story">' . story_img($w, 1, 3, '', '(max-width: 640px) 80px, 104px') . '</span>'];
@@ -103,7 +104,7 @@ page('/teachers/', [
   <div>
     <h1>Free lessons for school and homeschool</h1>
     <p class="lead">{$teachCount} lessons, {$sheetCount} printables, {$tourCount} tours and {$gameCount} games for grades K to 12. Pick a topic, then teach from the page or print it.</p>
-    <p class="th-free">Free, with no sign-up, ads or personal tracking. Every illustration is <a href="/about/#artwork">free to reuse</a>.</p>
+    <p class="th-free">Free, with no sign-up, ads or personal tracking. Every illustration is <a href="/about/#artwork">free to reuse</a>, and every lesson, game and printable has a button that shares it to Google Classroom.</p>
   </div>
   <p class="th-guides" aria-hidden="true">{$guides}</p>
 </section>

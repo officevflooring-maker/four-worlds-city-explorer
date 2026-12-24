@@ -201,6 +201,7 @@ foreach ($storyOrder as $i => $w) {
   $tour = world_tour($w);
   $tourLink = $tour[1] ? ' · <a href="/tours/' . $tour[0] . '/">Take the guided tour</a>' : '';
   $titleText = story_title($w);
+  $gc = classroom_btn("/stories/$w/", true);
   page("/stories/$w/", [
     'title' => "$W[name]: a picture-book story for kids",
     'desc' => h("A free picture-book story in three chapters, set in the $W[name] of The Atlas of Cities: $titleText. $lead"),
@@ -216,7 +217,7 @@ foreach ($storyOrder as $i => $w) {
   <p class="tag">Picture-book story</p>
   <h1>{$name}: a story in three chapters</h1>
   <p class="lead">{$lead} You are the young builder with the satchel and the toolbox.</p>
-  <p class="story-tools"><button type="button" class="btn btn-quiet btn-sm" data-listen=".story-head h1, .story-ch h2, .story-panel figcaption, .story-real p" hidden aria-pressed="false">Listen to the story</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print the story</button></p>
+  <p class="story-tools"><button type="button" class="btn btn-quiet btn-sm" data-listen=".story-head h1, .story-ch h2, .story-panel figcaption, .story-real p" hidden aria-pressed="false">Listen to the story</button> <button type="button" class="btn btn-quiet btn-sm js-print">Print the story</button>{$gc}</p>
 </section>
 <div class="wrap story-book">{$body}</div>
 <section class="wrap section story-end" aria-labelledby="end-h">

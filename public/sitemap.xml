@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://atlasofcities.org/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
+  <url><loc>https://atlasofcities.org/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
   <url><loc>https://atlasofcities.org/worlds/egypt/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/worlds/egypt/people/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/worlds/roman/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
@@ -145,7 +145,7 @@
   <url><loc>https://atlasofcities.org/worlds/modern/health-clinic/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/family-2.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/modern/clock-tower/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/town-2.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/modern/streets-crosswalks/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/ground-tex-cross.webp</image:loc></image:image></url>
-  <url><loc>https://atlasofcities.org/worlds/modern/water-system/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/ground-tex-water.webp</image:loc></image:image></url>
+  <url><loc>https://atlasofcities.org/worlds/modern/water-system/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/water-works.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/modern/lighthouse/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/growth-3.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/modern/fire-lookout/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/nt-tower.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/modern/public-library/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/modern/knowledge-1.webp</image:loc></image:image></url>
@@ -285,7 +285,7 @@
   <url><loc>https://atlasofcities.org/worlds/heaven/fruit-donkey/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-4.webp</image:loc></image:image><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-4-back.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/heaven/golden-chariot/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-1.webp</image:loc></image:image><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-1-back.webp</image:loc></image:image></url>
   <url><loc>https://atlasofcities.org/worlds/heaven/cloud-carriage/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-2.webp</image:loc></image:image><image:image><image:loc>https://atlasofcities.org/assets/artwork/heaven/vehicle-car-2-back.webp</image:loc></image:image></url>
-  <url><loc>https://atlasofcities.org/compare/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/compare/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/tours/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/tours/life-on-the-nile/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/tours/roman-engineering/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -303,12 +303,12 @@
   <url><loc>https://atlasofcities.org/stories/future/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/stories/heaven/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://atlasofcities.org/teachers/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/homeschool/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/homeschool/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/class-map/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/ancient-egypt-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/ancient-rome-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/middle-ages-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/homeschool/how-cities-work-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/homeschool/how-cities-work-unit-study/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/biomimicry-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/mars-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/homeschool/life-of-jesus-unit-study/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
@@ -319,10 +319,10 @@
   <url><loc>https://atlasofcities.org/teachers/daily-life-in-ancient-rome/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/how-did-roman-aqueducts-work/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/ancient-rome-vs-modern-cities/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/how-do-cities-get-clean-water/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/how-do-cities-get-clean-water/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/what-does-a-city-need/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/urban-planning-for-students/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/how-local-government-works/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/how-local-government-works/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/sustainable-city-project-ideas/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/biomimicry-examples-for-students/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/solarpunk-explained/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -331,7 +331,7 @@
   <url><loc>https://atlasofcities.org/teachers/life-on-the-space-station/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/fantasy-city-worldbuilding/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/discussion-questions-what-makes-a-good-city/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/free-images-for-classroom/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/free-images-for-classroom/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/explore-your-town-scavenger-hunt/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/how-were-the-pyramids-built/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/daily-life-in-ancient-egypt/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -341,39 +341,40 @@
   <url><loc>https://atlasofcities.org/teachers/story-of-jesus-bible-lesson/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/city-builder/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/quiz/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/passport/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://atlasofcities.org/play/map-hunt/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/memory/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/quiz/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/passport/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://atlasofcities.org/play/map-hunt/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/memory/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/word-search/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/hieroglyphs/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/coat-of-arms/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/mosaic/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/play/aqueduct/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/chariot-race/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/world-sort/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/shadows/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/zoom/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/odd-one-out/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/puzzle/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/card-memory/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/play/hero-cards/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://atlasofcities.org/play/clean-water/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/chariot-race/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/world-sort/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/shadows/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/zoom/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/odd-one-out/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/puzzle/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/card-memory/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/play/hero-cards/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/egypt-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/egypt-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/roman-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/roman-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/medieval-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/medieval-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/modern-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/modern-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/modern-vocabulary/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/modern-word-search/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/green-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/green-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/future-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/future-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/heaven-vocabulary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/heaven-word-search/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/compare-four-cities-chart/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/compare-four-cities-chart/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/rome-and-today-matching/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/earth-and-mars-matching/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/plan-a-city/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -392,13 +393,16 @@
   <url><loc>https://atlasofcities.org/teachers/worksheets/roman-mosaic-template/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/blank-mosaic-template/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/worksheets/mosaic-symmetry/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/aqueduct-parts/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/draw-an-aqueduct/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/teachers/worksheets/aqueduct-model-test/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/aqueduct-parts/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/draw-an-aqueduct/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/aqueduct-model-test/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/clean-water-diagram/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/water-treatment-steps/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://atlasofcities.org/teachers/worksheets/water-filter-experiment/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/glossary/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://atlasofcities.org/teachers/question-bank/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://atlasofcities.org/artwork/</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://atlasofcities.org/about/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://atlasofcities.org/artwork/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://atlasofcities.org/about/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
   <url><loc>https://atlasofcities.org/support/</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>
   <url><loc>https://atlasofcities.org/shop/</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://atlasofcities.org/city-builders/</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>

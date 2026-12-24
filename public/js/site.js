@@ -353,6 +353,18 @@
     }
   }
 
+  // Prints once these pictures are here (after 4 seconds at the latest), so none is missing on paper.
+  function printWith(pics) {
+    var wait = Array.prototype.filter.call(pics, function (i) { return !i.complete && !i.closest('.shop-promo, .b-more, [hidden]'); });
+    var left = wait.length, go = function () { if (left < 0) return; left = -1; window.print(); };
+    if (!left) return go();
+    wait.forEach(function (i) {
+      i.onload = i.onerror = function () { if (--left === 0) go(); };
+      i.loading = 'eager';
+    });
+    setTimeout(go, 4000);
+  }
+
   // Worksheets: print the sheet alone, or with its answer key on a new page.
   document.querySelectorAll('.js-print-sheet').forEach(function (b) {
     b.hidden = false;
@@ -360,23 +372,14 @@
       var withKey = b.getAttribute('data-key') === '1', box = document.querySelector('.sheet-key-box');
       document.body.classList.toggle('print-key', withKey);
       if (withKey && box) box.open = true;
-      window.print();
+      printWith(document.querySelectorAll(withKey ? '.sheet img' : '.sheet:not(.sheet-key) img'));
     });
   });
   window.addEventListener('afterprint', function () { document.body.classList.remove('print-key'); });
 
-  // Print buttons. Pictures further down the page load first, so none is missing on paper.
+  // Print buttons.
   document.querySelectorAll('.js-print').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var wait = Array.prototype.filter.call(document.querySelectorAll('main img[loading="lazy"]'), function (i) { return !i.complete && !i.closest('.shop-promo, .b-more, [hidden]'); });
-      var left = wait.length, go = function () { if (left < 0) return; left = -1; window.print(); };
-      if (!left) return go();
-      wait.forEach(function (i) {
-        i.onload = i.onerror = function () { if (--left === 0) go(); };
-        i.loading = 'eager';
-      });
-      setTimeout(go, 4000);
-    });
+    b.addEventListener('click', function () { printWith(document.querySelectorAll('main img[loading="lazy"]')); });
   });
 
   // City map: zoom, drag to pan, full screen, names, a group to light up, and a card that says what you point at.
@@ -604,7 +607,7 @@
       else {
         parts = [document.querySelector('h1'), document.querySelector('.b-intro .lead')];
         document.querySelectorAll('.b-grid > .read:not(.sources-box):not(.teach-box)').forEach(function (sec) {
-          sec.querySelectorAll('h2, h3, p:not(.check-go, .check-done), li, dt, dd').forEach(function (e) { parts.push(e); });
+          sec.querySelectorAll('h2, h3, p:not(.check-go, .check-done, .gc-p), li, dt, dd').forEach(function (e) { parts.push(e); });
         });
       }
       var run = reading = {};
@@ -752,7 +755,7 @@
   document.addEventListener('focusin', function (e) { if (e.target.matches('a:focus-visible, button:focus-visible')) point(e.target); });
 
   // ---------- Counting, without knowing who ----------
-  // Tells our own server (src/worker.js) that this page was opened, and when a Buy or download button is clicked,
+  // Tells our own server (src/worker.js) that this page was opened, and when a Buy, download or share button is clicked,
   // so we can see which pages are useful. It sends the page address and the website the visit came from. No cookie,
   // no name, nothing about you or your device is sent or kept (see About > Privacy).
   var tell = function (kind, data) {
@@ -767,8 +770,9 @@
     try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     tell("v", { p: location.pathname, r: from });
     document.addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest("a[data-buy]") : null;
-      if (a) tell("e", { n: (a.dataset.buy.indexOf("free-") === 0 ? "" : "buy-") + a.dataset.buy });
+      var a = e.target.closest ? e.target.closest("a[data-buy], a.gc") : null;
+      if (a && a.dataset.buy) tell("e", { n: (a.dataset.buy.indexOf("free-") === 0 ? "" : "buy-") + a.dataset.buy });
+      else if (a) tell("e", { n: ("share-" + location.pathname.split("/").filter(Boolean).join("-")).slice(0, 50) });   // "Share to Google Classroom"
     });
   }
 

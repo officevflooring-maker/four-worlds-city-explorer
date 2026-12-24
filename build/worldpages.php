@@ -112,6 +112,7 @@ function story_page($w, $pages) {
   $noteH = h($S['note']);
   $sister = sister_box($D);
   $count = count($pages);
+  $gc = classroom_btn("/worlds/$w/story/");
   page("/worlds/$w/story/", [
     'title' => $S['pageTitle'],
     'desc' => h($S['desc']),
@@ -125,7 +126,7 @@ function story_page($w, $pages) {
   <p class="tag">{$label} · {$count} parts</p>
   <h1>{$titleH}</h1>
   <p class="lead">{$introH}</p>
-  <p><a class="btn" href="/worlds/{$w}/{$first}/">Start with part 1</a> <a class="btn btn-quiet" href="/worlds/{$w}/">See the city map</a></p>
+  <p><a class="btn" href="/worlds/{$w}/{$first}/">Start with part 1</a> <a class="btn btn-quiet" href="/worlds/{$w}/">See the city map</a>{$gc}</p>
   {$chapters}
   <p class="setting-note">{$noteH}</p>
   {$sister}
@@ -360,7 +361,7 @@ function full_world($w) {
   $r = $pages[$star];
   $first = '<div class="mi">' . img($w, $star, '', '96px') . '<div><p class="mi-hint"><span class="on-mouse">Point at anything on the map.</span><span class="on-touch">Tap anything on the map.</span></p><p class="mi-name">' . h($r['name']) . '</p><p>' . h($r['summary']) . '</p><p class="mi-go"><a href="/worlds/' . $w . '/' . $star . '/">Open page</a></p></div></div>';
   $parts = '<p class="dir-go">' . ($story ? '<a class="btn btn-quiet btn-sm" href="/worlds/' . $w . '/story/">Read all ' . $count . ' parts in order</a> ' : '')
-    . '<button type="button" class="btn btn-quiet btn-sm js-print">Print this list</button></p>';
+    . '<button type="button" class="btn btn-quiet btn-sm js-print">Print this list</button>' . classroom_btn("/worlds/$w/", true) . '</p>';
   $introH = h($D['intro']);
   // Over the list: the words people search for ("36 town buildings and places, plus 4 vehicles"), or the story and its parts.
   $listH = h($story ? $story['title'] . ", in $count parts" : sprintf($D['h2'], $count - $vehicleCount) . ($vehicleCount ? ", plus $vehicleCount vehicles" : ''));
@@ -557,6 +558,7 @@ HTML,
         . img($w, "rear-$slug", 'Back view of the ' . strtolower($r['name']) . " ($label)", '(min-width: 900px) 260px, 60vw', 'loading="lazy"') . '</button><figcaption>Back view</figcaption></figure>';
     }
     $catH = h($catLabel);
+    $gc = classroom_line("/worlds/$w/$slug/", true);
     $step = fn($s, $rel, $label) => '<a href="/worlds/' . $w . '/' . $s . '/" rel="' . $rel . '">' . img($w, $s, '', '64px', 'loading="lazy"') . '<span class="pg-text"><span>' . $label . '</span> ' . h($shortName($pages[$s]['name'])) . '</span></a>';
     $prevLink = $step($prev, 'prev', 'Previous');
     $nextLink = $step($next, 'next', 'Next');
@@ -629,7 +631,7 @@ HTML,
     </section>
     <section class="read b-card think-box" id="think" aria-labelledby="think-h">
       <h2 id="think-h">Think about it</h2>
-      <ol class="questions">{$qs}</ol>
+      <ol class="questions">{$qs}</ol>{$gc}
     </section>
     <section class="read b-card words-box" id="words" data-key="{$w}/{$slug}" aria-labelledby="words-h">
       <h2 id="words-h">Key words</h2>
@@ -770,6 +772,7 @@ function people_page($w) {
   $others = people_crowd($w);
   $titleH = h($title); $introH = h($intro);
   $address = preg_replace('~^https?://~', '', url("/worlds/$w/people/"));
+  $gc = classroom_line("/worlds/$w/people/");
   page("/worlds/$w/people/", [
     'title' => $pageTitle,
     'desc' => h($desc),
@@ -805,7 +808,7 @@ function people_page($w) {
     <ol class="pp-all">{$ones}</ol>
   </div>
   <div class="pp-paper"><ul class="pp-bank" aria-label="Word bank">{$words}</ul><p class="pp-from">From The Atlas of Cities, {$address}. Free to copy for your class.</p></div>
-  <ul class="pp-do">{$do}</ul>
+  <ul class="pp-do">{$do}</ul>{$gc}
 </section>
 {$gear}
 <section class="wrap section pp-others" aria-labelledby="next-h">

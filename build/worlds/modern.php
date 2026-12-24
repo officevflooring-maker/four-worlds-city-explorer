@@ -371,7 +371,7 @@ $MODERN = [
 ],
 
 'water-system' => [
-  'name' => 'Water system', 'latin' => 'drinking water and wastewater', 'cat' => 'infra', 'src' => 'ground/tex_water.png',
+  'name' => 'Water system', 'latin' => 'drinking water and wastewater', 'cat' => 'infra', 'src' => 'art/water_works.png',
   'summary' => 'Hidden pipes, pumps and treatment plants bring clean water to every tap and carry dirty water safely away.',
   'facts' => ['Clean water steps' => 'Coagulation, settling, filtering, disinfection', 'Pressure from' => 'Water towers and pumps', 'Famous lesson' => 'John Snow and cholera, London, 1854', 'Still needed' => 'Billions lack safely managed water'],
   'sections' => [
@@ -392,8 +392,8 @@ $MODERN = [
       'Old pipes need care. In Flint, Michigan, a change of water source in 2014 caused lead to leach from old pipes, a crisis that showed why water systems need constant testing and investment.',
     ]],
   ],
-  'art' => 'This is the water ground artwork from the Modern world. The pipes and plants that make water safe are usually out of sight.',
-  'look' => ['Imagine the network of pipes under this water.', 'Where in your town might water come from?'],
+  'art' => 'This illustration cuts the ground open: tanks that clean the water, pipes, and a tower that presses it into every home. In a real town, they can be miles apart.',
+  'look' => ['Follow the brown water to the kitchen taps.', 'What does the sand in one of the tanks do?'],
   'questions' => ['How many times a day do you use water? For what?', 'Why do you think water systems are often invisible?', 'Who should pay to replace old pipes?'],
   'words' => ['Aquifer' => 'Underground rock or soil that holds water.', 'Disinfection' => 'Killing germs in water.', 'Wastewater' => 'Used water from homes and businesses.'],
   'sources' => ['cdc-water', 'epa-water', 'who-jmp'],

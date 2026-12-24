@@ -32,6 +32,7 @@ require __DIR__ . '/wagon.php';         // the parts of a covered wagon, a quiz 
 require __DIR__ . '/arms.php';          // coats of arms: shields, symbols, the words of a herald, and three printables
 require __DIR__ . '/mosaic.php';        // Roman mosaics: stones, pictures, borders and what lies under a floor
 require __DIR__ . '/aqueduct.php';      // Roman aqueducts: the drawings for the two guides, the printables and the game
+require __DIR__ . '/water.php';         // clean water: the six machines of a water works, for the game, the guide and the printables
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
 function url($path) { return SITE_URL . $path; }
@@ -205,6 +206,7 @@ function page($path, $o) {
 </dialog>
 <div class="print-sheet" aria-hidden="true"><img alt=""><p></p></div>
 HTML;
+  $gcMark = str_contains($o['body'], 'btn-quiet gc') ? ' Google Classroom is a trademark of Google Inc.' : '';
   $html = <<<HTML
 <!doctype html>
 <html lang="en" data-pp-totals="{$GLOBALS['ppTotals']}">
@@ -259,7 +261,7 @@ HTML;
         <a href="{$game}"><img src="/assets/brand/good-and-faithful-320.webp" width="320" height="239" alt="Good &amp; Faithful" loading="lazy" decoding="async"><span><small>A Christian family game: chores, school and Bible verses become quests</small><i>goodandfaithfulgame.com</i></span></a>
         <a href="{$sister}"><img src="/assets/brand/every-stone-speaks-320.webp" width="320" height="273" alt="Every Stone Speaks" loading="lazy" decoding="async"><span><small>Free Bible lessons for kids, in pictures</small><i>everystonespeaks.com</i></span></a>
       </div>
-      <p class="small">&copy; {$year} Babko FMC LLC, which owns and runs The Atlas of Cities. The illustrations are free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one. Questions: <a href="mailto:{$help}">{$help}</a></p>
+      <p class="small">&copy; {$year} Babko FMC LLC, which owns and runs The Atlas of Cities. The illustrations are free to use under CC BY 4.0 with credit. Photos of real places are by the photographers credited with each one.{$gcMark} Questions: <a href="mailto:{$help}">{$help}</a></p>
     </div>
   </div>
 </footer>
@@ -268,8 +270,8 @@ HTML;
 </html>
 
 HTML;
-  // the page's fingerprint, for its date in the sitemap: its own words, not the header, footer or picture versions
-  $GLOBALS['pageMarks'][$path] = md5($o['title'] . $o['desc'] . preg_replace('~\?v=\w+~', '', $o['body']));
+  // the page's fingerprint, for its date in the sitemap: its own words, not the header, footer, share button or picture versions
+  $GLOBALS['pageMarks'][$path] = md5($o['title'] . $o['desc'] . preg_replace('~\?v=\w+|<p class="gc-p">.*?</p>| <a class="btn btn-quiet gc\b.*?</a>~s', '', $o['body']));
   $file = PUB . ($path === '/' ? '/index.html' : (str_ends_with($path, '.html') ? $path : $path . 'index.html'));
   @mkdir(dirname($file), 0777, true);
   file_put_contents($file, version_assets($html));
@@ -285,6 +287,16 @@ function az_jump($have, $id) {
   }
   return $o;
 }
+
+// "Share to Google Classroom": a plain link to Google's own share page with this page's address in it, so nothing goes to Google
+// before it is pressed. Google's rules for it (developers.google.com/workspace/classroom/brand): its icon as it is, on the left and
+// at least 32 pixels wide, these words, and the line about its trademark (in the footer of every page with the button).
+// classroom_line() puts it on a line of its own. Presses are counted like the Buy buttons (site.js).
+function classroom_btn($path, $small = false) {
+  return ' <a class="btn btn-quiet gc' . ($small ? ' btn-sm' : '') . '" href="https://classroom.google.com/share?url=' . rawurlencode(url($path)) . '" target="_blank" rel="noopener nofollow">'
+    . '<img src="/assets/brand/google-classroom.svg" width="32" height="32" alt="">Share to Google Classroom<span class="sr-only"> (opens in a new tab)</span></a>';
+}
+function classroom_line($path, $small = false) { return '<p class="gc-p">' . ltrim(classroom_btn($path, $small)) . '</p>'; }
 
 function crumbs($items) {
   $list = [];
@@ -321,6 +333,7 @@ require __DIR__ . '/racepage.php';      // the chariot race: after the Play page
 require __DIR__ . '/armspage.php';      // make your own coat of arms: the same
 require __DIR__ . '/mosaicpage.php';    // make your own Roman mosaic: the same
 require __DIR__ . '/aqueductpage.php';  // build an aqueduct: the same
+require __DIR__ . '/waterpage.php';     // clean the water: the same
 hc_page();                             // after play.php, whose game_extras() it uses
 require __DIR__ . '/classroom.php';
 require __DIR__ . '/teachhub.php';     // after the Play page and the printables, whose pictures it shows
@@ -427,8 +440,9 @@ page('/about/', [
 
   <h2 id="privacy">Privacy</h2>
   <p>This site has no accounts, comments, chat or ads. It sets no cookies and loads nothing from other websites. We only count page opens and button clicks, as plain numbers with nothing about you (see below). Our web host may keep standard server logs.</p>
+  <p>The "Share to Google Classroom" buttons are plain links. Nothing goes to Google until you press one: then Google's own page opens, with the address of our page in it.</p>
   <p id="email-list">The one form is the email list on the <a href="/free/">free sampler</a> page, for parents, teachers and other grown-ups. Joining is optional: the sampler downloads without it. If you join, we keep your email address, the day you joined and the page you joined on, and nothing else. We use it only to write a few times a year with new free pages, new packs and shop news, and we never share or sell it. When we choose an email service to send these emails, we will name it here. You can <a href="/free/remove/">leave the list</a> at any time, and your address is deleted; that page also removes an address a child entered by mistake. To stop robots filling the list, Cloudflare, our web host, briefly limits how many tries one connection can make. We don't store IP addresses.</p>
-  <p id="counting">We do count how often each page is opened, which website a visit came from, and how often a Buy or download button is clicked, so we know what is useful. The count is a plain number kept on our own server. It stores no cookie, no IP address and nothing about you or your device, and it is not shared with anyone.</p>
+  <p id="counting">We do count how often each page is opened, which website a visit came from, and how often a Buy, download or share button is clicked, so we know what is useful. The count is a plain number kept on our own server. It stores no cookie, no IP address and nothing about you or your device, and it is not shared with anyone.</p>
   <p>Passport stamps, quiz scores, the cities you build and the days you tick in a homeschool week are saved only in your own browser and never sent anywhere. You can clear them on the <a href="/play/passport/">passport page</a>.</p>
   <p>Things in <a href="/shop/">the shop</a> are paid for {$aboutPay}</p>
 
@@ -669,7 +683,7 @@ $urls['/play/passport/'] = '0.5';
 $urls['/play/map-hunt/'] = '0.8';
 $urls['/play/memory/'] = '0.8';
 $urls['/play/word-search/'] = '0.8';
-foreach (['/play/hieroglyphs/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
+foreach (['/play/hieroglyphs/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
 $urls['/teachers/worksheets/'] = '0.9';
 foreach ($SHEETS as [$slug]) $urls["/teachers/worksheets/$slug/"] = '0.8';
 $urls['/teachers/glossary/'] = '0.8';
