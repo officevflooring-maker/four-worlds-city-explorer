@@ -8,7 +8,7 @@ $pub = realpath(__DIR__ . '/../public');
 $config = file_get_contents(__DIR__ . '/../build/config.php');
 preg_match("~const SITE_URL *= *'([^']+)~", $config, $m);
 $site = $m[1];
-$linksOut = [$site, 'creativecommons.org/licenses/by/4.0'];
+$linksOut = [$site, 'creativecommons.org/licenses/by/4.0', 'members.everystonespeaks.com'];
 if (preg_match("~'open' *=> *'([^']+)~", $config, $m)) $linksOut[] = $m[1];
 if (preg_match("~const SISTER_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];
 if (preg_match("~const GAME_URL *= *'([^']+)~", $config, $m)) $linksOut[] = $m[1];   // our family game (footer card, Dec 6, 2026)

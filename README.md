@@ -172,6 +172,12 @@ the `items` table. An order keeps no name, email or card details. The keys are C
 
 Every lesson, printable, game, tour, story, unit study, map and place page has the button (`classroom_btn()` and `classroom_line()` in `build/build.php`, since Dec 23, 2026). It is a plain link to `https://classroom.google.com/share?url=…` that opens in a new tab: no Google script, nothing loaded from Google, nothing sent before it is pressed (the About page's Privacy section says so). Google's rules for it (https://developers.google.com/workspace/classroom/brand): its icon stays as it came (`public/assets/brand/google-classroom.svg`, Google's trademark, not part of our CC BY 4.0 artwork), on the left, at least 32 pixels wide; the words stay "Share to Google Classroom"; and pages with the button say in the footer that Google Classroom is a trademark of Google Inc. The button is left out of a page's fingerprint for `build/lastmod.json`. `bash tools/check-site.sh` checks that every button has the address of the page it stands on. Addresses with a `#` part (one challenge, one saved city) have no button yet: Google's guide does not say whether that part is kept.
 
+## Pages for members (build/members.php)
+
+Ten classroom pages belong to the lifetime membership of Every Stone Speaks (owner, Dec 24, 2026). The switch, the price and the rules are in
+the every-stone-speaks project (`members/README.md`); this build reads the opening day from there. While it is empty, nothing is locked here.
+When it is open, this build writes the whole pages into that project, so commit both.
+
 ## Counting and pack downloads (src/worker.js)
 
 The Worker's script runs only for `/c/`, `/stats/`, `/dl/`, the store's `/buy/`, `/thanks/` and `/stripe-webhook`, and the email list's `/signup/` (`run_worker_first` in `wrangler.jsonc`); every other address is a plain file. It uses a D1 database, `atlasofcities` (tables in `src/schema.sql`), and a KV namespace, `atlasofcities-files`. Both are on Cloudflare's free plan.

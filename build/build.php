@@ -114,6 +114,7 @@ function short_desc($d) {
   return preg_match('~^(.{80,159}[.!?])\s~s', $plain, $m) ? h($m[1]) : $d;
 }
 
+require_once __DIR__ . '/members.php';   // the pages only members open, and the switch
 function page($path, $o) {
   global $WORLDS;
   $o['desc'] = short_desc($o['desc']);
@@ -206,6 +207,15 @@ function page($path, $o) {
 </dialog>
 <div class="print-sheet" aria-hidden="true"><img alt=""><p></p></div>
 HTML;
+  // A members-only page (build/members.php): everyone sees its start and a box; the whole page goes to the members site below
+  $whole = [$o['body'], $ld];
+  if (members_locked($path)) {
+    $o['body'] = members_teaser($path, $o['body']);
+    $ld = preg_replace('~<script type="application/ld\+json">\{"@context":"[^"]*","@type":"(?!BreadcrumbList|FAQPage).*?</script>\n~s', '', $ld);
+  }
+  $seen = members_marks($path, $o['body']);
+  $band = members_band($path);
+  if ($band || $seen !== $o['body'] || members_locked($path)) $moreCss .= '<link rel="stylesheet" href="/css/members.css?v=' . asset_v('/css/members.css') . "\">\n";
   $gcMark = str_contains($o['body'], 'btn-quiet gc') ? ' Google Classroom is a trademark of Google Inc.' : '';
   $html = <<<HTML
 <!doctype html>
@@ -249,9 +259,9 @@ HTML;
   </div>
 </header>
 <main id="main" tabindex="-1">
-{$o['body']}
+{$seen}
 </main>
-<footer class="site-footer">
+{$band}<footer class="site-footer">
   <div class="wrap footer-inner">
     <img class="footer-logo" src="/assets/brand/atlas-emblem-200.webp" srcset="/assets/brand/atlas-emblem-200.webp 200w, /assets/brand/atlas-emblem-400.webp 400w" sizes="110px" width="200" height="192" alt="" loading="lazy" decoding="async">
     <div>
@@ -274,6 +284,7 @@ HTML;
   $GLOBALS['pageMarks'][$path] = md5($o['title'] . $o['desc'] . preg_replace('~\?v=\w+|<p class="gc-p">.*?</p>| <a class="btn btn-quiet gc\b.*?</a>~s', '', $o['body']));
   $file = PUB . ($path === '/' ? '/index.html' : (str_ends_with($path, '.html') ? $path : $path . 'index.html'));
   @mkdir(dirname($file), 0777, true);
+  if (members_locked($path)) members_whole($path, version_assets(str_replace(["\n$seen\n</main>", "$ld</head>"], ["\n$whole[0]\n</main>", "$whole[1]</head>"], $html)), $o);
   file_put_contents($file, version_assets($html));
   echo "wrote $path\n";
 }
@@ -721,6 +732,7 @@ foreach ($urls as $u => $pr) {
   $xml .= "  <url><loc>" . url($u) . "</loc><lastmod>" . ($last[$u][1] ?? LASTMOD) . "</lastmod><priority>$pr</priority>$imgs</url>\n";
 }
 $xml .= "</urlset>\n";
+members_finish();
 file_put_contents(PUB . '/sitemap.xml', $xml);
 // the store's addresses (src/store.js) are for buyers, not search engines
 file_put_contents(PUB . '/robots.txt', "User-agent: *\nAllow: /\nDisallow: /buy/\nDisallow: /thanks/\nDisallow: /dl/\nDisallow: /signup/\n\nSitemap: " . url('/sitemap.xml') . "\n");

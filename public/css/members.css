@@ -1,0 +1,15 @@
+/* The membership (build/members.php): loaded only while it is open */
+.mem-tag { display: inline-block; width: .85em; height: .85em; margin-left: .35em; vertical-align: -.06em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7.5a5 5 0 0 1 10 0V10' fill='none' stroke='%238a5a00' stroke-width='2.6'/%3E%3Crect x='4' y='10' width='16' height='11.5' rx='3' fill='%238a5a00'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mem-box { margin: 1.6rem 0; padding: 1.5rem 1.6rem; background: var(--paper); border: 2px solid var(--brand); border-radius: var(--radius); }
+.mem-box h2 { margin: 0 0 .8rem; }
+.mem-in { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.mem-in li { margin: 0; padding: .4rem .9rem; border-radius: 10px; background: var(--cream); border: 1px solid var(--cream-line); font-weight: 600; font-size: .95rem; scroll-margin-top: 90px; }
+.mem-price { margin: 0 0 .8rem; font-weight: 700; color: #8a5a00; }
+.mem-go { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .9rem; }
+.mem-more { margin: 0; font-size: .95rem; }
+.mem-ad { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2.4rem; margin-block: 2.5rem; padding: 1.6rem 2rem; background: var(--cream); border: 1px solid var(--cream-line); border-radius: var(--radius); }
+.mem-ad h2 { margin: 0 0 .4rem; font-size: 1.45rem; }
+.mem-ad p { margin: 0 0 .4rem; }
+.mem-ad .btn, .mem-box .btn { --accent: var(--brand); }
+@media (max-width: 760px) { .mem-ad { grid-template-columns: 1fr; justify-items: start; padding: 1.3rem 1.2rem; } }
+@media print { .mem-ad, .mem-tag { display: none; } }
