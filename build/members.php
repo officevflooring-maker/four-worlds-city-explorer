@@ -44,7 +44,9 @@ function members_offer() {
   $d = new DateTimeImmutable($open);
   $first = $d->modify('first day of this month')->modify("+$p[3] months");
   $last = $first->modify('+' . (min((int)$d->format('j'), (int)$first->format('t')) - 2) . ' days');
-  return $o = ['open' => $open, 'packs' => count($sold[1]), 'all' => preg_match_all('~\{ slug: \'~', $js), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
+  preg_match_all('~\{ slug: \'([a-z0-9-]+)\'~', $js, $slugs);
+  $kinds = array_count_values(array_column(json_decode(file_get_contents($file), true)['pages'], 'k'));
+  return $o = ['open' => $open, 'slugs' => $slugs[1], 'lessons' => $kinds['lesson'], 'games' => $kinds['game'], 'now' => '$' . (new DateTimeImmutable('today') > $last ? $p[2] : $p[1]) / 100, 'packs' => count($sold[1]), 'all' => preg_match_all('~\{ slug: \'~', $js), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
     'price' => members_price_html($p[1] / 100, $p[2] / 100, $last)];
 }
 // The full price crossed out, how much is off, and "$29 NOW" until its last day (owner, Dec 25, 2026). "Full price", not "original":
@@ -143,6 +145,20 @@ function members_marks($path, $body) {
     if (!$n) $in = preg_replace('~</(h2|h3|h4|b|strong)>~', $lock . '</$1>', $m[3], 1, $n);
     return $m[1] . ($n ? $in : $m[3] . $lock) . '</a>';
   }, $body);
+}
+// On the page of a pack, right under its Buy button: the membership has this one too, and all the others (Dec 25, 2026). These pages are for
+// grown-ups who are buying; the guides and games that students open in class don't get it (the site promises no ads there).
+function members_or($path, $body) {
+  if (!members_open() || !preg_match('~^/([a-z-]+)/$~', $path, $m)) return $body;
+  $o = members_offer();
+  $in = in_array($m[1], $o['slugs'], true) ? [$m[1]] : (SHOP_PACKS[$m[1]] ?? []);
+  if (!$in || array_diff($in, $o['slugs'])) return $body;   // something the membership doesn't have, like Good & Faithful
+  $box = '<div class="mem-or"><p class="mem-or-h">' . (count($in) > 1 ? 'All ' . count($in) . ' of these' : 'This one') . ' and ' . ($o['all'] - count($in)) . ' more packs for ' . $o['now'] . '</p>'
+    . '<p>Members of Every Stone Speaks, our Bible lesson site, pay once. They also get ' . $o['lessons'] . ' youth lessons and ' . $o['games'] . ' group games.</p>'
+    . '<a class="btn btn-quiet" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a></div>';
+  $seen = preg_replace('~<p class="small shop-note">.*?</p>~s', '$0' . strtr($box, ['\\' => '\\\\', '$' => '\$']), $body, 1, $n);
+  if (!$n) members_stop("no Buy button on $path to put the membership under");
+  return $seen;
 }
 function members_band($path) {
   if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';

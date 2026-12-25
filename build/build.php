@@ -214,7 +214,7 @@ HTML;
     $o['body'] = members_teaser($path, $o['body']);
     $ld = preg_replace('~<script type="application/ld\+json">\{"@context":"[^"]*","@type":"(?!BreadcrumbList|FAQPage).*?</script>\n~s', '', $ld);
   }
-  $seen = members_marks($path, $o['body']);
+  $seen = members_or($path, members_marks($path, $o['body']));
   $band = members_band($path);
   if ($band && $path === '/shop/') { $seen = preg_replace('~</section>~', "</section>\n" . strtr($band, ['\\' => '\\\\', '$' => '\$']), $seen, 1); $band = ''; }   // the offer first in the shop
   if ($band || $seen !== $o['body'] || members_locked($path)) $moreCss .= '<link rel="stylesheet" href="/css/members.css?v=' . asset_v('/css/members.css') . "\">\n";
