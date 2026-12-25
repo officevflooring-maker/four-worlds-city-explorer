@@ -6,7 +6,7 @@
 // this build commit both projects. Pages Google already sends people to stay free.
 //   MEMBERS_DIR=../every-stone-speaks-members/members php build/build.php     tries it with another copy of that project
 define('MEMBERS_DIR', getenv('MEMBERS_DIR') ?: __DIR__ . '/../../every-stone-speaks/members');
-const MEMBERS_URL = 'https://members.everystonespeaks.com';
+const MEMBERS_URL = 'https://members.everystonespeaks.com';   // its links carry referrerpolicy="unsafe-url": they send this page's address, so the members site can count which pages sell
 // The guided tours and the City Builder challenges stay free: the free homeschool weeks are built on them.
 const MEMBERS_ONLY = [
   '/teachers/question-bank/', '/teachers/discussion-questions-what-makes-a-good-city/', '/teachers/fantasy-city-worldbuilding/', '/teachers/urban-planning-for-students/',
@@ -99,7 +99,7 @@ function members_teaser($path, $body) {
   }
   $o = members_offer();
   $box = '<div class="mem-box"><h2>' . ($tour ? 'The rest of the tour is for members' : 'The whole page is for members') . '</h2><ul class="mem-in">' . $inside . '</ul>' . $o['price']
-    . '<p class="mem-go"><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a> <a class="btn btn-quiet" href="' . MEMBERS_URL . '/atlas' . $path . '">I’m a member: open it</a></p>'
+    . '<p class="mem-go"><a class="btn" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a> <a class="btn btn-quiet" href="' . MEMBERS_URL . '/atlas' . $path . '">I’m a member: open it</a></p>'
     . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['all'] . ' printable packs, all of the Atlas shop’s among them. 90 days money back.</p></div>';
   foreach ($cut as $n => $part) $body = implode($n || $tour ? '' : $box, explode($part, $body, 2));
   if ($tour) $body = preg_replace('~(<ol class="stops">.*?</ol>)~s', '$1' . strtr($box, ['\\' => '\\\\', '$' => '\\$']), $body, 1);
@@ -148,5 +148,5 @@ function members_band($path) {
   if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';
   $o = members_offer();
   return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them: every pack in this shop, plus '
-    . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p>' . $o['price'] . '</div><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a></aside>' . "\n";
+    . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p>' . $o['price'] . '</div><a class="btn" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a></aside>' . "\n";
 }
