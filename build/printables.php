@@ -7,7 +7,7 @@
 
 $SHOP_INFO += [
   'trivia' => ['Atlas Trivia', '/trivia/', 'A family quiz game to print', '189 questions at three levels, so children and grown-ups play together.', '/assets/shop/trivia-fan.webp', 1100, 697],
-  'wordwall' => ['Atlas Word Wall', '/wordwall/', 'Classroom vocabulary to print', '168 big word cards, a banner for every world and a glossary of 774 words.', '/assets/shop/wordwall-fan.webp', 1100, 697],
+  'wordwall' => ['Atlas Word Wall', '/wordwall/', 'Classroom vocabulary to print', '168 big word cards, a banner for every world and a glossary of 775 words.', '/assets/shop/wordwall-fan.webp', 1100, 697],
   'calendar' => ['2027 Calendar', '/calendar/', 'A wall calendar to print', 'A landmark from a different world every month, with room to write.', '/assets/shop/calendar-fan.webp', 1100, 697],
   'playset' => ['Build-a-City Play Set', '/playset/', 'A play set to print', 'A big play mat and 109 stand-up buildings, people and vehicles.', '/assets/shop/playset-fan.webp', 1100, 697],
   'activity' => ['Activity Book', '/activity/', 'An activity book to print', 'A crossword, a maze, a word scramble and a puzzle for every world.', '/assets/shop/activity-fan.webp', 1100, 697],
@@ -65,10 +65,10 @@ shop_page('trivia', [
 /* ---------- Atlas Word Wall ---------- */
 shop_page('wordwall', [
   'title' => 'Atlas Word Wall: vocabulary cards for how cities work',
-  'desc' => 'A printable word wall for grades 2 to 8: 168 big vocabulary cards with simple meanings and pictures, a banner for each world and a 774-word glossary.',
+  'desc' => 'A printable word wall for grades 2 to 8: 168 big vocabulary cards with simple meanings and pictures, a banner for each world and a 775-word glossary.',
   'tag' => 'Print at home · For teachers and homeschool',
   'lead' => 'Big, clear word cards that students can read from across the room, each with a definition written for children and a picture of the place the word belongs to.',
-  'facts' => ['Grades 2 to 8', '168 word cards', '7 world banners', '774-word glossary'],
+  'facts' => ['Grades 2 to 8', '168 word cards', '7 world banners', '775-word glossary'],
   'perfect' => ['classroom word walls', 'vocabulary centers', 'homeschool units', 'test review'],
   'pic' => '<img src="/assets/shop/wordwall-fan.webp" width="1100" height="697" alt="Atlas Word Wall: the teacher\'s guide, a page of word cards such as Pharaoh and Sphinx, and the world banners.">',
   'again' => shop_open('wordwall') ? 'A word wall your class will actually read' : 'The Atlas Word Wall is coming soon',
@@ -82,7 +82,7 @@ shop_page('wordwall', [
     . shop_gallery([
       ['/assets/shop/wordwall-p6.webp', 520, 673, 'Four word cards from Ancient Egypt: Pharaoh, Sphinx, Obelisk and Bastet, each with a definition and a picture.', 'Four big cards to a page'],
       ['/assets/shop/wordwall-p2.webp', 520, 673, 'Two world banners, Ancient Egypt and Ancient Rome, with a landmark picture.', 'A banner for every world'],
-      ['/assets/shop/wordwall-p48.webp', 520, 673, 'The first glossary page: every word, its meaning and the place it comes from, A to Z.', 'A glossary of 774 words'],
+      ['/assets/shop/wordwall-p48.webp', 520, 673, 'The first glossary page: every word, its meaning and the place it comes from, A to Z.', 'A glossary of 775 words'],
       ['/assets/shop/wordwall-p1.webp', 520, 673, 'The teacher\'s guide: how to make the wall and ways to use it.', 'Ideas for using it'],
     ]) . '</section>'
     . '<section class="band" aria-labelledby="inc-h"><div class="wrap"><div class="sec-head"><h2 id="inc-h">What\'s inside</h2></div>'
@@ -90,7 +90,7 @@ shop_page('wordwall', [
       ['🔤', '168 word cards', '24 for each world, from pharaoh and hypocaust to hydroponics.'],
       ['🖼️', 'A picture on every card', 'The place where the word belongs, so students remember it.'],
       ['🏷️', '7 world banners', 'In each world\'s color, to head its part of the wall.'],
-      ['📖', 'A 774-word glossary', 'Every word on The Atlas of Cities, by world and A to Z: your answer list.'],
+      ['📖', 'A 775-word glossary', 'Every word on The Atlas of Cities, by world and A to Z: your answer list.'],
       ['💡', 'Ideas for using it', 'Word of the day, sorting by world or need, and matching games.'],
       ['🔗', 'Linked to the site', 'Every word comes from a page students can visit for pictures and more facts.'],
     ]) . '</div></section>'
@@ -98,7 +98,7 @@ shop_page('wordwall', [
       ['1', 'Teacher\'s guide: making the wall and ways to use it'],
       ['2 to 5', 'Seven world banners, two to a page'],
       ['6 to 47', '168 word cards, four to a page, six pages for each world'],
-      ['48 to 57', 'The glossary: all 774 words by world, A to Z, with the place each comes from'],
+      ['48 to 57', 'The glossary: all 775 words by world, A to Z, with the place each comes from'],
     ], 'A PDF of 57 pages, in US Letter and A4.')
     . '<section class="wrap section narrow" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>'
     . shop_faq([
