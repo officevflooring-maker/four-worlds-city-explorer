@@ -7,10 +7,26 @@
 //   MEMBERS_DIR=../every-stone-speaks-members/members php build/build.php     tries it with another copy of that project
 define('MEMBERS_DIR', getenv('MEMBERS_DIR') ?: __DIR__ . '/../../every-stone-speaks/members');
 const MEMBERS_URL = 'https://members.everystonespeaks.com';
+// The guided tours and the City Builder challenges stay free: the free homeschool weeks are built on them.
 const MEMBERS_ONLY = [
-  '/teachers/question-bank/', '/teachers/city-builder-challenges/', '/teachers/discussion-questions-what-makes-a-good-city/',
-  '/teachers/fantasy-city-worldbuilding/', '/teachers/urban-planning-for-students/',
-  '/tours/life-on-the-nile/', '/tours/medieval-market-town/', '/tours/modern-neighborhoods/', '/tours/robotic-cities/', '/tours/ecological-design/',
+  '/teachers/question-bank/', '/teachers/discussion-questions-what-makes-a-good-city/', '/teachers/fantasy-city-worldbuilding/', '/teachers/urban-planning-for-students/',
+];
+// Lines on the site that say everything is free, and what they say while a few pages are for members. members_finish() stops the
+// build when one of them is no longer on any page, so a reworded page can't bring an old promise back.
+const MEMBERS_SAY = [
+  'for warm-ups, discussions and writing prompts. Free to print and share for teaching.' => 'for warm-ups, discussions and writing prompts.',
+  ' free discussion questions about how cities work' => ' discussion questions about how cities work',
+  ' from seven worlds. The rest of the site stays free.' => ' from seven worlds.',
+  'You get your files right after paying, and the rest of The Atlas of Cities stays free.' => 'You get your files right after paying.',
+  'Everything on this site stays free. For a whole unit in one file' => 'For a whole unit in one file',
+  'Every week, lesson guide, worksheet, tour and game is free, with no account. The shop sells optional printable games and packs, and everything else stays free.'
+    => 'Every week plan is free, with its lesson guides, worksheets, tours and games, and no account. The shop sells optional printable games and packs, and a few extra pages, marked with a lock, are for members.',
+  'worksheets, glossary and question bank are free to print and share for teaching.' => 'worksheets and glossary are free to print and share for teaching, except the few pages for members.',
+  'The Atlas of Cities is free for everyone, with no ads, accounts or personal tracking.' => 'Almost all of The Atlas of Cities is free, with no ads, accounts or personal tracking.',
+  'Free, with no sign-up, ads or personal tracking.' => 'Free, except the few with a lock. No sign-up, ads or personal tracking.',
+  'Everything on the site stays free either way.' => 'Almost everything on the site is free either way.',
+  ', and planning as a career, with free classroom resources.' => ', and planning as a career, with classroom resources.',
+  ' free lessons for public school, private school and homeschool' => ' lessons for public school, private school and homeschool',
 ];
 function members_stop($why) { fwrite(STDERR, "members: $why\n"); exit(1); }
 // ['open' => day or '', 'packs' => how many shop packs, 'worth' => '$100', 'price' => '$29 once until ... Then $100.']
@@ -32,6 +48,19 @@ function members_offer() {
     'price' => '$' . $p[1] / 100 . ' once until ' . $last->format('F j, Y') . '. Then $' . $p[2] / 100 . '.'];
 }
 function members_open() { return members_offer()['open'] !== ''; }
+// page() hands its page over first: the lines in MEMBERS_SAY, in its words, its description and its data for search engines
+$MEMBERS_SAID = [];
+function members_say($o) {
+  if (!members_open()) return $o;
+  $do = function (&$x) {
+    global $MEMBERS_SAID;
+    if (!is_string($x)) return;
+    foreach (MEMBERS_SAY as $was => $now) { $x = str_replace($was, $now, $x, $n); if ($n) $MEMBERS_SAID[$was] = true; }
+  };
+  foreach (['body', 'desc'] as $k) if (isset($o[$k])) $do($o[$k]);
+  if (isset($o['ld'])) array_walk_recursive($o['ld'], $do);
+  return $o;
+}
 function members_locked($path) { return members_open() && in_array($path, MEMBERS_ONLY, true); }
 
 // The whole element that starts at $at, with everything inside it
@@ -67,13 +96,13 @@ function members_teaser($path, $body) {
   foreach ($cut as $n => $part) $body = implode($n || $tour ? '' : $box, explode($part, $body, 2));
   if ($tour) $body = preg_replace('~(<ol class="stops">.*?</ol>)~s', '$1' . strtr($box, ['\\' => '\\\\', '$' => '\\$']), $body, 1);
   // no buttons to print, hear or hand out a page that isn't whole
-  return preg_replace(['~<p><button [^>]*data-listen.*?</p>~s', '~<p class="gc-p">.*?</p>~s', '~\s*<button [^>]*\bjs-print\b.*?</button>~s'], '', $body);
+  return preg_replace(['~<p><button [^>]*data-listen.*?</p>~s', '~<p class="gc-p">.*?</p>~s', '~\s*<button [^>]*\bjs-print\b.*?</button>~s', '~<p class="share-note">.*?</p>~s'], '', $body);
 }
 // The whole page, for the members site: it stands under /atlas/ there, so its pictures, styles and links get new addresses
 $MEMBERS_FOUND = [];
 function members_whole($path, $html, $o) {
   global $MEMBERS_FOUND;
-  $html = preg_replace('~<p class="gc-p">.*?</p>~s', '', $html);   // Google Classroom would send the students to the locked page
+  $html = preg_replace('~<p class="(?:gc-p|share-note)">.*?</p>~s', '', $html);   // Google Classroom would send the students to the locked page
   $html = preg_replace('~(?<=["\s,(])/(?=(?:assets|css|js|fonts|data)/)~', '/atlas/', $html);
   $html = preg_replace_callback('~(<a\b[^>]* href=")(/(?!atlas/|/)[^"]*)"~', fn($m) => $m[1] . (in_array(preg_replace('~[?#].*~', '', $m[2]), MEMBERS_ONLY, true) ? '/atlas' : SITE_URL) . $m[2] . '"', $html);
   $file = MEMBERS_DIR . '/site/private/atlas' . $path . 'index.html';
@@ -89,6 +118,8 @@ function members_whole($path, $html, $o) {
 function members_finish() {
   global $MEMBERS_FOUND;
   if (!members_open()) return;
+  global $MEMBERS_SAID;
+  foreach (MEMBERS_SAY as $was => $now) if (!isset($MEMBERS_SAID[$was])) members_stop("no page says any more: $was (MEMBERS_SAY)");
   $pages = [];
   foreach (MEMBERS_ONLY as $p) $pages['/atlas' . $p] = $MEMBERS_FOUND['/atlas' . $p] ?? members_stop("there is no page $p");
   file_put_contents(MEMBERS_DIR . '/src/locked-atlas.json', json_encode(['pages' => $pages], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
@@ -100,7 +131,8 @@ function members_marks($path, $body) {
   $lock = '<i class="mem-tag" role="img" aria-label="for members"></i>';
   return preg_replace_callback('~(<a\b[^>]* href="(/(?:teachers|tours)/[^"#?]*)(?:#[^"]*)?"[^>]*>)(.*?)</a>~s', function ($m) use ($path, $lock) {
     if (!members_locked($m[2]) || $m[2] === $path || str_contains($m[1], 'aria-hidden')) return $m[0];
-    $in = preg_replace('~</(h2|h3|h4|b|strong)>~', $lock . '</$1>', $m[3], 1, $n);
+    $in = preg_replace('~(<span class="(?:guide|play|tour)-title">[^<]*)</span>~', '$1' . $lock . '</span>', $m[3], 1, $n);
+    if (!$n) $in = preg_replace('~</(h2|h3|h4|b|strong)>~', $lock . '</$1>', $m[3], 1, $n);
     return $m[1] . ($n ? $in : $m[3] . $lock) . '</a>';
   }, $body);
 }

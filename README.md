@@ -174,7 +174,7 @@ Every lesson, printable, game, tour, story, unit study, map and place page has t
 
 ## Pages for members (build/members.php)
 
-Ten classroom pages belong to the lifetime membership of Every Stone Speaks (owner, Dec 24, 2026). The switch, the price and the rules are in
+Four classroom pages belong to the lifetime membership of Every Stone Speaks (owner, Dec 24, 2026). The switch, the price and the rules are in
 the every-stone-speaks project (`members/README.md`); this build reads the opening day from there. While it is empty, nothing is locked here.
 When it is open, this build writes the whole pages into that project, so commit both.
 
