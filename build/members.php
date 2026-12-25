@@ -28,7 +28,7 @@ function members_offer() {
   $d = new DateTimeImmutable($open);
   $first = $d->modify('first day of this month')->modify("+$p[3] months");
   $last = $first->modify('+' . (min((int)$d->format('j'), (int)$first->format('t')) - 2) . ' days');
-  return $o = ['open' => $open, 'packs' => count($sold[1]), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
+  return $o = ['open' => $open, 'packs' => count($sold[1]), 'all' => preg_match_all('~\{ slug: \'~', $js), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
     'price' => '$' . $p[1] / 100 . ' once until ' . $last->format('F j, Y') . '. Then $' . $p[2] / 100 . '.'];
 }
 function members_open() { return members_offer()['open'] !== ''; }
@@ -63,7 +63,7 @@ function members_teaser($path, $body) {
   $o = members_offer();
   $box = '<div class="mem-box"><h2>' . ($tour ? 'The rest of the tour is for members' : 'The whole page is for members') . '</h2><ul class="mem-in">' . $inside . '</ul><p class="mem-price">' . h($o['price']) . '</p>'
     . '<p class="mem-go"><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a> <a class="btn btn-quiet" href="' . MEMBERS_URL . '/atlas' . $path . '">I’m a member: open it</a></p>'
-    . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['packs'] . ' printable packs, all of the Atlas shop’s among them. 90 days money back.</p></div>';
+    . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['all'] . ' printable packs, all of the Atlas shop’s among them. 90 days money back.</p></div>';
   foreach ($cut as $n => $part) $body = implode($n || $tour ? '' : $box, explode($part, $body, 2));
   if ($tour) $body = preg_replace('~(<ol class="stops">.*?</ol>)~s', '$1' . strtr($box, ['\\' => '\\\\', '$' => '\\$']), $body, 1);
   // no buttons to print, hear or hand out a page that isn't whole
