@@ -29,7 +29,7 @@ const MEMBERS_SAY = [
   ' free lessons for public school, private school and homeschool' => ' lessons for public school, private school and homeschool',
 ];
 function members_stop($why) { fwrite(STDERR, "members: $why\n"); exit(1); }
-// ['open' => day or '', 'packs' => how many shop packs, 'worth' => '$100', 'price' => '$29 once until ... Then $100.']
+// ['open' => day or '', 'packs' => how many shop packs, 'worth' => '$100', 'price' => the price as HTML, in the words of build/members.php there]
 function members_offer() {
   static $o = null;
   if ($o !== null) return $o;
@@ -45,7 +45,15 @@ function members_offer() {
   $first = $d->modify('first day of this month')->modify("+$p[3] months");
   $last = $first->modify('+' . (min((int)$d->format('j'), (int)$first->format('t')) - 2) . ' days');
   return $o = ['open' => $open, 'packs' => count($sold[1]), 'all' => preg_match_all('~\{ slug: \'~', $js), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
-    'price' => '$' . $p[1] / 100 . ' once until ' . $last->format('F j, Y') . '. Then $' . $p[2] / 100 . '.'];
+    'price' => members_price_html($p[1] / 100, $p[2] / 100, $last)];
+}
+// The full price crossed out, how much is off, and "$29 NOW" until its last day (owner, Dec 25, 2026). "Full price", not "original":
+// nobody has ever paid it. Built in the last 30 days it says "expires soon"; built after the last day it has only the full price.
+function members_price_html($now, $later, $last) {
+  $today = new DateTimeImmutable('today');
+  if ($today > $last) return '<p class="mem-price"><b class="mem-now">$' . $later . '</b></p><p class="mem-until">You pay once.</p>';
+  return '<p class="mem-price"><s>Full price $' . $later . '</s> <b class="mem-off">' . (100 - (int)round(100 * $now / $later)) . '% OFF</b> <b class="mem-now">$' . $now . ' NOW</b></p>'
+    . '<p class="mem-until">' . ($today > $last->modify('-30 days') ? 'The discount expires soon: it ends ' : 'Huge opening discount until ') . $last->format('F j, Y') . '. You pay once.</p>';
 }
 function members_open() { return members_offer()['open'] !== ''; }
 // page() hands its page over first: the lines in MEMBERS_SAY, in its words, its description and its data for search engines
@@ -90,7 +98,7 @@ function members_teaser($path, $body) {
     $inside .= '<li' . ($id ? ' id="' . $id[1] . '"' : '') . '>' . trim(strip_tags($h[1])) . '</li>';
   }
   $o = members_offer();
-  $box = '<div class="mem-box"><h2>' . ($tour ? 'The rest of the tour is for members' : 'The whole page is for members') . '</h2><ul class="mem-in">' . $inside . '</ul><p class="mem-price">' . h($o['price']) . '</p>'
+  $box = '<div class="mem-box"><h2>' . ($tour ? 'The rest of the tour is for members' : 'The whole page is for members') . '</h2><ul class="mem-in">' . $inside . '</ul>' . $o['price']
     . '<p class="mem-go"><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a> <a class="btn btn-quiet" href="' . MEMBERS_URL . '/atlas' . $path . '">I’m a member: open it</a></p>'
     . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['all'] . ' printable packs, all of the Atlas shop’s among them. 90 days money back.</p></div>';
   foreach ($cut as $n => $part) $body = implode($n || $tour ? '' : $box, explode($part, $body, 2));
@@ -140,5 +148,5 @@ function members_band($path) {
   if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';
   $o = members_offer();
   return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them: every pack in this shop, plus '
-    . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p><p class="mem-price">' . h($o['price']) . '</p></div><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a></aside>' . "\n";
+    . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p>' . $o['price'] . '</div><a class="btn" href="' . MEMBERS_URL . '/">See the membership</a></aside>' . "\n";
 }
