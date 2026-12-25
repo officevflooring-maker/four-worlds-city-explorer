@@ -761,6 +761,8 @@ $llm .= "\n## Classroom tools and games\n\n"
   . '- [Class map](' . url('/teachers/class-map/') . "): paste the City Builder links of a class and see every student's city on one map.\n"
   . '- [Games](' . url('/play/') . "): quizzes, map hunts, memory match, word search and more.\n"
   . '- [Free illustrations](' . url('/artwork/') . "): every picture, free to reuse under CC BY 4.0.\n";
+$llm .= "\n## Printables to buy\n\n- [Shop](" . url('/shop/') . "): games, activity books, classroom packs, posters and a calendar as PDFs in US Letter and A4, one payment each, 30-day refund.\n";
+if (members_open()) $llm .= '- [Every Stone Speaks membership](' . MEMBERS_URL . '/): ' . members_offer()['now'] . ' one time for all ' . members_offer()['packs'] . ' packs of both shops, ' . (members_offer()['all'] - members_offer()['packs']) . ' more packs, ' . members_offer()['lessons'] . ' youth lessons and ' . members_offer()['games'] . " youth group games, on our Bible lesson site. 90 days money back.\n";
 file_put_contents(PUB . '/llms.txt', $llm);
 echo "wrote llms.txt, IndexNow key\n";
 
