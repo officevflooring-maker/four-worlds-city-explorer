@@ -171,6 +171,7 @@
 .b-status { flex: 1; min-width: 0; margin: 0; font-size: .94rem; line-height: 1.35; }
 .b-status strong { font-family: var(--serif); font-size: 1.05rem; }
 .b-status a { color: var(--brand); font-weight: 600; white-space: nowrap; }
+.b-offer { min-height: 0; margin-left: .35rem; padding-block: .4rem; vertical-align: middle; white-space: nowrap; }
 .bi-acts { display: flex; gap: .3rem; }
 .bi-acts .ctrl { height: 2.25rem; padding: 0 .75rem; font-size: .88rem; }
 
@@ -307,6 +308,7 @@ html.b-locked { overflow: hidden; }
   .pal-kinds .chip { flex: none; }
 }
 @media (min-width: 1001px) and (max-width: 1240px) { [data-act="challenges"] { display: none; } }
+@media (min-width: 1001px) and (max-width: 1120px) { .b-opts [data-random-world] { display: none; } }   /* the bar keeps to one line; the open tab beside it says the world */
 @media (min-width: 641px) and (pointer: coarse) {
   .b-bar .ctrl, .sw, .bi-acts .ctrl { height: 2.4rem; min-width: 2.4rem; }
   .sw { width: 2.4rem; }

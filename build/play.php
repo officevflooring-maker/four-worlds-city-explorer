@@ -438,7 +438,7 @@ $pieceRound = floor($pieceCount / 10) * 10;
 $moonIcon = NIGHT_ICON;
 $modernTex = '/assets/worlds/modern/ground-grass-256.webp';
 $modernRoad = '/assets/worlds/modern/ground-crossroads-256.webp';
-$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Press the moon to see your city at night. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
+$cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, then tap a square, or drag it there with a mouse. Pick a road or water and drag across the map to paint a street or a river. For a ready-made city, open a world such as Roman and press Random Roman city. People walk around on their own, and cars drive once they are on a road; the pause button on the map stops them all. Press the moon to see your city at night. Tap anything in your city to move it, turn it or remove it. Tap a need in the list to see the pieces that meet it. Give your city a name, then save a picture, print it or copy its link.',
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
@@ -488,7 +488,7 @@ page('/play/city-builder/', [
       </div>
       <div class="b-set">
         <button type="button" class="ctrl b-roads" data-act="roads" aria-pressed="false">Street grid</button>
-        <button type="button" class="ctrl" data-act="random">Random city</button>
+        <button type="button" class="ctrl" data-act="random"><span>Random <span data-random-world>Modern</span> city</span></button>
         <button type="button" class="ctrl" data-act="fresh">New city</button>
         <button type="button" class="ctrl" data-act="challenges">Challenges</button>
       </div>
@@ -520,7 +520,7 @@ page('/play/city-builder/', [
           <ul class="city-tiles" aria-hidden="true"></ul>
         </div>
       </div>
-      <div class="b-hint" hidden><p><span><b>1</b> Pick a piece</span> <span><b>2</b> Tap a square</span></p><button type="button" class="btn btn-sm" data-act="random">Start with a random city</button></div>
+      <div class="b-hint" hidden><p><span><b>1</b> Pick a piece</span> <span><b>2</b> Tap a square</span></p><button type="button" class="btn btn-sm" data-act="random"><span>Start with a random <span data-random-world>Modern</span> city</span></button></div>
       <p class="b-done" role="status" hidden></p>
       <div class="b-zoom" role="group" aria-label="Map"><button type="button" class="ctrl b-ico b-life" data-act="life" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5.5v13M15.5 5.5v13"/><path class="i-play" d="M8 5.2v13.6l11-6.8z"/></svg></button><button type="button" class="ctrl b-ico" data-zoom="-1" aria-label="Zoom out" disabled>−</button><button type="button" class="ctrl b-ico" data-zoom="1" aria-label="Zoom in">+</button></div>
     </div>

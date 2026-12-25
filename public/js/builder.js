@@ -887,8 +887,11 @@
     needEls.forEach(function (li) { li.querySelector('.need-btn').setAttribute('aria-pressed', String(li.dataset.need === need)); });
     palBox.scrollTop = palBox.scrollLeft = 0;
   };
+  var worldName = function (w) { return document.getElementById('pal-tab-' + w).textContent; };
+  // The buttons for a random city say which world they build: the one whose pieces are open.
   var showWorld = function (w, focus) {
     world = w;
+    all('[data-random-world]').forEach(function (x) { x.textContent = worldName(w); });
     tabs.forEach(function (t) {
       var on = t.id === 'pal-tab-' + w;
       t.setAttribute('aria-selected', String(on));
@@ -898,8 +901,24 @@
     });
     drawList();
   };
+  // While the city on the map is a random one nobody has changed, another world's tab offers a random city of that world
+  // right under the map (on a phone the button for it is under More).
+  var offerRandom = function () {
+    if (!state.auto || cityEmpty() || world === state.base || tool !== 'look' || sel) return;
+    say(worldName(world) + ' pieces. ');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-sm b-offer';
+    b.dataset.act = 'random';
+    b.textContent = 'Random ' + worldName(world) + ' city';
+    status.append(b);
+  };
   tabs.forEach(function (t, n) {
-    t.addEventListener('click', function () { need = ''; q.value = ''; showWorld(t.id.slice(8)); });
+    t.addEventListener('click', function () {
+      need = ''; q.value = '';
+      showWorld(t.id.slice(8));
+      offerRandom();
+    });
     t.addEventListener('keydown', function (e) {
       var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (d) { e.preventDefault(); showWorld(tabs[(n + d + tabs.length) % tabs.length].id.slice(8), true); }
@@ -923,12 +942,12 @@
   note.querySelector('button').addEventListener('click', function () { need = ''; drawList(); });
 
   // ---------- Actions ----------
-  // A random city from the world of the chosen ground: a street with a branch and a bridge over a river, one building for
+  // A random city from the world whose pieces are open (its ground comes with it): a street with a branch and a bridge over a river, one building for
   // each need, then more, with trees, and a few people and vehicles where nothing in front hides them. It is only a start:
   // four needs are left out for the player to find. A city built by hand stays in My cities; a second random city takes the
   // place of the first.
   var randomCity = function () {
-    var w = state.base, L = CODE[w], total = N * N, used = {};
+    var w = world, L = CODE[w], total = N * N, used = {};
     var mine = Object.keys(pieces).map(function (c) { return pieces[c]; }).filter(function (p) { return p.world === w; });
     var some = function (k) { return shuffle(mine.filter(function (p) { return p.kind === k; })); };
     // A big city keeps its homes: they fill the squares that are left when every other building stands.
@@ -936,6 +955,7 @@
     var buildings = some('b').filter(function (p) { return !p.needs.some(function (x) { return left.indexOf(x) > -1; }); }), tree = some('t')[0];
     remember();
     if (!again) { state = fresh(w, N, state.roads); state.id = newId(); setName(''); }
+    state.base = w;
     state.auto = 1;
     state.cells = blank(N);
     // The street runs along the front, where buildings don't hide it, and the river before it. a: the row, from the back; b: along it.
