@@ -123,7 +123,7 @@ function shop_promo_for($path) {
     . shop_cards('', $pick) . '</div></section>';
 }
 // Under the City Builder, after "For your class" (owner, Dec 28, 2026): two games on paper, one line about the membership, and
-// the free sampler. No email form here: students play on this page, and the About page says the one form is on /free/.
+// the free sampler. No email form here: students play on this page. The button to the one on /free/ shows only while EMAIL_LIST is on.
 // data-buy counts the clicks as free-builder-... (src/worker.js gives them their name on the numbers page).
 function shop_builder_row() {
   $pick = array_values(array_filter(['planners', 'city-builders'], fn($s) => shop_open($s)));
@@ -140,7 +140,8 @@ function shop_builder_row() {
     . $cards . $member
     . '<div class="cb-free"><img src="/assets/shop/free-fan.webp" width="1100" height="697" alt="Three pages of the free sampler: the Seven Worlds poster between a page of game cards and a maze." loading="lazy" decoding="async">'
     . '<div><h3>Free sampler: ' . count(SHOP_SAMPLER) . ' pages to print</h3><p>A poster, a maze, game cards and classroom pages. No sign-up.</p>'
-    . '<p class="cb-free-go"><a class="btn" href="/free/" data-buy="free-builder-sampler">Get the free pages</a> <a class="btn btn-quiet" href="/free/#join" data-buy="free-builder-email">New free pages by email</a></p></div></div>'
+    . '<p class="cb-free-go"><a class="btn" href="/free/" data-buy="free-builder-sampler">Get the free pages</a>'
+    . (EMAIL_LIST ? ' <a class="btn btn-quiet" href="/free/#join" data-buy="free-builder-email">New free pages by email</a>' : '') . '</p></div></div>'
     . '</div></section>';
 }
 // Which printables fit which teacher guide (the rest get the Classroom Pack and the Word Wall).

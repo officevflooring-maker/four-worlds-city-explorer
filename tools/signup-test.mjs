@@ -31,7 +31,7 @@ const STATS = 'stats-key-for-tests-0123';
 function makeEnv(extra = {}, schema) {
   const DB = makeDB(schema);
   DB.raw.prepare('INSERT INTO settings (k, v) VALUES (?, ?)').run('stats_key', STATS);
-  return { DB, ASSETS, ...extra };
+  return { DB, ASSETS, EMAIL_LIST: 'open', ...extra };   // the list as it works when open; the on-hold tests pass ''
 }
 const ctx = { waitUntil: (p) => p };
 const SITE = 'https://atlasofcities.org';
@@ -143,6 +143,25 @@ await t('join: opening /signup/ in the browser goes to the form', async () => {
   goesTo(await get(makeEnv(), '/signup/remove/'), '/free/remove/');
 });
 
+/* ---------- on hold (owner, Dec 28, 2026) ---------- */
+await t('on hold: a sign-up keeps nothing and opens the free sampler', async () => {
+  for (const extra of [{ EMAIL_LIST: '' }, { EMAIL_LIST: undefined }]) {
+    const env = makeEnv(extra);
+    goesTo(await join(env), '/free/');
+    goesTo(await join(env, { website: 'https://spam.example' }), '/free/');
+    goesTo(await get(env, '/signup/'), '/free/');
+    eq(rows(env).length, 0);
+  }
+});
+await t('on hold: people who joined before can still leave, and the numbers page says it is on hold', async () => {
+  const env = makeEnv();
+  await join(env); await join(env, { email: 'other@example.com' });
+  env.EMAIL_LIST = '';
+  goesTo(await post(env, '/signup/remove/', { email: 'parent@example.com' }), '/free/removed/');
+  eq(rows(env).map((r) => r.email).join(), 'other@example.com');
+  ok((await (await get(env, `/stats/${STATS}/`)).text()).includes('On hold: nobody can join now.'), 'numbers page');
+});
+
 /* ---------- leaving ---------- */
 await t('leave: deletes the address, and the page never says whether it was on the list', async () => {
   const env = makeEnv();
@@ -191,7 +210,20 @@ await t('stats: the list file needs the right key', async () => {
 
 /* ---------- the built pages and settings match the Worker ---------- */
 const page = (path) => read('public' + path + 'index.html');
-await t('pages: the box on /free/ sends what the Worker reads', () => {
+const OPEN = /^const EMAIL_LIST = true;/m.test(read('build/config.php'));
+await t('settings: the pages and the Worker agree on whether the list is open', () => {
+  eq(/^\s*"vars":.*"EMAIL_LIST": "open"/m.test(read('wrangler.jsonc')), OPEN, 'wrangler.jsonc');
+});
+if (!OPEN) await t('pages, on hold: no box, button, joining page or privacy text about the list', () => {
+  for (const p of ['/free/', '/about/', '/play/city-builder/']) {
+    const html = page(p);
+    for (const gone of ['/signup/', '#join', 'id="join"', 'email list', 'by email', 'type="email"']) ok(!html.includes(gone), p + ' still has ' + gone);
+  }
+  for (const p of ['/free/joined/', '/free/not-added/']) ok(!existsSync(new URL('public' + p + 'index.html', root)), p + ' is still there');
+  ok(page('/free/').includes('No sign-up') && page('/free/').includes('download data-buy="free-sampler-letter"'), 'the sampler still downloads');
+  ok(page('/about/').includes('id="privacy"') && page('/about/').includes('id="counting"'), 'the rest of the privacy section');
+});
+if (OPEN) await t('pages: the box on /free/ sends what the Worker reads', () => {
   const html = page('/free/');
   ok(html.includes('action="/signup/"') && html.includes('method="post"'), 'form');
   ok(/name="email" type="email" required/.test(html), 'email field');
@@ -201,18 +233,18 @@ await t('pages: the box on /free/ sends what the Worker reads', () => {
   ok(html.includes('No sign-up') && html.includes('download data-buy="free-sampler-letter"'), 'the sampler still downloads without joining');
   ok(html.includes('a few times a year: new free pages, new packs and shop news'), 'the promise');
 });
-await t('pages: thank-you, not added, leave and left exist, are kept out of search and the sitemap', () => {
+await t('pages: leave and left (and, when open, thank-you and not added) exist, are kept out of search and the sitemap', () => {
   const sitemap = read('public/sitemap.xml');
-  for (const p of ['/free/joined/', '/free/not-added/', '/free/remove/', '/free/removed/']) {
+  for (const p of [...(OPEN ? ['/free/joined/', '/free/not-added/'] : []), '/free/remove/', '/free/removed/']) {
     ok(existsSync(new URL('public' + p + 'index.html', root)), p + ' built');
     ok(page(p).includes('content="noindex'), p + ' noindex');
     ok(!sitemap.includes(p), p + ' not in the sitemap');
   }
-  ok(page('/free/joined/').includes('free-sampler-letter.pdf'), 'thank-you page has the downloads');
+  if (OPEN) ok(page('/free/joined/').includes('free-sampler-letter.pdf'), 'thank-you page has the downloads');
   ok(page('/free/remove/').includes('action="/signup/remove/"'), 'leave form');
   ok(read('public/robots.txt').includes('Disallow: /signup/'), 'robots.txt');
 });
-await t('pages: the privacy section explains the list', () => {
+if (OPEN) await t('pages: the privacy section explains the list', () => {
   const about = page('/about/');
   ok(about.includes('id="email-list"') && about.includes('we never share or sell it') && about.includes('href="/free/remove/"'), 'privacy');
   ok(!about.includes('no accounts, forms,'), 'no longer says "no forms"');

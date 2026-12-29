@@ -10,6 +10,10 @@ const SITE_DESC = 'Explore seven illustrated cities, from ancient Egypt and Rome
 const SISTER_URL = 'https://everystonespeaks.com/';
 // Questions address on About, in the footer and in llms.txt. Cloudflare Email Routing forwards it to the owner's Gmail (Dec 6, 2026).
 const HELP_EMAIL = 'help@atlasofcities.org';
+// The free sampler's email list (src/signup.js) is on hold until further notice (owner, Dec 28, 2026): no box on /free/, no
+// button under the City Builder, no line in the privacy section. To bring it back: true here, and "EMAIL_LIST": "open"
+// under "vars" in wrangler.jsonc. /free/remove/ stays up either way, for people who joined before.
+const EMAIL_LIST = false;
 // Our family game (its own repo, good-and-faithful-site). The footer links to it with Every Stone Speaks, as logo cards
 // (owner, Dec 6, 2026: "similar links on atlasofcities" to the ones in that game's footer).
 const GAME_URL = 'https://goodandfaithfulgame.com/';

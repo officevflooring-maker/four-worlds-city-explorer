@@ -1,3 +1,7 @@
+// ON HOLD until further notice (owner, Dec 28, 2026): nobody can join, and nothing new is kept. /signup/ opens /free/.
+// Leaving the list still works. To bring it back: "EMAIL_LIST": "open" under "vars" in wrangler.jsonc, and EMAIL_LIST in
+// build/config.php (the box, the button and the privacy text).
+//
 // The free sampler's email list (since Nov 18, 2026). The owner's choice: sign-ups are kept in the site's own
 // database for now, and an email service is picked before the first email goes out. src/worker.js sends these here:
 //
@@ -63,8 +67,11 @@ async function tooFast(request, env) {
   return !success;
 }
 
+export const listOpen = (env) => env.EMAIL_LIST === 'open';
+
 export async function signup(request, env, what) {
   const remove = what === 'remove';
+  if (!remove && !listOpen(env)) return go(request, '/free/');
   if (request.method !== 'POST') return go(request, remove ? '/free/remove/' : '/free/#join');
   if (!fromHere(request)) return go(request, remove ? '/free/remove/' : '/free/not-added/');
   const f = await form(request);

@@ -99,8 +99,9 @@ $sampleN = count(SHOP_SAMPLER);
 $sampleSize = fn($f) => is_file(PUB . $f) ? ' (' . number_format(filesize(PUB . $f) / 1048576, 1) . ' MB)' : '';
 $sampleLetter = '/assets/free/atlas-of-cities-free-sampler-letter.pdf';
 $sampleA4 = '/assets/free/atlas-of-cities-free-sampler-a4.pdf';
-// the email list's box (src/signup.js): optional, for grown-ups, the promise is signup.js PROMISE
-$joinBox = <<<HTML
+// the email list's box (src/signup.js): optional, for grown-ups, the promise is signup.js PROMISE. Only while EMAIL_LIST is on (config.php)
+$joinHint = EMAIL_LIST ? "\n      " . '<p class="join-hint"><a href="#join">New free pages by email?</a> Join the list (optional).</p>' : '';
+$joinBox = !EMAIL_LIST ? '' : <<<HTML
 <section class="wrap section narrow" id="join" aria-labelledby="join-h">
   <div class="join-box">
     <h2 id="join-h">New free pages by email</h2>
@@ -132,8 +133,7 @@ page('/free/', [
       <p class="lead">{$sampleN} pages from our printables, free: a poster, a calendar page, a maze, and cards to cut out and play with. No sign-up and no email needed.</p>
       <p><a class="btn btn-big" href="{$sampleLetter}" download data-buy="free-sampler-letter">Download · US Letter{$sampleSize($sampleLetter)}</a></p>
       <p><a class="btn btn-quiet" href="{$sampleA4}" download data-buy="free-sampler-a4">Download · A4{$sampleSize($sampleA4)}</a></p>
-      <ul class="shop-trust"><li>Free</li><li>No sign-up</li><li>Print as often as you need</li></ul>
-      <p class="join-hint"><a href="#join">New free pages by email?</a> Join the list (optional).</p>
+      <ul class="shop-trust"><li>Free</li><li>No sign-up</li><li>Print as often as you need</li></ul>{$joinHint}
     </div>
     <div class="shop-top-pic"><img src="/assets/shop/free-fan.webp" width="1100" height="697" alt="Three pages of the free sampler: the Seven Worlds poster between a page of game cards and a maze."></div>
   </div>
@@ -152,12 +152,13 @@ HTML,
 /* ---------- the email list (src/signup.js; owner's choices, Nov 18, 2026) ----------
    Optional: the sampler downloads without it. For grown-ups only (the 18+ tick). The list stays in the site's own
    database until an email service is picked; the About page's privacy section names that service when it is.
-   The promise in these words is signup.js PROMISE: give that a new name if the promise changes. */
+   The promise in these words is signup.js PROMISE: give that a new name if the promise changes.
+   On hold (EMAIL_LIST, config.php): the two pages for joining are not built; the two for leaving stay. */
 $sampleButtons = <<<HTML
 <p><a class="btn btn-big" href="{$sampleLetter}" download data-buy="free-sampler-letter">Download · US Letter{$sampleSize($sampleLetter)}</a></p>
   <p><a class="btn btn-quiet" href="{$sampleA4}" download data-buy="free-sampler-a4">Download · A4{$sampleSize($sampleA4)}</a></p>
 HTML;
-page('/free/joined/', [
+if (EMAIL_LIST) page('/free/joined/', [
   'title' => "You're on the email list",
   'desc' => h('Thank you for joining the email list of The Atlas of Cities. Your free sampler of pages to print is here.'),
   'class' => 'shop-free join-page',
@@ -175,7 +176,7 @@ page('/free/joined/', [
 </section>
 HTML,
 ]);
-page('/free/not-added/', [
+if (EMAIL_LIST) page('/free/not-added/', [
   'title' => 'Email not added: please check it',
   'desc' => h('Your email address was not added to the list of The Atlas of Cities. Please check it and try again.'),
   'class' => 'join-page',
