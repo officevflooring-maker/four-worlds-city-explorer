@@ -442,7 +442,7 @@ $cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, the
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
-  ['Is the city builder free?', 'Yes. It is free to play, with no ads.'],
+  ['Is the city builder free?', 'Yes. It is free to play, with no ads from other companies. The small row from our own shop is for grown-ups.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. People walk around your city and cars drive on its roads. Your city can have 36, 64 or 100 squares."],
   ['Can I see my city at night?', 'Yes. Press the moon on the map. The sky turns dark, windows and street lights light up, and the cars turn on their headlights. A picture you save then shows your city at night, too.'],
@@ -451,6 +451,7 @@ $cbFaq = [
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. The Share to Google Classroom button below puts the game in your class, and each challenge has a link and a QR code of its own. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $classBand = class_band();
+$cbShop = shop_builder_row();
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
 $cbFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $cbFaq)];
@@ -590,6 +591,7 @@ page('/play/city-builder/', [
   {$classBand}
   <p><a href="/teachers/city-builder-challenges/">{$chalCount} challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
 </section>
+{$cbShop}
 <section class="wrap section" aria-labelledby="cbfaq-h">
   <h2 id="cbfaq-h">Questions about the city builder</h2>
   {$cbFaqH}

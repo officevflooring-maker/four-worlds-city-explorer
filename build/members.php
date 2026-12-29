@@ -148,6 +148,7 @@ function members_marks($path, $body) {
 }
 // On the page of a pack, right under its Buy button: the membership has this one too, and all the others (Dec 25, 2026). These pages are for
 // grown-ups who are buying; the guides and games that students open in class don't get it (the site promises no ads there).
+// The City Builder has one quiet line about it in its row for grown-ups (owner, Dec 28, 2026; shop_builder_row() in shop.php).
 function members_or($path, $body) {
   if (!members_open() || !preg_match('~^/([a-z-]+)/$~', $path, $m)) return $body;
   $o = members_offer();

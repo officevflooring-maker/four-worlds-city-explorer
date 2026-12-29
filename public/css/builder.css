@@ -552,6 +552,19 @@ html.b-locked { overflow: hidden; }
 ::view-transition { pointer-events: none; }
 @media print { .bt-glow, .b-dark { display: none; } }
 
+/* The row for grown-ups after "For your class": two games on paper, the membership in one line, the free sampler */
+.cb-member { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.1rem 0 0; }
+.cb-member .btn, .cb-free .btn-quiet { background: var(--paper); }
+.cb-free { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 1.4rem; margin-top: 1.4rem; padding: 1.1rem 1.4rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.cb-free img { width: 100%; height: auto; }
+.cb-free h3 { margin: 0; font-size: 1.25rem; }
+.cb-free p { margin: .3rem 0 0; }
+.cb-free .cb-free-go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+@media (max-width: 640px) {
+  .cb-free { grid-template-columns: 1fr; gap: .8rem; padding: 1rem 1.1rem 1.2rem; }
+  .cb-free img { max-width: 220px; }
+}
+
 /* Printed: one page to hand in, with the city, the needs it meets and three questions */
 @media print {
   .builder-page .crumbs, .builder-head, .b-bar, .b-palette, .b-actions, .b-info, .b-hint, .b-zoom, .b-mybtn, .b-nightbtn, .b-mine, .b-chal, .chal-pic, .chal-more, .chal-stop, .city-signs, .need-bar, .b-done, .builder-page main > .section, .builder-page .setting-note { display: none !important; }
