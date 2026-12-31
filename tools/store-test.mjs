@@ -316,6 +316,27 @@ await t('download page: an Every Stone Speaks order carries that site\'s name', 
   const html = await (await get(env, `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`)).text();
   ok(html.includes('Every Stone Speaks · Your downloads'), 'brand'); ok(html.includes('everystonespeaks.com'), 'home link');
 });
+await t('download page: the escape night kit opens its screen in the browser, and saves it too', async () => {
+  const slug = 'esp-escape-night', name = 'before-the-water-returns.html';
+  eq(CATALOG[slug].price, 1499, 'price'); eq(CATALOG[slug].page, 'https://everystonespeaks.com/youth/escape-night/', 'page');
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC });
+  const rows = [...JSON.parse(files('esp-escape-night-guide', 'Your guide')), { name: 'The screen', note: 'For the TV', screen: [name, 21] }];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Before the Water Returns', JSON.stringify(rows));
+  await env.FILES.put('f:' + name, '<!doctype html>a river');
+  await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk2', slug));
+  const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`;
+  const html = await (await get(env, home)).text();
+  ok(html.includes('Your kit is here, with the pages to print in two paper sizes'), 'words for a kit');
+  ok(html.includes(`href="${name}" target="_blank">Open it`) && html.includes(`href="${name}?save" download>Save it`) && html.includes('esp-escape-night-guide-a4.pdf'), 'its buttons');
+  ok(html.includes('for your own family, class or church'), 'who may use it');
+  const open = await get(env, home + name);
+  eq(open.headers.get('Content-Type'), 'text/html; charset=utf-8', 'type'); eq(open.headers.get('Content-Disposition'), null, 'opens');
+  ok(open.headers.get('Content-Security-Policy').startsWith("default-src 'none'; script-src 'unsafe-inline'"), 'its own rules');
+  eq(await open.text(), '<!doctype html>a river', 'the screen');
+  eq((await get(env, home + name + '?save')).headers.get('Content-Disposition'), `attachment; filename="${name}"`, 'saves');
+  eq((await get(env, home + 'other.html')).status, 404, 'another name');
+  eq((await get(env, `/dl/${'Q'.repeat(32)}/${name}`)).status, 404, 'without an order');
+});
 await t('download page: the packs sold on Etsy still open as before', async () => {
   const env = makeEnv();
   env.DB.raw.prepare('INSERT INTO packs (token, slug, title, files) VALUES (?, ?, ?, ?)').run('P'.repeat(32), 'bundle', 'Everything Bundle', files('trivia', 'Atlas Trivia'));

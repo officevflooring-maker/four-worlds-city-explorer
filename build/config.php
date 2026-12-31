@@ -87,6 +87,9 @@ const STORE_ALSO = [
   'esp-verses'  => ['name' => 'Memory Verse Pack', 'line' => 'Twelve memory verses as posters and cards, ready to print.', 'price' => '$3.99', 'etsy' => '4613076255', 'page' => '/printables/#esp-verses'],
   'esp-advent'  => ['name' => 'The Advent Walk', 'line' => 'All 25 Advent days as cards to print, with an Advent chart.', 'price' => '$3.99', 'etsy' => '4613093078', 'page' => '/advent/'],
   'esp-easter'  => ['name' => 'The Easter Walk', 'line' => 'All 8 days of Holy Week as cards to print, with a Holy Week chart.', 'price' => '$3.99', 'free' => true, 'page' => '/easter/'],
+  // A kit for a whole youth group (Dec 31, 2026, atlas-products esp-escape-night): three PDFs and a screen for the TV. Not on Etsy, not in the
+  // membership and in no pack.
+  'esp-escape-night' => ['name' => 'Before the Water Returns: a Bible escape night', 'line' => 'A Bible escape room for a whole youth group: pages to print, a screen for the TV, and the talk.', 'price' => '$14.99', 'page' => '/youth/escape-night/'],
 ];
 // Google Search Console verification code (meta tag on the home page). Empty: the domain is verified as a Domain
 // property by a TXT record in Cloudflare's DNS, which needs no tag.

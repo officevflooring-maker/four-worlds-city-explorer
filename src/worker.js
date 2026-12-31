@@ -8,7 +8,8 @@
 //   /dl/TOKEN/  a buyer's download page, and /dl/TOKEN/file.pdf the files. TOKEN is a pack's (the "Your downloads"
 //               PDF that a pack sold on Etsy delivers holds this link; packs table) or an order's from our Stripe
 //               store (orders table, made by src/store.js). The files are in the FILES store; atlas-products
-//               packs.sh uploads them with PUT /dl/_put/file.pdf and the admin key. For the City Founder's Kit it is
+//               packs.sh uploads them with PUT /dl/_put/file.pdf and the admin key. A file ending in .html is a
+//               page for a TV: it opens in the browser, and with ?save it is saved. For the City Founder's Kit it is
 //               the page that makes the buyer's PDFs (kitPage below).
 //   /buy/SLUG/, /thanks/, /stripe-webhook   the Stripe store: see src/store.js.
 //   /signup/, /signup/remove/   the free sampler's email list (on hold, Dec 28, 2026): see src/signup.js. The owner downloads the list
@@ -150,8 +151,8 @@ ${table(pages, 'path', 'n', 'Page')}
 /* ---------- downloads: a pack's page (sold on Etsy) or an order's page (our Stripe store) ---------- */
 const mb = (bytes) => (bytes / 1048576).toFixed(1) + ' MB';
 const SITES = {
-  atlas: { name: 'The Atlas of Cities', home: 'https://atlasofcities.org/', line: 'seven illustrated cities, free games and lessons.' },
-  esp: { name: 'Every Stone Speaks', home: 'https://everystonespeaks.com/', line: 'free Bible lessons for kids, in pictures.' },
+  atlas: { name: 'The Atlas of Cities', home: 'https://atlasofcities.org/', line: 'seven illustrated cities, free games and lessons.', use: 'your own home or one classroom' },
+  esp: { name: 'Every Stone Speaks', home: 'https://everystonespeaks.com/', line: 'free Bible lessons for kids, in pictures.', use: 'your own family, class or church' },
 };
 async function pack(env, token) {
   if (!/^[A-Za-z0-9]{20,64}$/.test(token)) return null;
@@ -166,10 +167,14 @@ async function pack(env, token) {
   return row;
 }
 // files: [{name: "City Builders", note: "A card game", letter: ["city-builders-letter.pdf", bytes], a4: [...]}]
+// A kit can also hold a screen, one web page that runs on the buyer's TV: {name, note, screen: ["before-the-water-returns.html", bytes]}
+const SCREEN_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 function packPage(p, isNew) {
   const site = SITES[p.site] || SITES.atlas;
   const link = (f, label) => f ? `<a class="dl" href="${esc(f[0])}" download>${label} <span>${mb(f[1])}</span></a>` : '';
-  const rows = p.files.map((f) => `<li><div><b>${esc(f.name)}</b><span class="what">${esc(f.note || '')}</span></div><div class="links">${link(f.letter, 'US Letter')}${link(f.a4, 'A4')}</div></li>`).join('');
+  const play = (f) => f ? `<a class="dl" href="${esc(f[0])}" target="_blank">Open it</a><a class="dl quiet" href="${esc(f[0])}?save" download>Save it <span>${mb(f[1])}</span></a>` : '';
+  const rows = p.files.map((f) => `<li><div><b>${esc(f.name)}</b><span class="what">${esc(f.note || '')}</span></div><div class="links">${link(f.letter, 'US Letter')}${link(f.a4, 'A4')}${play(f.screen)}</div></li>`).join('');
+  const lead = p.files.some((f) => f.screen) ? 'Your kit is here, with the pages to print' : (p.order ? 'Your printables are here' : 'Thank you for buying! Every printable is here');
   const help = p.order
     ? 'Something not working, or lost this page? Write to the support address on your payment receipt, and we will put it right.'
     : 'Something not working? Send us a message through the shop you bought from, and we will put it right.';
@@ -185,9 +190,9 @@ function packPage(p, isNew) {
   } else if (!p.files.length) {
     main = '<p>Your files are being prepared. Please reload this page in a little while.</p>';
   } else {
-    main = `<p>${p.order ? 'Your printables are here' : 'Thank you for buying! Every printable is here'} in two paper sizes. Choose <b>US Letter</b> in the United States and Canada, and <b>A4</b> almost everywhere else. Bookmark this page: you can come back and download again whenever you like.</p>
+    main = `<p>${lead} in two paper sizes. Choose <b>US Letter</b> in the United States and Canada, and <b>A4</b> almost everywhere else. Bookmark this page: you can come back and download again whenever you like.</p>
 <ul>${rows}</ul>
-<p class="tips">Print at 100% or "actual size". The files are for your own home or one classroom, so please don't share them or this page's address.</p>`;
+<p class="tips">Print at 100% or "actual size". The files are for ${site.use}, so please don't share them or this page's address.</p>`;
   }
   return html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(p.title)}: your downloads | ${esc(site.name)}</title><style>
@@ -200,6 +205,7 @@ li b { display: block; font-size: 1.05rem; } .what { color: #5c6577; font-size: 
 .links { display: flex; gap: .5rem; flex-wrap: wrap; }
 .dl { display: inline-block; background: #23396b; color: #fff; text-decoration: none; font-weight: 700; padding: .65rem 1rem; border-radius: 999px; min-height: 24px; }
 .dl span { font-weight: 400; opacity: .85; font-size: .88rem; } .dl:hover, .dl:focus { background: #142039; }
+.dl.quiet { background: #fff; color: #23396b; box-shadow: inset 0 0 0 2px #23396b; } .dl.quiet:hover, .dl.quiet:focus { background: #e8ecf5; }
 .tips { color: #3a4353; font-size: .95rem; } a { color: #23396b; }
 .new { background: #e9f3e6; border: 1px solid #b9d7b0; border-radius: 12px; padding: .8rem 1rem; }
 .test { background: #fff3cd; border: 1px solid #e6cf7a; border-radius: 12px; padding: .8rem 1rem; font-weight: 700; }
@@ -240,7 +246,7 @@ async function downloads(request, env, ctx, parts) {
     const hash = await setting(env, 'admin_key_sha256');
     if (!hash || (await sha256(request.headers.get('X-Key') || '')) !== hash) return text('Not found', 404);
     const name = parts[1] || '';
-    if (!/^[a-z0-9-]{1,80}\.pdf$/.test(name) || !request.body) return text('Bad file name', 400);
+    if (!/^[a-z0-9-]{1,80}\.(pdf|html)$/.test(name) || !request.body) return text('Bad file name', 400);
     await env.FILES.put('f:' + name, request.body);
     return text('stored ' + name + '\n');
   }
@@ -250,10 +256,14 @@ async function downloads(request, env, ctx, parts) {
   if (parts.length === 1) return Response.redirect(new URL(`/dl/${parts[0]}/`, request.url).toString(), 301);
   const file = parts[1];
   if (p.kit) return await kitPage(request, env, p, parts[0], file);
-  if (file === '') return packPage(p, new URL(request.url).searchParams.has('new'));
-  const entry = p.files.flatMap((f) => [f.letter, f.a4]).find((f) => f && f[0] === file);
+  const ask = new URL(request.url).searchParams;
+  if (file === '') return packPage(p, ask.has('new'));
+  const entry = p.files.flatMap((f) => [f.letter, f.a4, f.screen]).find((f) => f && f[0] === file);
   if (!entry) return text('Not found', 404);
-  const headers = { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${file}"`, 'Content-Length': String(entry[1]), ...PRIVATE };
+  const screen = file.endsWith('.html');
+  const headers = { 'Content-Type': screen ? 'text/html; charset=utf-8' : 'application/pdf', 'Content-Length': String(entry[1]), ...PRIVATE };
+  if (screen) headers['Content-Security-Policy'] = SCREEN_CSP;
+  if (!screen || ask.has('save')) headers['Content-Disposition'] = `attachment; filename="${file}"`;
   if (request.method === 'HEAD') return new Response(null, { headers });
   const body = await env.FILES.get('f:' + file, { type: 'stream' });
   if (!body) return text('This file is not ready yet. Please try again in a little while.', 503);
