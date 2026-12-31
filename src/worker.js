@@ -149,7 +149,7 @@ ${table(pages, 'path', 'n', 'Page')}
 }
 
 /* ---------- downloads: a pack's page (sold on Etsy) or an order's page (our Stripe store) ---------- */
-const mb = (bytes) => (bytes / 1048576).toFixed(1) + ' MB';
+const mb = (bytes) => bytes < 1e5 ? Math.ceil(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB';
 const SITES = {
   atlas: { name: 'The Atlas of Cities', home: 'https://atlasofcities.org/', line: 'seven illustrated cities, free games and lessons.', use: 'your own home or one classroom' },
   esp: { name: 'Every Stone Speaks', home: 'https://everystonespeaks.com/', line: 'free Bible lessons for kids, in pictures.', use: 'your own family, class or church' },
@@ -267,7 +267,8 @@ async function downloads(request, env, ctx, parts) {
   if (!entry) return text('Not found', 404);
   const screen = file.endsWith('.html');
   const headers = { 'Content-Type': screen ? 'text/html; charset=utf-8' : 'application/pdf', 'Content-Length': String(entry[1]), ...PRIVATE };
-  if (screen) headers['Content-Security-Policy'] = SCREEN_CSP;
+  // no-transform: otherwise Cloudflare writes its visitor script into the page, also into the copy the buyer saves
+  if (screen) { headers['Content-Security-Policy'] = SCREEN_CSP; headers['Cache-Control'] += ', no-transform'; }
   if (!screen || ask.has('save')) headers['Content-Disposition'] = `attachment; filename="${file}"`;
   if (request.method === 'HEAD') return new Response(null, { headers });
   const body = await env.FILES.get('f:' + file, { type: 'stream' });

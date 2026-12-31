@@ -332,7 +332,8 @@ await t('download page: the escape night kit opens its screen in the browser, an
   const open = await get(env, home + name);
   eq(open.headers.get('Content-Type'), 'text/html; charset=utf-8', 'type'); eq(open.headers.get('Content-Disposition'), null, 'opens');
   ok(open.headers.get('Content-Security-Policy').startsWith("default-src 'none'; script-src 'unsafe-inline'"), 'its own rules');
-  eq(await open.text(), '<!doctype html>a river', 'the screen');
+  eq(await open.text(), '<!doctype html>a river', 'the screen'); eq(open.headers.get('Cache-Control'), 'private, no-store, no-transform', 'nothing may be added to it');
+  ok(html.includes('1 KB') && !html.includes('0.0 MB'), 'the size of a small file');
   eq((await get(env, home + name + '?save')).headers.get('Content-Disposition'), `attachment; filename="${name}"`, 'saves');
   eq((await get(env, home + 'other.html')).status, 404, 'another name');
   eq((await get(env, `/dl/${'Q'.repeat(32)}/${name}`)).status, 404, 'without an order');
