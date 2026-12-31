@@ -3,17 +3,8 @@
 // /trivia/ (a family quiz game), /wordwall/ (classroom vocabulary), /calendar/ (a 2027 wall calendar), /playset/ (a play
 // mat with stand-up buildings), /activity/ (an activity book), /storybook/ (the stories of /stories/ as a picture book)
 // and /story-starters/ (writing prompts). Each is a PDF made in the atlas-products project from this site's own
-// places, words and stories, so they cover every world on the site. Prices and checkout links are in config.php (SHOP).
-
-$SHOP_INFO += [
-  'trivia' => ['Atlas Trivia', '/trivia/', 'A family quiz game to print', '189 questions at three levels, so children and grown-ups play together.', '/assets/shop/trivia-fan.webp', 1100, 697],
-  'wordwall' => ['Atlas Word Wall', '/wordwall/', 'Classroom vocabulary to print', '168 big word cards, a banner for every world and a glossary of 775 words.', '/assets/shop/wordwall-fan.webp', 1100, 697],
-  'calendar' => ['2027 Calendar', '/calendar/', 'A wall calendar to print', 'A landmark from a different world every month, with room to write.', '/assets/shop/calendar-fan.webp', 1100, 697],
-  'playset' => ['Build-a-City Play Set', '/playset/', 'A play set to print', 'A big play mat and 109 stand-up buildings, people and vehicles.', '/assets/shop/playset-fan.webp', 1100, 697],
-  'activity' => ['Activity Book', '/activity/', 'An activity book to print', 'A crossword, a maze, a word scramble and a puzzle for every world.', '/assets/shop/activity-fan.webp', 1100, 697],
-  'storybook' => ['Storybook', '/storybook/', 'A picture book to print', 'Seven stories, one from every world, with 63 full-page paintings to read aloud.', '/assets/shop/storybook-fan.webp', 1100, 697],
-  'story-starters' => ['Story Starters', '/story-starters/', 'Writing prompts to print', '70 picture cards that start a story, a poem or a news report, ten from every world.', '/assets/shop/story-starters-fan.webp', 1100, 697],
-];
+// places, words and stories, so they cover every world on the site. Prices and checkout links are in config.php
+// (SHOP); names, pictures and lines are in shop.php ($SHOP_INFO).
 
 /* ---------- Atlas Trivia ---------- */
 shop_page('trivia', [
@@ -300,9 +291,9 @@ shop_page('storybook', [
 
 /* ---------- Story Starters ---------- */
 shop_page('story-starters', [
-  'title' => 'Story Starters: 70 picture writing prompts to print',
-  'desc' => 'Printable writing prompts for grades 2 to 6: 70 picture cards, ten from each of seven worlds, in eleven kinds of writing, with a story planner and a writing page.',
-  'tag' => 'Print at home · For teachers and homeschool',
+  'title' => 'Story Starters: 70 free picture writing prompts',
+  'desc' => 'Free printable writing prompts for grades 2 to 6: 70 picture cards from seven worlds, in eleven kinds of writing, with a story planner. A PDF, no sign-up.',
+  'tag' => 'Free · For teachers and homeschool',
   'lead' => 'Stuck for something to write about? Pick a card. Each shows a place, a few lines about it and a prompt: a news report on the day the Great Pyramid got its last stone, a diary from a home on the Moon, or a poem by a Roman lighthouse keeper on a stormy night.',
   'facts' => ['Grades 2 to 6', '70 prompt cards', '11 kinds of writing', 'PDF in Letter and A4'],
   'perfect' => ['writing centers', 'journals', 'homeschool', 'early finishers'],
@@ -339,6 +330,6 @@ shop_page('story-starters', [
     . shop_faq([
       ['What grades is it for?', 'Grades 2 to 6. Younger writers can draw first and write a sentence or two; older ones can turn a card into a whole story or report.'],
       ['Does it go with the Classroom Pack?', 'Yes. Every place on the cards has a fact card in the <a href="/classroom-pack/">Classroom Pack</a>, so students can look things up as they write.'],
-      ['Can I copy it for my students?', 'Yes, as many copies as your class needs. One purchase is for one teacher\'s classroom or one home; please don\'t share the file online.'],
+      ['Is it really free?', 'Yes, all 10 pages, with no sign-up. Copy it for your whole class. To share it with another teacher, please send them to this page.'],
     ]) . '</section>',
 ]);

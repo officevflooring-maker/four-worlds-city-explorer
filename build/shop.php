@@ -13,21 +13,68 @@ $SHOP_INFO = [
   'classroom-pack' => ['Classroom Pack', '/classroom-pack/', 'A teaching pack to print', 'Fact cards, worksheets with answer keys and discussion cards, in one file.', '/assets/shop/classroom-pack-pages.webp', 1100, 697],
   'posters' => ['Poster Set', '/posters/', 'Posters to print', 'Every world, its places and the ten things every city needs, for your wall.', '/assets/shop/posters-fan.webp', 1100, 697],
   // the two packs (build/packs.php): several printables in one purchase
-  'bundle' => ['Everything Bundle', '/bundle/', 'All 15 printables in one pack', 'Every game, book, classroom pack, poster and calendar in the shop, in one purchase.', '/assets/shop/bundle-fan.webp', 1100, 697],
+  'bundle' => ['Everything Bundle', '/bundle/', 'All 13 printables in one pack', 'Every game, book, classroom pack, poster and calendar in the shop, in one purchase.', '/assets/shop/bundle-fan.webp', 1100, 697],
+  'game-night' => ['Family Game Night Pack', '/game-night/', 'Six games to print', 'A board game, two card games, a quiz, bingo and a memory game: six evenings around the table.', '/assets/shop/game-night-fan.webp', 1100, 697],
+  'classroom-set' => ['Classroom Set', '/classroom-set/', 'Five classroom packs in one', 'Fact cards, worksheets, a word wall, bingo for 30, puzzles and posters for a unit on how cities work.', '/assets/shop/classroom-set-fan.webp', 1100, 697],
   'holiday-pack' => ['Family Holiday Pack', '/holiday-pack/', 'Five games, a storybook and a calendar', 'A gift to print: five family games, the Storybook and the 2027 Calendar in one pack.', '/assets/shop/holiday-pack-fan.webp', 1100, 697],
+  // the games (their pages are in build/games.php) and the other printables (build/printables.php)
+  'journey' => ['Journey Through the Worlds', '/journey/', 'A board game to print', 'Race through every world, ride shortcuts and answer questions about the places you pass.', '/assets/shop/journey-fan.webp', 1100, 697],
+  'bingo' => ['City Bingo', '/bingo/', 'Picture bingo for a class', 'Read a clue, find the place, cover it. 30 different cards, so a whole class can play.', '/assets/shop/bingo-fan.webp', 1100, 697],
+  'planners' => ['City Planners', '/planners/', 'A drawing game to print', 'Draw a city where every home is close to what people need.', '/assets/shop/planners-fan.webp', 1100, 697],
+  'memory' => ['City Memory Match', '/memory/', 'A memory game to print', 'Turn over two cards and find the pair: 84 picture cards of places from seven worlds.', '/assets/shop/memory-fan.webp', 1100, 697],
+  'dominoes' => ['City Dominoes', '/dominoes/', 'Dominoes to print', 'Two sets of picture dominoes in which the seven worlds take the place of the dots.', '/assets/shop/dominoes-fan.webp', 1100, 697],
+  'trivia' => ['Atlas Trivia', '/trivia/', 'A family quiz game to print', '189 questions at three levels, so children and grown-ups play together.', '/assets/shop/trivia-fan.webp', 1100, 697],
+  'wordwall' => ['Atlas Word Wall', '/wordwall/', 'Classroom vocabulary to print', '168 big word cards, a banner for every world and a glossary of 775 words.', '/assets/shop/wordwall-fan.webp', 1100, 697],
+  'calendar' => ['2027 Calendar', '/calendar/', 'A wall calendar to print', 'A landmark from a different world every month, with room to write.', '/assets/shop/calendar-fan.webp', 1100, 697],
+  'playset' => ['Build-a-City Play Set', '/playset/', 'A play set to print', 'A big play mat and 109 stand-up buildings, people and vehicles.', '/assets/shop/playset-fan.webp', 1100, 697],
+  'activity' => ['Activity Book', '/activity/', 'An activity book to print', 'A crossword, a maze, a word scramble and a puzzle for every world.', '/assets/shop/activity-fan.webp', 1100, 697],
+  'storybook' => ['Storybook', '/storybook/', 'A picture book to print', 'Seven stories, one from every world, with 63 full-page paintings to read aloud.', '/assets/shop/storybook-fan.webp', 1100, 697],
+  'story-starters' => ['Story Starters', '/story-starters/', 'Writing prompts to print', '70 picture cards that start a story, a poem or a news report, ten from every world.', '/assets/shop/story-starters-fan.webp', 1100, 697],
 ];
 
 // Packs: what is in each (the order they are listed in on the pack's page).
 const SHOP_PACKS = [
-  'bundle' => ['city-builders', 'journey', 'trivia', 'bingo', 'planners', 'memory', 'dominoes', 'playset', 'activity', 'storybook', 'story-starters', 'classroom-pack', 'wordwall', 'posters', 'calendar'],
+  'bundle' => ['city-builders', 'journey', 'trivia', 'bingo', 'planners', 'memory', 'playset', 'activity', 'storybook', 'classroom-pack', 'wordwall', 'posters', 'calendar'],
+  'game-night' => ['journey', 'city-builders', 'trivia', 'bingo', 'planners', 'memory'],
+  'classroom-set' => ['classroom-pack', 'wordwall', 'bingo', 'activity', 'posters'],
   'holiday-pack' => ['city-builders', 'journey', 'trivia', 'memory', 'dominoes', 'storybook', 'calendar'],
 ];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
-  'trivia' => 'nine question cards', 'story-starters' => 'ten writing prompts', 'wordwall' => 'four word cards', 'classroom-pack' => 'six fact cards',
-  'memory' => 'twelve picture cards', 'dominoes' => 'ten dominoes',
+  'trivia' => 'nine question cards', 'storybook' => 'a picture-book page', 'wordwall' => 'four word cards', 'classroom-pack' => 'six fact cards',
+  'memory' => 'twelve picture cards', 'playset' => 'six stand-up buildings',
 ];
+// What comes next after a free printable: a pack and a product that fit it (shown at the end of its page).
+const SHOP_FREE_NEXT = [
+  'dominoes' => ['More for the family table', 'If the dominoes were a hit, these are the next ones to print.', ['game-night', 'playset']],
+  'story-starters' => ['More for your classroom', 'The places on the cards have fact cards, words for the wall and stories to read aloud.', ['classroom-set', 'storybook']],
+];
+// "More from the shop" at the end of each product page: four things that go with it, never the whole shop (that is /shop/).
+// Packs a product is part of have their own place on its page ("Save with a pack"), so they aren't in its list.
+const SHOP_MORE = [
+  'bundle' => ['game-night', 'classroom-set', 'dominoes', 'story-starters'],
+  'game-night' => ['playset', 'storybook', 'activity', 'classroom-set'],
+  'classroom-set' => ['storybook', 'playset', 'calendar', 'game-night'],
+  'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
+  'journey' => ['trivia', 'city-builders', 'playset', 'memory'],
+  'city-builders' => ['planners', 'trivia', 'journey', 'playset'],
+  'trivia' => ['journey', 'bingo', 'city-builders', 'storybook'],
+  'bingo' => ['trivia', 'memory', 'activity', 'classroom-pack'],
+  'planners' => ['city-builders', 'playset', 'journey', 'activity'],
+  'memory' => ['playset', 'journey', 'storybook', 'dominoes'],
+  'playset' => ['memory', 'activity', 'storybook', 'planners'],
+  'activity' => ['playset', 'storybook', 'memory', 'bingo'],
+  'storybook' => ['playset', 'activity', 'posters', 'memory'],
+  'classroom-pack' => ['wordwall', 'activity', 'bingo', 'story-starters'],
+  'wordwall' => ['classroom-pack', 'posters', 'bingo', 'story-starters'],
+  'posters' => ['calendar', 'wordwall', 'playset', 'storybook'],
+  'calendar' => ['posters', 'storybook', 'activity', 'playset'],
+  'dominoes' => ['memory', 'journey', 'activity', 'storybook'],
+  'story-starters' => ['wordwall', 'classroom-pack', 'activity', 'posters'],
+];
+// The facts line of every product page (players, ages, time), for the packs' pages. shop_page() fills it.
+$SHOP_FACTS = [];
 
 // A typo in config.php stops the build rather than a checkout.
 if (!in_array(SHOP_VIA, ['etsy', 'stripe'], true)) { fwrite(STDERR, "config.php: SHOP_VIA must be 'etsy' or 'stripe'.\n"); exit(1); }
@@ -48,8 +95,13 @@ function shop_etsy() { return SHOP_VIA === 'etsy'; }
 // A product the owner took off sale for now ('paused' in config.php): no link, no card in the shop, search or sitemap.
 function shop_paused($slug) { return !empty(SHOP[$slug]['paused']); }
 function shop_hidden_url($url) { global $SHOP_INFO; foreach ($SHOP_INFO as $s => $i) if ($i[1] === $url && shop_paused($s)) return true; return false; }
+// A product that is free now ('free' in config.php): its page has download buttons in place of a Buy button.
+function shop_free($slug) { return !empty(SHOP[$slug]['free']); }
+function shop_free_file($slug, $size) { return "/assets/free/$slug-$size.pdf"; }
 function shop_link($slug) {
+  global $SHOP_INFO;
   if (shop_paused($slug)) return '';
+  if (shop_free($slug)) return $SHOP_INFO[$slug][1];
   if (shop_etsy()) return empty(SHOP[$slug]['etsy']) ? '' : 'https://www.etsy.com/listing/' . SHOP[$slug]['etsy'];
   return "/buy/$slug/";
 }
@@ -57,7 +109,7 @@ function shop_price($slug) { return h(shop_etsy() ? (SHOP[$slug]['etsy_price'] ?
 function shop_open($slug) { return shop_link($slug) !== ''; }
 // pay what you want works only in our own store: on Etsy the price is fixed
 function shop_from($slug) { return !shop_etsy() && !empty(SHOP[$slug]['from']); }
-function shop_terms($slug) { return shop_from($slug) ? 'pay what you want, from ' . shop_price($slug) : shop_price($slug) . ', one time'; }
+function shop_terms($slug) { return shop_free($slug) ? 'free' : (shop_from($slug) ? 'pay what you want, from ' . shop_price($slug) : shop_price($slug) . ', one time'); }
 // The words for where buying happens, used wherever a page talks about paying.
 function shop_where() { return shop_etsy() ? 'on Etsy, in our shop ' . ETSY_NAME : "on our secure checkout, run by Stripe"; }
 
@@ -68,7 +120,16 @@ function shop_buy($slug) {
   if (shop_paused($slug)) return '<p class="shop-soon">Not for sale right now</p>'
     . (empty(SHOP[$slug]['open']) ? '' : '<p class="small shop-note">Already bought it? <a href="' . h(SHOP[$slug]['open']) . '">Open Life RPG</a></p>');
   if (!shop_open($slug)) return '<p class="shop-soon">Coming soon · ' . shop_terms($slug) . '</p>';
-  $name = h($SHOP_INFO[$slug][0]);
+  if (shop_free($slug)) {
+    $out = '';
+    foreach (['letter' => ['btn btn-big', 'US Letter'], 'a4' => ['btn btn-quiet', 'A4']] as $size => [$class, $paper]) {
+      $f = shop_free_file($slug, $size);
+      if (!is_file(PUB . $f)) { fwrite(STDERR, "shop: $slug is free, but public$f is missing (atlas-products: bash packs.sh)\n"); exit(1); }
+      $out .= "<p><a class=\"$class\" href=\"$f\" download data-buy=\"free-$slug-$size\">Download free · $paper (" . number_format(filesize(PUB . $f) / 1048576, 1) . ' MB)</a></p>';
+    }
+    return $out . '<p class="small shop-note">No sign-up, no email. Yours to print for your home or classroom.</p>';
+  }
+  $name = ['bundle' => 'the bundle', 'classroom-set' => 'the set'][$slug] ?? (isset(SHOP_PACKS[$slug]) ? 'the pack' : h($SHOP_INFO[$slug][0]));   // a pack's own name is too long for a button on a phone
   $price = (shop_from($slug) ? 'from ' : '') . shop_price($slug);
   $more = $slug === 'life-rpg' && !empty(SHOP[$slug]['open']) ? ' Already bought it? <a href="' . h(SHOP[$slug]['open']) . '">Open Life RPG</a>' : '';
   $note = shop_etsy() ? 'Opens our Etsy shop, ' . ETSY_NAME . '.' : 'Opens our secure checkout, run by Stripe.';
@@ -78,10 +139,10 @@ function shop_buy($slug) {
 }
 // A product with a page in the free sampler says so under its Buy button.
 function shop_sample($slug) {
-  return isset(SHOP_SAMPLER[$slug]) ? '<p class="small shop-sample"><a href="/free/">Try a page first</a>: the free sampler has ' . h(SHOP_SAMPLER[$slug]) . ' from it.</p>' : '';
+  return isset(SHOP_SAMPLER[$slug]) && !shop_free($slug) ? '<p class="small shop-sample"><a href="/free/">Try a page first</a>: the free sampler has ' . h(SHOP_SAMPLER[$slug]) . ' from it.</p>' : '';
 }
 // What a list of products costs when bought one by one, as a number.
-function shop_total($slugs) { return array_sum(array_map(fn($s) => (float) ltrim(html_entity_decode(shop_price($s)), '$'), $slugs)); }
+function shop_total($slugs) { return array_sum(array_map(fn($s) => shop_free($s) ? 0 : (float) ltrim(html_entity_decode(shop_price($s)), '$'), $slugs)); }
 // The packs a product is part of (only the ones on sale).
 function shop_packs_in($slug) { return array_values(array_filter(array_keys(SHOP_PACKS), fn($p) => in_array($slug, SHOP_PACKS[$p], true) && shop_open($p))); }
 function shop_packs_for($slug) {
@@ -105,12 +166,12 @@ function shop_promo_for($path) {
     $pick = $pairs[crc32($path) % count($pairs)];
   }
   elseif (preg_match('~^/stories/~', $path)) $pick = ['storybook', 'story-starters'];
-  elseif (preg_match('~^/tours/~', $path)) $pick = ['journey', 'trivia'];
-  elseif (str_starts_with($path, '/teachers/homeschool/')) $pick = ['bundle', 'classroom-pack', 'wordwall'];
+  elseif (preg_match('~^/tours/~', $path)) $pick = ['game-night', 'storybook'];
+  elseif (str_starts_with($path, '/teachers/homeschool/')) $pick = ['classroom-set', 'bundle', 'classroom-pack'];
   elseif ($path === '/teachers/') $pick = null;   // the Teachers page has its own shop band
-  elseif ($path === '/teachers/worksheets/') $pick = ['classroom-pack', 'activity'];
+  elseif ($path === '/teachers/worksheets/') $pick = ['classroom-set', 'activity'];
   elseif (preg_match('~^/teachers/worksheets/~', $path)) $pick = null;   // a worksheet prints its whole page
-  elseif ($path === '/teachers/glossary/') $pick = ['wordwall', 'classroom-pack'];
+  elseif ($path === '/teachers/glossary/') $pick = ['wordwall', 'classroom-set'];
   elseif ($path === '/teachers/question-bank/') $pick = ['classroom-pack', 'story-starters'];
   elseif (preg_match('~^/teachers/([a-z0-9-]+)/$~', $path, $m)) $pick = SHOP_FOR_GUIDE[$m[1]] ?? ['classroom-pack', 'wordwall'];
   elseif ($path === '/compare/') $pick = ['classroom-pack', 'posters'];
@@ -202,7 +263,7 @@ function shop_pages($rows, $total) {
 function shop_trust($slug) {
   $points = $slug === 'life-rpg'
     ? ['One payment, no subscription', 'Works offline', 'Up to 10 devices']
-    : ['Instant download', 'US Letter and A4', 'Print as often as you need', '30-day refund'];
+    : (shop_free($slug) ? ['Free', 'No sign-up', 'US Letter and A4', 'Print as often as you need'] : ['Instant download', 'US Letter and A4', 'Print as often as you need', '30-day refund']);
   return '<ul class="shop-trust">' . implode('', array_map(fn($p) => '<li>' . h($p) . '</li>', $points)) . '</ul>';
 }
 // Structured data for search engines: the product, with its price once it is on sale.
@@ -212,6 +273,7 @@ function shop_ld($slug, $desc) {
   [$name, $url] = $SHOP_INFO[$slug];
   $ld = ['@context' => 'https://schema.org', '@type' => 'Product', 'name' => $name, 'description' => $desc, 'url' => url($url),
     'image' => url('/assets/og/' . $slug . '.jpg'), 'brand' => ['@type' => 'Brand', 'name' => SITE_NAME]];
+  if (shop_free($slug)) return $ld + ['offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => url($url)]];
   $days = fn($n) => ['@type' => 'QuantitativeValue', 'minValue' => $n, 'maxValue' => $n, 'unitCode' => 'DAY'];
   if (shop_open($slug)) $ld['offers'] = ['@type' => 'Offer', 'price' => ltrim(SHOP[$slug]['price'], '$'), 'priceCurrency' => 'USD',
     'availability' => 'https://schema.org/InStock', 'url' => shop_etsy() ? shop_link($slug) : url($url),
@@ -233,17 +295,22 @@ function shop_gallery($pics) {
 
 // Every product page: a top band, then its own sections, the buy button again, and the other products.
 function shop_page($slug, $o) {
-  global $SHOP_INFO;
+  global $SHOP_INFO, $SHOP_FACTS;
+  $SHOP_FACTS[$slug] = $o['facts'];
   [$name, $url] = $SHOP_INFO[$slug];
   $facts = implode('', array_map(fn($f) => '<li>' . h($f) . '</li>', $o['facts']));
   $buy = shop_buy($slug);
-  $refund = shop_open($slug) ? shop_refund() : '';
+  $refund = shop_open($slug) && !shop_free($slug) ? shop_refund() : '';
   $sample = shop_sample($slug);
   $packs = shop_packs_for($slug);
+  if (shop_free($slug) && isset(SHOP_FREE_NEXT[$slug])) {
+    [$nextH, $nextLine, $next] = SHOP_FREE_NEXT[$slug];
+    $packs = '<section class="wrap section shop-packs" aria-labelledby="packs-h"><div class="sec-head"><h2 id="packs-h">' . h($nextH) . '</h2><p>' . h($nextLine) . '</p></div>' . shop_cards('', $next) . '</section>';
+  }
   $trust = shop_trust($slug);
   $perfect = empty($o['perfect']) ? '' : '<p class="shop-perfect">Perfect for ' . h(implode(', ', array_slice($o['perfect'], 0, -1)) . ' and ' . end($o['perfect'])) . '</p>';
   $top = $o['dark'] ?? false ? 'band band-dark shop-top shop-top-dark' : 'band shop-top';
-  $more = shop_cards($slug, array_diff(array_keys($SHOP_INFO), shop_packs_in($slug)));
+  $more = shop_cards($slug, array_slice(array_values(array_filter(SHOP_MORE[$slug] ?? ['game-night', 'classroom-set', 'playset', 'posters'], 'shop_open')), 0, 4));
   page($url, [
     'title' => $o['title'],
     'desc' => h($o['desc']),
@@ -276,13 +343,14 @@ function shop_page($slug, $o) {
 <section class="wrap section" aria-labelledby="more-h">
   <div class="sec-head"><h2 id="more-h">More from the shop</h2></div>
   {$more}
+  <p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See the whole shop</a></p>
 </section>
 HTML,
     'ld' => [crumbs([['Home', '/'], ['Shop', '/shop/'], [$name, $url]]), shop_ld($slug, $o['desc'])],
   ]);
 }
 
-// the print-and-play games: their entries go in $SHOP_INFO before any product page lists the others
+// the print-and-play games and the other printables
 require __DIR__ . '/games.php';
 require __DIR__ . '/printables.php';
 
@@ -529,11 +597,12 @@ require __DIR__ . '/packs.php';      // the two packs and the free sampler
 /* ---------- the shop page: products on shelves by who they are for ---------- */
 // [heading, line, products]; a product not on a shelf is left off the shop page, so add new ones here
 $SHOP_SHELVES = [
-  ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'holiday-pack']],
+  ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
   ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
-  ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory', 'dominoes']],
-  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['classroom-pack', 'wordwall', 'story-starters']],
+  ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],
+  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['classroom-pack', 'wordwall']],
   ['For your wall', 'Posters and a calendar from the seven worlds. The posters are how you can support this site.', ['posters', 'calendar']],
+  ['Free, the whole thing', 'Two complete printables, free to download. No sign-up. The <a href="/free/">free sampler</a> has ten more pages.', ['dominoes', 'story-starters']],
   ['For grown-ups and teens', 'An app that turns real-life goals into quests.', ['life-rpg']],
 ];
 $shelves = $jump = '';
@@ -542,10 +611,13 @@ foreach ($SHOP_SHELVES as $i => [$head, $line, $slugs]) {
   if (!$slugs) continue;
   $id = 'shelf-' . ($i + 1);
   $jump .= '<li><a href="#' . $id . '">' . h($head) . '</a></li>';
-  $shelves .= '<section class="wrap section shop-shelf" aria-labelledby="' . $id . '"><div class="sec-head"><h2 id="' . $id . '">' . h($head) . '</h2><p>' . h($line) . '</p></div>' . shop_cards('', $slugs) . '</section>';
+  $shelves .= '<section class="wrap section shop-shelf" aria-labelledby="' . $id . '"><div class="sec-head"><h2 id="' . $id . '">' . h($head) . '</h2><p>' . (str_contains($line, '<a ') ? $line : h($line)) . '</p></div>' . shop_cards('', $slugs) . '</section>';
 }
 $nBundle = count(SHOP_PACKS['bundle']);
-$nProducts = count($SHOP_INFO) - count(SHOP_PACKS) - count(array_filter(array_keys($SHOP_INFO), 'shop_paused'));   // the packs hold the same things again
+$nProducts = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s)));   // the packs hold the same things again
+$nFree = count(array_filter(array_keys($SHOP_INFO), 'shop_free'));
+if ($nProducts - $nFree !== $nBundle) { fwrite(STDERR, "shop: the Everything Bundle has $nBundle printables, but " . ($nProducts - $nFree) . " are for sale. Its page says it has all of them (SHOP_PACKS).\n"); exit(1); }
+$nFreeWord = [1 => 'One of them is', 2 => 'Two of them are', 3 => 'Three of them are', 4 => 'Four of them are'][$nFree] ?? "$nFree of them are";
 $payWhere = shop_etsy() ? 'On Etsy, where our shop is called ' . ETSY_NAME . '.' : 'On our secure checkout, run by Stripe. No account needed.';
 $payPolicy = shop_etsy() ? "Payment happens on Etsy, under Etsy's own privacy policy." : "Payment happens on Stripe's checkout page, under Stripe's own privacy policy.";
 $payFiles = shop_etsy() ? 'Etsy emails you a download link, and your files stay on your Etsy Purchases page, so you can download again later.' : 'Right after paying you land on your own download page. Bookmark it to download again later. Lost it? Write to the support address on your payment receipt and we will send it again.';
@@ -558,7 +630,7 @@ page('/shop/', [
 <section class="wrap section page-head">
   <p class="tag">Shop · For grown-ups</p>
   <h1>Games, activities and classroom packs</h1>
-  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site. Buy one at a time, or save with a pack: the Everything Bundle has all {$nBundle} printables in one purchase. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
+  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site. {$nFreeWord} free. Buy the others one at a time, or save with a pack: the Everything Bundle has all {$nBundle} in one purchase. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
   <ul class="shop-jump">{$jump}</ul>
 </section>
 {$shelves}

@@ -3,15 +3,7 @@
 // /journey/ (a race board game), /bingo/ (picture bingo for a class), /planners/ (a flip-and-write city-planning
 // game), /memory/ (a memory game; the free one online is /play/memory/) and /dominoes/ (picture dominoes). Each is a
 // PDF made in the atlas-products project from this site's own places, so the games cover every world on the site.
-// Prices and checkout links are in config.php (SHOP).
-
-$SHOP_INFO += [
-  'journey' => ['Journey Through the Worlds', '/journey/', 'A board game to print', 'Race through every world, ride shortcuts and answer questions about the places you pass.', '/assets/shop/journey-fan.webp', 1100, 697],
-  'bingo' => ['City Bingo', '/bingo/', 'Picture bingo for a class', 'Read a clue, find the place, cover it. 30 different cards, so a whole class can play.', '/assets/shop/bingo-fan.webp', 1100, 697],
-  'planners' => ['City Planners', '/planners/', 'A drawing game to print', 'Draw a city where every home is close to what people need.', '/assets/shop/planners-fan.webp', 1100, 697],
-  'memory' => ['City Memory Match', '/memory/', 'A memory game to print', 'Turn over two cards and find the pair: 84 picture cards of places from seven worlds.', '/assets/shop/memory-fan.webp', 1100, 697],
-  'dominoes' => ['City Dominoes', '/dominoes/', 'Dominoes to print', 'Two sets of picture dominoes in which the seven worlds take the place of the dots.', '/assets/shop/dominoes-fan.webp', 1100, 697],
-];
+// Prices and checkout links are in config.php (SHOP); names, pictures and lines are in shop.php ($SHOP_INFO).
 
 /* ---------- Journey Through the Worlds ---------- */
 shop_page('journey', [
@@ -200,9 +192,9 @@ shop_page('memory', [
 
 /* ---------- City Dominoes ---------- */
 shop_page('dominoes', [
-  'title' => 'City Dominoes: picture dominoes to print',
-  'desc' => 'Two sets of printable picture dominoes for 1 to 4 players, ages 3 and up, in which the seven worlds of The Atlas of Cities take the place of the dots: 28 tiles in each set.',
-  'tag' => 'Print at home · For families and young children',
+  'title' => 'City Dominoes: free picture dominoes to print',
+  'desc' => 'Two free sets of printable picture dominoes for ages 3 and up, with seven city worlds in place of the dots. 28 tiles in each set, as a PDF. No sign-up.',
+  'tag' => 'Free · Print at home',
   'lead' => 'A classic set of dominoes with seven worlds in place of the dots. Match the ends and build a line from ancient Egypt to a city in the clouds.',
   'facts' => ['1 to 4 players', 'Ages 3 and up', '10 to 20 minutes', 'PDF in Letter and A4'],
   'perfect' => ['young children', 'family game night', 'quiet play'],
@@ -239,6 +231,6 @@ shop_page('dominoes', [
     . shop_faq([
       ['How can worlds be dots?', 'A classic set of dominoes has seven numbers, from blank to six. Here each number is a world, so there are 28 tiles, and every two worlds meet on exactly one tile.'],
       ['What age is it for?', 'Ages 3 and up for Picture dominoes, where matching ends show the same picture. World dominoes suit ages 5 and up.'],
-      ['Can I print more copies?', 'Yes, for your own home or classroom. Please don\'t share the file online.'],
+      ['Is it really free?', 'Yes, all 8 pages, with no sign-up. Print it as often as you like for your home or classroom. To share it, please send people to this page.'],
     ]) . '</section>',
 ]);

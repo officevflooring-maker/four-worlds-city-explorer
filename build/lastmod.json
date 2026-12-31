@@ -1,7 +1,7 @@
 {
     "/": [
-        "2f8f2ddafb8ae9f58697538fd8e7b6bc",
-        "2026-12-24"
+        "8b442e665625ed61b1d66bb8d4e11ddd",
+        "2026-12-31"
     ],
     "/404.html": [
         "292dad65dbe4f4f3d3f2617acbb32e8a",
@@ -12,32 +12,36 @@
         "2026-12-29"
     ],
     "/activity/": [
-        "ed4962587bfe5107cf18aee84a37014b",
-        "2026-12-25"
+        "f77813f845db2fd2f5129423e196348b",
+        "2026-12-31"
     ],
     "/artwork/": [
         "1624374bd4921c1b69cea91db6ed9f90",
         "2026-12-24"
     ],
     "/bingo/": [
-        "0f4b56df9e8ce62d821f2f67d93e76ca",
-        "2026-12-05"
+        "7d9e39244bb46480dbdcf424a31ba883",
+        "2026-12-31"
     ],
     "/bundle/": [
-        "d8d164377048f1c19e9aaa3000c39da1",
-        "2026-12-25"
+        "83a1bc7214c713302cb2a44608720f48",
+        "2026-12-31"
     ],
     "/calendar/": [
-        "d4e12fb583ddfbc282f70807d4618c86",
-        "2026-12-25"
+        "faf9f413a51646e76fe780660d58d329",
+        "2026-12-31"
     ],
     "/city-builders/": [
-        "f84f0da0199570e98b06fd07fb401781",
-        "2026-12-25"
+        "ccd7c17ca8c851c21578331c99320744",
+        "2026-12-31"
     ],
     "/classroom-pack/": [
-        "dba8512d6fcb07e74d41fdbdea211253",
-        "2026-12-25"
+        "6cf7bf4680c537dc130649c1714de29d",
+        "2026-12-31"
+    ],
+    "/classroom-set/": [
+        "8db6ed718d8bee4bef58df4838050ebe",
+        "2026-12-31"
     ],
     "/compare/": [
         "fed30e7776f0515d51ff3356be4d22c2",
@@ -48,12 +52,12 @@
         "2026-12-23"
     ],
     "/dominoes/": [
-        "bd45640658545aa43fb63418013d1fc4",
-        "2026-12-05"
+        "746a0e4e154ecbaa9c94fb4e7a3b17fb",
+        "2026-12-31"
     ],
     "/free/": [
-        "d7954a82eb315ca88c2846d567e6fd7b",
-        "2026-12-29"
+        "485f57d567d8f620d03b88808c061464",
+        "2026-12-31"
     ],
     "/free/remove/": [
         "0e54ac5fbe771eb6f74a1bc1170e1eea",
@@ -63,33 +67,33 @@
         "e2467ae0fbba82e532521d13547a1d95",
         "2026-11-18"
     ],
+    "/game-night/": [
+        "2715450c4693407c6f68f2a75a961fb5",
+        "2026-12-31"
+    ],
     "/guided/": [
         "402913dec00ecae2ab2ddc623053347c",
         "2026-11-11"
     ],
-    "/holiday-pack/": [
-        "0e4f74e85a76972b482d9d7fe39c9e89",
-        "2026-12-25"
-    ],
     "/journey/": [
-        "90e01975c7394af054a9258523e11e1b",
-        "2026-12-05"
+        "fed983097eb3fec6078c697d9ffcf5c5",
+        "2026-12-31"
     ],
     "/library/": [
         "23443a56ea32c46e2023321bfeebee4c",
         "2026-11-11"
     ],
     "/memory/": [
-        "a3491aad6cc5b0161417a31dcff49097",
-        "2026-12-05"
+        "8ab038befdd00ba0c51ea29d5e65586b",
+        "2026-12-31"
     ],
     "/planners/": [
-        "f16b48d610272bf2314241feb7b0fe37",
-        "2026-12-05"
+        "af6e4d3ce0635d41a966f0c1bd19f4ac",
+        "2026-12-31"
     ],
     "/play/": [
-        "28f0164540d41da140288f66c190b89d",
-        "2026-12-24"
+        "79376f19b47ecf497cbb1743b34097fc",
+        "2026-12-31"
     ],
     "/play/aqueduct/": [
         "e6d193dab973a57ea09857d0505d2b6b",
@@ -104,8 +108,8 @@
         "2026-12-24"
     ],
     "/play/city-builder/": [
-        "94a6f14241062884329eee4d61cbb447",
-        "2026-12-29"
+        "ff98781ae2efae825f3b51ee8168a0b3",
+        "2026-12-31"
     ],
     "/play/clean-water/": [
         "c80fb6d17745c5f2c7ca697b13150b62",
@@ -168,68 +172,68 @@
         "2026-12-24"
     ],
     "/playset/": [
-        "9440b9fad2ebfff36a305c5fc7fe87e9",
-        "2026-12-25"
+        "9f35031195bc99a3e93ecf219d917c40",
+        "2026-12-31"
     ],
     "/posters/": [
-        "70fb4440092d586ec44eec22b23a7bbf",
-        "2026-12-25"
+        "0448fd821272bf478ab2b7865eac07db",
+        "2026-12-31"
     ],
     "/search/": [
-        "6cf61fa8ce7cf3e571f564028d37a6bd",
-        "2026-12-24"
+        "73eafaf710cbef8746a5d13d874ae027",
+        "2026-12-31"
     ],
     "/shop/": [
-        "808fe9077304815a90564860cf6de0a8",
-        "2026-12-25"
+        "f0bd428016f90e44d46895cf0f82282f",
+        "2026-12-31"
     ],
     "/stories/": [
-        "89bdd47577b987c0142c5f9c3c9d9484",
-        "2026-12-22"
+        "f194e4fd1885c097459e0b5a5e4647e1",
+        "2026-12-31"
     ],
     "/stories/egypt/": [
-        "f78ed8f8635f0473586a05d084f3b4c1",
-        "2026-12-22"
+        "1ba69e76f21a62399677d1443c836f45",
+        "2026-12-31"
     ],
     "/stories/future/": [
-        "740ba13165ffe48862af564db0608254",
-        "2026-12-22"
+        "ddce8fc42562bf196b34470cdd9dfb07",
+        "2026-12-31"
     ],
     "/stories/green/": [
-        "f7959811ab3f6b0a9b2688d9ba193b33",
-        "2026-12-22"
+        "cc3ffae949a4dbed681ae356f3d47057",
+        "2026-12-31"
     ],
     "/stories/heaven/": [
-        "df6a5f345f6732b73a90f2142d753f52",
-        "2026-12-22"
+        "1bc3898f80d11d1a08a066e73adbd6de",
+        "2026-12-31"
     ],
     "/stories/medieval/": [
-        "540c41bf0ff3dd48fe9d51b4b9229069",
-        "2026-12-22"
+        "7e6a37c9844ac3ab68b96d5c8cd76299",
+        "2026-12-31"
     ],
     "/stories/modern/": [
-        "4d14f70ab897cb6ceef39b68a8eefee1",
-        "2026-12-22"
+        "6b72d18f6b71c248e410b5b7f1f7f393",
+        "2026-12-31"
     ],
     "/stories/roman/": [
-        "f6a06b302147a1b743d0c535bae75621",
-        "2026-12-22"
+        "1d3230df5a61745bbf99730004fdb4b8",
+        "2026-12-31"
     ],
     "/story-starters/": [
-        "569fc8b7f0738d55b164d0a4e9df2109",
-        "2026-12-25"
+        "4683871125d8d4535336511729fcc330",
+        "2026-12-31"
     ],
     "/storybook/": [
-        "06bfefdeb1c98a327da11c6a436f03b9",
-        "2026-12-25"
+        "88a916207eb1791bc8b86b9ec1ae1f32",
+        "2026-12-31"
     ],
     "/support/": [
         "73b3c7a113f5d251fc331a29ab50fb48",
         "2026-12-25"
     ],
     "/teachers/": [
-        "9cffb444ef2003a03f19efe16cf55479",
-        "2026-12-25"
+        "80200e7b574dbac30fb52baba2bc8da4",
+        "2026-12-31"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
         "d2aeeed80f8ddd742a618a325d3ebd06",
@@ -272,56 +276,56 @@
         "2026-12-25"
     ],
     "/teachers/discussion-questions-what-makes-a-good-city/": [
-        "307c7235efa82f810f09270a0a858bb7",
-        "2026-12-25"
+        "8c8c2752585bc419b581ce80d47cf121",
+        "2026-12-31"
     ],
     "/teachers/explore-your-town-scavenger-hunt/": [
         "c22f8257713b295815db91afce5062d3",
         "2026-12-23"
     ],
     "/teachers/fantasy-city-worldbuilding/": [
-        "7e032b0043077217a4f8aad36a916f92",
-        "2026-12-25"
+        "eaf71a4e36f09db60581c2df54b514cb",
+        "2026-12-31"
     ],
     "/teachers/free-images-for-classroom/": [
         "883b25c18fb63294b30672f7b46ecaa1",
         "2026-12-25"
     ],
     "/teachers/glossary/": [
-        "d93d7d5dd331dfb416ae20a529283cef",
-        "2026-12-25"
+        "9a61c5d9e8f5739a6d32ffe13dcabf57",
+        "2026-12-31"
     ],
     "/teachers/homeschool/": [
-        "78f5cb32a7c0fde2fcce519ae6f44ef8",
-        "2026-12-25"
+        "39853f050f9ab3fabbfa6e4c4c381e39",
+        "2026-12-31"
     ],
     "/teachers/homeschool/ancient-egypt-unit-study/": [
-        "0cbb9616d3c90796c3fbbb65ae3641b1",
-        "2026-12-23"
+        "7fd5f0b3d594dda1702467c44c25d612",
+        "2026-12-31"
     ],
     "/teachers/homeschool/ancient-rome-unit-study/": [
-        "f78180193aa61c95766b73537eee14b1",
-        "2026-12-23"
+        "3f37d5a159073acbc01aa3adf0525f29",
+        "2026-12-31"
     ],
     "/teachers/homeschool/biomimicry-unit-study/": [
-        "2ae1ec58f45e6bfd77e3dff0374fc420",
-        "2026-12-23"
+        "0b09c21adf4b469f8da2f781c14dd2d9",
+        "2026-12-31"
     ],
     "/teachers/homeschool/how-cities-work-unit-study/": [
-        "c58e27389f0db7fd55a7d80e32225595",
-        "2026-12-24"
+        "54b882865b7a2dfd2410ae6ec65efe3e",
+        "2026-12-31"
     ],
     "/teachers/homeschool/life-of-jesus-unit-study/": [
-        "90708f27774047537edc03234f879716",
-        "2026-12-23"
+        "66e401984c43c48fd8f4aff420d79a30",
+        "2026-12-31"
     ],
     "/teachers/homeschool/mars-unit-study/": [
-        "164d05415c9b9d64160351520382e7c9",
-        "2026-12-23"
+        "fcb21ca2d22a05112d2f7b2ee8df17b9",
+        "2026-12-31"
     ],
     "/teachers/homeschool/middle-ages-unit-study/": [
-        "3339f747415d59c5e1e67ef4c97186b6",
-        "2026-12-23"
+        "18e7026d5f30dccfc95236fd20e30f6b",
+        "2026-12-31"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
         "711beb7d995b3876bcf339f00b6fb05f",
@@ -356,8 +360,8 @@
         "2026-12-23"
     ],
     "/teachers/question-bank/": [
-        "7826aae701fb8b16c49c546d4eba9ff6",
-        "2026-12-25"
+        "dd3bccd414fe66e582e426f569bb7719",
+        "2026-12-31"
     ],
     "/teachers/roman-engineering-lesson/": [
         "f4d9d41e763b146d2c7e6907ca25ef1e",
@@ -376,16 +380,16 @@
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "a673ec63f50172cabf302509e2cbb48a",
-        "2026-12-25"
+        "412f0d874c7e63e72fbaf6ce3482247e",
+        "2026-12-31"
     ],
     "/teachers/what-does-a-city-need/": [
         "8fb78a6c636da16cacfb054804b027f2",
         "2026-12-24"
     ],
     "/teachers/worksheets/": [
-        "d85c5d4a85810d9fa252332918380248",
-        "2026-12-24"
+        "e533c53203036c2e79b95308d6e19e12",
+        "2026-12-31"
     ],
     "/teachers/worksheets/aqueduct-model-test/": [
         "119d5b1fe93fc0eb9a860c800895fa54",
@@ -544,44 +548,44 @@
         "2026-12-24"
     ],
     "/tours/": [
-        "884314edf50c452d8a8f753e418c161b",
-        "2026-12-07"
+        "0e90e7555203c0a2f581ee97d97a2c61",
+        "2026-12-31"
     ],
     "/tours/city-of-goodness/": [
-        "2a5619289ca6824de9db8467eb93f367",
-        "2026-12-22"
+        "0f6bbe3a296e6ce8707d25eb32b100db",
+        "2026-12-31"
     ],
     "/tours/ecological-design/": [
-        "8c7abf9d6aefd83b38b0feef87c4b1a3",
-        "2026-12-17"
+        "d9cab3cfb0e0b0daa7e28d7b8d827060",
+        "2026-12-31"
     ],
     "/tours/life-on-the-nile/": [
-        "b4e19350247a0ca6c6489411ad36a9f7",
-        "2026-12-22"
+        "cdb5406da906a2554c74d8802a7f54f8",
+        "2026-12-31"
     ],
     "/tours/medieval-market-town/": [
-        "15ff55012e6fab949dcf6108c4aca521",
-        "2026-12-22"
+        "cdf1be0c9a2621d0e030898a0ba49669",
+        "2026-12-31"
     ],
     "/tours/modern-neighborhoods/": [
-        "7f5443798311dfafe85d7a3ebcb54f29",
-        "2026-12-17"
+        "cb0701574790ce28830e76713ad00122",
+        "2026-12-31"
     ],
     "/tours/robotic-cities/": [
-        "99a9d0177f9bee741e2c6e89d5640dc3",
-        "2026-12-17"
+        "cdda3d2ce1f863e39b828a78d9cfa07f",
+        "2026-12-31"
     ],
     "/tours/roman-engineering/": [
-        "1758da203da1a2c23bf2e202d1cac899",
-        "2026-12-22"
+        "7a697dba172c3ba99346f21e50e1f000",
+        "2026-12-31"
     ],
     "/trivia/": [
-        "e2c453db0da1e0eaf9eac9cb749198b2",
-        "2026-12-25"
+        "1db924ae7ea4f3a4de0b776f8d41bfb4",
+        "2026-12-31"
     ],
     "/wordwall/": [
-        "de72ee943ce027f21dc48965dbaf49ea",
-        "2026-12-25"
+        "ee52dd13e418e80180ecc0faad6c19bb",
+        "2026-12-31"
     ],
     "/worlds/egypt/": [
         "59b7c4563b038bdb04bbdae979d4e6fe",

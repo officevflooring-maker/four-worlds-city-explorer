@@ -154,7 +154,7 @@
         "site": "atlas",
         "page": "https://atlasofcities.org/dominoes/",
         "image": "https://atlasofcities.org/assets/og/dominoes.jpg",
-        "etsy": "4615196434"
+        "paused": true
     },
     "storybook": {
         "name": "Storybook",
@@ -167,16 +167,47 @@
         "image": "https://atlasofcities.org/assets/og/storybook.jpg",
         "etsy": "4615198120"
     },
+    "story-starters": {
+        "name": "Story Starters",
+        "line": "70 picture cards that start a story, a poem or a news report, ten from every world.",
+        "price": 399,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/story-starters/",
+        "image": "https://atlasofcities.org/assets/og/story-starters.jpg",
+        "paused": true
+    },
     "bundle": {
         "name": "Everything Bundle",
         "line": "Every game, book, classroom pack, poster and calendar in the shop, in one purchase.",
-        "price": 3499,
+        "price": 1999,
         "tax": "txcd_10503000",
         "kind": "pdf",
         "site": "atlas",
         "page": "https://atlasofcities.org/bundle/",
         "image": "https://atlasofcities.org/assets/og/bundle.jpg",
         "etsy": "4615185881"
+    },
+    "game-night": {
+        "name": "Family Game Night Pack",
+        "line": "A board game, two card games, a quiz, bingo and a memory game: six evenings around the table.",
+        "price": 1299,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/game-night/",
+        "image": "https://atlasofcities.org/assets/og/game-night.jpg"
+    },
+    "classroom-set": {
+        "name": "Classroom Set",
+        "line": "Fact cards, worksheets, a word wall, bingo for 30, puzzles and posters for a unit on how cities work.",
+        "price": 1299,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/classroom-set/",
+        "image": "https://atlasofcities.org/assets/og/classroom-set.jpg"
     },
     "holiday-pack": {
         "name": "Family Holiday Pack",
@@ -187,18 +218,8 @@
         "site": "atlas",
         "page": "https://atlasofcities.org/holiday-pack/",
         "image": "https://atlasofcities.org/assets/og/holiday-pack.jpg",
-        "etsy": "4615186407"
-    },
-    "story-starters": {
-        "name": "Story Starters",
-        "line": "70 picture cards that start a story, a poem or a news report, ten from every world.",
-        "price": 399,
-        "tax": "txcd_10503000",
-        "kind": "pdf",
-        "site": "atlas",
-        "page": "https://atlasofcities.org/story-starters/",
-        "image": "https://atlasofcities.org/assets/og/story-starters.jpg",
-        "etsy": "4615183909"
+        "etsy": "4615186407",
+        "paused": true
     },
     "esp-lessons": {
         "name": "The Walk: Sunday school curriculum",
@@ -275,6 +296,6 @@
         "site": "esp",
         "page": "https://everystonespeaks.com/easter/",
         "image": "https://everystonespeaks.com/assets/products/esp-easter.jpg",
-        "etsy": "4620503453"
+        "paused": true
     }
 }

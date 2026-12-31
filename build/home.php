@@ -125,8 +125,8 @@ foreach ([['egypt', 'town-3'], ['roman', 'fitness-3'], ['green', 'shared-2'], ['
 
 // The shop's products, for grown-ups (build/shop.php)
 // four to show here; the shop has the rest
-$shopCards = shop_cards('', array_slice(array_values(array_filter(['bundle', 'journey', 'activity', 'playset', 'classroom-pack'], 'shop_open')), 0, 4));
-$shopCount = count($SHOP_INFO) - count(SHOP_PACKS);
+$shopCards = shop_cards('', array_slice(array_values(array_filter(['game-night', 'playset', 'classroom-set', 'bundle', 'activity'], 'shop_open')), 0, 4));
+$shopCount = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s)));
 
 // A section's heading with a line under it, and its button on the right.
 $head = fn($id, $h2, $line, $links) => '<div class="sec-row"><div class="sec-head"><h2 id="' . $id . '">' . $h2 . '</h2><p>' . $line . '</p></div><p class="sec-go">' . $links . '</p></div>';

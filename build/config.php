@@ -34,6 +34,8 @@ const PINTEREST_URL = 'https://www.pinterest.com/kubik3016/';
 // Each 'price' is what our Stripe store charges (the same prices Lemon Squeezy had; owner's, Oct 29 and Nov 11, 2026).
 // 'from' means pay what you want, from that price, with 'etsy_price' as the suggested amount. 'etsy' is the Etsy
 // listing number. 'tax' is the product's Stripe tax category (STRIPE-STORE.md), when it isn't STORE_TAX.
+// 'free' (owner, Dec 31, 2026: "Move some low quality products to our free section"): the whole PDF downloads from the
+// product's page, with no checkout. Its files are public/assets/free/SLUG-letter.pdf and SLUG-a4.pdf ('price' is what it cost before).
 // (The Lemon Squeezy checkout links that were here went with that store: Lemon Squeezy is winding down.)
 // The Support page sends visitors to the shop.
 const SHOP = [
@@ -54,12 +56,18 @@ const SHOP = [
   'playset'        => ['price' => '$5.99', 'etsy' => '4607222898'],
   'activity'       => ['price' => '$4.99', 'etsy' => '4607219226', 'tax' => 'txcd_10302000'],
   'memory'         => ['price' => '$3.99', 'etsy' => '4615195472'],
-  'dominoes'       => ['price' => '$3.99', 'etsy' => '4615196434'],
+  'dominoes'       => ['price' => '$3.99', 'free' => true],
   'storybook'      => ['price' => '$4.99', 'etsy' => '4615198120', 'tax' => 'txcd_10302000'],
-  // the two packs (owner, Nov 11, 2026: $34.99 and $14.99)
-  'bundle'         => ['price' => '$34.99', 'etsy' => '4615185881'],
-  'holiday-pack'   => ['price' => '$14.99', 'etsy' => '4615186407'],
-  'story-starters' => ['price' => '$3.99', 'etsy' => '4615183909'],
+  'story-starters' => ['price' => '$3.99', 'free' => true],
+  // The packs (owner, Dec 31, 2026: "Make sure offers do not clash, adjust prices and offers if needed"). The Everything Bundle
+  // was $34.99, more than the $29 membership that has all of it. Each step up costs more and holds more: a printable $3.99 to
+  // $5.99, a pack for one kind of evening or class $12.99, everything in this shop $19.99, the membership $29.
+  // The Family Holiday Pack rests until November 2027: set 'paused' to false then, give it next year's calendar, and take its
+  // two lines out of public/_redirects (they send people to the Family Game Night Pack).
+  'bundle'         => ['price' => '$19.99', 'etsy' => '4615185881'],
+  'game-night'     => ['price' => '$12.99'],
+  'classroom-set'  => ['price' => '$12.99'],
+  'holiday-pack'   => ['price' => '$14.99', 'etsy' => '4615186407', 'paused' => true],
 ];
 // Stripe tax category for a printable: "Digital other news or documents - downloadable - non subscription - with
 // permanent rights". Every category used here is one Stripe Managed Payments accepts. Books (the Storybook, the
@@ -75,7 +83,7 @@ const STORE_ALSO = [
   'esp-bingo'   => ['name' => 'Bible Picture Bingo', 'line' => 'Picture bingo for classes, clubs and family night, ready to print.', 'price' => '$3.99', 'etsy' => '4613075839', 'page' => '/printables/#esp-bingo'],
   'esp-verses'  => ['name' => 'Memory Verse Pack', 'line' => 'Twelve memory verses as posters and cards, ready to print.', 'price' => '$3.99', 'etsy' => '4613076255', 'page' => '/printables/#esp-verses'],
   'esp-advent'  => ['name' => 'The Advent Walk', 'line' => 'All 25 Advent days as cards to print, with an Advent chart.', 'price' => '$3.99', 'etsy' => '4613093078', 'page' => '/advent/'],
-  'esp-easter'  => ['name' => 'The Easter Walk', 'line' => 'All 8 days of Holy Week as cards to print, with a Holy Week chart.', 'price' => '$3.99', 'etsy' => '4620503453', 'page' => '/easter/'],
+  'esp-easter'  => ['name' => 'The Easter Walk', 'line' => 'All 8 days of Holy Week as cards to print, with a Holy Week chart.', 'price' => '$3.99', 'free' => true, 'page' => '/easter/'],
 ];
 // Google Search Console verification code (meta tag on the home page). Empty: the domain is verified as a Domain
 // property by a TXT record in Cloudflare's DNS, which needs no tag.

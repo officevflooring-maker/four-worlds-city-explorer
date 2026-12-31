@@ -665,12 +665,13 @@ foreach (SHOP as $slug => $p) {
     + (empty($p['from']) ? [] : ['from' => true, 'preset' => $cents($p['etsy_price'] ?? $p['price'])])
     + (empty($p['etsy']) ? [] : ['etsy' => $p['etsy']])
     + (empty($p['open']) ? [] : ['open' => $p['open']])
-    + (empty($p['paused']) ? [] : ['paused' => true]);   // /buy/ sends people to the page instead of a checkout
+    + (empty($p['paused']) && empty($p['free']) ? [] : ['paused' => true]);   // /buy/ sends people to the page instead of a checkout
   if (!is_file(PUB . "/assets/og/$slug.jpg")) { fwrite(STDERR, "no share picture public/assets/og/$slug.jpg for the checkout\n"); exit(1); }
 }
 foreach (STORE_ALSO as $slug => $p) {
   $catalog[$slug] = ['name' => $p['name'], 'line' => $p['line'], 'price' => $cents($p['price']), 'tax' => $p['tax'] ?? STORE_TAX,
-    'kind' => 'pdf', 'site' => 'esp', 'page' => rtrim(SISTER_URL, '/') . $p['page'], 'image' => rtrim(SISTER_URL, '/') . "/assets/products/$slug.jpg", 'etsy' => $p['etsy']];
+    'kind' => 'pdf', 'site' => 'esp', 'page' => rtrim(SISTER_URL, '/') . $p['page'], 'image' => rtrim(SISTER_URL, '/') . "/assets/products/$slug.jpg"]
+    + (empty($p['etsy']) ? [] : ['etsy' => $p['etsy']]) + (empty($p['free']) ? [] : ['paused' => true]);
 }
 file_put_contents(__DIR__ . '/../src/catalog.json', json_encode($catalog, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
 echo 'wrote src/catalog.json (' . count($catalog) . " products)\n";
@@ -714,7 +715,8 @@ if (!shop_paused('life-rpg')) $urls['/life-rpg/'] = '0.5';   // a paused product
 $urls['/city-builders/'] = '0.5';
 $urls['/classroom-pack/'] = '0.5';
 $urls['/posters/'] = '0.5';
-foreach (['/bundle/', '/holiday-pack/', '/free/', '/journey/', '/bingo/', '/planners/', '/trivia/', '/wordwall/', '/calendar/', '/playset/', '/activity/', '/memory/', '/dominoes/', '/storybook/', '/story-starters/'] as $u) $urls[$u] = '0.5';
+if (!shop_paused('holiday-pack')) $urls['/holiday-pack/'] = '0.5';
+foreach (['/bundle/', '/game-night/', '/classroom-set/', '/free/', '/journey/', '/bingo/', '/planners/', '/trivia/', '/wordwall/', '/calendar/', '/playset/', '/activity/', '/memory/', '/dominoes/', '/storybook/', '/story-starters/'] as $u) $urls[$u] = '0.5';
 // Each building page lists its illustration (and a vehicle its back view too), so Google Images can find the
 // full-size pictures: they are free to reuse under CC BY 4.0.
 $pageImages = [];
@@ -766,6 +768,8 @@ $llm .= "\n## Classroom tools and games\n\n"
   . '- [Games](' . url('/play/') . "): quizzes, map hunts, memory match, word search and more.\n"
   . '- [Free illustrations](' . url('/artwork/') . "): every picture, free to reuse under CC BY 4.0.\n";
 $llm .= "\n## Printables to buy\n\n- [Shop](" . url('/shop/') . "): games, activity books, classroom packs, posters and a calendar as PDFs in US Letter and A4, one payment each, 30-day refund.\n";
+foreach (array_keys(SHOP_PACKS) as $s) if (shop_open($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . ' ' . SHOP[$s]['price'] . ".\n";
+foreach (array_keys($SHOP_INFO) as $s) if (shop_free($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . " Free, no sign-up.\n";
 if (members_open()) $llm .= '- [Every Stone Speaks membership](' . MEMBERS_URL . '/): ' . members_offer()['now'] . ' one time for all ' . members_offer()['packs'] . ' packs of both shops, ' . (members_offer()['all'] - members_offer()['packs']) . ' more packs, ' . members_offer()['lessons'] . ' youth lessons and ' . members_offer()['games'] . " youth group games, on our Bible lesson site. 90 days money back.\n";
 file_put_contents(PUB . '/llms.txt', $llm);
 echo "wrote llms.txt, IndexNow key\n";

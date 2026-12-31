@@ -94,7 +94,9 @@ The site is live at https://atlasofcities.org. After each change:
 | `/teachers/glossary/` | Every key word from the building pages, A to Z, filtered as you type |
 | `/teachers/question-bank/` | Every "Think about it" question by world and group, with a question of the day |
 | `/shop/` and each product's page | The shop: printables and Life RPG (`build/shop.php`, `build/printables.php`, `build/games.php`) |
-| `/bundle/`, `/holiday-pack/` | The two packs: the Everything Bundle (all 15 printables) and the Family Holiday Pack (`build/packs.php`; what is in each is `SHOP_PACKS` in `build/shop.php`) |
+| `/game-night/`, `/classroom-set/`, `/bundle/` | The packs: six family games ($12.99), five classroom packs ($12.99) and the Everything Bundle, all 13 printables for sale ($19.99). `build/packs.php`; what is in each is `SHOP_PACKS` in `build/shop.php`. The ladder (Dec 31, 2026): a single $2 to $5.99, a pack $12.99, the bundle $19.99, the Every Stone Speaks membership $29. A pack must cost less than anything that contains it |
+| `/dominoes/`, `/story-starters/` | Free since Dec 31, 2026 (`'free'` in `SHOP`, `build/config.php`): two download buttons in place of a Buy button, files in `public/assets/free/` (`packs.sh` copies them) |
+| `/holiday-pack/` | The Family Holiday Pack, a gift with the new calendar. `'paused'` until November 2027 (its address opens `/game-night/`, `public/_redirects`) |
 | `/free/` | The free sampler: one page from ten printables, as a PDF in `public/assets/free/` (made by atlas-products `packs.sh`) |
 | `/dl/TOKEN/`, `/stats/KEY/` | Not files: a buyer's private download page and the owner's visitor numbers and orders, made by `src/worker.js` |
 | `/buy/SLUG/`, `/thanks/` | Not files: the Stripe store's checkout and thank-you step (`src/store.js`, `STRIPE-STORE.md`) |

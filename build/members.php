@@ -44,9 +44,9 @@ function members_offer() {
   $d = new DateTimeImmutable($open);
   $first = $d->modify('first day of this month')->modify("+$p[3] months");
   $last = $first->modify('+' . (min((int)$d->format('j'), (int)$first->format('t')) - 2) . ' days');
-  preg_match_all('~\{ slug: \'([a-z0-9-]+)\'~', $js, $slugs);
+  preg_match_all('~\{ slug: \'([a-z0-9-]+)\'(?![^\n]*free: true)~', $js, $slugs);   // a pack that is free for everyone is no reason to join, so it isn't counted
   $kinds = array_count_values(array_column(json_decode(file_get_contents($file), true)['pages'], 'k'));
-  return $o = ['open' => $open, 'slugs' => $slugs[1], 'lessons' => $kinds['lesson'], 'games' => $kinds['game'], 'now' => '$' . (new DateTimeImmutable('today') > $last ? $p[2] : $p[1]) / 100, 'packs' => count($sold[1]), 'all' => preg_match_all('~\{ slug: \'~', $js), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
+  return $o = ['open' => $open, 'slugs' => $slugs[1], 'lessons' => $kinds['lesson'], 'games' => $kinds['game'], 'now' => '$' . (new DateTimeImmutable('today') > $last ? $p[2] : $p[1]) / 100, 'packs' => count($sold[1]), 'all' => count($slugs[1]), 'worth' => '$' . round(array_sum($sold[1]) / 1000) * 10,
     'price' => members_price_html($p[1] / 100, $p[2] / 100, $last)];
 }
 // The full price crossed out, how much is off, and "$29 NOW" until its last day (owner, Dec 25, 2026). "Full price", not "original":
@@ -58,6 +58,8 @@ function members_price_html($now, $later, $last) {
     . '<p class="mem-until">' . ($today > $last->modify('-30 days') ? 'The discount expires soon: it ends ' : 'Huge opening discount until ') . $last->format('F j, Y') . '. You pay once.</p>';
 }
 function members_open() { return members_offer()['open'] !== ''; }
+// Is every printable for sale here in the membership? The words on the pages follow it, so a product sold outside the membership can't make them false.
+function members_shop_all() { global $SHOP_INFO; return !array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && shop_open($s) && !shop_free($s) && !in_array($s, members_offer()['slugs'], true)); }
 // page() hands its page over first: the lines in MEMBERS_SAY, in its words, its description and its data for search engines
 $MEMBERS_SAID = [];
 function members_say($o) {
@@ -102,7 +104,7 @@ function members_teaser($path, $body) {
   $o = members_offer();
   $box = '<div class="mem-box"><h2>' . ($tour ? 'The rest of the tour is for members' : 'The whole page is for members') . '</h2><ul class="mem-in">' . $inside . '</ul>' . $o['price']
     . '<p class="mem-go"><a class="btn" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a> <a class="btn btn-quiet" href="' . MEMBERS_URL . '/atlas' . $path . '">I’m a member: open it</a></p>'
-    . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['all'] . ' printable packs, all of the Atlas shop’s among them. 90 days money back.</p></div>';
+    . '<p class="mem-more">Every Stone Speaks, our Bible lesson site, runs the membership. It also opens ' . $o['all'] . ' printable packs' . (members_shop_all() ? ', all of the Atlas shop’s among them' : '') . '. 90 days money back.</p></div>';
   foreach ($cut as $n => $part) $body = implode($n || $tour ? '' : $box, explode($part, $body, 2));
   if ($tour) $body = preg_replace('~(<ol class="stops">.*?</ol>)~s', '$1' . strtr($box, ['\\' => '\\\\', '$' => '\\$']), $body, 1);
   // no buttons to print, hear or hand out a page that isn't whole
@@ -162,8 +164,8 @@ function members_or($path, $body) {
   return $seen;
 }
 function members_band($path) {
-  if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';
+  if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|game-night/|classroom-set/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';
   $o = members_offer();
-  return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them: every pack in this shop, plus '
+  return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them' . (members_shop_all() ? ': every pack for sale in this shop' : '') . ', plus '
     . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p>' . $o['price'] . '</div><a class="btn" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a></aside>' . "\n";
 }

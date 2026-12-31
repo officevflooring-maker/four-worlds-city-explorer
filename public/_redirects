@@ -3,6 +3,9 @@
 # Owner, Dec 5, 2026: one game, Good & Faithful. The old Life RPG page goes to its own site, goodandfaithfulgame.com.
 /life-rpg https://goodandfaithfulgame.com/ 301
 /life-rpg/ https://goodandfaithfulgame.com/ 301
+# The Family Holiday Pack rests until November 2027 ('paused' in build/config.php): take these two lines out when it comes back.
+/holiday-pack /game-night/ 302
+/holiday-pack/ /game-night/ 302
 # The Elven Green World became the Green World (October 2026): every old page goes to its new one. The people
 # and the beetle rider are gone, so they go to the world's own page.
 /worlds/elven /worlds/green/ 301

@@ -92,7 +92,10 @@ await t('catalog: every product has a name, a price in cents, a Stripe tax code,
     ok(/^https:\/\//.test(p.page) && /^https:\/\/.+\.(jpg|png)$/.test(p.image), slug + ' page/image');
   }
   eq(CATALOG['city-builders'].price, 399, 'City Builders');
-  eq(CATALOG.bundle.price, 3499, 'bundle');
+  eq(CATALOG.bundle.price, 1999, 'bundle');
+  eq(CATALOG['game-night'].price, 1299, 'Family Game Night Pack');
+  eq(CATALOG['classroom-set'].price, 1299, 'Classroom Set');
+  for (const free of ['dominoes', 'story-starters', 'esp-easter', 'holiday-pack']) eq(CATALOG[free].paused, true, free + ' is not for sale');
   eq(CATALOG['life-rpg'].kind, 'key', 'Life RPG kind');
   eq(CATALOG.posters.from, true, 'posters pay what you want');
   eq(CATALOG.posters.price, 200, 'posters minimum');

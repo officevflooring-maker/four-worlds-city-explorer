@@ -40,6 +40,8 @@ $3.99 sale. Lemon Squeezy would have taken 5% + 50¢ (about 70¢).
   `tools/store-test.mjs` (`node tools/store-test.mjs`: 29 tests).
 - The database (Nov 16, 2026): the new tables `items`, `orders` and `activations` exist, and `items` lists the 15
   printables and the 2 packs with their Nov 11 PDFs, so those 17 can sell as soon as Stripe is connected.
+  (Dec 31, 2026: two more packs, `game-night` and `classroom-set`; the bundle holds 13; City Dominoes, Story Starters and The Easter Walk
+  are free downloads and have no checkout. Their `items` rows stay, so old download pages keep working.)
 - Life RPG (`life-rpg-sell`): checks keys from this store instead of Lemon Squeezy.
 - Every Stone Speaks: its Buy buttons go to its Etsy listings until the store opens.
 

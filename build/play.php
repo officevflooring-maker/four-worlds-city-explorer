@@ -150,8 +150,11 @@ foreach ([
   ['Activity Book', '/activity/', 'Shop', 'Crosswords, mazes, word scrambles and puzzles from seven worlds.', 'activity book puzzles crossword maze word scramble kids print buy'],
   ['Storybook', '/storybook/', 'Shop', 'Seven picture-book stories to print, one from every world.', 'storybook picture book stories read aloud bedtime kids print book buy'],
   ['City Memory Match', '/memory/', 'Shop', 'A memory game to print: 84 picture cards from seven worlds.', 'memory game matching pairs cards preschool toddler kids print play buy'],
-  ['City Dominoes', '/dominoes/', 'Shop', 'Picture dominoes to print, with seven worlds in place of the dots.', 'dominoes tiles matching game preschool toddler kids print play buy'],
-  ['Story Starters', '/story-starters/', 'Shop', '70 writing prompts to print, ten from every world.', 'writing prompts story starters creative writing cards journal classroom teacher print buy'],
+  ['City Dominoes', '/dominoes/', 'Free', 'Picture dominoes to print, with seven worlds in place of the dots.', 'dominoes tiles matching game preschool toddler kids print play free'],
+  ['Story Starters', '/story-starters/', 'Free', '70 writing prompts to print, ten from every world.', 'writing prompts story starters creative writing cards journal classroom teacher print free'],
+  ['Family Game Night Pack', '/game-night/', 'Shop', 'Six games to print in one pack, for the whole family.', 'games pack bundle family game night board card quiz bingo memory print play buy'],
+  ['Classroom Set', '/classroom-set/', 'Shop', 'Fact cards, worksheets, a word wall, bingo, puzzles and posters in one pack.', 'classroom set pack bundle teacher unit worksheets word wall bingo posters print buy'],
+  ['Everything Bundle', '/bundle/', 'Shop', 'Every printable for sale, in one pack.', 'bundle everything pack all games books classroom posters calendar print buy'],
 ] as [$n, $u, $y, $d, $k]) if (!shop_hidden_url($u)) $SEARCH[] = [$n, $u, $y, '', null, $d, $k];
 // Things to do on a place's own page (crane.php, wagon.php).
 foreach ([
@@ -310,7 +313,7 @@ $moreCards = play_card('/stories/', 'Picture-book stories', '<span class="pa pa-
   . play_card('/compare/', 'Compare the worlds', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $cmpArt . '</span></span>', 'How does each city bring water, move goods and more?')
   . play_card('/tours/', 'Guided tours', '<span class="pa pa-tour" aria-hidden="true">' . $tourArt . '</span>', 'Short walks with a guide and a question at every stop.')
   . play_card('/teachers/worksheets/', 'Things to print', '<span class="pa pa-print" aria-hidden="true">' . $sheetArt . '</span>', 'Word searches, a city planning sheet, a poster and more.');
-$promo = shop_cards('', ['journey', 'trivia', 'activity', 'playset']);
+$promo = shop_cards('', ['game-night', 'playset', 'activity', 'dominoes']);
 // The games, listed for search engines.
 $playList = [];
 preg_match_all('~<li class="play-card"><a href="([^"]+)">.*?<span class="play-title">([^<]+)</span>~', play_cards(play_games()), $pm, PREG_SET_ORDER);

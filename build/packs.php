@@ -1,9 +1,9 @@
 <?php
 // ---------- The packs and the free sampler (build/shop.php has the shop itself) ----------
-// /bundle/ (every printable in the shop) and /holiday-pack/ (five family games, the Storybook and the calendar): what
-// is in each is SHOP_PACKS in shop.php, the prices are in config.php (SHOP). A pack is delivered as a one-page PDF,
-// "Your downloads", whose link opens a private download page on this site (the Worker in src/worker.js serves it and
-// the files; atlas-products packs.sh makes the PDF and uploads the files).
+// /game-night/ (six games), /classroom-set/ (five classroom packs) and /bundle/ (every printable for sale), and from November
+// /holiday-pack/ (a gift with the new calendar; paused in config.php until then): what is in each is SHOP_PACKS in shop.php, the
+// prices are in config.php (SHOP). Our own store opens the buyer's download page right after paying (src/store.js). On Etsy a pack
+// is a one-page PDF, "Your downloads", whose link opens a private download page (atlas-products packs.sh makes it).
 // /free/ is the free sampler: one page from ten of the printables (SHOP_SAMPLER in shop.php), in public/assets/free/.
 
 // Pages in each printable's PDF (atlas-products README; make.sh prints them too). Keep in step when a product changes.
@@ -43,28 +43,84 @@ function pack_page($pack, $o) {
     'perfect' => $o['perfect'],
     'pic' => '<img src="' . $SHOP_INFO[$pack][4] . '" width="1100" height="697" alt="' . h($o['picAlt']) . '">',
     'again' => shop_open($pack) ? $o['again'] : "The $name is coming soon",
-    'body' => '<section class="wrap section" aria-labelledby="how-h"><div class="sec-head"><h2 id="how-h">How it works</h2></div>'
-      . shop_steps([
+    'body' => ($o['first'] ?? '') . '<section class="wrap section" aria-labelledby="how-h"><div class="sec-head"><h2 id="how-h">How it works</h2></div>'
+      . shop_steps(shop_etsy() ? [
         ['Buy the pack.', 'Right after paying you get a one-page PDF called "Your downloads".'],
         ['Open its link.', 'It opens your own download page on this site, with every printable in US Letter and A4.'],
         ['Print and play.', 'Download what you need now and come back for the rest. The link keeps working.'],
+      ] : [
+        ['Buy the pack.', 'You pay once. There is no account to make.'],
+        ['Open your download page.', 'It comes up right after paying, with every printable in US Letter and A4. Bookmark it.'],
+        ['Print and play.', 'Download what you need now and come back for the rest. Your page keeps working.'],
       ]) . '</section>'
       . '<section class="band" aria-labelledby="inc-h"><div class="wrap"><div class="sec-head"><h2 id="inc-h">What\'s inside</h2>'
       . "<p>$n printables, $pages pages in all. Bought one by one they cost $alone. In this pack: $price.</p></div>"
       . pack_list($pack) . '</div></section>'
       . '<section class="wrap section narrow" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>'
-      . shop_faq(array_merge([
+      . shop_faq(array_merge(shop_etsy() ? [
         ['What do I get?', "A one-page PDF with the link to your download page. There you download all $n printables as PDFs, each in US Letter and A4: $pages pages in all."],
         ['Why a link, and not the files themselves?', 'Together the files are too big to attach to one order. Your download page has them all in one place, and you can come back to it whenever you like.'],
+      ] : [
+        ['What do I get?', "Your own download page with all $n printables as PDFs, each in US Letter and A4: $pages pages in all."],
+        ['How do I find my download page again?', 'Bookmark it when it opens. If you lose it, write to the support address on your payment receipt and we will send it again.'],
+      ], [
         ['Are these the same printables as the single products?', 'Yes, the very same ones, each as one PDF for US Letter and one for A4. The pack only costs less.'],
         ['Can I print more copies?', 'Yes, for your own home or one classroom. Please don\'t share the files or your download link online.'],
       ], $o['faq'])) . '</section>',
   ]);
 }
 
+// Which game tonight? One row for each game, with the facts from the game's own page ($SHOP_FACTS), so they can't drift apart.
+$gameRows = '';
+foreach (['memory' => 'the youngest is at the table', 'journey' => 'you want a race with dice', 'bingo' => 'the cousins are over', 'trivia' => 'you want to play in teams',
+  'planners' => 'everyone likes to draw', 'city-builders' => 'the older kids want a real card game'] as $s => $when) {
+  [$players, $ages, $time] = $SHOP_FACTS[$s];
+  if (!in_array($s, SHOP_PACKS['game-night'], true) || !str_contains($players, 'player') || !str_starts_with($ages, 'Ages ') || !str_contains($time, 'minutes')) { fwrite(STDERR, "packs: the facts of $s don't fit the game night table\n"); exit(1); }
+  $gameRows .= '<tr><th scope="row"><a href="' . $SHOP_INFO[$s][1] . '">' . h($SHOP_INFO[$s][0]) . '</a></th><td>' . h($when) . '</td><td>' . h($ages) . '</td><td>' . h($players) . '</td><td>' . h($time) . '</td></tr>';
+}
+pack_page('game-night', [
+  'title' => 'Family Game Night Pack: six games to print at home',
+  'desc' => 'Six printable family games in one pack: a race board game, a card game, a quiz with 189 questions, picture bingo, a drawing game and a memory game.',
+  'tag' => 'Print at home · For families',
+  'lead' => 'Six evenings around the table, and no screens. There is a game for a three-year-old, one for a room full of cousins and one for the kids who like to win.',
+  'perfect' => ['family game nights', 'rainy weekends', 'a trip to the cabin'],
+  'picAlt' => 'Pages from six printable games, spread out like a fan: cards, bingo, a board and a quiz.',
+  'first' => '<section class="wrap section" aria-labelledby="which-h"><div class="sec-head"><h2 id="which-h">Which game tonight?</h2></div>'
+    . '<div class="read-table-wrap"><table class="read-table"><thead><tr><th scope="col">Play</th><th scope="col">When</th><th scope="col">Ages</th><th scope="col">Players</th><th scope="col">Time</th></tr></thead><tbody>' . $gameRows . '</tbody></table></div></section>',
+  'again' => 'Print it today, play it tonight',
+  'faq' => [
+    ['What do I need besides a printer?', 'Scissors and tape. The race game has its own paper pawns and a paper die. For bingo, cover the squares with beans or coins, and give everyone a pencil for City Planners. Card stock makes the cards last longer.'],
+    ['We only want one game. Which one?', 'With young children, <a href="/memory/">City Memory Match</a>. With ages 8 and up, <a href="/city-builders/">City Builders</a>. If you want two or three of them, the pack costs less.'],
+    ['Is it good for a class?', 'Bingo and City Planners work with up to 30 players. For a whole unit, look at the <a href="/classroom-set/">Classroom Set</a>.'],
+  ],
+]);
+pack_page('classroom-set', [
+  'title' => 'Classroom Set: fact cards, word wall, bingo and posters',
+  'desc' => 'A ready-to-print unit on how cities work for grades 2 to 8: fact cards, 18 worksheets with answers, a word wall, bingo for 30, puzzles and nine posters.',
+  'tag' => 'Print and copy · For teachers and homeschool',
+  'lead' => 'A whole unit on how cities work, from ancient Egypt to a base on the Moon. Print it once and your walls, your lessons and your last ten minutes are covered.',
+  'perfect' => ['a unit on communities', 'ancient history', 'homeschool co-ops', 'the week before a break'],
+  'picAlt' => 'Pages from the five classroom packs, spread out like a fan: fact cards, vocabulary cards, a bingo card, a maze and a poster.',
+  'first' => '<section class="wrap section" aria-labelledby="room-h"><div class="sec-head"><h2 id="room-h">What each part does in your room</h2></div>'
+    . shop_feats([
+      ['🗺️', 'On the wall', 'Nine posters: every world, and the ten things every city needs.'],
+      ['🔤', 'Next to the board', '168 picture word cards, with a banner for each world.'],
+      ['📋', 'In the lesson', 'Fact cards, 18 worksheets with answer keys and 105 discussion cards.'],
+      ['🎯', 'Whole class', 'Picture bingo with 30 different cards, so everyone plays at once.'],
+      ['✏️', 'Early finishers', '28 puzzles: crosswords, mazes, word scrambles and more, with the answers.'],
+      ['🗓️', 'Your plan', 'The free day-by-day weeks on this site use the same places, words and pictures.'],
+    ]) . '</section>',
+  'again' => 'One print run for the whole unit',
+  'faq' => [
+    ['What grades is it for?', 'Most of it fits grades 2 to 8. The Activity Book is for ages 6 to 10.'],
+    ['I only need worksheets. Should I buy this?', 'No. The <a href="/classroom-pack/">Classroom Pack</a> on its own has all 18, with the fact cards and discussion cards, for less.'],
+    ['Is there a plan to teach from?', 'Yes, and it is free: the <a href="/teachers/homeschool/">day-by-day weeks</a> and the lesson guides on this site use the same places, words and pictures.'],
+    ['Can I copy it for my students?', 'Yes, as many copies as your class needs. One purchase is for one classroom or one home.'],
+  ],
+]);
 pack_page('bundle', [
-  'title' => 'Everything Bundle: all 15 printables in one pack',
-  'desc' => 'Every printable from The Atlas of Cities in one purchase: five games, a play set, an activity book, a storybook, classroom packs, posters and a 2027 calendar.',
+  'title' => 'Everything Bundle: all 13 printables in one pack',
+  'desc' => 'Every printable for sale from The Atlas of Cities in one purchase: six games, a play set, an activity book, a storybook, classroom packs, posters and a calendar.',
   'tag' => 'Print at home · For families, teachers and homeschool',
   'lead' => 'Everything in the shop that prints, in one purchase: the games, the Play Set, the Activity Book, the Storybook, the classroom packs, the posters and the 2027 Calendar.',
   'perfect' => ['homeschool families', 'teachers', 'a whole year of rainy days'],
@@ -72,10 +128,11 @@ pack_page('bundle', [
   'again' => 'Every printable, one purchase',
   'faq' => [
     ...(shop_paused('life-rpg') ? [] : [['Is Life RPG in the bundle?', 'No. Life RPG is an app with its own key, so it is sold on its own.']]),
-    ['What about printables you add later?', 'The bundle holds the 15 printables listed on this page.'],
+    ['What about printables you add later?', 'The bundle holds the 13 printables listed on this page. Two more are free for everyone: <a href="/dominoes/">City Dominoes</a> and <a href="/story-starters/">Story Starters</a>.'],
+    ['Do I need all of it?', 'If you want games, the <a href="/game-night/">Family Game Night Pack</a> has six for less. If you teach, look at the <a href="/classroom-set/">Classroom Set</a>.'],
   ],
 ]);
-pack_page('holiday-pack', [
+if (!shop_paused('holiday-pack')) pack_page('holiday-pack', [
   'title' => 'Family Holiday Pack: five games, a storybook and a calendar',
   'desc' => 'A gift to print at home: City Builders, Journey Through the Worlds, Atlas Trivia, Memory Match and Dominoes, the Storybook and the 2027 Calendar, in one pack.',
   'tag' => 'Print at home · A gift for the whole family',
@@ -96,6 +153,7 @@ foreach (SHOP_SAMPLER as $s => $what) {
   $sampleList .= '<li><b>' . h(ucfirst(preg_replace('~^the ~', 'The ', $what))) . '</b> from <a href="' . $url . '">' . h($name) . '</a></li>';
 }
 $sampleN = count(SHOP_SAMPLER);
+$freeWhole = shop_cards('', array_values(array_filter(array_keys($SHOP_INFO), 'shop_free')));
 $sampleSize = fn($f) => is_file(PUB . $f) ? ' (' . number_format(filesize(PUB . $f) / 1048576, 1) . ' MB)' : '';
 $sampleLetter = '/assets/free/atlas-of-cities-free-sampler-letter.pdf';
 $sampleA4 = '/assets/free/atlas-of-cities-free-sampler-a4.pdf';
@@ -142,6 +200,12 @@ page('/free/', [
   <h2 id="in-h">What's inside</h2>
   <p>One whole page from each of these, exactly as it comes in the full product:</p>
   <ul class="plain-points">{$sampleList}</ul>
+  </section>
+<section class="wrap section" aria-labelledby="whole-h">
+  <div class="sec-head"><h2 id="whole-h">Two whole printables, free</h2><p>Every page of them, for nothing.</p></div>
+  {$freeWhole}
+</section>
+<section class="wrap section narrow">
   <p>Print it for your own home or classroom as often as you like. If your family or class enjoys it, the full printables are in <a href="/shop/">the shop</a>, and buying one helps keep this site free.</p>
 </section>
 {$joinBox}
