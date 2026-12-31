@@ -82,7 +82,8 @@ async function stripe(key, method, path, body) {
 }
 
 /* ---------- is a product ready to sell? ---------- */
-// A product with files needs its row in "items" (its PDFs uploaded); Life RPG needs nothing more.
+// A product with files needs its row in "items" (its PDFs uploaded), and the City Founder's Kit the same (its script
+// uploaded, atlas-products/founders-kit/README.md); Life RPG needs nothing more.
 async function ready(env, slug) {
   const p = CATALOG[slug];
   if (!p) return false;
@@ -243,6 +244,8 @@ export async function order(env, token) {
   if (p.kind === 'key') {
     out.license = o.license;
     out.open = p.open;
+  } else if (p.kind === 'kit') {
+    out.kit = true;                 // no files: the buyer's page makes them (kitPage in src/worker.js)
   } else {
     const item = await env.DB.prepare('SELECT files FROM items WHERE slug = ?').bind(o.slug).first();
     try { out.files = item ? JSON.parse(item.files) : []; } catch { out.files = []; }

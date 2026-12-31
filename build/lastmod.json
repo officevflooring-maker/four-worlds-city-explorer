@@ -1,6 +1,6 @@
 {
     "/": [
-        "8b442e665625ed61b1d66bb8d4e11ddd",
+        "32b9fac1cf3b7347ff952009cb8d29ae",
         "2026-12-31"
     ],
     "/404.html": [
@@ -24,7 +24,7 @@
         "2026-12-31"
     ],
     "/bundle/": [
-        "83a1bc7214c713302cb2a44608720f48",
+        "e2abf4cb6e8396a87d9193326fed8db9",
         "2026-12-31"
     ],
     "/calendar/": [
@@ -53,6 +53,14 @@
     ],
     "/dominoes/": [
         "746a0e4e154ecbaa9c94fb4e7a3b17fb",
+        "2026-12-31"
+    ],
+    "/founders-kit/": [
+        "e69692ade0edb782a251e3dc36853677",
+        "2026-12-31"
+    ],
+    "/founders-kit/maker/": [
+        "e081521237701755e8fa829205d12de5",
         "2026-12-31"
     ],
     "/free/": [
@@ -88,7 +96,7 @@
         "2026-12-31"
     ],
     "/planners/": [
-        "af6e4d3ce0635d41a966f0c1bd19f4ac",
+        "ae31ac920d78c27b6663040d210dbd8c",
         "2026-12-31"
     ],
     "/play/": [
@@ -108,7 +116,7 @@
         "2026-12-24"
     ],
     "/play/city-builder/": [
-        "ff98781ae2efae825f3b51ee8168a0b3",
+        "bbed8bb61b226ed60c5fb07307d9bebd",
         "2026-12-31"
     ],
     "/play/clean-water/": [
@@ -172,7 +180,7 @@
         "2026-12-24"
     ],
     "/playset/": [
-        "9f35031195bc99a3e93ecf219d917c40",
+        "6058f1ce43858b6c7ae6f70f86c27217",
         "2026-12-31"
     ],
     "/posters/": [
@@ -180,11 +188,11 @@
         "2026-12-31"
     ],
     "/search/": [
-        "73eafaf710cbef8746a5d13d874ae027",
+        "e13652b7b3c6727f8094ddd17610367a",
         "2026-12-31"
     ],
     "/shop/": [
-        "f0bd428016f90e44d46895cf0f82282f",
+        "46856845fb669da116f555606521a394",
         "2026-12-31"
     ],
     "/stories/": [
@@ -276,7 +284,7 @@
         "2026-12-25"
     ],
     "/teachers/discussion-questions-what-makes-a-good-city/": [
-        "8c8c2752585bc419b581ce80d47cf121",
+        "8b21606c9c4a7ea65763a4b7bc531388",
         "2026-12-31"
     ],
     "/teachers/explore-your-town-scavenger-hunt/": [
@@ -284,7 +292,7 @@
         "2026-12-23"
     ],
     "/teachers/fantasy-city-worldbuilding/": [
-        "eaf71a4e36f09db60581c2df54b514cb",
+        "f6c2221e8d9829c34215f2ec4790d190",
         "2026-12-31"
     ],
     "/teachers/free-images-for-classroom/": [
@@ -360,7 +368,7 @@
         "2026-12-23"
     ],
     "/teachers/question-bank/": [
-        "dd3bccd414fe66e582e426f569bb7719",
+        "531cff4c6370235181db755eeeb1dad4",
         "2026-12-31"
     ],
     "/teachers/roman-engineering-lesson/": [
@@ -380,7 +388,7 @@
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "412f0d874c7e63e72fbaf6ce3482247e",
+        "09a6ad6969705723940139d5abe12df2",
         "2026-12-31"
     ],
     "/teachers/what-does-a-city-need/": [

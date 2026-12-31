@@ -146,6 +146,9 @@ def main():
             im = Image.fromarray(np.clip(np.dstack([pic, np.clip(clear, 0, 1) * 255]) + .5, 0, 255).astype(np.uint8), 'RGBA')
             if np.min(clear) >= 1:
                 im = im.convert('RGB')
+            if sys.argv[1:] == ['print']:      # python tools/make-roads.py print: twice the size, for the City Founder's Kit
+                im.resize((512, 512), Image.LANCZOS).save(f'{ROOT}/public/assets/worlds/{world}/ground-road{name}-512.webp', quality=80, method=6)
+                continue
             if len(sys.argv) > 1:      # python tools/make-roads.py FOLDER: big pictures to look at
                 im.resize((512, 512), Image.LANCZOS).save(f'{sys.argv[1]}/{world}{name or "-straight"}.png')
                 continue

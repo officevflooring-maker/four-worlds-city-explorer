@@ -8,7 +8,8 @@
 //   /dl/TOKEN/  a buyer's download page, and /dl/TOKEN/file.pdf the files. TOKEN is a pack's (the "Your downloads"
 //               PDF that a pack sold on Etsy delivers holds this link; packs table) or an order's from our Stripe
 //               store (orders table, made by src/store.js). The files are in the FILES store; atlas-products
-//               packs.sh uploads them with PUT /dl/_put/file.pdf and the admin key.
+//               packs.sh uploads them with PUT /dl/_put/file.pdf and the admin key. For the City Founder's Kit it is
+//               the page that makes the buyer's PDFs (kitPage below).
 //   /buy/SLUG/, /thanks/, /stripe-webhook   the Stripe store: see src/store.js.
 //   /signup/, /signup/remove/   the free sampler's email list (on hold, Dec 28, 2026): see src/signup.js. The owner downloads the list
 //               from /stats/KEY/signups.csv.
@@ -109,7 +110,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^share-/, 'Shared to Google Classroom: ');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length
@@ -211,6 +212,27 @@ ${testNote}${hello}${main}
 <p class="tips"><a href="${site.home}">${esc(site.home.replace(/^https:\/\/|\/$/g, ''))}</a>: ${site.line}</p>
 </main></body></html>`);
 }
+// The City Founder's Kit has no files. Its buyer's page is the site's own /founders-kit/maker/ (build/founderskit.php) with the
+// buyer's script in it, which makes the PDFs in the buyer's browser. The script is in the FILES store and not in this repo.
+const KIT = { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js' };
+const KIT_CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+async function kitPage(request, env, p, token, file) {
+  if (file === 'maker.js') {
+    const js = await env.FILES.get(KIT.script, { type: 'stream' });
+    return js ? new Response(js, { headers: { 'Content-Type': 'text/javascript; charset=utf-8', ...PRIVATE } }) : text('Not ready yet. Please try again in a little while.', 503);
+  }
+  if (file !== '') return text('Not found', 404);
+  const url = new URL(request.url);
+  const page = await env.ASSETS.fetch(new Request(new URL(KIT.page, url)));
+  if (!page.ok) return text('This page is being updated. Please try again in a minute.', 503);
+  const note = (p.test ? '<p class="kit-note kit-test">This was a TEST purchase (Stripe test mode). No money changed hands.</p>' : '')
+    + (url.searchParams.has('new') ? '<p class="kit-note"><b>Thank you for your order!</b> Your payment went through. Bookmark this page now: it is your own link to the kit, for every city your family builds.</p>' : '');
+  const body = (await page.text())
+    .replace('class="kit-maker"', 'class="kit-maker is-open"')
+    .replace('<!--kit-note-->', () => note)
+    .replace('<!--kit-script-->', () => `<script src="/dl/${token}/maker.js" defer></script>`);
+  return new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': KIT_CSP, ...PRIVATE } });
+}
 async function downloads(request, env, ctx, parts) {
   // upload (atlas-products packs.sh): PUT /dl/_put/<file>, with the admin key in the X-Key header
   if (parts[0] === '_put') {
@@ -227,6 +249,7 @@ async function downloads(request, env, ctx, parts) {
   if (!p) return html('<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:17px system-ui;padding:2rem"><h1>Download page not found</h1><p>Please open your download link again, or copy the whole address. If it still does not work, write to us: through the shop you bought from, or to the support address on your payment receipt.</p>', 404);
   if (parts.length === 1) return Response.redirect(new URL(`/dl/${parts[0]}/`, request.url).toString(), 301);
   const file = parts[1];
+  if (p.kit) return await kitPage(request, env, p, parts[0], file);
   if (file === '') return packPage(p, new URL(request.url).searchParams.has('new'));
   const entry = p.files.flatMap((f) => [f.letter, f.a4]).find((f) => f && f[0] === file);
   if (!entry) return text('Not found', 404);

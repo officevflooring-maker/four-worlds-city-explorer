@@ -120,15 +120,16 @@ pack_page('classroom-set', [
 ]);
 pack_page('bundle', [
   'title' => 'Everything Bundle: all 13 printables in one pack',
-  'desc' => 'Every printable for sale from The Atlas of Cities in one purchase: six games, a play set, an activity book, a storybook, classroom packs, posters and a calendar.',
+  'desc' => '13 printables from The Atlas of Cities in one purchase: six games, a play set, an activity book, a storybook, classroom packs, posters and a calendar.',
   'tag' => 'Print at home · For families, teachers and homeschool',
-  'lead' => 'Everything in the shop that prints, in one purchase: the games, the Play Set, the Activity Book, the Storybook, the classroom packs, the posters and the 2027 Calendar.',
+  'lead' => 'Our 13 printables in one purchase: the games, the Play Set, the Activity Book, the Storybook, the classroom packs, the posters and the 2027 Calendar.',
   'perfect' => ['homeschool families', 'teachers', 'a whole year of rainy days'],
   'picAlt' => 'Pages from the printables in the Everything Bundle, spread out like a fan.',
-  'again' => 'Every printable, one purchase',
+  'again' => '13 printables, one purchase',
   'faq' => [
     ...(shop_paused('life-rpg') ? [] : [['Is Life RPG in the bundle?', 'No. Life RPG is an app with its own key, so it is sold on its own.']]),
     ['What about printables you add later?', 'The bundle holds the 13 printables listed on this page. Two more are free for everyone: <a href="/dominoes/">City Dominoes</a> and <a href="/story-starters/">Story Starters</a>.'],
+    ...(shop_open('founders-kit') ? [['Is the City Founder\'s Kit in it?', 'No. The <a href="/founders-kit/">City Founder\'s Kit</a> prints the city your own child built, so it makes new pages for every city. It is sold on its own.']] : []),
     ['Do I need all of it?', 'If you want games, the <a href="/game-night/">Family Game Night Pack</a> has six for less. If you teach, look at the <a href="/classroom-set/">Classroom Set</a>.'],
   ],
 ]);

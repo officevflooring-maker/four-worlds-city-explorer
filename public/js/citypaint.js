@@ -1,5 +1,5 @@
 // The cities of the City Builder: their codes, how the ground squares join, and how a city is drawn on a canvas, by day and at
-// night. Used by the City Builder (builder.js) and the class map (classmap.js).
+// night. Used by the City Builder (builder.js), the class map (classmap.js) and the City Founder's Kit (founderskit.js).
 // CityPaint(pieces, bases, grid, colors, keep). pieces: every piece by its code (CityPaint.piece, below); bases: the ground of
 // each world, {tex, road}; grid(): do cities from before December 2026 have streets around their squares?; colors(world): the
 // colors of its road and curb; keep: an object that holds the pictures once they have loaded, to paint many cities in a row.
@@ -176,8 +176,9 @@ window.CityPaint = function (pieces, bases, grid, colors, keep) {
   };
 
   // ---------- The picture of a city ----------
-  // The same picture at twice the size; the side of a piece that faces us.
+  // The same picture at twice the size, or the biggest there is (for print); the side of a piece that faces us.
   var big = function (src) { return src.replace('-240.webp', '-480.webp').replace('-256.webp', '-512.webp'); };
+  var grand = function (src) { return src.replace(/(ground-(?:grass|water|plaza|crossroads))-256\.webp/, '$1.webp').replace('-240.webp', '-960.webp').replace('-256.webp', '-512.webp'); };
   var picOf = function (p, t) { return t > 1 && p.rear ? p.rear : p.src; };
   var loadImg = function (src) {
     if (keep && keep[src]) return keep[src];
@@ -190,26 +191,139 @@ window.CityPaint = function (pieces, bases, grid, colors, keep) {
     if (keep) keep[src] = got;
     return got;
   };
+  // How every square of the ground looks, and all the pictures it takes.
+  var groundOf = function (st) {
+    var base = bases[st.base], srcs = st.roads ? [base.tex, base.road] : [base.tex];
+    var looks = st.cells.map(function (c, n) { return look(st, n, c.g); });
+    looks.forEach(function (v) { [v.src].concat(v.under ? pieces[v.under].src : '', v.wet.map(function (g) { return pieces[g].src; })).forEach(function (s) { if (s && srcs.indexOf(s) < 0) srcs.push(s); }); });
+    return { looks: looks, srcs: srcs };
+  };
+  // Loads pictures; the answer has each one under its own small name. sharp 2 is for print: the biggest pictures there are.
+  var loadAll = function (srcs, sharp) {
+    return Promise.all(srcs.map(function (s) { return loadImg(sharp > 1 ? grand(s) : s); })).then(function (imgs) {
+      var im = {};
+      srcs.forEach(function (s, n) { im[s] = imgs[n]; });
+      return im;
+    });
+  };
+  // Draws the ground seen from straight above: L is the side of the map's square, k one part in 100 of the map's width.
+  var land = function (ctx, st, L, k, im, ground) {
+    var N = st.n, cell = L / N, roads = st.roads, rw = roads ? cell * 0.32 : 0;
+    var base = bases[st.base], paints = colors(st.base), road = paints[0], curb = paints[1];
+    var tile = function (v, x, y) {
+      var img = im[v.src], s = cell - rw;
+      if (!img) return;
+      ctx.save();
+      ctx.translate(x + s / 2, y + s / 2);
+      ctx.rotate(v.turns * Math.PI / 2);
+      ctx.drawImage(img, -s / 2, -s / 2, s, s);
+      ctx.restore();
+    };
+    var pattern = function (img, x, y) {
+      if (!img) return '#cfc8ba';
+      var p = ctx.createPattern(img, 'repeat');
+      if (p.setTransform && window.DOMMatrix) p.setTransform(new DOMMatrix().translateSelf(x, y).scaleSelf(cell / img.naturalWidth));
+      return p;
+    };
+    ctx.fillStyle = curb; ctx.fillRect(-rw / 2 - 0.5 * k, -rw / 2 - 0.5 * k, L + rw + k, L + rw + k);
+    ctx.shadowColor = 'transparent';
+    if (roads) { ctx.fillStyle = road; ctx.fillRect(-rw / 2, -rw / 2, L + rw, L + rw); }
+    ctx.fillStyle = pattern(im[base.tex], 0, 0); ctx.fillRect(0, 0, L, L);
+    if (roads) {
+      ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
+      for (var g = 0; g <= N; g++) { ctx.fillRect(g * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, g * cell - rw / 2, L + rw, rw); }
+    }
+    var s = cell - rw, Q = Math.PI / 2, last = [];
+    // The corners of a square, clockwise from the top left, and its outline with some of them rounded off.
+    var CX = [0, 1, 1, 0], CY = [0, 0, 1, 1];
+    var outline = function (x, y, r, bits) {
+      ctx.beginPath();
+      [0, 1, 2, 3].forEach(function (n) {
+        var a = bits >> n & 1 ? r : 0, px = x + CX[n] * s, py = y + CY[n] * s, m = (n + 1) % 4;
+        if (!n) ctx.moveTo(x, y + a);
+        ctx.arcTo(px, py, x + CX[m] * s, y + CY[m] * s, a);
+      });
+      ctx.closePath();
+    };
+    ground.forEach(function (v, n) {
+      var x = (n % N) * cell + rw / 2, y = Math.floor(n / N) * cell + rw / 2;
+      if (v.under) { ctx.fillStyle = pattern(im[pieces[v.under].src], x, y); ctx.fillRect(x, y, s, s); }
+      if (v.kind === 'road') {
+        if (v.shape === '-bridge') last.push([v, x, y]); else tile(v, x, y);
+      } else if (v.src) {
+        outline(x, y, cell * .42, v.round);
+        ctx.fillStyle = pattern(im[v.src], x, y);
+        ctx.fill();
+        if (v.kind === 'water') {
+          // The bank: a pale line along the sides where the water ends.
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .06;
+          ctx.beginPath();
+          [0, 1, 2, 3].forEach(function (e) {
+            if (v.shut >> e & 1) { ctx.moveTo(x + CX[e] * s, y + CY[e] * s); ctx.lineTo(x + CX[(e + 1) % 4] * s, y + CY[(e + 1) % 4] * s); }
+            if (v.round >> e & 1) { var r = cell * .42, ax = x + (CX[e] ? s - r : r), ay = y + (CY[e] ? s - r : r); ctx.moveTo(ax + r * Math.cos(Q * (e + 2)), ay + r * Math.sin(Q * (e + 2))); ctx.arc(ax, ay, r, Q * (e + 2), Q * (e + 3)); }
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      if (v.wet.length) last.push([v, x, y]);
+    });
+    // Last, what lies over the squares around it: the inner bends of a river, and bridges with their shadow on the water.
+    last.forEach(function (b) {
+      var v = b[0], x = b[1], y = b[2], r = cell * .3, o = cell * .036, d = cell * .07;
+      if (v.kind === 'road') {
+        ctx.save();
+        ctx.translate(x + s / 2, y + s / 2);
+        ctx.rotate(v.turns * Q);
+        [-1, 1].forEach(function (to) {
+          var g = ctx.createLinearGradient(to * s / 2, 0, to * (s / 2 + d), 0);
+          g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(to > 0 ? s / 2 : -s / 2 - d, -s / 2, d, s);
+        });
+        ctx.restore();
+        tile(v, x, y);
+      }
+      v.wet.forEach(function (g, e) {
+        var place = function (path) { ctx.save(); ctx.translate(x + CX[e] * s, y + CY[e] * s); ctx.scale(CX[e] ? -1 : 1, CY[e] ? -1 : 1); ctx.beginPath(); path(); ctx.restore(); };
+        place(function () { ctx.moveTo(-o, -o); ctx.lineTo(r, -o); ctx.lineTo(r, 0); ctx.arc(r, r, r, -Q, Math.PI, true); ctx.lineTo(-o, r); ctx.closePath(); });
+        ctx.fillStyle = pattern(im[pieces[g].src], x, y);
+        ctx.fill();
+        place(function () { ctx.arc(r, r, r * 1.05, -Q, Math.PI, true); });
+        ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .03;
+        ctx.stroke();
+      });
+    });
+  };
+  // The ground from straight above, without anything on it, on a canvas W pixels wide: for street maps and play mats.
+  // cell: the side of a square in pixels; off: where the first one starts (cities with streets around their squares).
+  var plan = function (st, W, sharp) {
+    var ground = groundOf(st), cell = W / (st.n + (st.roads ? .32 : 0)), off = st.roads ? cell * .16 : 0;
+    return loadAll(ground.srcs, sharp).then(function (im) {
+      var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+      cv.width = cv.height = W;
+      ctx.translate(off, off);
+      land(ctx, st, cell * st.n, 0, im, ground.looks);
+      return { canvas: cv, cell: cell, off: off };
+    });
+  };
   // Draws a city on a canvas W pixels wide, with the same geometry as the map in the City Builder. sharp: with the bigger
-  // pictures; dark: at night, with everything as builder.css has it; bare: on nothing, for a map with several cities, where
-  // the middle of the ground is always 29/106 of the width above the lower edge.
+  // pictures (2: with the biggest, for print); dark: at night, with everything as builder.css has it; bare: on nothing, for a
+  // map with several cities, where the middle of the ground is always 29/106 of the width above the lower edge.
   var paint = function (st, W, sharp, dark, bare) {
     // Units are the map's (1 = 1% of its width), with a margin on each side; the empty sky is cut off below.
     var N = st.n, M = 3, k = W / (100 + 2 * M), PAD = 8, H = Math.round((66 + PAD) * k), roads = st.roads;
-    var base = bases[st.base], srcOf = function (p, t) { var s = picOf(p, t); return sharp ? big(s) : s; };
-    var srcs = roads ? [base.tex, base.road] : [base.tex];
+    var srcOf = function (p, t) { var s = picOf(p, t); return sharp === true || sharp === 1 ? big(s) : s; };
+    var ground = groundOf(st), srcs = ground.srcs;
     var want = function (s) { if (srcs.indexOf(s) < 0) srcs.push(s); };
-    var ground = st.cells.map(function (c, n) { return look(st, n, c.g); });
-    ground.forEach(function (v) { [v.src].concat(v.under ? pieces[v.under].src : '', v.wet.map(function (g) { return pieces[g].src; })).forEach(function (s) { if (s) want(s); }); });
     st.cells.forEach(function (c) {
       if (c.b) want(srcOf(pieces[c.b], 0));
       if (c.p) want(srcOf(pieces[c.p], c.t));
       if (dark) [c.b && pieces[c.b].lights, c.p && lightsOf(pieces[c.p], c.t)].forEach(function (s) { if (s) want(s); });
     });
-    var paints = colors(st.base), road = paints[0], curb = paints[1];
-    return Promise.all(srcs.map(loadImg)).then(function (imgs) {
-      var im = {};
-      srcs.forEach(function (s, n) { im[s] = imgs[n]; });
+    return loadAll(srcs, sharp).then(function (im) {
       var cv = document.createElement('canvas');
       cv.width = W; cv.height = H;
       var ctx = cv.getContext('2d');
@@ -222,22 +336,7 @@ window.CityPaint = function (pieces, bases, grid, colors, keep) {
           ctx.beginPath(); ctx.arc((star * 61.8034 % 100) / 100 * W, (star * 37.7 % 100) / 100 * H * .62, (.09 + star * 3 % 7 / 70) * k, 0, 7); ctx.fill();
         }
       }
-      var L = 70.71 * k, cell = L / N, rw = roads ? cell * 0.32 : 0;
-      var tile = function (v, x, y) {
-        var img = im[v.src], s = cell - rw;
-        if (!img) return;
-        ctx.save();
-        ctx.translate(x + s / 2, y + s / 2);
-        ctx.rotate(v.turns * Math.PI / 2);
-        ctx.drawImage(img, -s / 2, -s / 2, s, s);
-        ctx.restore();
-      };
-      var pattern = function (img, x, y) {
-        if (!img) return '#cfc8ba';
-        var p = ctx.createPattern(img, 'repeat');
-        if (p.setTransform && window.DOMMatrix) p.setTransform(new DOMMatrix().translateSelf(x, y).scaleSelf(cell / img.naturalWidth));
-        return p;
-      };
+      var L = 70.71 * k;
       // Ground, in the map's tilted plane: a square turned 45 degrees and squashed to half height.
       ctx.save();
       ctx.translate((M + 50) * k, (PAD + Y0 + 25) * k);
@@ -245,77 +344,7 @@ window.CityPaint = function (pieces, bases, grid, colors, keep) {
       ctx.rotate(Math.PI / 4);
       ctx.translate(-L / 2, -L / 2);
       ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 3 * k; ctx.shadowOffsetY = 1.5 * k;
-      ctx.fillStyle = curb; ctx.fillRect(-rw / 2 - 0.5 * k, -rw / 2 - 0.5 * k, L + rw + k, L + rw + k);
-      ctx.shadowColor = 'transparent';
-      if (roads) { ctx.fillStyle = road; ctx.fillRect(-rw / 2, -rw / 2, L + rw, L + rw); }
-      ctx.fillStyle = pattern(im[base.tex], 0, 0); ctx.fillRect(0, 0, L, L);
-      if (roads) {
-        ctx.fillStyle = pattern(im[base.road], -cell / 2, -cell / 2);
-        for (var g = 0; g <= N; g++) { ctx.fillRect(g * cell - rw / 2, -rw / 2, rw, L + rw); ctx.fillRect(-rw / 2, g * cell - rw / 2, L + rw, rw); }
-      }
-      var s = cell - rw, Q = Math.PI / 2, last = [];
-      // The corners of a square, clockwise from the top left, and its outline with some of them rounded off.
-      var CX = [0, 1, 1, 0], CY = [0, 0, 1, 1];
-      var outline = function (x, y, r, bits) {
-        ctx.beginPath();
-        [0, 1, 2, 3].forEach(function (n) {
-          var a = bits >> n & 1 ? r : 0, px = x + CX[n] * s, py = y + CY[n] * s, m = (n + 1) % 4;
-          if (!n) ctx.moveTo(x, y + a);
-          ctx.arcTo(px, py, x + CX[m] * s, y + CY[m] * s, a);
-        });
-        ctx.closePath();
-      };
-      ground.forEach(function (v, n) {
-        var x = (n % N) * cell + rw / 2, y = Math.floor(n / N) * cell + rw / 2;
-        if (v.under) { ctx.fillStyle = pattern(im[pieces[v.under].src], x, y); ctx.fillRect(x, y, s, s); }
-        if (v.kind === 'road') {
-          if (v.shape === '-bridge') last.push([v, x, y]); else tile(v, x, y);
-        } else if (v.src) {
-          outline(x, y, cell * .42, v.round);
-          ctx.fillStyle = pattern(im[v.src], x, y);
-          ctx.fill();
-          if (v.kind === 'water') {
-            // The bank: a pale line along the sides where the water ends.
-            ctx.save();
-            ctx.clip();
-            ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .06;
-            ctx.beginPath();
-            [0, 1, 2, 3].forEach(function (e) {
-              if (v.shut >> e & 1) { ctx.moveTo(x + CX[e] * s, y + CY[e] * s); ctx.lineTo(x + CX[(e + 1) % 4] * s, y + CY[(e + 1) % 4] * s); }
-              if (v.round >> e & 1) { var r = cell * .42, ax = x + (CX[e] ? s - r : r), ay = y + (CY[e] ? s - r : r); ctx.moveTo(ax + r * Math.cos(Q * (e + 2)), ay + r * Math.sin(Q * (e + 2))); ctx.arc(ax, ay, r, Q * (e + 2), Q * (e + 3)); }
-            });
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-        if (v.wet.length) last.push([v, x, y]);
-      });
-      // Last, what lies over the squares around it: the inner bends of a river, and bridges with their shadow on the water.
-      last.forEach(function (b) {
-        var v = b[0], x = b[1], y = b[2], r = cell * .3, o = cell * .036, d = cell * .07;
-        if (v.kind === 'road') {
-          ctx.save();
-          ctx.translate(x + s / 2, y + s / 2);
-          ctx.rotate(v.turns * Q);
-          [-1, 1].forEach(function (to) {
-            var g = ctx.createLinearGradient(to * s / 2, 0, to * (s / 2 + d), 0);
-            g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = g;
-            ctx.fillRect(to > 0 ? s / 2 : -s / 2 - d, -s / 2, d, s);
-          });
-          ctx.restore();
-          tile(v, x, y);
-        }
-        v.wet.forEach(function (g, e) {
-          var place = function (path) { ctx.save(); ctx.translate(x + CX[e] * s, y + CY[e] * s); ctx.scale(CX[e] ? -1 : 1, CY[e] ? -1 : 1); ctx.beginPath(); path(); ctx.restore(); };
-          place(function () { ctx.moveTo(-o, -o); ctx.lineTo(r, -o); ctx.lineTo(r, 0); ctx.arc(r, r, r, -Q, Math.PI, true); ctx.lineTo(-o, r); ctx.closePath(); });
-          ctx.fillStyle = pattern(im[pieces[g].src], x, y);
-          ctx.fill();
-          place(function () { ctx.arc(r, r, r * 1.05, -Q, Math.PI, true); });
-          ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = cell * .03;
-          ctx.stroke();
-        });
-      });
+      land(ctx, st, L, k, im, ground.looks);
       if (dark) { var e = edge(st) * L; ctx.drawImage(darkness(st, 1024), -e, -e, L + 2 * e, L + 2 * e); }
       ctx.restore();
       // Buildings, people and vehicles, from the back row to the front.
@@ -368,7 +397,7 @@ window.CityPaint = function (pieces, bases, grid, colors, keep) {
   return {
     LETTER: LETTER, CODE: CODE, blank: blank, fresh: fresh, encode: encode, plain: plain, cleanName: cleanName, read: read, meets: meets,
     SIDES: SIDES, LANE: LANE, roadPic: roadPic, codeAt: codeAt, look: look, align: align, stand: stand,
-    lightsOf: lightsOf, reach: reach, edge: edge, darkness: darkness, big: big, picOf: picOf, loadImg: loadImg, paint: paint
+    lightsOf: lightsOf, reach: reach, edge: edge, darkness: darkness, big: big, grand: grand, picOf: picOf, loadImg: loadImg, paint: paint, plan: plan
   };
 };
 // One piece of a city, from what build/play.php knows about it (the data-* values of its button in the City Builder). A

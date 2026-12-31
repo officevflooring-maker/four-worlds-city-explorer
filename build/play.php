@@ -137,6 +137,7 @@ foreach ([
   ['Support this project', '/support/', 'Page', 'Help keep the site free, with no ads.', 'donate support give shop'],
   ['Shop', '/shop/', 'Page', 'Board games, posters and classroom packs for grown-ups, made from the worlds of this site.', 'shop buy store games posters packs printable'],
   ['Life RPG', '/life-rpg/', 'Shop', 'An app for grown-ups and teens: real-life goals become quests.', 'life rpg game app habits goals quests grown-ups parents teens buy'],
+  ['City Founder\'s Kit', '/founders-kit/', 'Shop', 'Print the city you built: a newspaper, play money, a map and a paper model.', 'founders kit print my city builder newspaper money map paper model poster charter postcard gift buy'],
   ['City Builders card game', '/city-builders/', 'Shop', 'A card game to print at home about what every city needs.', 'card game print play printable family classroom needs buy'],
   ['Classroom Pack', '/classroom-pack/', 'Shop', 'Fact cards, worksheets and discussion cards in one file to print.', 'classroom pack teachers printable fact cards worksheets discussion buy'],
   ['Poster Set', '/posters/', 'Shop', 'Nine posters to print: every world and the ten things every city needs.', 'posters print wall classroom support donate pay what you want buy'],
@@ -154,7 +155,7 @@ foreach ([
   ['Story Starters', '/story-starters/', 'Free', '70 writing prompts to print, ten from every world.', 'writing prompts story starters creative writing cards journal classroom teacher print free'],
   ['Family Game Night Pack', '/game-night/', 'Shop', 'Six games to print in one pack, for the whole family.', 'games pack bundle family game night board card quiz bingo memory print play buy'],
   ['Classroom Set', '/classroom-set/', 'Shop', 'Fact cards, worksheets, a word wall, bingo, puzzles and posters in one pack.', 'classroom set pack bundle teacher unit worksheets word wall bingo posters print buy'],
-  ['Everything Bundle', '/bundle/', 'Shop', 'Every printable for sale, in one pack.', 'bundle everything pack all games books classroom posters calendar print buy'],
+  ['Everything Bundle', '/bundle/', 'Shop', '13 games, books and classroom packs in one purchase.', 'bundle everything pack all games books classroom posters calendar print buy'],
 ] as [$n, $u, $y, $d, $k]) if (!shop_hidden_url($u)) $SEARCH[] = [$n, $u, $y, '', null, $d, $k];
 // Things to do on a place's own page (crane.php, wagon.php).
 foreach ([
@@ -445,7 +446,7 @@ $cbExtras = game_extras('/play/city-builder/', 'Pick a piece from any world, the
   'What every city needs, from water and homes to safety and nature, and how different places meet those needs.', 'How it works', 'What you learn');
 // Questions people ask before they start (shown on the page and as FAQPage data).
 $cbFaq = [
-  ['Is the city builder free?', 'Yes. It is free to play, with no ads from other companies. The small row from our own shop is for grown-ups.'],
+  ['Is the city builder free?', 'Yes. It is free to play, with no ads from other companies. The part called "Your city on paper" is our own shop, for grown-ups.'],
   ['Do students need an account?', 'No. There is no sign-up and nothing to install. It runs in the web browser on a computer, tablet or phone.'],
   ['What can I put in my city?', "There are more than $pieceRound pieces from seven worlds: buildings, trees, water, roads, people and vehicles. Road squares join into bends and crossings, and a road across a river becomes a bridge. People walk around your city and cars drive on its roads. Your city can have 36, 64 or 100 squares."],
   ['Can I see my city at night?', 'Yes. Press the moon on the map. The sky turns dark, windows and street lights light up, and the cars turn on their headlights. A picture you save then shows your city at night, too.'],
@@ -463,7 +464,7 @@ page('/play/city-builder/', [
   'desc' => h("Build a city online, free: lay roads, place houses and castles from seven worlds, and watch people walk and cars drive. Can you give it all $needCount things a city needs? No sign-up."),
   'class' => 'play builder-page',
   'og' => 'city-builder', 'ogAlt' => 'Three cities made in the free City Builder: a castle town, a Roman town and a Mars base',
-  'css' => ['builder'],
+  'css' => $cbShop && shop_open('founders-kit') ? ['builder', 'kit'] : ['builder'],
   'js' => ['dusk', 'citypaint', 'builder'],
   'body' => <<<HTML
 <div class="wrap">

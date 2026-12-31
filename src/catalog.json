@@ -22,6 +22,16 @@
         "image": "https://atlasofcities.org/assets/og/city-builders.jpg",
         "etsy": "4607212846"
     },
+    "founders-kit": {
+        "name": "City Founder's Kit",
+        "line": "Print the city your child built: a newspaper, play money, a street map, a paper model for the table and six more.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/founders-kit/",
+        "image": "https://atlasofcities.org/assets/og/founders-kit.jpg"
+    },
     "classroom-pack": {
         "name": "Classroom Pack",
         "line": "Fact cards, worksheets with answer keys and discussion cards, in one file.",
