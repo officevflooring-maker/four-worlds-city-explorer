@@ -166,6 +166,8 @@ function members_or($path, $body) {
 function members_band($path) {
   if (!members_open() || members_locked($path) || !preg_match('~^/(?:$|teachers/|tours/|shop/|bundle/|game-night/|classroom-set/|holiday-pack/|free/$|play/$|guided/)~', $path)) return '';
   $o = members_offer();
-  return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them' . (members_shop_all() ? ': every pack for sale in this shop' : '') . ', plus '
+  // the sum stands next to the price only while the price is far below it (Alex, Dec 31, 2026: "doesn't make sense"); at $100 it isn't
+  $words = (int)substr($o['now'], 1) < .8 * (int)substr($o['worth'], 1) ? $o['packs'] . ' printable packs cost about ' . $o['worth'] . ' one by one' : $o['all'] . ' printable packs, one payment';
+  return '<aside class="wrap mem-ad" aria-label="Membership"><div><h2>' . $words . '</h2><p>Members of Every Stone Speaks, our Bible lesson site, get all of them' . (members_shop_all() ? ': every pack for sale in this shop' : '') . ', plus '
     . count(MEMBERS_ONLY) . ' classroom pages here and lessons and games for youth groups.</p>' . $o['price'] . '</div><a class="btn" href="' . MEMBERS_URL . '/" referrerpolicy="unsafe-url">See everything you get</a></aside>' . "\n";
 }
