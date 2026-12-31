@@ -327,5 +327,25 @@
         "site": "esp",
         "page": "https://everystonespeaks.com/youth/escape-night/",
         "image": "https://everystonespeaks.com/assets/products/esp-escape-night.jpg"
+    },
+    "esp-beyond-measure": {
+        "name": "Beyond Measure: a Bible game for your TV",
+        "line": "A measuring game for a whole youth group: the screen for your TV, a leader’s guide, team boards and rulers to take home.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/beyond-measure/",
+        "image": "https://everystonespeaks.com/assets/products/esp-beyond-measure.jpg"
+    },
+    "esp-two-nights": {
+        "name": "Two Youth Nights: Beyond Measure and Before the Water Returns",
+        "line": "The measuring game and the escape night together, each with a screen for your TV and the talk written out.",
+        "price": 1999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/beyond-measure/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg"
     }
 }

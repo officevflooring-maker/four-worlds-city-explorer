@@ -337,6 +337,17 @@ await t('download page: the escape night kit opens its screen in the browser, an
   eq((await get(env, home + 'other.html')).status, 404, 'another name');
   eq((await get(env, `/dl/${'Q'.repeat(32)}/${name}`)).status, 404, 'without an order');
 });
+await t('download page: both youth kits together hold two screens, each with its own buttons', async () => {
+  const slug = 'esp-two-nights', one = CATALOG['esp-beyond-measure'], page = 'https://everystonespeaks.com/youth/beyond-measure/';
+  eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 1999, 'price of both');
+  ok(CATALOG[slug].price < one.price + CATALOG['esp-escape-night'].price, 'both cost less than one by one');
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'before-the-water-returns.html'];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Two Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
+  for (const n of names) await env.FILES.put('f:' + n, '<!doctype html>' + n);
+  await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk3', slug));
+  const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`, html = await (await get(env, home)).text();
+  for (const n of names) { ok(html.includes(`href="${n}" target="_blank">Open it`) && html.includes(`href="${n}?save" download>Save it`), n); eq(await (await get(env, home + n)).text(), '<!doctype html>' + n, 'opens ' + n); }
+});
 await t('download page: the packs sold on Etsy still open as before', async () => {
   const env = makeEnv();
   env.DB.raw.prepare('INSERT INTO packs (token, slug, title, files) VALUES (?, ?, ?, ?)').run('P'.repeat(32), 'bundle', 'Everything Bundle', files('trivia', 'Atlas Trivia'));

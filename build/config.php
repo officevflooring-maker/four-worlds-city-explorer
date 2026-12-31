@@ -92,6 +92,10 @@ const STORE_ALSO = [
   // A kit for a whole youth group (Dec 31, 2026, atlas-products esp-escape-night): three PDFs and a screen for the TV. Not on Etsy, not in the
   // membership and in no pack.
   'esp-escape-night' => ['name' => 'Before the Water Returns: a Bible escape night', 'line' => 'A Bible escape room for a whole youth group: pages to print, a screen for the TV, and the talk.', 'price' => '$14.99', 'page' => '/youth/escape-night/'],
+  // The measuring game for the TV (Dec 31, 2026, atlas-products esp-beyond-measure): a screen and three PDFs, sold the same way. And both youth
+  // kits together, for less than one by one (the names and prices stand in every-stone-speaks build/beyond-measure.php and build/escape-night.php).
+  'esp-beyond-measure' => ['name' => 'Beyond Measure: a Bible game for your TV', 'line' => 'A measuring game for a whole youth group: the screen for your TV, a leader’s guide, team boards and rulers to take home.', 'price' => '$9.99', 'page' => '/youth/beyond-measure/'],
+  'esp-two-nights' => ['name' => 'Two Youth Nights: Beyond Measure and Before the Water Returns', 'line' => 'The measuring game and the escape night together, each with a screen for your TV and the talk written out.', 'price' => '$19.99', 'page' => '/youth/beyond-measure/#kit'],
 ];
 // Google Search Console verification code (meta tag on the home page). Empty: the domain is verified as a Domain
 // property by a TXT record in Cloudflare's DNS, which needs no tag.

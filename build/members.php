@@ -18,7 +18,7 @@ const MEMBERS_SAY = [
   ' free discussion questions about how cities work' => ' discussion questions about how cities work',
   ' from seven worlds. The rest of the site stays free.' => ' from seven worlds.',
   'You get your files right after paying, and the rest of The Atlas of Cities stays free.' => 'You get your files right after paying.',
-  'Everything on this site stays free. For a whole unit in one file' => 'For a whole unit in one file',
+  'Everything on this site stays free. The cities your students built' => 'The cities your students built',
   'Every week, lesson guide, worksheet, tour and game is free, with no account. The shop sells optional printable games and packs, and everything else stays free.'
     => 'Every week plan is free, with its lesson guides, worksheets, tours and games, and no account. The shop sells optional printable games and packs, and a few extra pages, marked with a lock, are for members.',
   'worksheets, glossary and question bank are free to print and share for teaching.' => 'worksheets and glossary are free to print and share for teaching, except the few pages for members.',
