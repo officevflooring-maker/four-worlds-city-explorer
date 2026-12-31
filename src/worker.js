@@ -111,7 +111,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^free-map-/, 'Class map: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made').replace(/^atlas-pdf$/, 'Class Atlas Kit: PDFs made');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length
@@ -218,11 +218,16 @@ ${testNote}${hello}${main}
 <p class="tips"><a href="${site.home}">${esc(site.home.replace(/^https:\/\/|\/$/g, ''))}</a>: ${site.line}</p>
 </main></body></html>`);
 }
-// The City Founder's Kit has no files. Its buyer's page is the site's own /founders-kit/maker/ (build/founderskit.php) with the
-// buyer's script in it, which makes the PDFs in the buyer's browser. The script is in the FILES store and not in this repo.
-const KIT = { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js' };
+// The two kits have no files. Their buyer's page is the site's own page (build/founderskit.php, build/classatlas.php) with the
+// buyer's script in it, which makes the PDFs in the buyer's browser. The scripts are in the FILES store and not in this repo.
+const KITS = {
+  'founders-kit': { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js', covers: 'every city your family builds' },
+  'class-atlas': { page: '/class-atlas/maker/', script: 'f:class-atlas-maker.js', covers: 'every class you teach' },
+};
 const KIT_CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 async function kitPage(request, env, p, token, file) {
+  const KIT = KITS[p.slug];
+  if (!KIT) return text('Not found', 404);
   if (file === 'maker.js') {
     const js = await env.FILES.get(KIT.script, { type: 'stream' });
     return js ? new Response(js, { headers: { 'Content-Type': 'text/javascript; charset=utf-8', ...PRIVATE } }) : text('Not ready yet. Please try again in a little while.', 503);
@@ -232,7 +237,7 @@ async function kitPage(request, env, p, token, file) {
   const page = await env.ASSETS.fetch(new Request(new URL(KIT.page, url)));
   if (!page.ok) return text('This page is being updated. Please try again in a minute.', 503);
   const note = (p.test ? '<p class="kit-note kit-test">This was a TEST purchase (Stripe test mode). No money changed hands.</p>' : '')
-    + (url.searchParams.has('new') ? '<p class="kit-note"><b>Thank you for your order!</b> Your payment went through. Bookmark this page now: it is your own link to the kit, for every city your family builds.</p>' : '');
+    + (url.searchParams.has('new') ? '<p class="kit-note"><b>Thank you for your order!</b> Your payment went through. Bookmark this page now: it is your own link to the kit, for ' + KIT.covers + '.</p>' : '');
   const body = (await page.text())
     .replace('class="kit-maker"', 'class="kit-maker is-open"')
     .replace('<!--kit-note-->', () => note)

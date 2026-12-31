@@ -354,6 +354,7 @@ require __DIR__ . '/homeschool.php';
 require __DIR__ . '/unitpages.php';      // a page for each of its weeks
 require __DIR__ . '/classmap.php';      // every student's city on one map: after the Play page, whose pieces it uses
 require __DIR__ . '/founderskit.php';   // the City Founder's Kit: after the class map, whose list of pieces it uses
+require __DIR__ . '/classatlas.php';    // the Class Atlas Kit: after both, whose pieces and pens it uses
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------
@@ -715,6 +716,7 @@ $urls['/shop/'] = '0.5';
 if (!shop_paused('life-rpg')) $urls['/life-rpg/'] = '0.5';   // a paused product's page is noindex
 $urls['/city-builders/'] = '0.5';
 $urls['/founders-kit/'] = '0.6';
+$urls['/class-atlas/'] = '0.6';
 $urls['/classroom-pack/'] = '0.5';
 $urls['/posters/'] = '0.5';
 if (!shop_paused('holiday-pack')) $urls['/holiday-pack/'] = '0.5';
@@ -771,6 +773,7 @@ $llm .= "\n## Classroom tools and games\n\n"
   . '- [Free illustrations](' . url('/artwork/') . "): every picture, free to reuse under CC BY 4.0.\n";
 $llm .= "\n## Printables to buy\n\n- [Shop](" . url('/shop/') . "): games, activity books, classroom packs, posters and a calendar as PDFs in US Letter and A4, one payment each, 30-day refund.\n";
 if (shop_open('founders-kit')) $llm .= '- [' . $SHOP_INFO['founders-kit'][0] . '](' . url($SHOP_INFO['founders-kit'][1]) . '): ' . $SHOP_INFO['founders-kit'][3] . ' ' . SHOP['founders-kit']['price'] . ", one payment for every city a family builds.\n";
+if (shop_open('class-atlas')) $llm .= '- [' . $SHOP_INFO['class-atlas'][0] . '](' . url($SHOP_INFO['class-atlas'][1]) . '): ' . $SHOP_INFO['class-atlas'][3] . ' ' . SHOP['class-atlas']['price'] . ", one payment for every class a teacher has.\n";
 foreach (array_keys(SHOP_PACKS) as $s) if (shop_open($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . ' ' . SHOP[$s]['price'] . ".\n";
 foreach (array_keys($SHOP_INFO) as $s) if (shop_free($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . " Free, no sign-up.\n";
 if (members_open()) $llm .= '- [Every Stone Speaks membership](' . MEMBERS_URL . '/): ' . members_offer()['now'] . ' one time for all ' . members_offer()['packs'] . ' packs of both shops, ' . (members_offer()['all'] - members_offer()['packs']) . ' more packs, ' . members_offer()['lessons'] . ' youth lessons and ' . members_offer()['games'] . " youth group games, on our Bible lesson site. 90 days money back.\n";

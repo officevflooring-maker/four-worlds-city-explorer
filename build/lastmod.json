@@ -1,6 +1,6 @@
 {
     "/": [
-        "32b9fac1cf3b7347ff952009cb8d29ae",
+        "89518f90241f01c1fa44d25a9fd62a02",
         "2026-12-31"
     ],
     "/404.html": [
@@ -24,7 +24,7 @@
         "2026-12-31"
     ],
     "/bundle/": [
-        "e2abf4cb6e8396a87d9193326fed8db9",
+        "60f1bc95e06b0fb240f2da23edae1c43",
         "2026-12-31"
     ],
     "/calendar/": [
@@ -35,12 +35,20 @@
         "ccd7c17ca8c851c21578331c99320744",
         "2026-12-31"
     ],
+    "/class-atlas/": [
+        "0f1c79467dc1027e22f552c5854dc5c5",
+        "2026-12-31"
+    ],
+    "/class-atlas/maker/": [
+        "c166f58ab1d04fbd877ec0b4a147023e",
+        "2026-12-31"
+    ],
     "/classroom-pack/": [
         "6cf7bf4680c537dc130649c1714de29d",
         "2026-12-31"
     ],
     "/classroom-set/": [
-        "8db6ed718d8bee4bef58df4838050ebe",
+        "554e118f21b7407d81d6f447271d4823",
         "2026-12-31"
     ],
     "/compare/": [
@@ -56,7 +64,7 @@
         "2026-12-31"
     ],
     "/founders-kit/": [
-        "e69692ade0edb782a251e3dc36853677",
+        "5c1733eed69fbb340244b95c2c6363be",
         "2026-12-31"
     ],
     "/founders-kit/maker/": [
@@ -116,7 +124,7 @@
         "2026-12-24"
     ],
     "/play/city-builder/": [
-        "bbed8bb61b226ed60c5fb07307d9bebd",
+        "405808e62ceec97af90b0bf2eef35a86",
         "2026-12-31"
     ],
     "/play/clean-water/": [
@@ -188,11 +196,11 @@
         "2026-12-31"
     ],
     "/search/": [
-        "e13652b7b3c6727f8094ddd17610367a",
+        "da1676a3db52baaef2dc6d95e4c0d88f",
         "2026-12-31"
     ],
     "/shop/": [
-        "46856845fb669da116f555606521a394",
+        "4dc54639219d119312de31c99b0f541a",
         "2026-12-31"
     ],
     "/stories/": [
@@ -240,7 +248,7 @@
         "2026-12-25"
     ],
     "/teachers/": [
-        "80200e7b574dbac30fb52baba2bc8da4",
+        "3031af50d86f3ac4a9da036e0f314250",
         "2026-12-31"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
@@ -256,12 +264,12 @@
         "2026-12-25"
     ],
     "/teachers/city-builder-challenges/": [
-        "75ffadce49a855ca9538dffd87e01f5a",
-        "2026-12-25"
+        "b2dc772d6660656a2155333ecad56c31",
+        "2026-12-31"
     ],
     "/teachers/class-map/": [
-        "2b6c5affd8df4479eb9556efe281e0e9",
-        "2026-12-25"
+        "86acd37f4ad88cdb51f202235216337d",
+        "2026-12-31"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
         "5aafaca7be7fd0105a3d3f29392577f2",
@@ -276,8 +284,8 @@
         "2026-12-23"
     ],
     "/teachers/design-a-city-project/": [
-        "62b8ad0e5934aa9f735ee4dca0caa903",
-        "2026-12-24"
+        "1cee0cf30766104db01b19c3192b2f56",
+        "2026-12-31"
     ],
     "/teachers/design-a-mars-colony-project/": [
         "6ffc4ef3583344a54d232f6c58cdeae7",
@@ -388,12 +396,12 @@
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "09a6ad6969705723940139d5abe12df2",
+        "cea44d3792202eea1b7adba6d0341d89",
         "2026-12-31"
     ],
     "/teachers/what-does-a-city-need/": [
-        "8fb78a6c636da16cacfb054804b027f2",
-        "2026-12-24"
+        "c02e61f9ad095e02a37a830fcc97329c",
+        "2026-12-31"
     ],
     "/teachers/worksheets/": [
         "e533c53203036c2e79b95308d6e19e12",

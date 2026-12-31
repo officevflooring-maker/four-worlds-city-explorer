@@ -5,8 +5,7 @@
 (function () {
   'use strict';
   var root = document.querySelector('[data-classmap]');
-  if (!root || !window.CityPaint || !window.CityPack) return;
-  var KEY = 'atlas.class', MOST = 60;
+  if (!root || !window.CityPaint || !window.CityPack || !window.ClassLand || !window.ClassBook) return;
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -39,35 +38,13 @@
   // items: the cities on the map: {c: code, n: name, w: who built it, st: the city as citypaint.js reads it, met: the needs it
   // meets, el: its <li>, day and night: its pictures, {el, w: how wide}}. cls: their class in the book; null: the example.
   var book = null, cls = null, items = [], example = [], night = false;
-  var text = function (s) { return typeof s === 'string' ? art.cleanName(s) : ''; };
-  var cityOf = function (code, name, who) {
-    var got = typeof code === 'string' && art.read(code);
-    if (!got || got.state.cells.every(function (c) { return !c.g && !c.b && !c.p; })) return null;
-    return { c: art.encode(got.state), n: text(name) || got.name, w: text(who), st: got.state, met: art.meets(got.state) };
-  };
-  var readBook = function () {
-    var b = store.get(KEY, null), seen = {};
-    if (!b || typeof b !== 'object' || !Array.isArray(b.list)) b = { on: 0, list: [] };
-    b.list = b.list.filter(function (c) {
-      if (!c || typeof c !== 'object' || !Number.isInteger(c.id) || c.id < 1 || seen[c.id] || !Array.isArray(c.cities)) return false;
-      seen[c.id] = true;
-      c.name = text(c.name);
-      c.cities = c.cities.filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string'; }).slice(0, MOST);
-      return true;
-    });
-    return b;
-  };
+  var klass = window.ClassBook(art), MOST = klass.MOST, text = klass.clean, cityOf = klass.city, linksIn = klass.links;
   var classOf = function (id) { return book.list.filter(function (c) { return c.id === id; })[0] || null; };
-  var newClass = function (name) {
-    var id = book.list.reduce(function (m, c) { return Math.max(m, c.id); }, 0) + 1;
-    var c = { id: id, name: name || 'Class ' + id, cities: [] };
-    book.list.push(c);
-    return c;
-  };
+  var newClass = function (name) { return klass.add(book, name); };
   var save = function () {
     if (cls) cls.cities = items.map(function (it) { return [it.c, it.n, it.w]; });
     book.on = cls ? cls.id : 0;
-    return store.set(KEY, book);
+    return klass.write(book);
   };
   var score = function (it) { return Object.keys(it.met).length; };
   var nameOf = function (it) { return it.n || (it.w ? it.w + (/s$/i.test(it.w) ? '\u2019' : '\u2019s') + ' city' : 'City ' + (items.indexOf(it) + 1)); };
@@ -87,114 +64,8 @@
   };
   var mark = function () { was = { book: JSON.stringify(book), items: items.slice(), id: cls && cls.id }; };
 
-  // ---------- Where the cities stand ----------
-  // The plots lie like the squares of a city: diamonds, twice as wide as high, in rows of k and k - 1 side by side. P is half
-  // the width of a plot. Above the first row is room for tall buildings (HEAD), below the last one for its signs (FOOT).
-  var HEAD = .4, FOOT = .24, now = null;
-  var tall = function (rows) { return HEAD + (rows + 1) / 2 + FOOT; };
-  // n cities on W x H pixels: as big as they go, but P never under least (then the map gets longer) or over most.
-  var plan = function (n, W, H, least, most) {
-    var best = null, k, r, left, rows, room, P, good;
-    n = Math.max(n, 1);
-    for (k = 1; k <= 16; k++) {
-      for (rows = 0, left = n; left > 0; rows++) left -= k - rows % 2;
-      if (k > 1 && rows === 1 && left < 0) break;      // one row that is not full: fewer side by side are better
-      room = H / tall(rows);
-      P = Math.min(W / (2 * k), Math.max(room, least), most);
-      good = P * (.7 + .3 * 2 * k * P / W);      // big cities, and a full map
-      if (!best || good > best.good) best = { k: k, rows: rows, P: room < least ? Math.min(W / (2 * k), most) : P, good: good };
-    }
-    best.ox = (W - 2 * best.k * best.P) / 2;
-    best.oy = HEAD * best.P;
-    best.W = W;
-    best.H = tall(best.rows) * best.P;
-    best.at = [];      // [half plots from the left, row]; a last row that is not full stands in the middle
-    for (r = 0, left = n; left > 0; r++) {
-      var len = best.k - r % 2, from = left < len ? Math.floor((len - left) / 2) : 0;
-      for (var c = from; c < len && left > 0; c++, left--) best.at.push([2 * c + 1 + r % 2, r]);
-    }
-    return best;
-  };
-
-  // ---------- The land: roads between the plots, and fields, woods and lakes where no city stands ----------
-  var LAND = {
-    day: { grass: '#c4dba0', edge: '#eadfc2', road: '#b3a78f', line: '#f7f1df', wood: '#a9ca82', fields: ['#e3d489', '#cfdc8f', '#d9c491'], rows: 'rgba(120,96,30,.2)', water: '#8ecbe2', shore: '#efe4c3', wave: 'rgba(255,255,255,.75)' },
-    night: { grass: '#24374d', edge: '#4a5470', road: '#39435f', line: '#626d8c', wood: '#1d3145', fields: ['#3a445b', '#2e4056', '#373d55'], rows: 'rgba(0,0,0,.2)', water: '#1b3a63', shore: '#46506c', wave: 'rgba(190,215,255,.3)' }
-  };
-  // A tree in the dark
-  var dim = function (img) {
-    var cv = make('canvas'), ctx = cv.getContext('2d');
-    cv.width = img.naturalWidth; cv.height = img.naturalHeight;
-    ctx.drawImage(img, 0, 0);
-    ctx.globalCompositeOperation = 'source-atop';
-    ctx.fillStyle = 'rgba(14,26,62,.62)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    return cv;
-  };
-  // Draws the land of a plan, one unit of ctx for one pixel of the plan. used: how many of its plots have a city.
-  var paintLand = function (ctx, p, dark, used) {
-    var L = LAND[dark ? 'night' : 'day'], P = p.P, W = p.W, H = p.H, taken = {}, trees = [], x, y, r, m, j;      // trees: [x, y, which picture, how wide]
-    ctx.fillStyle = L.grass;
-    ctx.fillRect(0, 0, W, H);
-    p.at.slice(0, used).forEach(function (a) { taken[a[0] + ',' + a[1]] = true; });
-    // The roads: the lines through the corners of the plots, in both ways of the map
-    ctx.beginPath();
-    for (m = -Math.ceil((p.oy + W) / P) - 2; m * P < H + W; m++) {
-      y = p.oy + P / 2 + m * P;
-      ctx.moveTo(0, y + p.ox / 2); ctx.lineTo(W, y + p.ox / 2 - W / 2);
-      ctx.moveTo(0, y - p.ox / 2); ctx.lineTo(W, y - p.ox / 2 + W / 2);
-    }
-    [[L.edge, .14], [L.road, .094], [L.line, .01, [P * .06, P * .0518]]].forEach(function (s) { ctx.strokeStyle = s[0]; ctx.lineWidth = s[1] * P; ctx.setLineDash(s[2] || []); ctx.stroke(); });
-    ctx.setLineDash([]);
-    if (dark) for (j = -1; (y = p.oy + j * P / 2) < H + P; j++) for (m = -2 * Math.ceil(p.ox / P / 2) - (j & 1 ? 0 : 1); (x = p.ox + m * P) < W + P; m += 2) {      // street lights where roads cross
-      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, P * .34);
-      g.addColorStop(0, 'rgba(255,214,140,.55)'); g.addColorStop(1, 'rgba(255,214,140,0)');
-      ctx.save(); ctx.translate(x, y); ctx.scale(1, .5); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, P * .34, 0, 7); ctx.fill(); ctx.restore();
-    }
-    // The free plots. at(a, b): a point of the plot, from -1 to 1 along its two ways
-    var at = function (a, b) { return [x + (a - b) * P * .44, y + (a + b) * P * .22]; };
-    var plot = function (color) {
-      ctx.beginPath();
-      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var q = at(c[0], c[1]); ctx.lineTo(q[0], q[1]); });
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-    };
-    for (r = -2; (y = p.oy + P / 2 + r * P / 2) - P / 2 < H; r++) for (m = -2 * Math.ceil(p.ox / P / 2) - 2 + (r & 1 ? 0 : 1); (x = p.ox + m * P) < W + P; m += 2) {
-      if (x < -P || taken[m + ',' + r]) continue;
-      var h = Math.abs(((m + 40) * 73856093 ^ (r + 9) * 19349663) % 997), kind = h % 10;
-      if (kind < 2) {
-        ctx.fillStyle = L.water; ctx.strokeStyle = L.shore; ctx.lineWidth = P * .035;
-        ctx.beginPath(); ctx.ellipse(x, y, P * .6, P * .27, 0, 0, 7); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = L.wave; ctx.lineWidth = P * .014;
-        [[-.32, -.08], [.06, .02], [-.16, .12]].forEach(function (w) {
-          var wx = x + w[0] * P, wy = y + w[1] * P;
-          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + .06 * P, wy - .035 * P, wx + .12 * P, wy); ctx.quadraticCurveTo(wx + .18 * P, wy + .035 * P, wx + .24 * P, wy); ctx.stroke();
-        });
-        trees.push([x - P * .68, y + P * .02, 0, .24], [x - P * .55, y - P * .14, 1, .2], [x + P * .7, y + P * .04, 1, .23]);
-      } else if (kind < 5) {
-        plot(L.fields[h % 3]);
-        ctx.save(); ctx.clip(); ctx.beginPath();
-        for (j = -.9; j < 1; j += .2) { var q = h & 4 ? at(j, -1) : at(-1, j), z = h & 4 ? at(j, 1) : at(1, j); ctx.moveTo(q[0], q[1]); ctx.lineTo(z[0], z[1]); }
-        ctx.strokeStyle = L.rows; ctx.lineWidth = P * .035; ctx.stroke(); ctx.restore();
-        if (h & 8) trees.push(at(-.7, .88).concat(1, .22), at(-.35, .92).concat(0, .19));
-      } else {
-        plot(L.wood);
-        for (j = 0; j < (kind < 8 ? 13 : 7); j++) {      // spread out evenly, but not in rows
-          var a = (h * .137 + j * .7549) % 1 * 1.76 - .88, b = (h * .211 + j * .5698) % 1 * 1.76 - .88;
-          if (a + b > -1.1) trees.push(at(a, b).concat((j + h) % 3 ? 0 : 1, .19 + (h + j * 5) % 7 * .013));
-        }
-      }
-    }
-    return Promise.all(data.trees.map(function (t) { return art.loadImg(t); })).then(function (im) {
-      if (dark) im = im.map(function (i) { return i && dim(i); });
-      trees.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (t) {
-        var img = im[t[2]], w = P * t[3], h = img ? w * (img.naturalHeight || img.height) / (img.naturalWidth || img.width) : 0;
-        // A tree stands whole on the map or not at all.
-        if (img && t[0] - w / 2 > 2 && t[0] + w / 2 < W - 2 && t[1] - h > 2 && t[1] + h * .08 < H - 2) ctx.drawImage(img, t[0] - w / 2, t[1] - h * .92, w, h);
-      });
-    });
-  };
+  // ---------- Where the cities stand, and the land around them (classland.js) ----------
+  var land = window.ClassLand(data.trees, art.loadImg), plan = land.plan, paintLand = land.paint, now = null;
   var sharp = function () { return Math.min(2, window.devicePixelRatio || 1); };
   var newLand = function (dark) {
     var cv = make('canvas', 'cm-land'), ctx = cv.getContext('2d'), p = now;
@@ -321,118 +192,34 @@
     });
   };
 
-  // ---------- Links in a text, and the names next to them ----------
-  var LINK = /[^\s<>"]*(?:city-builder|(?:#|%23|%2523)city(?:=|%3D|%253D))[^\s<>"]*/gi;
-  // The city in a link, also when a mail program or a document has wrapped the link into one of its own. '' if there is none.
-  var codeIn = function (url) {
-    for (var n = 0; n < 4; n++) {
-      var at = url.search(/#city=/i), inner = /[?&](?:q|u|url|target|dest|link)=([^&\s]+)/i.exec(url), next;
-      if (at > -1) return url.slice(at + 6).replace(/[)\]}>,.;:'\u201d\u2019]+$/, '');
-      next = art.plain(inner ? inner[1] : url);
-      if (next === url) return '';
-      url = next;
-    }
-    return '';
-  };
-  // Someone's name in the rest of a line: no dates, times, addresses, numbers or bullets. '' if nothing is left.
-  var nameIn = function (line) {
-    return line.split(/\t|\u00a0{2,}| {3,}/).map(function (s) {
-      s = s.replace(/https?:\S+|\S+@\S+/g, ' ').replace(/\b\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}\b/g, ' ').replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?m\b\.?)?/gi, ' ')
-        .replace(/\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(?:yesterday|today|edited|turned in|copy link|open link)\b/gi, ' ').replace(/\s+/g, ' ')
-        .replace(/^[\s\u2022\u25cf\u25cb\u25aa\u2023*#>|:;,.()\[\]\u2013\u2014-]*(?:\d{1,3}[.)]\s*)?/, '').replace(/[\s:;,|=>(\[\u2013\u2014\u2192-]+$/, '').trim();
-      return /atlas of cities|city builder|build your own city/i.test(s) || !/[^\s\d\W]|[^\x00-\x7f]/.test(s) || s.length > 40 ? '' : s;
-    }).filter(Boolean)[0] || '';
-  };
-  // Every link to the City Builder in a text: [{code, who}]
-  var linksIn = function (all) {
-    var lines = all.split(/\r\n?|\n/), found = [], has = [];
-    lines.forEach(function (line, i) {
-      var here = [], rest = line.replace(LINK, function (w) {
-        var at = Math.max(0, w.search(/https?:|www\.|atlasofcities\.org|(?:#|%23|%2523)city|\/play\//i));
-        here.push(w.slice(at));
-        return w.slice(0, at) + '\t';
-      });
-      has[i] = here.length > 0;
-      here.forEach(function (u) { found.push({ code: codeIn(u), who: here.length === 1 ? nameIn(rest) : '', line: i }); });
-    });
-    // The name may stand on a line above its link. One heading over a long list is not a name.
-    var bare = found.filter(function (f) { return !f.who; }), above = 0;
-    bare.forEach(function (f) {
-      for (var i = f.line - 1; i >= 0 && i > f.line - 5 && !has[i] && !f.up; i--) f.up = nameIn(lines[i]);
-      if (f.up && f.up.split(' ').length > 4) f.up = '';
-      if (f.up) above++;
-    });
-    if (above * 2 >= bare.length) bare.forEach(function (f) { f.who = f.up || ''; });
-    return found;
-  };
-  // A page from a document as plain text, with the address behind each link; a row of a table stays one line.
-  var plainOf = function (html) {
-    var out = '', row = 0;
-    var walk = function (node) {
-      if (node.nodeType === 3) { out += node.data.replace(/\s+/g, ' '); return; }
-      if (node.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE)$/.test(node.tagName)) return;
-      var tag = node.tagName, block = !row && /^(P|DIV|LI|TR|H[1-6]|UL|OL|TABLE|SECTION|ARTICLE|BLOCKQUOTE|PRE|DT|DD)$/.test(tag), href = tag === 'A' && node.getAttribute('href') || '';
-      if (tag === 'BR') { out += row ? ' ' : '\n'; return; }
-      if (href.search(LINK) > -1) {
-        var words = node.textContent.trim();
-        out += ' ' + (words.search(LINK) > -1 || /^https?:/.test(words) ? '' : words) + '\t' + href + '\t';
-        return;
-      }
-      if (block) out += '\n';
-      if (tag === 'TR') row++;
-      Array.prototype.forEach.call(node.childNodes, walk);
-      if (/^T[DH]$/.test(tag)) out += '\t';
-      if (tag === 'TR') row--;
-      if (block) out += '\n';
-    };
-    walk(new DOMParser().parseFromString(html, 'text/html').body);
-    return out;
-  };
-
+  // ---------- Pasted links (classbook.js finds them in any text) ----------
   // Puts the cities of these links on the map and says what became of them.
   var add = function (found) {
     if (!found.length) { say('No city links in there. They look like this: atlasofcities.org/play/city-builder/#city=\u2026'); return false; }
-    var fresh = [], none = [], same = 0, changed = 0, more = 0, old;
+    var none = [], did = { fresh: 0, changed: 0, same: 0, more: 0 };
     var cities = found.map(function (f) { var c = f.code && cityOf(f.code, '', f.who); if (!c) none.push(f.who); return c; }).filter(Boolean);
     if (cities.length) {
       mark();
       if (!cls) { cls = newClass(); items = []; }
-      old = items.slice();
-      cities.forEach(function (c) {
-        var key = c.c + '|' + c.n, at;
-        if (items.some(function (x) { return x.c + '|' + x.n === key && (!c.w || !x.w || x.w === c.w); })) {
-          at = items.filter(function (x) { return x.c + '|' + x.n === key && !x.w; })[0];
-          if (at && c.w) at.w = c.w;      // the same city, now with a name
-          same++;
-          return;
-        }
-        // The same student, or a city with the same name, from an earlier paste: this is the newer one.
-        at = old.filter(function (x) { return c.w ? x.w === c.w : !x.w && x.n && x.n === c.n; })[0];
-        if (at) { old.splice(old.indexOf(at), 1); items[items.indexOf(at)] = c; changed++; return; }
-        if (items.length >= MOST) { more++; return; }
-        items.push(c);
-        fresh.push(c);
-      });
+      did = klass.merge(items, cities);
       want = '';
       draw();
       save();
     }
     var out = [];
-    if (fresh.length) out.push(many(fresh.length, 'city', 'cities') + ' on the map.');
-    if (changed) out.push(many(changed, 'city', 'cities') + ' changed.');
-    if (same) out.push(same === cities.length ? (same === 1 ? 'This city is' : 'All ' + same + ' are') + ' on the map already.' : same + ' were there already.');
-    if (more) out.push('The map is full: it holds ' + MOST + ' cities.');
+    if (did.fresh) out.push(many(did.fresh, 'city', 'cities') + ' on the map.');
+    if (did.changed) out.push(many(did.changed, 'city', 'cities') + ' changed.');
+    if (did.same) out.push(did.same === cities.length ? (did.same === 1 ? 'This city is' : 'All ' + did.same + ' are') + ' on the map already.' : did.same + ' were there already.');
+    if (did.more) out.push('The map is full: it holds ' + MOST + ' cities.');
     if (none.length) out.push((none.length === 1 ? 'One link has' : none.length + ' links have') + ' no city in ' + (none.length === 1 ? 'it' : 'them') + (none.filter(Boolean).length ? ' (' + none.filter(Boolean).slice(0, 6).join(', ') + ')' : '') + '. Press Copy link under the city, then paste again.');
-    say(out.join(' '), fresh.length + changed > 0, none.length > 0);
+    say(out.join(' '), did.fresh + did.changed > 0, none.length > 0);
     return cities.length > 0;
   };
   var form = $('.cm-add');
   form.addEventListener('submit', function (e) { e.preventDefault(); if (add(linksIn(box.value))) box.value = ''; else box.focus(); });
   box.addEventListener('paste', function (e) {
-    var clip = e.clipboardData, html = clip && clip.getData('text/html'), words = clip && clip.getData('text/plain') || '', found = linksIn(words), rich;
-    var good = function (list) { return list.filter(function (f) { return f.code && art.read(f.code); }).length; };
-    if (html) { rich = linksIn(plainOf(html)); if (good(rich) >= good(found)) found = rich; }
-    if (!good(found)) return;      // no city in it: the text just lands in the box
+    var found = klass.pasted(e);
+    if (!found) return;      // no city in it: the text just lands in the box
     e.preventDefault();
     add(found);
     box.value = '';
@@ -836,7 +623,7 @@
     if (got.codes.length < got.of) say('This link was cut off on its way: ' + got.codes.length + ' of ' + got.of + ' cities came through. Ask for it again.', false, true);
     return true;
   };
-  book = readBook();
+  book = klass.read();
   example = all('.cm-city').map(function (li) {
     var it = cityOf(li.dataset.code, li.dataset.name), pic = li.querySelector('.cm-pic');
     it.el = li;

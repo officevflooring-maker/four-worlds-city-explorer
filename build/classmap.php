@@ -129,6 +129,10 @@ $cmFaq = [
 $cmFaqH = '';
 foreach ($cmFaq as [$q, $a]) $cmFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
 
+// The Class Atlas Kit (classatlas.php), beside the three free things to print. Its page shows the class that is on this map.
+$cmAtlas = !shop_open('class-atlas') ? '' : "\n" . '      <li><a href="/class-atlas/" data-buy="free-map-class-atlas"><img class="pr-book" src="/assets/class-atlas/sample/cover.webp" width="620" height="802" alt="" loading="lazy" decoding="async"><strong>A whole atlas <span aria-hidden="true">&rarr;</span></strong><small>A page for every student, awards and more. See it with your cities. ' . ucfirst(shop_terms('class-atlas')) . '</small></a></li>';
+$cmAtlasRow = shop_atlas_row('map');
+
 page('/teachers/class-map/', [
   'title' => 'Class map: see every student\'s city on one map',
   'desc' => h('Free classroom tool for the City Builder: paste your students\' city links and see the whole class on one map. Show cities one by one, check ten needs, print it.'),
@@ -136,7 +140,7 @@ page('/teachers/class-map/', [
   'css' => ['classmap'],
   'og' => 'class-map',
   'ogAlt' => 'Your whole class on one map: 14 small cities between roads and fields',
-  'js' => ['dusk', 'citypaint', 'citypack', 'classmap'],
+  'js' => ['dusk', 'citypaint', 'citypack', 'classland', 'classbook', 'classmap'],
   'body' => <<<HTML
 <div class="wrap cm-wide">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/teachers/">Teachers</a></li><li aria-current="page">Class map</li></ol></nav>
@@ -204,7 +208,7 @@ page('/teachers/class-map/', [
     <ul class="pr-list">
       <li><button type="button" data-print="map"><span class="pr-page pr-wide" aria-hidden="true"><i></i>{$cmMini}</span><strong>One big map</strong><small>1 page, for the door</small></button></li>
       <li><button type="button" data-print="cards"><span class="pr-page pr-four" aria-hidden="true">{$cmFour}</span><strong>City cards</strong><small>4 on a page, to hang up or trade</small></button></li>
-      <li><button type="button" data-print="list"><span class="pr-page pr-rows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>Check list</strong><small>Every city and its ten needs</small></button></li>
+      <li><button type="button" data-print="list"><span class="pr-page pr-rows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>Check list</strong><small>Every city and its ten needs</small></button></li>{$cmAtlas}
     </ul>
   </dialog>
   <div class="cm-said"><p role="status"></p><button type="button" class="btn btn-sm btn-quiet" data-act="undo" hidden>Undo</button><button type="button" class="ctrl b-ico" data-act="hush" aria-label="Close this note">{$cmX}</button></div>
@@ -221,6 +225,7 @@ page('/teachers/class-map/', [
 <section class="wrap section" aria-labelledby="cm-ideas-h">
   <h2 id="cm-ideas-h">What to do with the map</h2>
   <div class="days">{$cmIdeas}</div>
+  {$cmAtlasRow}
 </section>
 <section class="wrap section" aria-labelledby="cm-chal-h">
   <div class="sec-row row-sub"><h2 id="cm-chal-h">Give the class one challenge</h2><p class="sec-go"><a href="/teachers/city-builder-challenges/">See all {$cmChalAll} <span aria-hidden="true">&rarr;</span></a></p></div>

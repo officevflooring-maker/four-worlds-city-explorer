@@ -47,7 +47,9 @@ const SHOP = [
   'city-builders'  => ['price' => '$3.99', 'etsy' => '4607212846'],
   // 'kit': no PDF to download. The buyer's page makes one from the buyer's own city (build/founderskit.php; its private script is in
   // the FILES store as founders-kit-maker.js). Not in the packs or the membership: those are finished files for one price.
+  // The Class Atlas Kit does the same with the cities of a whole class (build/classatlas.php, class-atlas-maker.js).
   'founders-kit'   => ['price' => '$9.99', 'kit' => true],
+  'class-atlas'    => ['price' => '$19.99', 'kit' => true],
   'classroom-pack' => ['price' => '$5.99', 'etsy' => '4607224048'],
   'posters'        => ['price' => '$2', 'etsy' => '4607220706', 'etsy_price' => '$3.99', 'from' => true, 'tax' => 'txcd_10505001'],
   'journey'        => ['price' => '$4.99', 'etsy' => '4607199085'],

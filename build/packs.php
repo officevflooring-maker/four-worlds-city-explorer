@@ -114,6 +114,7 @@ pack_page('classroom-set', [
   'faq' => [
     ['What grades is it for?', 'Most of it fits grades 2 to 8. The Activity Book is for ages 6 to 10.'],
     ['I only need worksheets. Should I buy this?', 'No. The <a href="/classroom-pack/">Classroom Pack</a> on its own has all 18, with the fact cards and discussion cards, for less.'],
+    ...(shop_open('class-atlas') ? [['Our class builds in City Builder. Is that in it?', 'No, these pages are ready made. The <a href="/class-atlas/">Class Atlas Kit</a> prints the cities your own students built: a book, a wall map and an award for each of them.']] : []),
     ['Is there a plan to teach from?', 'Yes, and it is free: the <a href="/teachers/homeschool/">day-by-day weeks</a> and the lesson guides on this site use the same places, words and pictures.'],
     ['Can I copy it for my students?', 'Yes, as many copies as your class needs. One purchase is for one classroom or one home.'],
   ],
@@ -129,7 +130,7 @@ pack_page('bundle', [
   'faq' => [
     ...(shop_paused('life-rpg') ? [] : [['Is Life RPG in the bundle?', 'No. Life RPG is an app with its own key, so it is sold on its own.']]),
     ['What about printables you add later?', 'The bundle holds the 13 printables listed on this page. Two more are free for everyone: <a href="/dominoes/">City Dominoes</a> and <a href="/story-starters/">Story Starters</a>.'],
-    ...(shop_open('founders-kit') ? [['Is the City Founder\'s Kit in it?', 'No. The <a href="/founders-kit/">City Founder\'s Kit</a> prints the city your own child built, so it makes new pages for every city. It is sold on its own.']] : []),
+    ...(shop_open('founders-kit') ? [['Is the City Founder\'s Kit in it?', 'No. The <a href="/founders-kit/">City Founder\'s Kit</a> prints the city your own child built, so it makes new pages for every city. It is sold on its own' . (shop_open('class-atlas') ? ', and so is the <a href="/class-atlas/">Class Atlas Kit</a> for a whole class.' : '.')]] : []),
     ['Do I need all of it?', 'If you want games, the <a href="/game-night/">Family Game Night Pack</a> has six for less. If you teach, look at the <a href="/classroom-set/">Classroom Set</a>.'],
   ],
 ]);

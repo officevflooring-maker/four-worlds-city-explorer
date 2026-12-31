@@ -100,7 +100,7 @@ window.FoundersKit = function (data) {
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   var PROPER = /^(Roman|Nile|The |Temple of|Great Sphinx|House of Life|Great Library)/;
   var low = function (s) { return PROPER.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
-  var an = function (s) { return (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s; };
+  var an = function (s) { return (/^(?!uni|eu|one)[aeiou]/i.test(s) ? 'an ' : 'a ') + s; };
   var list = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
   var count = function (n, one, many) { return n + '\u00a0' + (n === 1 ? one : many || one + 's'); };      // the number stays with its word
   var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -1058,5 +1058,8 @@ window.FoundersKit = function (data) {
     ctx.strokeStyle = '#c9c1b0'; ctx.lineWidth = 1.2; ctx.strokeRect(.6, .6, t.w - 1.2, t.h - 1.2);
     return cv;
   };
-  return { ready: ready, open: open, preview: preview, standee: standee, read: art.read, art: art, fonts: files, canSpell: canSpell, FONTS: FONTS, data: data };
+  // The same pens for the pages of a whole class (classatlas.js).
+  var tools = { P: P, place: place, survey: survey, scene: scene, flat: flat, lineArt: lineArt, INK: INK, CARD: CARD, setFont: setFont, canSpell: canSpell, T: T, split: split, para: para, cap: cap, low: low, an: an, list: list,
+    count: count, word: word, the: the, where: where, rr: rr, box: box, rule: rule, disc: disc, star: star, round: round, lines: lines, shape: shape, arrow: arrow, border: border, compass: compass, pic: pic, MONTHS: MONTHS };
+  return { ready: ready, open: open, preview: preview, standee: standee, read: art.read, art: art, fonts: files, canSpell: canSpell, FONTS: FONTS, data: data, tools: tools };
 };

@@ -152,10 +152,12 @@ $kitWorlds = [];
 foreach (KIT_WORLDS as $w => $x) $kitWorlds[$w] = ['name' => $WORLDS[$w]['name']] + $x;
 $kitBases = [];
 foreach ($cmBases as $w => $b) $kitBases[$w] = $b + ['colors' => KIT_ROADS[$w]];
-$kitData = json_encode([
+$kitWords = [
   'pieces' => array_values(array_filter($cmPieces, fn($r) => count($r) > 2)), 'bases' => $kitBases, 'places' => $kitPlaces, 'order' => $kitLandmarks,
   'needs' => array_map(fn($n) => $n[0], $NEEDS), 'worlds' => $kitWorlds, 'jobs' => KIT_JOBS, 'letters' => KIT_LETTERS,
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+];
+array_walk_recursive($kitWords, function (&$v) { if (is_string($v)) $v = preg_replace("/(?<=\p{L})'/u", '’', $v); });   // printed pages get real apostrophes
+$kitData = json_encode($kitWords, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 @mkdir(PUB . '/assets/founders-kit', 0777, true);
 file_put_contents(PUB . '/assets/founders-kit/city.json', $kitData);
 
@@ -245,7 +247,7 @@ shop_page('founders-kit', [
     ]) . '</section>'
     . '<section class="band" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><h2 id="fit-h">Is it for you?</h2></div><div class="kit-fit">'
     . '<div><h3>Yes, if</h3><ul><li>your child has built a city and is proud of it</li><li>you want an afternoon with paper, scissors and glue</li><li>you want to mail a grandparent a postcard from it</li></ul></div>'
-    . '<div class="kit-no"><h3>Something else fits better, if</h3><ul><li>you teach a whole class: the kit is for one family. See the <a href="/classroom-set/">Classroom Set</a>.</li><li>you want buildings from all seven worlds and have no city yet. See the <a href="/playset/">Build-a-City Play Set</a>.</li><li>you have no color printer</li></ul></div>'
+    . '<div class="kit-no"><h3>Something else fits better, if</h3><ul><li>you teach a whole class: this kit is for one family. The <a href="/class-atlas/">Class Atlas Kit</a> puts all of your students\' cities in one book.</li><li>you want buildings from all seven worlds and have no city yet. See the <a href="/playset/">Build-a-City Play Set</a>.</li><li>you have no color printer</li></ul></div>'
     . '</div></div></section>'
     . '<section class="wrap section narrow" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>'
     . shop_faq([

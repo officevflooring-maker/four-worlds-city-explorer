@@ -262,11 +262,11 @@ await t('thanks: a payment still going through says so', async () => {
   const r = await get(env, '/thanks/?session_id=cs_live_ggggggggggggggg1');
   eq(r.status, 202); ok((await r.text()).includes('still going through'), 'text');
 });
-await t('the City Founder\'s Kit: sold when its script is in, then its own page and script for the buyer only', async () => {
-  const slug = 'founders-kit', p = CATALOG[slug];
+for (const [slug, covers] of [['founders-kit', 'for every city your family builds'], ['class-atlas', 'for every class you teach']]) await t(slug + ': sold when its script is in, then its own page and script for the buyer only', async () => {
+  const p = CATALOG[slug];
   eq(p.kind, 'kit', 'kind');
   const env = makeEnv({ STRIPE_KEY: LIVE });
-  env.ASSETS = { fetch: async (r) => new Response(new URL(r.url).pathname === '/founders-kit/maker/' ? '<div class="kit-maker" data-kit="make"><!--kit-note--><p>the page</p><!--kit-script--></div>' : 'a site file', { status: 200 }) };
+  env.ASSETS = { fetch: async (r) => new Response(new URL(r.url).pathname === `/${slug}/maker/` ? '<div class="kit-maker" data-made-up="make"><!--kit-note--><p>the page</p><!--kit-script--></div>' : 'a site file', { status: 200 }) };
   eq((await get(env, `/buy/${slug}/`)).headers.get('Location'), p.page, 'before the script is in, the button leads to the page');
   env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, p.name, '[]');
   const res = await get(env, `/buy/${slug}/`);
@@ -276,12 +276,12 @@ await t('the City Founder\'s Kit: sold when its script is in, then its own page 
   const to = (await get(env, '/thanks/?session_id=' + id)).headers.get('Location');
   ok(/^\/dl\/[A-Za-z0-9]{32}\/\?new=1$/.test(to), 'to the buyer\'s page');
   const home = to.replace('?new=1', ''), first = await get(env, to), html = await first.text();
-  ok(html.includes('kit-maker is-open') && html.includes('Thank you for your order!') && html.includes(`<script src="${home}maker.js" defer>`) && html.includes('the page'), 'the page with the script in it');
+  ok(html.includes('kit-maker is-open') && html.includes('Thank you for your order!') && html.includes(covers) && html.includes(`<script src="${home}maker.js" defer>`) && html.includes('the page'), 'the page with the script in it');
   ok(!html.includes('<!--kit') && !html.includes('TEST purchase'), 'no gaps, no test note on a real order');
   ok(first.headers.get('Content-Security-Policy').includes('img-src \'self\' data: blob:') && first.headers.get('Cache-Control') === 'private, no-store' && first.headers.get('X-Robots-Tag').includes('noindex'), 'headers');
   ok(!(await (await get(env, home)).text()).includes('Thank you'), 'thanks only once');
   eq((await get(env, home + 'maker.js')).status, 503, 'script not uploaded yet');
-  await env.FILES.put('f:founders-kit-maker.js', 'the buyer\'s script');
+  await env.FILES.put(`f:${slug}-maker.js`, 'the buyer\'s script');
   const js = await get(env, home + 'maker.js');
   eq(await js.text(), 'the buyer\'s script'); eq(js.headers.get('Content-Type'), 'text/javascript; charset=utf-8'); eq(js.headers.get('Cache-Control'), 'private, no-store');
   eq((await get(env, home + 'other.js')).status, 404, 'nothing else there');

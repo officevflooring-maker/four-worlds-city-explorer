@@ -32,6 +32,16 @@
         "page": "https://atlasofcities.org/founders-kit/",
         "image": "https://atlasofcities.org/assets/og/founders-kit.jpg"
     },
+    "class-atlas": {
+        "name": "Class Atlas Kit",
+        "line": "Print the cities your students built: an atlas with a page for each of them, a wall map, awards, cards and worksheets.",
+        "price": 1999,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/class-atlas/",
+        "image": "https://atlasofcities.org/assets/og/class-atlas.jpg"
+    },
     "classroom-pack": {
         "name": "Classroom Pack",
         "line": "Fact cards, worksheets with answer keys and discussion cards, in one file.",

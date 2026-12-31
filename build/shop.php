@@ -12,6 +12,8 @@ $SHOP_INFO = [
   'city-builders' => ['City Builders', '/city-builders/', 'A card game to print at home', 'Collect buildings from every world and build a city that has everything its people need.', '/assets/shop/city-builders-fan.webp', 1100, 513],
   // made on the buyer's own page from the buyer's own city (build/founderskit.php), so it is in no pack and not in the membership
   'founders-kit' => ['City Founder\'s Kit', '/founders-kit/', 'Made from your own city', 'Print the city your child built: a newspaper, play money, a street map, a paper model for the table and six more.', '/assets/shop/founders-kit-fan.webp', 1100, 697],
+  // the same for a teacher's whole class (build/classatlas.php)
+  'class-atlas' => ['Class Atlas Kit', '/class-atlas/', 'Made from your own class', 'Print the cities your students built: an atlas with a page for each of them, a wall map, awards, cards and worksheets.', '/assets/shop/class-atlas-fan.webp', 1100, 697],
   'classroom-pack' => ['Classroom Pack', '/classroom-pack/', 'A teaching pack to print', 'Fact cards, worksheets with answer keys and discussion cards, in one file.', '/assets/shop/classroom-pack-pages.webp', 1100, 697],
   'posters' => ['Poster Set', '/posters/', 'Posters to print', 'Every world, its places and the ten things every city needs, for your wall.', '/assets/shop/posters-fan.webp', 1100, 697],
   // the two packs (build/packs.php): several printables in one purchase
@@ -41,6 +43,8 @@ const SHOP_PACKS = [
   'classroom-set' => ['classroom-pack', 'wordwall', 'bingo', 'activity', 'posters'],
   'holiday-pack' => ['city-builders', 'journey', 'trivia', 'memory', 'dominoes', 'storybook', 'calendar'],
 ];
+// The kits, which print the buyer's own cities ('kit' in config.php): what one payment covers. In no pack, and not counted with the printables.
+const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'class-atlas' => 'Every class you teach'];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
@@ -57,9 +61,10 @@ const SHOP_FREE_NEXT = [
 const SHOP_MORE = [
   'bundle' => ['game-night', 'classroom-set', 'dominoes', 'story-starters'],
   'game-night' => ['playset', 'storybook', 'activity', 'classroom-set'],
-  'classroom-set' => ['storybook', 'playset', 'calendar', 'game-night'],
+  'classroom-set' => ['class-atlas', 'storybook', 'playset', 'calendar'],
   'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
   'founders-kit' => ['playset', 'planners', 'city-builders', 'game-night'],
+  'class-atlas' => ['classroom-set', 'founders-kit', 'planners', 'bingo'],
   'journey' => ['trivia', 'city-builders', 'playset', 'memory'],
   'city-builders' => ['planners', 'trivia', 'journey', 'playset'],
   'trivia' => ['journey', 'bingo', 'city-builders', 'storybook'],
@@ -195,6 +200,13 @@ function shop_kit_feature($id, $from) {
     . '<p class="kit-feature-go"><a class="btn btn-big" href="/founders-kit/" data-buy="free-' . $from . '-founders-kit">' . ($from === 'builder' ? 'See your city in print' : 'See the kit') . ' <span aria-hidden="true">&rarr;</span></a></p>'
     . '<p class="small">' . ucfirst(shop_terms('founders-kit')) . ', for every city your family builds.</p></div></div>';
 }
+// The Class Atlas Kit in one row, for teachers: under City Builder's "For your class" ('builder'), and on the class map ('map').
+function shop_atlas_row($from) {
+  if (!shop_open('class-atlas')) return '';
+  [$w, $hh] = getimagesize(PUB . '/assets/shop/class-atlas-fan.webp');
+  return '<a class="atlas-row" href="/class-atlas/" data-buy="free-' . $from . '-class-atlas"><img src="/assets/shop/class-atlas-fan.webp" width="' . $w . '" height="' . $hh . '" alt="" loading="lazy" decoding="async">'
+    . '<span class="ar-text"><strong>Print their cities as a book</strong><span>An atlas with a page for every student, a map for the wall and an award for each of them. Class Atlas Kit, ' . shop_terms('class-atlas') . '.</span></span><span class="btn btn-sm btn-quiet">See the kit <span aria-hidden="true">&rarr;</span></span></a>';
+}
 // Under the City Builder, after "For your class" (owner, Dec 28, 2026): the City Founder's Kit (Dec 31, 2026), two games on paper, one line
 // about the membership, and the free sampler. No email form here: students play on this page. The button to the one on /free/ shows only while EMAIL_LIST is on.
 // data-buy counts the clicks as free-builder-... (src/worker.js gives them their name on the numbers page).
@@ -219,8 +231,8 @@ function shop_builder_row() {
 }
 // Which printables fit which teacher guide (the rest get the Classroom Pack and the Word Wall).
 const SHOP_FOR_GUIDE = [
-  'design-a-city-project' => ['planners', 'city-builders'], 'what-does-a-city-need' => ['city-builders', 'classroom-pack'],
-  'urban-planning-for-students' => ['planners', 'city-builders'], 'sustainable-city-project-ideas' => ['planners', 'classroom-pack'],
+  'design-a-city-project' => ['class-atlas', 'planners'], 'what-does-a-city-need' => ['class-atlas', 'classroom-pack'], 'city-builder-challenges' => ['class-atlas', 'planners'],
+  'urban-planning-for-students' => ['class-atlas', 'planners'], 'sustainable-city-project-ideas' => ['planners', 'classroom-pack'],
   'fantasy-city-worldbuilding' => ['story-starters', 'planners'], 'discussion-questions-what-makes-a-good-city' => ['classroom-pack', 'story-starters'],
   'free-images-for-classroom' => ['posters', 'wordwall'], 'explore-your-town-scavenger-hunt' => ['bingo', 'activity'],
   'story-of-jesus-bible-lesson' => ['storybook', 'posters'],
@@ -274,7 +286,7 @@ function shop_pages($rows, $total) {
 }
 function shop_trust($slug) {
   $points = $slug === 'life-rpg' ? ['One payment, no subscription', 'Works offline', 'Up to 10 devices']
-    : ($slug === 'founders-kit' ? ['Ready right away', 'US Letter and A4', 'Every city your family builds', '30-day refund'] : (shop_free($slug) ? ['Free', 'No sign-up', 'US Letter and A4', 'Print as often as you need'] : ['Instant download', 'US Letter and A4', 'Print as often as you need', '30-day refund']));
+    : (isset(SHOP_KITS[$slug]) ? ['Ready right away', 'US Letter and A4', SHOP_KITS[$slug], '30-day refund'] : (shop_free($slug) ? ['Free', 'No sign-up', 'US Letter and A4', 'Print as often as you need'] : ['Instant download', 'US Letter and A4', 'Print as often as you need', '30-day refund']));
   return '<ul class="shop-trust">' . implode('', array_map(fn($p) => '<li>' . h($p) . '</li>', $points)) . '</ul>';
 }
 // Structured data for search engines: the product, with its price once it is on sale.
@@ -612,7 +624,7 @@ $SHOP_SHELVES = [
   ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
   ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
   ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],
-  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['classroom-pack', 'wordwall']],
+  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['class-atlas', 'classroom-pack', 'wordwall']],
   ['For your wall', 'Posters and a calendar from the seven worlds. The posters are how you can support this site.', ['posters', 'calendar']],
   ['Free, the whole thing', 'Two complete printables, free to download. No sign-up. The <a href="/free/">free sampler</a> has ten more pages.', ['dominoes', 'story-starters']],
   ['For grown-ups and teens', 'An app that turns real-life goals into quests.', ['life-rpg']],
@@ -628,7 +640,7 @@ foreach ($SHOP_SHELVES as $i => [$head, $line, $slugs]) {
 // The City Founder's Kit has a place of its own at the top: it is the one thing here made from the visitor's own city.
 $kitFeature = !shop_open('founders-kit') ? '' : '<section class="wrap section shop-shelf" aria-labelledby="kit-f">' . shop_kit_feature('kit-f', 'shop') . '</section>';
 $nBundle = count(SHOP_PACKS['bundle']);
-$nProducts = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s) && $s !== 'founders-kit'));   // the packs hold the same things again; the kit is made for each city
+$nProducts = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s) && !isset(SHOP_KITS[$s])));   // the packs hold the same things again; the kits are made for each buyer
 $nFree = count(array_filter(array_keys($SHOP_INFO), 'shop_free'));
 if ($nProducts - $nFree !== $nBundle) { fwrite(STDERR, "shop: the Everything Bundle has $nBundle printables, but " . ($nProducts - $nFree) . " are for sale. Its page says it has all of them (SHOP_PACKS).\n"); exit(1); }
 $nFreeWord = [1 => 'One of them is', 2 => 'Two of them are', 3 => 'Three of them are', 4 => 'Four of them are'][$nFree] ?? "$nFree of them are";

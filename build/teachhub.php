@@ -91,7 +91,7 @@ $also = '<ul class="also">'
   . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool unit studies</span><span>Seven cities in seven weeks, day by day.</span></span></a></li>'
   . '<li><a href="/tours/"><span class="la la-guides">' . $three . '</span><span class="lc-text"><span class="guide-title">' . $tourCount . ' guided tours</span><span>A walk through each world, with a question at every stop.</span></span></a></li>'
   . '<li><a href="/stories/"><span class="la la-pic">' . story_img('medieval', 1, 3, '', '200px') . '</span><span class="lc-text"><span class="guide-title">Picture-book stories</span><span>A painted story in three chapters for every world.</span></span></a></li></ul>';
-$promo = shop_cards('', ['classroom-set', 'classroom-pack', 'wordwall', 'story-starters']);
+$promo = shop_cards('', array_values(array_filter(['class-atlas', 'classroom-set', 'classroom-pack', 'wordwall'], 'shop_open')));
 $classBand = class_band();
 page('/teachers/', [
   'title' => 'Free Lessons for Teachers and Homeschool: Rome, Cities, Mars',
@@ -118,7 +118,7 @@ page('/teachers/', [
   {$tools}
   {$also}
 </section>
-<section class="band shop-promo" aria-labelledby="promo-h"><div class="wrap"><div class="sec-head"><p class="tag">From the shop</p><h2 id="promo-h">Ready to print for your class</h2><p>Everything on this site stays free. For a whole unit in one file, or a game for Friday afternoon:</p></div>{$promo}<p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See everything in the shop</a></p></div></section>
+<section class="band shop-promo" aria-labelledby="promo-h"><div class="wrap"><div class="sec-head"><p class="tag">From the shop</p><h2 id="promo-h">Ready to print for your class</h2><p>Everything on this site stays free. The cities your students built, as a book. Or a whole unit on cities in one file:</p></div>{$promo}<p class="shop-home-more"><a class="btn btn-quiet" href="/shop/">See everything in the shop</a></p></div></section>
 HTML,
   'ld' => [crumbs([['Home', '/'], ['Teachers & Homeschool', '/teachers/']]),
     ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Teachers & Homeschool', 'url' => url('/teachers/'), 'inLanguage' => 'en', 'isAccessibleForFree' => true,

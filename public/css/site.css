@@ -692,6 +692,13 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .cb-text { flex: 1 1 250px; display: grid; align-content: center; justify-items: start; gap: .5rem; box-sizing: border-box; padding: 1rem 1.3rem 1.2rem; line-height: 1.45; }
 .cb-text strong { font: 700 1.35rem/1.2 var(--serif); }
 .cb-text .btn { margin-top: .2rem; }
+.atlas-row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; margin: 0 0 .8rem; padding: .8rem 1.2rem .8rem .9rem; border: 1px solid #8d93a1; border-radius: var(--radius); background: var(--cream); color: var(--ink); text-decoration: none; line-height: 1.45; }
+.days + .atlas-row { margin-top: 1rem; }
+.atlas-row img { width: 176px; height: auto; }
+.ar-text { flex: 1 1 260px; display: grid; gap: .2rem; }
+.ar-text strong { font: 700 1.25rem/1.2 var(--serif); }
+.atlas-row:hover { border-color: var(--brand); }
+@media (max-width: 480px) { .atlas-row img { width: 100%; max-width: 260px; } }
 .day h3 { margin: 0 0 .3rem; font-size: 1.12rem; }
 .day h3 .tag { display: block; margin: 0; font-family: var(--sans); }
 .day p { margin: 0 0 .3rem; font-size: .98rem; line-height: 1.5; }
@@ -777,7 +784,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .nature-tiles a { padding: .2rem .1rem .4rem; font-size: .7rem; }
 }
 @media print {
-  .need-tiles, .nature-tiles, .trio:not(.keep), .print-row, .day-link, .read-btn, .class-band { display: none; }
+  .need-tiles, .nature-tiles, .trio:not(.keep), .print-row, .day-link, .read-btn, .class-band, .atlas-row { display: none; }
   .nature-card, .nature-test { break-inside: avoid; padding: .45rem .6rem; }
   .nature-card h3, .nature-test h3 { margin-bottom: .3rem; font-size: .95rem; }
   .nature-card > div, .nature-test { grid-template-columns: 74px minmax(0, 1fr); gap: .5rem; }

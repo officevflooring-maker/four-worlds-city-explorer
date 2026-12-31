@@ -138,6 +138,7 @@ foreach ([
   ['Shop', '/shop/', 'Page', 'Board games, posters and classroom packs for grown-ups, made from the worlds of this site.', 'shop buy store games posters packs printable'],
   ['Life RPG', '/life-rpg/', 'Shop', 'An app for grown-ups and teens: real-life goals become quests.', 'life rpg game app habits goals quests grown-ups parents teens buy'],
   ['City Founder\'s Kit', '/founders-kit/', 'Shop', 'Print the city you built: a newspaper, play money, a map and a paper model.', 'founders kit print my city builder newspaper money map paper model poster charter postcard gift buy'],
+  ['Class Atlas Kit', '/class-atlas/', 'Shop', 'Print the cities your students built: a class book, a wall map, awards, cards and worksheets.', 'class atlas kit teachers print students cities book wall map awards certificates cards worksheets city builder open house bulletin board buy'],
   ['City Builders card game', '/city-builders/', 'Shop', 'A card game to print at home about what every city needs.', 'card game print play printable family classroom needs buy'],
   ['Classroom Pack', '/classroom-pack/', 'Shop', 'Fact cards, worksheets and discussion cards in one file to print.', 'classroom pack teachers printable fact cards worksheets discussion buy'],
   ['Poster Set', '/posters/', 'Shop', 'Nine posters to print: every world and the ten things every city needs.', 'posters print wall classroom support donate pay what you want buy'],
@@ -455,6 +456,7 @@ $cbFaq = [
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. The Share to Google Classroom button below puts the game in your class, and each challenge has a link and a QR code of its own. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $classBand = class_band();
+$atlasRow = shop_atlas_row('builder');
 $cbShop = shop_builder_row();
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
@@ -592,7 +594,7 @@ page('/play/city-builder/', [
 </section>
 <section class="wrap section b-class" aria-labelledby="class-h">
   <h2 id="class-h">For your class</h2>
-  {$classBand}
+  {$classBand}{$atlasRow}
   <p><a href="/teachers/city-builder-challenges/">{$chalCount} challenges to share by link or QR code</a> · <a href="/teachers/what-does-a-city-need/">What does a city need?</a> · <a href="/teachers/design-a-city-project/">Design a city project</a></p>
 </section>
 {$cbShop}
