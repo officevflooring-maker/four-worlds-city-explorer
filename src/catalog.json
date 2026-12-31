@@ -42,6 +42,16 @@
         "page": "https://atlasofcities.org/class-atlas/",
         "image": "https://atlasofcities.org/assets/og/class-atlas.jpg"
     },
+    "city-unit": {
+        "name": "The City Unit",
+        "line": "Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.",
+        "price": 2499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/city-unit/",
+        "image": "https://atlasofcities.org/assets/og/city-unit.jpg"
+    },
     "classroom-pack": {
         "name": "Classroom Pack",
         "line": "Fact cards, worksheets with answer keys and discussion cards, in one file.",

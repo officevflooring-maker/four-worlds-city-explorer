@@ -359,6 +359,23 @@ await t('download page: the Easter paper scene is a kit of PDFs without a screen
   for (const p of parts) ok(html.includes(`${slug}-${p}-letter.pdf`) && html.includes(`${slug}-${p}-a4.pdf`), p);
   ok(html.includes('Every Stone Speaks · Your downloads') && html.includes('for your own family, class or church') && !html.includes('Open it<'), 'its words');
 });
+await t('download page: a package holds finished pages and a kit that opens at its own address', async () => {
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), seen = [];
+  env.ASSETS = { fetch: async (r) => { seen.push(new URL(r.url).pathname); return new Response('<div class="kit-maker"><!--kit-note--><p>the page</p><!--kit-script--></div>', { status: 200 }); } };
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run('classroom-set', 'A package', JSON.stringify([...JSON.parse(files('bingo', 'City Bingo')), { name: 'Class Atlas Kit', note: 'Made from your own class', kit: 'class-atlas' }]));
+  await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk5', 'classroom-set'));
+  const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`, html = await (await get(env, home)).text();
+  ok(html.includes('href="class-atlas/">Open your kit</a>') && html.includes('bingo-a4.pdf'), 'both on one page');
+  eq((await get(env, home + 'class-atlas')).status, 301, 'without the last slash');
+  const kit = await get(env, home + 'class-atlas/'), page = await kit.text();
+  eq(kit.status, 200, 'the kit'); eq(seen.join(' '), '/class-atlas/maker/', 'its page'); ok(page.includes('kit-maker is-open') && page.includes(`<script src="${home}class-atlas/maker.js" defer>`), 'its script');
+  ok(page.includes('href="../"') && page.includes(`All files of ${CATALOG['classroom-set'].name}`), 'the way back to the other files');
+  ok(kit.headers.get('Content-Security-Policy').includes("frame-ancestors 'none'") && kit.headers.get('Cache-Control').includes('no-store'), 'its own rules');
+  await env.FILES.put('f:class-atlas-maker.js', 'the script');
+  eq(await (await get(env, home + 'class-atlas/maker.js')).text(), 'the script', 'the script');
+  eq((await get(env, home + 'class-atlas/other.js')).status, 404, 'nothing else'); eq((await get(env, home + 'founders-kit/')).status, 404, 'no kit that was not bought');
+  eq((await get(env, `/dl/${'Q'.repeat(32)}/class-atlas/`)).status, 404, 'without an order');
+});
 await t('download page: the packs sold on Etsy still open as before', async () => {
   const env = makeEnv();
   env.DB.raw.prepare('INSERT INTO packs (token, slug, title, files) VALUES (?, ?, ?, ?)').run('P'.repeat(32), 'bundle', 'Everything Bundle', files('trivia', 'Atlas Trivia'));

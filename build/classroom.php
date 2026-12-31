@@ -105,7 +105,7 @@ foreach ($COMPARE as [$ckey, $label, $question, $cells]) {
 $SHEETS[] = ['compare-four-cities-chart', 'Compare', 'Compare seven cities', 'Compare seven cities: printable chart with answer key',
   'A free printable chart comparing how seven city worlds, from ancient Egypt to Mars, provide water, places to gather, safe travel, goods and nature.',
   '4-9', '30 to 40 minutes',
-  $nameLine . '<h2>How does each city meet its needs?</h2><p class="sheet-do">Use the <b>Compare the worlds</b> page. In each box, write how that world meets the need.</p><div class="chart-wrap"><table class="chart"><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table></div>'
+  $nameLine . '<h2>How does each city meet its needs?</h2><p class="sheet-do">Use the <b>Compare the worlds</b> page: atlasofcities.org/compare. In each box, write how that world meets the need.</p><div class="chart-wrap"><table class="chart"><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table></div>'
     . '<p class="sheet-do">Which world meets the needs best, in your opinion? Why?</p><div class="lines"></div>',
   '<h2>Answer key: example answers</h2><p>These are the examples on the Compare page. Accept any answer the student can explain.</p><div class="chart-wrap"><table class="chart chart-key"><thead><tr>' . $head . '</tr></thead><tbody>' . $keyRows . '</tbody></table></div>'];
 

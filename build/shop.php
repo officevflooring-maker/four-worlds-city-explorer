@@ -12,6 +12,8 @@ $SHOP_INFO = [
   'city-builders' => ['City Builders', '/city-builders/', 'A card game to print at home', 'Collect buildings from every world and build a city that has everything its people need.', '/assets/shop/city-builders-fan.webp', 1100, 513],
   // made on the buyer's own page from the buyer's own city (build/founderskit.php), so it is in no pack and not in the membership
   'founders-kit' => ['City Founder\'s Kit', '/founders-kit/', 'Made from your own city', 'Print the city your child built: a newspaper, play money, a street map, a paper model for the table and six more.', '/assets/shop/founders-kit-fan.webp', 1100, 697],
+  // ten lessons with everything to print for them: the Classroom Set, the kit below and a plan of its own (build/cityunit.php)
+  'city-unit' => ['The City Unit', '/city-unit/', 'Ten lessons for your class', 'Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.', '/assets/shop/city-unit-fan.webp', 1100, 697],
   // the same for a teacher's whole class (build/classatlas.php)
   'class-atlas' => ['Class Atlas Kit', '/class-atlas/', 'Made from your own class', 'Print the cities your students built: an atlas with a page for each of them, a wall map, awards, cards and worksheets.', '/assets/shop/class-atlas-fan.webp', 1100, 697],
   'classroom-pack' => ['Classroom Pack', '/classroom-pack/', 'A teaching pack to print', 'Fact cards, worksheets with answer keys and discussion cards, in one file.', '/assets/shop/classroom-pack-pages.webp', 1100, 697],
@@ -43,8 +45,9 @@ const SHOP_PACKS = [
   'classroom-set' => ['classroom-pack', 'wordwall', 'bingo', 'activity', 'posters'],
   'holiday-pack' => ['city-builders', 'journey', 'trivia', 'memory', 'dominoes', 'storybook', 'calendar'],
 ];
-// The kits, which print the buyer's own cities ('kit' in config.php): what one payment covers. In no pack, and not counted with the printables.
-const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'class-atlas' => 'Every class you teach'];
+// The kits, which print the buyer's own cities ('kit' in config.php), and the unit that has one in it: what one payment covers. In no pack, and
+// not counted with the printables.
+const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach'];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
@@ -61,10 +64,11 @@ const SHOP_FREE_NEXT = [
 const SHOP_MORE = [
   'bundle' => ['game-night', 'classroom-set', 'dominoes', 'story-starters'],
   'game-night' => ['playset', 'storybook', 'activity', 'classroom-set'],
-  'classroom-set' => ['class-atlas', 'storybook', 'playset', 'calendar'],
+  'classroom-set' => ['city-unit', 'class-atlas', 'storybook', 'calendar'],
   'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
   'founders-kit' => ['playset', 'planners', 'city-builders', 'game-night'],
-  'class-atlas' => ['classroom-set', 'founders-kit', 'planners', 'bingo'],
+  'class-atlas' => ['city-unit', 'classroom-set', 'founders-kit', 'planners'],
+  'city-unit' => ['class-atlas', 'classroom-set', 'storybook', 'planners'],
   'journey' => ['trivia', 'city-builders', 'playset', 'memory'],
   'city-builders' => ['planners', 'trivia', 'journey', 'playset'],
   'trivia' => ['journey', 'bingo', 'city-builders', 'storybook'],
@@ -137,7 +141,7 @@ function shop_buy($slug) {
     }
     return $out . '<p class="small shop-note">No sign-up, no email. Yours to print for your home or classroom.</p>';
   }
-  $name = ['bundle' => 'the bundle', 'classroom-set' => 'the set'][$slug] ?? (isset(SHOP_PACKS[$slug]) ? 'the pack' : h($SHOP_INFO[$slug][0]));   // a pack's own name is too long for a button on a phone
+  $name = ['bundle' => 'the bundle', 'classroom-set' => 'the set', 'city-unit' => 'the unit'][$slug] ?? (isset(SHOP_PACKS[$slug]) ? 'the pack' : h($SHOP_INFO[$slug][0]));   // a pack's own name is too long for a button on a phone
   $price = (shop_from($slug) ? 'from ' : '') . shop_price($slug);
   $more = $slug === 'life-rpg' && !empty(SHOP[$slug]['open']) ? ' Already bought it? <a href="' . h(SHOP[$slug]['open']) . '">Open Life RPG</a>' : '';
   $note = shop_etsy() ? 'Opens our Etsy shop, ' . ETSY_NAME . '.' : 'Opens our secure checkout, run by Stripe.';
@@ -231,8 +235,8 @@ function shop_builder_row() {
 }
 // Which printables fit which teacher guide (the rest get the Classroom Pack and the Word Wall).
 const SHOP_FOR_GUIDE = [
-  'design-a-city-project' => ['class-atlas', 'planners'], 'what-does-a-city-need' => ['class-atlas', 'classroom-pack'], 'city-builder-challenges' => ['class-atlas', 'planners'],
-  'urban-planning-for-students' => ['class-atlas', 'planners'], 'sustainable-city-project-ideas' => ['planners', 'classroom-pack'],
+  'design-a-city-project' => ['city-unit', 'class-atlas'], 'what-does-a-city-need' => ['city-unit', 'classroom-pack'], 'city-builder-challenges' => ['class-atlas', 'planners'],
+  'urban-planning-for-students' => ['city-unit', 'class-atlas'], 'sustainable-city-project-ideas' => ['planners', 'classroom-pack'],
   'fantasy-city-worldbuilding' => ['story-starters', 'planners'], 'discussion-questions-what-makes-a-good-city' => ['classroom-pack', 'story-starters'],
   'free-images-for-classroom' => ['posters', 'wordwall'], 'explore-your-town-scavenger-hunt' => ['bingo', 'activity'],
   'story-of-jesus-bible-lesson' => ['storybook', 'posters'],
@@ -624,7 +628,7 @@ $SHOP_SHELVES = [
   ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
   ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
   ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],
-  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['class-atlas', 'classroom-pack', 'wordwall']],
+  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['city-unit', 'class-atlas', 'classroom-pack', 'wordwall']],
   ['For your wall', 'Posters and a calendar from the seven worlds. The posters are how you can support this site.', ['posters', 'calendar']],
   ['Free, the whole thing', 'Two complete printables, free to download. No sign-up. The <a href="/free/">free sampler</a> has ten more pages.', ['dominoes', 'story-starters']],
   ['For grown-ups and teens', 'An app that turns real-life goals into quests.', ['life-rpg']],

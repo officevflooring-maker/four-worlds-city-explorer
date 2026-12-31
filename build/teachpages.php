@@ -285,6 +285,20 @@ function class_band() {
   return '<a class="class-band" href="/teachers/class-map/"><img src="/assets/classmap/map-640.webp" srcset="/assets/classmap/map-640.webp 640w, /assets/classmap/map-1200.webp 1200w" sizes="(min-width: 800px) 640px, 92vw" width="1200" height="500" alt="" loading="lazy" decoding="async">'
     . '<span class="cb-text"><strong>Your whole class on one map</strong><span>Students copy the links of their cities. You paste them all, and every city gets its place.</span><span class="btn btn-sm">Open the class map</span></span></a>';
 }
+// One page of The City Unit, free for everyone: twelve surprises for a city that is finished (files from atlas-products city-unit/site.sh).
+function surprise_buttons() {
+  $out = '';
+  foreach (['letter' => ['btn btn-sm', 'US Letter'], 'a4' => ['btn btn-sm btn-quiet', 'A4']] as $size => [$class, $paper]) {
+    $f = "/assets/free/city-surprise-cards-$size.pdf";
+    if (!is_file(PUB . $f)) { fwrite(STDERR, "public$f is missing (atlas-products: bash city-unit/site.sh)\n"); exit(1); }
+    $out .= "<a class=\"$class\" href=\"$f\" download data-buy=\"free-surprise-cards-$size\">Download · $paper (" . number_format(filesize(PUB . $f) / 1048576, 1) . ' MB)</a> ';
+  }
+  return rtrim($out);
+}
+function surprise_band() {
+  return '<div class="class-band surprise-band"><img src="/assets/shop/city-unit-surprise.webp" width="640" height="828" alt="A page of twelve cards to cut out: The river rises, The bridge is closed, Twenty new families and nine more." loading="lazy" decoding="async">'
+    . '<span class="cb-text"><strong>Twelve surprise cards, free</strong><span>The river rises. The bridge is closed. A singer is coming, and thousands want to hear her. One page to print and cut apart.</span><span class="sb-go">' . surprise_buttons() . '</span></span></div>';
+}
 // $page: '' on the City Builder's own page.
 function city_cards($page = '/play/city-builder/') {
   $out = '';

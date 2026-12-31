@@ -111,7 +111,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^free-map-/, 'Class map: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made').replace(/^atlas-pdf$/, 'Class Atlas Kit: PDFs made');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-surprise-cards-/, 'Free surprise cards download: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^free-map-/, 'Class map: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made').replace(/^atlas-pdf$/, 'Class Atlas Kit: PDFs made');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length
@@ -168,12 +168,13 @@ async function pack(env, token) {
 }
 // files: [{name: "City Builders", note: "A card game", letter: ["city-builders-letter.pdf", bytes], a4: [...]}]
 // A kit can also hold a screen, one web page that runs on the buyer's TV: {name, note, screen: ["before-the-water-returns.html", bytes]}
+// A package can hold one of the kits below, which opens at /dl/TOKEN/class-atlas/: {name, note, kit: "class-atlas"}
 const SCREEN_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 function packPage(p, isNew) {
   const site = SITES[p.site] || SITES.atlas;
   const link = (f, label) => f ? `<a class="dl" href="${esc(f[0])}" download>${label} <span>${mb(f[1])}</span></a>` : '';
   const play = (f) => f ? `<a class="dl" href="${esc(f[0])}" target="_blank">Open it</a><a class="dl quiet" href="${esc(f[0])}?save" download>Save it <span>${mb(f[1])}</span></a>` : '';
-  const rows = p.files.map((f) => `<li><div><b>${esc(f.name)}</b><span class="what">${esc(f.note || '')}</span></div><div class="links">${link(f.letter, 'US Letter')}${link(f.a4, 'A4')}${play(f.screen)}</div></li>`).join('');
+  const rows = p.files.map((f) => `<li><div><b>${esc(f.name)}</b><span class="what">${esc(f.note || '')}</span></div><div class="links">${link(f.letter, 'US Letter')}${link(f.a4, 'A4')}${play(f.screen)}${f.kit ? `<a class="dl" href="${esc(f.kit)}/">Open your kit</a>` : ''}</div></li>`).join('');
   const lead = p.files.some((f) => f.screen) ? 'Your kit is here, with the pages to print' : (p.order ? 'Your printables are here' : 'Thank you for buying! Every printable is here');
   const help = p.order
     ? 'Something not working, or lost this page? Write to the support address on your payment receipt, and we will put it right.'
@@ -225,8 +226,9 @@ const KITS = {
   'class-atlas': { page: '/class-atlas/maker/', script: 'f:class-atlas-maker.js', covers: 'every class you teach' },
 };
 const KIT_CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
-async function kitPage(request, env, p, token, file) {
-  const KIT = KITS[p.slug];
+// home: the page's own address after /dl/, "TOKEN" or, in a package, "TOKEN/class-atlas"
+async function kitPage(request, env, p, slug, home, file) {
+  const KIT = KITS[slug];
   if (!KIT) return text('Not found', 404);
   if (file === 'maker.js') {
     const js = await env.FILES.get(KIT.script, { type: 'stream' });
@@ -237,11 +239,12 @@ async function kitPage(request, env, p, token, file) {
   const page = await env.ASSETS.fetch(new Request(new URL(KIT.page, url)));
   if (!page.ok) return text('This page is being updated. Please try again in a minute.', 503);
   const note = (p.test ? '<p class="kit-note kit-test">This was a TEST purchase (Stripe test mode). No money changed hands.</p>' : '')
-    + (url.searchParams.has('new') ? '<p class="kit-note"><b>Thank you for your order!</b> Your payment went through. Bookmark this page now: it is your own link to the kit, for ' + KIT.covers + '.</p>' : '');
+    + (url.searchParams.has('new') ? '<p class="kit-note"><b>Thank you for your order!</b> Your payment went through. Bookmark this page now: it is your own link to the kit, for ' + KIT.covers + '.</p>' : '')
+    + (home.includes('/') ? `<p><a class="btn btn-quiet btn-sm" href="../"><span aria-hidden="true">&larr;</span> All files of ${esc(p.title)}</a></p>` : '');
   const body = (await page.text())
     .replace('class="kit-maker"', 'class="kit-maker is-open"')
     .replace('<!--kit-note-->', () => note)
-    .replace('<!--kit-script-->', () => `<script src="/dl/${token}/maker.js" defer></script>`);
+    .replace('<!--kit-script-->', () => `<script src="/dl/${home}/maker.js" defer></script>`);
   return new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': KIT_CSP, ...PRIVATE } });
 }
 async function downloads(request, env, ctx, parts) {
@@ -260,7 +263,11 @@ async function downloads(request, env, ctx, parts) {
   if (!p) return html('<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:17px system-ui;padding:2rem"><h1>Download page not found</h1><p>Please open your download link again, or copy the whole address. If it still does not work, write to us: through the shop you bought from, or to the support address on your payment receipt.</p>', 404);
   if (parts.length === 1) return Response.redirect(new URL(`/dl/${parts[0]}/`, request.url).toString(), 301);
   const file = parts[1];
-  if (p.kit) return await kitPage(request, env, p, parts[0], file);
+  if (p.kit) return await kitPage(request, env, p, p.slug, parts[0], file);
+  if (p.files.some((f) => f.kit && f.kit === file)) {
+    if (parts.length === 2) return Response.redirect(new URL(`/dl/${parts[0]}/${file}/`, request.url).toString(), 301);
+    return await kitPage(request, env, p, file, `${parts[0]}/${file}`, parts[2]);
+  }
   const ask = new URL(request.url).searchParams;
   if (file === '') return packPage(p, ask.has('new'));
   const entry = p.files.flatMap((f) => [f.letter, f.a4, f.screen]).find((f) => f && f[0] === file);

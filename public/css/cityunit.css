@@ -1,0 +1,40 @@
+/* The City Unit's page, /city-unit/ (build/cityunit.php). "Is it for you?" is the kits' (kit.css). */
+.cu-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.cu-weeks > section { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.5rem .7rem; }
+.cu-weeks h3 { margin: 0 0 .8rem; font-size: 1.35rem; }
+.cu-list { list-style: none; margin: 0; padding: 0; }
+.cu-list li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 1rem; margin: 0; padding: .85rem 0; border-top: 1px solid var(--line); }
+.cu-n { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--brand); color: #fff; font: 700 1.15rem/1 var(--serif); }
+.cu-list h4 { margin: 0; font: 700 1.14rem/1.3 var(--serif); }
+.cu-list p { margin: .1rem 0 0; }
+.cu-uses { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem !important; }
+.cu-uses span { padding: .16rem .6rem; border-radius: 6px; background: var(--cream); border: 1px solid var(--cream-line); font: 600 .86rem/1.4 var(--sans); color: #4b3a10; }
+.cu-short { margin: 1.3rem 0 0; text-align: center; font-size: 1.05rem; }
+
+.cu-night { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.6rem 3rem; align-items: center; }
+.cu-night img { display: block; width: 100%; height: auto; }
+.cu-night h2 { margin: 0 0 .7rem; }
+.cu-night p { font-size: 1.08rem; }
+
+.cu-get { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.cu-get > li { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.cu-pic { display: block; aspect-ratio: 1100 / 697; background: var(--cream); overflow: hidden; }
+.cu-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cu-get > li:first-child .cu-pic { padding: 1.1rem 1.6rem 0; }
+.cu-get > li:first-child img { height: auto; border-radius: 6px 6px 0 0; box-shadow: 0 8px 22px rgb(20 32 57 / .22); }
+.cu-get > li > div { padding: 1rem 1.2rem 1.2rem; }
+.cu-get h3 { margin: 0; font-size: 1.35rem; }
+.cu-get p { margin: .5rem 0 0; }
+.cu-get .cu-meta { margin: .1rem 0 0; font-weight: 700; color: #8a5a00; }
+.cu-sum { font-size: 1.1rem; font-weight: 600; }
+
+.cu-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.8rem; padding: 1.2rem 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.cu-free > div { flex: 1 1 420px; } .cu-free h3 { margin: 0 0 .2rem; font-size: 1.25rem; } .cu-free p { margin: 0; }
+.cu-free > p { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (min-width: 1000px) { .shop-city-unit .shop-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; } .shop-city-unit .shop-gallery figcaption { font-size: .95rem; } }
+@media (max-width: 900px) {
+  .cu-weeks, .cu-night { grid-template-columns: minmax(0, 1fr); }
+  .cu-get { grid-template-columns: minmax(0, 1fr); }
+  .cu-get > li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); } .cu-pic { aspect-ratio: auto; } .cu-get > li:first-child .cu-pic { padding: 1rem 1.2rem 0; max-height: 13rem; }
+}
+@media (max-width: 560px) { .cu-get > li { grid-template-columns: minmax(0, 1fr); } .cu-pic { aspect-ratio: 1100 / 697; } .cu-weeks > section { padding: 1.1rem 1rem .5rem; } .cu-free { padding: 1.1rem 1rem; } .shop-city-unit .shop-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } }

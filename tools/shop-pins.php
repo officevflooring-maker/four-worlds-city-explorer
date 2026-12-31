@@ -1,0 +1,82 @@
+<?php
+// Pinterest pins for what the two shops sell (Dec 31, 2026): 1000 x 1500, made from the products' own pictures.
+//   php tools/shop-pins.php          draws the missing pictures and puts the pins into pinterest/pins-extra.json
+//   php tools/shop-pins.php --redo   draws all of them again
+// Each pin has an 'on' day: tools/pin-queue.php gives it a place from that day on, one of them a day at most, so the shop never fills the
+// board. 'own' keeps tools/make-pins.php from drawing over the picture. Say "free" only for what is free, and use the facts of the product's page.
+// The boards are on the account already (atlas-products etsy-pins/pins.php made them); the names must match to the letter.
+chdir(__DIR__ . '/..');
+const ESS = '../every-stone-speaks/public/assets/';
+const SHOP = 'public/assets/shop/';
+const LOOK = [
+  'atlas' => ['The Atlas of Cities', '#142039', '#8a5c0b', '#c99a2e', '#fbefd2', '"Palatino Linotype", Palatino, Georgia, serif', 'public/assets/brand/atlas-emblem-200.webp', 'https://atlasofcities.org'],
+  'ess' => ['Every Stone Speaks', '#22344f', '#7d590c', '#b5852a', '#f5e9cc', 'Georgia, serif', ESS . 'logo/logo-240.webp', 'https://everystonespeaks.com'],
+];
+$PDF = ['Printable PDF', 'Instant download'];
+$FREE = ['Free to print', 'US Letter and A4'];
+$PINS = [
+  'shop-surprise-cards' => ['atlas', '2027-01-11', 'Free printable', '12 surprises for a finished city', 'The river rises. The bridge is closed. What will your students change?', SHOP . 'city-unit-surprise.webp', 600, [], $FREE, '',
+    'City Design Project for Kids: 12 Free Surprise Cards', '/teachers/city-builder-challenges/', 'Free Lessons for Teachers and Homeschool',
+    'Your students finished their cities. Now the river rises, or a singer is coming and thousands want to hear her. Everyone draws a card and changes their city until it can handle it. One free page to print and cut apart, for cities on paper or in the free City Builder. Grades 3 to 8.'],
+  'shop-city-night' => ['atlas', '2027-01-13', 'Social studies unit', 'End your city unit with a City Night', 'Every student is the mayor of a city. The families ask the questions.', SHOP . 'city-unit-night.webp', 980, ['Invitations', 'Mayor badges', 'Question cards'], $PDF, '',
+    'City Night: End a Communities Unit With the Families', '/city-unit/', 'Homeschool and Classroom Printables',
+    'Half of the class stands by their cities, each with a mayor\'s badge. The families take a question card and walk from city to city. It is the last lesson of The City Unit: ten lessons on how cities work, with everything to print and an atlas of the cities your own students built. Grades 3 to 8.'],
+  'shop-ten-lessons' => ['atlas', '2027-01-16', 'Communities unit', 'Ten lessons on how cities work', 'First your class sees how seven cities work. Then every student builds one.', SHOP . 'city-unit-fan.webp', 1000, ['Grades 3 to 8', '45 minutes each', 'Everything to print'], $PDF, '',
+    'How Cities Work: Ten Social Studies Lessons, Ready to Teach', '/city-unit/', 'Homeschool and Classroom Printables',
+    'What does every city need? Teams learn one world each, from Ancient Egypt to a town on Mars, and match the buildings that do the same job. Then every student plans a city on paper, builds it on the screen and changes it when a surprise comes. Fact cards, word wall, bingo, posters and a kit for a class atlas are in it. Grades 3 to 8.'],
+  'shop-class-atlas' => ['atlas', '2027-01-19', 'Made from your own class', 'An atlas of the cities your students built', 'Every student has a page in it', SHOP . 'class-atlas-fan.webp', 1000, ['Class book', 'Wall map', 'An award for everyone'], $PDF, '',
+    'Class Book Idea: An Atlas of the Cities Your Students Built', '/class-atlas/', 'Homeschool and Classroom Printables',
+    'Students build a city in the free City Builder, with no accounts. You paste their links once, and the Class Atlas Kit prints an atlas with a page for each of them, a map for the wall, an award for everyone and worksheets about their own cities. Good for open house and the last weeks of school.'],
+  'shop-founders-kit' => ['atlas', '2027-01-22', 'For kids who love to build', 'Your child\'s city, on the front page', 'They build it for free. You print its newspaper, map, money and more.', SHOP . 'founders-kit-fan.webp', 950, ['Ten things to print', 'Works for every city you build'], $PDF, '',
+    'Print the City Your Child Built: Newspaper, Map, Money and More', '/founders-kit/', 'Printable Games for Kids',
+    'Your child builds a city in the free City Builder. The City Founder\'s Kit makes ten things to print from it: a newspaper, a paper model, play money, a map, postcards and more. You pay once, and it works for every city your family builds.'],
+  'shop-escape-night' => ['ess', '2027-01-25', 'Youth group night', 'The river has stopped. Get your team across.', 'A Bible escape room from Joshua 3 and 4, for the whole group', ESS . 'escape/hero-1440.webp', 940, ['2 to 12 teams', '45 minutes', '12 puzzles'], $PDF, '',
+    'Bible Escape Room for a Youth Group: Joshua Crosses the Jordan', '/youth/escape-night/', 'Sunday School Printables',
+    'The Jordan is in flood, and your group has to get across. God stops the water. Now every team has twelve puzzles from Joshua 3 and 4 to solve before the river comes back. You print the puzzles, and the river runs on your TV. 2 to 12 teams, 45 minutes. One puzzle is free to try.'],
+  'shop-beyond-measure' => ['ess', '2027-01-29', 'Bible game for your TV', 'How tall was Goliath? Your TV shows you.', 'Every team writes down a number. Then the screen measures it.', ESS . 'measure/hero-1440.webp', 940, ['27 questions', '2 to 8 teams', 'Ready in two minutes'], ['Plays in a browser', 'Instant download'], '',
+    'Bible Game for Youth Group: Guess the Number, the TV Measures It', '/youth/beyond-measure/', 'Sunday School Printables',
+    'How tall was Goliath? How many pigs ran into the lake? Every team writes down one number, and then the TV measures it. Nobody has to know the Bible to play. 27 questions for 2 to 8 teams, with sound, points and a clock. Try the Goliath question free.'],
+  'shop-empty-tomb' => ['ess', '2027-02-08', 'Free Easter printable', 'A paper tomb with a stone that rolls', 'Two pages to print, cut and fold', ESS . 'scene/free-960.webp', 960, [], $FREE, 'Computer picture, made from the sheets you print',
+    'Empty Tomb Craft for Kids: Free Printable With a Stone That Rolls', '/easter/paper-scene/#tomb', 'Christian Easter Activities for Kids',
+    'Print two pages, cut and fold, and the stone rolls away from the tomb on Easter morning. Free in US Letter and A4, with no sign-up. For Sunday school, a children\'s church lesson or the table at home.'],
+  'shop-holy-week-scene' => ['ess', '2027-02-15', 'Holy Week with kids', 'Build Jerusalem, one day at a time', 'From the donkey at the gate to the stone that rolls away', ESS . 'scene/hero-1440.webp', 960, ['8 days', '15 sheets', 'In color or to color in'], $PDF, 'Computer picture, made from the sheets you print',
+    'Holy Week for Kids: A Paper Jerusalem You Build Day by Day', '/easter/paper-scene/', 'Christian Easter Activities for Kids',
+    'You build the city on your table, one piece a day. The donkey comes through the gate on Palm Sunday, the curtain tears on Good Friday, and on Easter morning the stone rolls away. A class can build all of it in one lesson. The empty tomb is free to try.'],
+  'shop-curtain-tears' => ['ess', '2027-03-01', 'Good Friday with kids', 'On Friday the curtain tears', 'A paper temple, and a moment they will remember', ESS . 'scene/tear-960.webp', 960, [], $PDF, 'Computer picture, made from the sheets you print',
+    'Good Friday for Kids: The Temple Curtain Tears in This Paper Scene', '/easter/paper-scene/', 'Christian Easter Activities for Kids',
+    '"At that moment the veil of the temple was torn in two from top to bottom." (Matthew 27:51, BSB) In this paper scene of Jerusalem the children tear the curtain themselves, and there is a light behind it. One piece a day, from Palm Sunday to Easter morning.'],
+];
+$redo = in_array('--redo', $argv, true);
+$dir = str_replace('\\', '/', sys_get_temp_dir()) . '/shop-pins';
+@mkdir($dir);
+$src = fn($p) => 'file:///' . str_replace(['\\', ' '], ['/', '%20'], realpath($p) ?: exit("$p is missing\n"));
+$h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+$jobs = $rows = [];
+foreach ($PINS as $file => [$site, $on, $kicker, $big, $sub, $pic, $w, $chips, $tags, $note, $title, $link, $board, $desc]) {
+  if (strlen($title) > 100 || strlen($desc) > 500) exit("$file: the title or the description is too long for Pinterest\n");
+  if (preg_match('/imagin|crystal|[\x{2013}\x{2014}]/ui', $title . $desc . $big . $sub)) exit("$file: a word we do not use\n");
+  [$name, $ink, $accent, $mark, $bg, $serif, $logo, $home] = LOOK[$site];
+  $rows[] = ['file' => $file, 'own' => true, 'on' => $on, 'title' => $title, 'desc' => $desc, 'link' => $home . $link, 'board' => $board];
+  if (!$redo && is_file("public/assets/pins/$file.jpg")) continue;
+  $size = strlen($big) > 36 ? 76 : (strlen($big) > 28 ? 84 : 92);
+  file_put_contents("$dir/$file.html", "<!doctype html><meta charset=\"utf-8\"><style>*{box-sizing:border-box}body{margin:0;width:1000px;height:1500px;display:flex;flex-direction:column;font-family:'Segoe UI',sans-serif;color:$ink;background:radial-gradient(ellipse 85% 62% at 50% 58%,#fff 0,$bg 80%)}"
+    . ".top{padding:62px 60px 0;text-align:center}.k{display:inline-flex;align-items:center;gap:16px;margin:0 0 20px;font:700 27px/1 'Segoe UI',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:$accent}.k:before,.k:after{content:'';width:40px;height:3px;background:$mark}"
+    . "h1{margin:0 0 18px;font:700 {$size}px/1.06 $serif;letter-spacing:-.01em;text-wrap:balance}.sub{margin:0;font-size:36px;line-height:1.32;color:#414a5b;text-wrap:balance}"
+    . ".art{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:20px 0}.art img{display:block;width:{$w}px;max-height:780px;object-fit:contain}.art img.sheet{width:auto;height:780px;background:#fff;box-shadow:0 18px 40px rgba(20,32,57,.26)}.art img.photo{border-radius:18px;box-shadow:0 14px 34px rgba(20,32,57,.28)}"
+    . ".note{margin:-14px 0 0;font-size:25px;color:#565e6c}ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0;padding:0 30px;list-style:none}li{padding:12px 24px;border-radius:999px;background:#fff;border:3px solid $mark;font-weight:600;font-size:29px;line-height:1.2;white-space:nowrap}"
+    . ".foot{height:150px;display:flex;align-items:center;gap:22px;padding:0 56px 0 46px;background:$ink;color:#fff}.foot img{height:96px;width:96px;object-fit:contain}.name{font:700 40px/1.05 $serif}.tags{margin-left:auto;text-align:right;font-weight:600;font-size:28px;line-height:1.35;color:#f3dfae}</style>"
+    . "<div class=\"top\"><p class=\"k\">{$h($kicker)}</p><h1>{$h($big)}</h1><p class=\"sub\">{$h($sub)}</p></div>"
+    . '<div class="art"><img class="' . ($w < 700 ? 'sheet' : (str_starts_with($pic, ESS) ? 'photo' : 'fan')) . "\" src=\"{$src($pic)}\" alt=\"\">" . ($note ? "<p class=\"note\">{$h($note)}</p>" : '') . ($chips ? '<ul><li>' . implode('</li><li>', array_map($h, $chips)) . '</li></ul>' : '') . '</div>'
+    . "<div class=\"foot\"><img src=\"{$src($logo)}\" alt=\"\"><span class=\"name\">{$h($name)}</span><span class=\"tags\">" . implode('<br>', array_map($h, $tags)) . '</span></div>');
+  $jobs[] = ['name' => $file, 'path' => "/$file.html", 'w' => 1000, 'h' => 1500, 'dpr' => 1, 'steps' => [['wait' => 400], ['js' => '[document.documentElement.scrollHeight,document.querySelector(".art").scrollHeight-document.querySelector(".art").clientHeight].join()', 'label' => 'height, too much'], ['shot' => "$file.png"]]];
+}
+if ($jobs) {
+  file_put_contents("$dir/steps.json", json_encode(['base' => "file:///$dir", 'jobs' => $jobs], JSON_UNESCAPED_SLASHES));
+  passthru('node tools/browser.mjs ' . escapeshellarg("$dir/steps.json"), $code);
+  if ($code) exit("the pictures were not made\n");
+  foreach ($jobs as $j) { exec('ffmpeg -nostdin -loglevel error -y -i ' . escapeshellarg("$dir/{$j['name']}.png") . ' -q:v 4 ' . escapeshellarg("public/assets/pins/{$j['name']}.jpg"), $o, $code); if ($code) exit("{$j['name']}.jpg was not made\n"); }
+}
+$file = 'pinterest/pins-extra.json';
+$extra = array_values(array_filter(json_decode(file_get_contents($file), true), fn($p) => !str_starts_with($p['file'], 'shop-')));
+file_put_contents($file, json_encode(array_merge($extra, $rows), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+echo count($rows) . ' shop pins in ' . $file . ', ' . count($jobs) . " pictures made\n";

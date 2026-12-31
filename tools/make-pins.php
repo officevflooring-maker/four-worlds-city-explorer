@@ -15,6 +15,7 @@ $pins = json_decode(file_get_contents(__DIR__ . '/../pinterest/pins.json'), true
 $base = $pins;   // the weekly files hold only these; pins-extra.json (new pins the daily-pin task writes) is drawn too
 $extra = __DIR__ . '/../pinterest/pins-extra.json';
 if (is_file($extra)) $pins = array_merge($pins, json_decode(file_get_contents($extra), true));
+$pins = array_filter($pins, fn($p) => empty($p['own']));   // the shops' pins have pictures of their own (tools/shop-pins.php)
 // Owner, Nov 29, 2026: "do not use flat texture pictures for pins". NOT_PIECES (build/data.php) are the flat ones.
 preg_match("~const NOT_PIECES = \[(.*?)\];~", file_get_contents(__DIR__ . '/../build/data.php'), $m);
 $flat = array_map(fn($s) => trim($s, " '"), explode(',', $m[1] ?? ''));

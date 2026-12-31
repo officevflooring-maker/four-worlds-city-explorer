@@ -10,6 +10,7 @@
 //
 // Pins: pinterest/pins.json (from the site's data, build/build.php) and then pinterest/pins-extra.json (new pins the
 // task writes when fewer than 14 days wait: fresh titles, descriptions and pictures for pages that already had a pin).
+// A pin with an 'on' day shows something from the shops (tools/shop-pins.php): it waits for that day, and at most one of them goes out a day.
 // Ledger: pinterest/posted.json, file => publish date. A pin is never queued twice.
 chdir(__DIR__ . '/../build');
 require 'config.php';
@@ -27,10 +28,14 @@ $all = array_merge(load('pins.json'), load('pins-extra.json'));
 $waiting = array_values(array_filter($all, fn($p) => !isset($ledger[$p['file']])
   && is_file(__DIR__ . "/../public/assets/pins/{$p['file']}.jpg")));
 $arg = $argv[1] ?? '--status';
+$shop = array_values(array_filter($waiting, fn($p) => isset($p['on'])));
+usort($shop, fn($a, $b) => strcmp($a['on'], $b['on']));
+$waiting = array_values(array_filter($waiting, fn($p) => !isset($p['on'])));
 
 if ($arg === '--status') {
   $days = intdiv(count($waiting), PER_DAY);
   echo count($waiting) . " pins waiting = $days days; " . count($ledger) . " already scheduled or posted\n";
+  if ($shop) echo count($shop) . " pins about the shops wait for their day (the next: {$shop[0]['file']}, from {$shop[0]['on']})\n";
   echo $days < 14 ? "LOW: write new pins into pinterest/pins-extra.json, then php tools/make-pins.php and push\n" : "ok\n";
   exit;
 }
@@ -39,8 +44,10 @@ if ($arg === '--next') {
   $last = $ledger ? strtotime(substr(max($ledger), 0, 10)) + 86400 : 0;   // never two batches on the same days
   if ($last > $start) $start = $last;
   $rows = [];
-  foreach (array_slice($waiting, 0, PER_DAY * DAYS) as $i => $p) {
+  for ($i = 0; $i < PER_DAY * DAYS; $i++) {
     $day = date('Y-m-d', $start + intdiv($i, PER_DAY) * 86400);
+    $p = $i % PER_DAY === 3 && $shop && $shop[0]['on'] <= $day ? array_shift($shop) : array_shift($waiting);   // the shop's place is 5 PM
+    if (!$p) continue;
     $rows[] = [substr($p['title'], 0, 100), SITE_URL . "/assets/pins/{$p['file']}.jpg", $p['board'], '',
       substr($p['desc'], 0, 500), $p['link'], $day . 'T' . TIMES[$i % PER_DAY], '', $p['file']];
   }

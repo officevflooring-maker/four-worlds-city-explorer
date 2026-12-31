@@ -42,5 +42,95 @@
         "desc": "A printable neighborhood walk and scavenger hunt for classes and families: spot infrastructure, public spaces and nature, then talk about your town. Free to print and share, with no sign-up.",
         "link": "https://atlasofcities.org/teachers/explore-your-town-scavenger-hunt/",
         "board": "Free Lessons for Teachers and Homeschool"
+    },
+    {
+        "file": "shop-surprise-cards",
+        "own": true,
+        "on": "2027-01-11",
+        "title": "City Design Project for Kids: 12 Free Surprise Cards",
+        "desc": "Your students finished their cities. Now the river rises, or a singer is coming and thousands want to hear her. Everyone draws a card and changes their city until it can handle it. One free page to print and cut apart, for cities on paper or in the free City Builder. Grades 3 to 8.",
+        "link": "https://atlasofcities.org/teachers/city-builder-challenges/",
+        "board": "Free Lessons for Teachers and Homeschool"
+    },
+    {
+        "file": "shop-city-night",
+        "own": true,
+        "on": "2027-01-13",
+        "title": "City Night: End a Communities Unit With the Families",
+        "desc": "Half of the class stands by their cities, each with a mayor's badge. The families take a question card and walk from city to city. It is the last lesson of The City Unit: ten lessons on how cities work, with everything to print and an atlas of the cities your own students built. Grades 3 to 8.",
+        "link": "https://atlasofcities.org/city-unit/",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
+        "file": "shop-ten-lessons",
+        "own": true,
+        "on": "2027-01-16",
+        "title": "How Cities Work: Ten Social Studies Lessons, Ready to Teach",
+        "desc": "What does every city need? Teams learn one world each, from Ancient Egypt to a town on Mars, and match the buildings that do the same job. Then every student plans a city on paper, builds it on the screen and changes it when a surprise comes. Fact cards, word wall, bingo, posters and a kit for a class atlas are in it. Grades 3 to 8.",
+        "link": "https://atlasofcities.org/city-unit/",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
+        "file": "shop-class-atlas",
+        "own": true,
+        "on": "2027-01-19",
+        "title": "Class Book Idea: An Atlas of the Cities Your Students Built",
+        "desc": "Students build a city in the free City Builder, with no accounts. You paste their links once, and the Class Atlas Kit prints an atlas with a page for each of them, a map for the wall, an award for everyone and worksheets about their own cities. Good for open house and the last weeks of school.",
+        "link": "https://atlasofcities.org/class-atlas/",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
+        "file": "shop-founders-kit",
+        "own": true,
+        "on": "2027-01-22",
+        "title": "Print the City Your Child Built: Newspaper, Map, Money and More",
+        "desc": "Your child builds a city in the free City Builder. The City Founder's Kit makes ten things to print from it: a newspaper, a paper model, play money, a map, postcards and more. You pay once, and it works for every city your family builds.",
+        "link": "https://atlasofcities.org/founders-kit/",
+        "board": "Printable Games for Kids"
+    },
+    {
+        "file": "shop-escape-night",
+        "own": true,
+        "on": "2027-01-25",
+        "title": "Bible Escape Room for a Youth Group: Joshua Crosses the Jordan",
+        "desc": "The Jordan is in flood, and your group has to get across. God stops the water. Now every team has twelve puzzles from Joshua 3 and 4 to solve before the river comes back. You print the puzzles, and the river runs on your TV. 2 to 12 teams, 45 minutes. One puzzle is free to try.",
+        "link": "https://everystonespeaks.com/youth/escape-night/",
+        "board": "Sunday School Printables"
+    },
+    {
+        "file": "shop-beyond-measure",
+        "own": true,
+        "on": "2027-01-29",
+        "title": "Bible Game for Youth Group: Guess the Number, the TV Measures It",
+        "desc": "How tall was Goliath? How many pigs ran into the lake? Every team writes down one number, and then the TV measures it. Nobody has to know the Bible to play. 27 questions for 2 to 8 teams, with sound, points and a clock. Try the Goliath question free.",
+        "link": "https://everystonespeaks.com/youth/beyond-measure/",
+        "board": "Sunday School Printables"
+    },
+    {
+        "file": "shop-empty-tomb",
+        "own": true,
+        "on": "2027-02-08",
+        "title": "Empty Tomb Craft for Kids: Free Printable With a Stone That Rolls",
+        "desc": "Print two pages, cut and fold, and the stone rolls away from the tomb on Easter morning. Free in US Letter and A4, with no sign-up. For Sunday school, a children's church lesson or the table at home.",
+        "link": "https://everystonespeaks.com/easter/paper-scene/#tomb",
+        "board": "Christian Easter Activities for Kids"
+    },
+    {
+        "file": "shop-holy-week-scene",
+        "own": true,
+        "on": "2027-02-15",
+        "title": "Holy Week for Kids: A Paper Jerusalem You Build Day by Day",
+        "desc": "You build the city on your table, one piece a day. The donkey comes through the gate on Palm Sunday, the curtain tears on Good Friday, and on Easter morning the stone rolls away. A class can build all of it in one lesson. The empty tomb is free to try.",
+        "link": "https://everystonespeaks.com/easter/paper-scene/",
+        "board": "Christian Easter Activities for Kids"
+    },
+    {
+        "file": "shop-curtain-tears",
+        "own": true,
+        "on": "2027-03-01",
+        "title": "Good Friday for Kids: The Temple Curtain Tears in This Paper Scene",
+        "desc": "\"At that moment the veil of the temple was torn in two from top to bottom.\" (Matthew 27:51, BSB) In this paper scene of Jerusalem the children tear the curtain themselves, and there is a light behind it. One piece a day, from Palm Sunday to Easter morning.",
+        "link": "https://everystonespeaks.com/easter/paper-scene/",
+        "board": "Christian Easter Activities for Kids"
     }
 ]

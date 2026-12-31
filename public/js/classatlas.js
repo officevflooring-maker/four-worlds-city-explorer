@@ -110,6 +110,8 @@ window.ClassAtlas = function (kit, more) {
   var meetsIt = function (c, n) {
     return c.places.concat(c.treeKinds, c.vehicles, c.people).filter(function (p) { return p.needs.indexOf(n) >= 0; })[0] || (c.met[n] ? { ground: c.met[n].code, name: c.met[n].name } : null);
   };
+  // A long name on two lines: smaller, until it fits ("Forest training grove" needed three)
+  var twoLines = function (ctx, name, x, y, w, s, c) { while (s > 7 && para(ctx, name, 0, 0, w, { s: s, lead: 1, dry: 1 }) > 2) s -= .3; para(ctx, name, x, y, w, { s: s, lead: 9.6, c: c }); };
   var GROUND = { water: ['#8ecbe2', '#5fa9c6'], grass: ['#a9ca82', '#7fa85a'], plaza: ['#d9d3c6', '#aaa28f'], road: ['#b3a78f', '#8e8470'] };
   var need = function (ctx, A, it, x, y, w, h) {
     if (!it.ground) return pic(ctx, A.im(it.code), x, y, w, h, false, true);
@@ -240,7 +242,7 @@ window.ClassAtlas = function (kit, more) {
         var it = meetsIt(c, n), cw = w / 5, cx = m + i % 5 * cw, cy = y + Math.floor(i / 5) * 43;
         if (it) box(ctx, cx + 1.5, cy, cw - 3, 40, 5, L.soft, null);
         else { ctx.setLineDash([3.2, 2.6]); box(ctx, cx + 1.5, cy, cw - 3, 40, 5, '#fff', L.accent, 1); ctx.setLineDash([]); }
-        if (it) { need(ctx, A, it, cx + 5, cy + 3, 37, 34); T(ctx, SHORT[n], cx + 46, cy + 16, { f: 'D', s: 11.4, c: L.ink, max: cw - 51 }); t.setFont(ctx, 'S', 10.4); if (ctx.measureText(it.name).width > (cw - 51) * 1.12) para(ctx, it.name, cx + 46, cy + 26.5, cw - 49, { s: 9.2, lead: 9.6, most: 2, c: C.gray }); else T(ctx, it.name, cx + 46, cy + 30, { s: 10.4, c: C.gray, max: cw - 51 }); }
+        if (it) { need(ctx, A, it, cx + 5, cy + 3, 37, 34); T(ctx, SHORT[n], cx + 46, cy + 16, { f: 'D', s: 11.4, c: L.ink, max: cw - 51 }); t.setFont(ctx, 'S', 10.4); if (ctx.measureText(it.name).width > (cw - 51) * 1.12) twoLines(ctx, it.name, cx + 46, cy + 26.5, cw - 49, 9.2, C.gray); else T(ctx, it.name, cx + 46, cy + 30, { s: 10.4, c: C.gray, max: cw - 51 }); }
         else T(ctx, SHORT[n] + '?', cx + cw - 8, cy + 14, { f: 'D', s: 11.4, c: L.accent, a: 'r', max: cw - 51 });
       });
       y += 2 * 43 + 14;
@@ -665,7 +667,7 @@ window.ClassAtlas = function (kit, more) {
       y += 4;
       T(ctx, 'How to print', m, y, { f: 'D', s: 19, c: C.accent }); T(ctx, 'Choose \u201cActual size\u201d or 100% in the print window.', W - m, y, { f: 'I', s: 11.6, c: C.gray, a: 'r' });
       y += 12;
-      var rows = [['Class atlas', pages.fold ? count(pages.book / 2, 'sheet') : count(pages.book, 'page'), pages.fold ? 'Print on both sides, \u201cflip on short edge\u201d. Fold the pile in the middle and staple it twice on the fold.' : 'Print on one side or on both. Staple the left edge, or put the pages into a folder.'],
+      var rows = [['Class atlas', pages.fold ? count(pages.book / 2, 'sheet') : count(pages.book, 'page'), pages.fold ? 'Print on both sides, \u201cflip on short edge\u201d. Fold the pile in the middle and staple it twice on the fold.' : 'Print on one side, so that everyone can write on a page of their own. Staple the left edge, or put the pages into a folder.'],
         ['Wall map', count(pages.map, 'sheet'), 'Lay the sheets out as in the picture. Cut the dashed edges, and glue each sheet onto the one before.'],
         ['Awards', count(pages.awards, 'page'), 'Thick paper looks best. Cut every page across the middle.'], ['City cards', count(pages.cards, 'page'), 'Thick paper. Print the pages once for every four players, then cut on the lines.'],
         ['Gallery walk', count(pages.walk, 'page'), 'One question sheet for everyone, and as many pages of notes as you like. The last page has the answers.'], ['Numbers', count(pages.numbers, 'page'), 'One copy for everyone. The last page has the answers.']];

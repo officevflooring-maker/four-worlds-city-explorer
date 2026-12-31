@@ -56,7 +56,7 @@ window.ClassBook = function (art) {
       s = s.replace(/https?:\S+|\S+@\S+/g, ' ').replace(/\b\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}\b/g, ' ').replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?m\b\.?)?/gi, ' ')
         .replace(/\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(?:yesterday|today|edited|turned in|copy link|open link)\b/gi, ' ').replace(/\s+/g, ' ')
         .replace(/^[\s\u2022\u25cf\u25cb\u25aa\u2023*#>|:;,.()\[\]\u2013\u2014-]*(?:\d{1,3}[.)]\s*)?/, '').replace(/[\s:;,|=>(\[\u2013\u2014\u2192-]+$/, '').trim();
-      return /atlas of cities|city builder|build your own city/i.test(s) || !/[^\s\d\W]|[^\x00-\x7f]/.test(s) || s.length > 40 ? '' : s;
+      return /atlas of cities|city builder|build your own city|^(?:\W|new|newer|old|older|updated|final|first|second|my|the|city|link|version)+$/i.test(s) || !/[^\s\d\W]|[^\x00-\x7f]/.test(s) || s.length > 40 ? '' : s;
     }).filter(Boolean)[0] || '';
   };
   // Every link to the City Builder in a text: [{code, who}]
@@ -66,10 +66,12 @@ window.ClassBook = function (art) {
       var here = [], rest = line.replace(LINK, function (w) {
         var at = Math.max(0, w.search(/https?:|www\.|atlasofcities\.org|(?:#|%23|%2523)city|\/play\//i));
         here.push(w.slice(at));
-        return w.slice(0, at) + '\t';
+        return w.slice(0, at) + '\u0001';
       });
+      // One name for the whole line (a student's old link and the new one), or a name before (or after) every link
+      var names = rest.split('\u0001').map(nameIn), only = names.filter(function (s, k, all) { return s && all.indexOf(s) === k; });
       has[i] = here.length > 0;
-      here.forEach(function (u) { found.push({ code: codeIn(u), who: here.length === 1 ? nameIn(rest) : '', line: i }); });
+      here.forEach(function (u, k) { found.push({ code: codeIn(u), who: only.length === 1 ? only[0] : here.length === 1 ? names[0] || names[1] : names.slice(0, -1).every(Boolean) ? names[k] : !names[0] && names.slice(1).every(Boolean) ? names[k + 1] : '', line: i }); });
     });
     // The name may stand on a line above its link. One heading over a long list is not a name.
     var bare = found.filter(function (f) { return !f.who; }), above = 0;
@@ -91,7 +93,7 @@ window.ClassBook = function (art) {
       if (tag === 'BR') { out += row ? ' ' : '\n'; return; }
       if (href.search(LINK) > -1) {
         var words = node.textContent.trim();
-        out += ' ' + (words.search(LINK) > -1 || /^https?:/.test(words) ? '' : words) + '\t' + href + '\t';
+        out += '\t' + (words.search(LINK) > -1 || /^https?:/.test(words) ? '' : words) + '\t' + href + '\t';   // (a tab first: a document may show the page's title in place of the link, and that is no name)
         return;
       }
       if (block) out += '\n';

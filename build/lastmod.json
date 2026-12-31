@@ -1,6 +1,6 @@
 {
     "/": [
-        "89518f90241f01c1fa44d25a9fd62a02",
+        "f0eda8f5b667888ee606b13cb7c232fe",
         "2026-12-31"
     ],
     "/404.html": [
@@ -35,12 +35,16 @@
         "ccd7c17ca8c851c21578331c99320744",
         "2026-12-31"
     ],
+    "/city-unit/": [
+        "c5adc3b31dd61ad8b483b33137f9b3f0",
+        "2026-12-31"
+    ],
     "/class-atlas/": [
-        "0f1c79467dc1027e22f552c5854dc5c5",
+        "f2196f909826ec07082646bd82ab9ede",
         "2026-12-31"
     ],
     "/class-atlas/maker/": [
-        "c166f58ab1d04fbd877ec0b4a147023e",
+        "2a0386728956db82cce27c36684cb9a4",
         "2026-12-31"
     ],
     "/classroom-pack/": [
@@ -48,7 +52,7 @@
         "2026-12-31"
     ],
     "/classroom-set/": [
-        "554e118f21b7407d81d6f447271d4823",
+        "c2f56ad3d7e921dd2d3187f4685b928e",
         "2026-12-31"
     ],
     "/compare/": [
@@ -196,11 +200,11 @@
         "2026-12-31"
     ],
     "/search/": [
-        "da1676a3db52baaef2dc6d95e4c0d88f",
+        "c497e0dd31ea43ea83f56264b4434f15",
         "2026-12-31"
     ],
     "/shop/": [
-        "4dc54639219d119312de31c99b0f541a",
+        "31ee9d423352f08687fc160ac769c0ee",
         "2026-12-31"
     ],
     "/stories/": [
@@ -248,7 +252,7 @@
         "2026-12-25"
     ],
     "/teachers/": [
-        "c243ace05eddaade96462c6b53ba836a",
+        "ff88c021df31cd0e427e7deb663065ff",
         "2026-12-31"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
@@ -264,7 +268,7 @@
         "2026-12-25"
     ],
     "/teachers/city-builder-challenges/": [
-        "b2dc772d6660656a2155333ecad56c31",
+        "1692128da428ce0c4d7995d9e603950f",
         "2026-12-31"
     ],
     "/teachers/class-map/": [
@@ -284,7 +288,7 @@
         "2026-12-23"
     ],
     "/teachers/design-a-city-project/": [
-        "1cee0cf30766104db01b19c3192b2f56",
+        "7a7ea19f2a0a8f148ade03b18e160160",
         "2026-12-31"
     ],
     "/teachers/design-a-mars-colony-project/": [
@@ -396,11 +400,11 @@
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "cea44d3792202eea1b7adba6d0341d89",
+        "39371097af1128e9a3b505ad40da526d",
         "2026-12-31"
     ],
     "/teachers/what-does-a-city-need/": [
-        "c02e61f9ad095e02a37a830fcc97329c",
+        "8637229bb4f3ef86ac94b29d98349b7c",
         "2026-12-31"
     ],
     "/teachers/worksheets/": [
@@ -456,8 +460,8 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/compare-four-cities-chart/": [
-        "490709a39e306794569c092c84097936",
-        "2026-12-24"
+        "c1ab19692f40af3499621b0f679a411d",
+        "2026-12-31"
     ],
     "/teachers/worksheets/draw-an-aqueduct/": [
         "4d44360b1c3ed351f24e9e506b2be0f6",

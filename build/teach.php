@@ -277,6 +277,7 @@ $TEACH = [
       'Students name their city. Then they print it, with three questions to answer, or copy its link and hand that in.',
       'Paste all the links into the class map. Show the cities one by one, and talk about the question on the card.',
     ]], ['draw' => 'class_band']],
+    ['The city is finished. Now what?', ['Everyone draws a surprise and changes their city until it can handle it. Then ask what they had to give up for it.'], ['draw' => 'surprise_band']],
     ['Example cities', ['Open one on the big screen to show how the City Builder works. Students can change it too: it becomes their own copy.'], ['cities' => true]],
   ],
   'faq' => [

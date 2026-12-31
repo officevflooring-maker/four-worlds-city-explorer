@@ -116,6 +116,7 @@ pack_page('classroom-set', [
     ['I only need worksheets. Should I buy this?', 'No. The <a href="/classroom-pack/">Classroom Pack</a> on its own has all 18, with the fact cards and discussion cards, for less.'],
     ...(shop_open('class-atlas') ? [['Our class builds in City Builder. Is that in it?', 'No, these pages are ready made. The <a href="/class-atlas/">Class Atlas Kit</a> prints the cities your own students built: a book, a wall map and an award for each of them.']] : []),
     ['Is there a plan to teach from?', 'Yes, and it is free: the <a href="/teachers/homeschool/">day-by-day weeks</a> and the lesson guides on this site use the same places, words and pictures.'],
+    ...(shop_open('city-unit') ? [['Our class builds its own cities at the end. Is there a plan for that?', '<a href="/city-unit/">The City Unit</a> has ten lessons for it. These five packs and the Class Atlas Kit are both in it, so look there first.']] : []),
     ['Can I copy it for my students?', 'Yes, as many copies as your class needs. One purchase is for one classroom or one home.'],
   ],
 ]);

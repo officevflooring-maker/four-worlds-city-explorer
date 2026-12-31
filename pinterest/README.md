@@ -40,4 +40,6 @@ keep generating content." The Claude task `atlas-weekly-pinterest-pins` (Tuesday
   records each pin in `posted.json` (file => publish date), so no pin goes out twice.
 - When under 14 days wait (`--status`), the task writes new pins into `pins-extra.json` (fresh angles on live pages,
   facts only from the page), draws them with `make-pins.php`, pushes, then queues them.
+- Pins about what the two shops sell come from `php tools/shop-pins.php` (words, day and board of each are in that file; the
+  pictures are the products' own). Each has an `on` day: the queue gives it the 5 PM place from that day on, one a day at most.
 - The week-NN.csv files are the old by-hand way; week-01 is in the ledger as Nov 20.
