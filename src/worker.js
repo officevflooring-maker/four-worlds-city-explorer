@@ -109,7 +109,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^share-/, 'Shared to Google Classroom: ');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^share-/, 'Shared to Google Classroom: ');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length
