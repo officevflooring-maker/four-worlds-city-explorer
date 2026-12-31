@@ -349,6 +349,16 @@ await t('download page: both youth kits together hold two screens, each with its
   const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`, html = await (await get(env, home)).text();
   for (const n of names) { ok(html.includes(`href="${n}" target="_blank">Open it`) && html.includes(`href="${n}?save" download>Save it`), n); eq(await (await get(env, home + n)).text(), '<!doctype html>' + n, 'opens ' + n); }
 });
+await t('download page: the Easter paper scene is a kit of PDFs without a screen', async () => {
+  const slug = 'esp-easter-scene', one = CATALOG[slug];
+  eq(one.price, 999, 'price'); eq(one.page, 'https://everystonespeaks.com/easter/paper-scene/', 'page');
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), parts = ['guide', 'color', 'lines', 'tomb'];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Eight Days in Jerusalem', JSON.stringify(parts.flatMap((p) => JSON.parse(files(slug + '-' + p, p)))));
+  await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk4', slug));
+  const html = await (await get(env, `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`)).text();
+  for (const p of parts) ok(html.includes(`${slug}-${p}-letter.pdf`) && html.includes(`${slug}-${p}-a4.pdf`), p);
+  ok(html.includes('Every Stone Speaks · Your downloads') && html.includes('for your own family, class or church') && !html.includes('Open it<'), 'its words');
+});
 await t('download page: the packs sold on Etsy still open as before', async () => {
   const env = makeEnv();
   env.DB.raw.prepare('INSERT INTO packs (token, slug, title, files) VALUES (?, ?, ?, ?)').run('P'.repeat(32), 'bundle', 'Everything Bundle', files('trivia', 'Atlas Trivia'));

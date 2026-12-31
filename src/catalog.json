@@ -347,5 +347,15 @@
         "site": "esp",
         "page": "https://everystonespeaks.com/youth/beyond-measure/#kit",
         "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg"
+    },
+    "esp-easter-scene": {
+        "name": "Eight Days in Jerusalem: a paper scene for Holy Week",
+        "line": "A paper scene of Jerusalem to build one piece a day, from Palm Sunday to Easter morning: 15 sheets in color and in black lines, and the guide.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/easter/paper-scene/",
+        "image": "https://everystonespeaks.com/assets/products/esp-easter-scene.jpg"
     }
 }
