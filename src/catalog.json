@@ -389,6 +389,26 @@
         "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg",
         "paused": true
     },
+    "esp-everyone-left": {
+        "name": "The Night Everyone Left: a Good Friday evening for a youth group",
+        "line": "A supper where everybody has a small lamp and is one of the people who were there: the screen for your TV, a card for each person, the reading, and a leader’s guide with the talk.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/good-friday/",
+        "image": "https://everystonespeaks.com/assets/products/esp-everyone-left.jpg"
+    },
+    "esp-easter-week": {
+        "name": "Easter Week: The Night Everyone Left and Eight Days in Jerusalem",
+        "line": "The evening for your youth group and the paper scene for the kids, for the same Holy Week.",
+        "price": 1499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/good-friday/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-easter-week.jpg"
+    },
     "esp-easter-scene": {
         "name": "Eight Days in Jerusalem: a paper scene for Holy Week",
         "line": "A paper scene of Jerusalem to build one piece a day, from Palm Sunday to Easter morning: 15 sheets in color and in black lines, and the guide.",

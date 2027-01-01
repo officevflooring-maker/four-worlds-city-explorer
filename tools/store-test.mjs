@@ -343,6 +343,9 @@ await t('download page: the three youth kits together hold three screens, each w
   eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 2299, 'price of all three');
   ok(CATALOG[slug].price < one.price + CATALOG['esp-unfair-scoreboard'].price + CATALOG['esp-escape-night'].price, 'the three cost less than one by one');
   ok(CATALOG['esp-two-nights'].paused && CATALOG['esp-two-nights'].page.endsWith('/youth/unfair-scoreboard/#kit'), 'the old package of two only leads to the page with the three');
+  const week = CATALOG['esp-easter-week'], friday = CATALOG['esp-everyone-left'];
+  eq(friday.price, 999, 'price of the Good Friday evening'); eq(friday.page, 'https://everystonespeaks.com/youth/good-friday/', 'its page');
+  ok(week.price === 1499 && week.price < friday.price + CATALOG['esp-easter-scene'].price, 'Easter week costs less than its two parts');
   const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'unfair-scoreboard.html', 'before-the-water-returns.html'];
   env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Three Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
   for (const n of names) await env.FILES.put('f:' + n, '<!doctype html>' + n);
