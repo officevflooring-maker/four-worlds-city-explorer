@@ -89,6 +89,24 @@
         "board": "Printable Games for Kids"
     },
     {
+        "file": "shop-treasure-hunt",
+        "own": true,
+        "on": "2027-01-15",
+        "title": "Birthday Treasure Hunt for Kids: Clues Made From Your Own House",
+        "desc": "Under the couch, behind the curtain, in the laundry basket: type your own hiding places, and every clue leads to one of them. Children read Egyptian picture signs, a secret Roman letter, a castle with one way through and a lake in a mirror. Each envelope has a piece of a picture, and the whole picture tells where the treasure is. The first clue prints free.",
+        "link": "https://atlasofcities.org/treasure-hunt/",
+        "board": "Printable Games for Kids"
+    },
+    {
+        "file": "shop-hunt-signs",
+        "own": true,
+        "on": "2027-02-05",
+        "title": "Hieroglyphics Treasure Hunt Clue for Kids: Print One Free",
+        "desc": "Type a hiding place, such as under the couch, and the page writes it in Egyptian picture signs with a key for your child. Print it free and hide something there. It is the first clue of a whole treasure hunt through seven worlds, for a birthday or a rainy Saturday.",
+        "link": "https://atlasofcities.org/treasure-hunt/#kit",
+        "board": "Printable Games for Kids"
+    },
+    {
         "file": "shop-escape-night",
         "own": true,
         "on": "2027-01-25",

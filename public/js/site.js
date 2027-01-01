@@ -770,7 +770,7 @@
     try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     tell("v", { p: location.pathname, r: from });
     document.addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest("a[data-buy], a.gc") : null;
+      var a = e.target.closest ? e.target.closest("[data-buy], a.gc") : null;
       if (a && a.dataset.buy) tell("e", { n: (a.dataset.buy.indexOf("free-") === 0 ? "" : "buy-") + a.dataset.buy });
       else if (a) tell("e", { n: ("share-" + location.pathname.split("/").filter(Boolean).join("-")).slice(0, 50) });   // "Share to Google Classroom"
     });

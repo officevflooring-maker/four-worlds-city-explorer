@@ -42,6 +42,16 @@
         "page": "https://atlasofcities.org/class-atlas/",
         "image": "https://atlasofcities.org/assets/og/class-atlas.jpg"
     },
+    "treasure-hunt": {
+        "name": "Seven Worlds Treasure Hunt",
+        "line": "A treasure hunt for a birthday. Type where the envelopes will hide, and the kit writes the clues: picture signs, codes, a castle and a map.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/treasure-hunt/",
+        "image": "https://atlasofcities.org/assets/og/treasure-hunt.jpg"
+    },
     "city-unit": {
         "name": "The City Unit",
         "line": "Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.",

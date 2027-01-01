@@ -1,0 +1,57 @@
+/* The Seven Worlds Treasure Hunt (build/treasurehunt.php). Most of it is the City Founder's Kit's (kit.css). */
+.th-fan { display: block; width: 100%; height: auto; }
+.th-set { display: grid; gap: 1.1rem; margin-bottom: 1.5rem; }
+.th-set[hidden] { display: none; }
+.kit-names > .th-age { flex: 0 1 110px; }
+.kit-names > .kit-paper { flex: 0 1 auto; }
+.kit-names > .th-guests { flex: 1 1 320px; max-width: 560px; }
+.kit-names .kit-paper label { font-size: 1rem; font-weight: 600; flex: none; max-width: none; }
+.kit-names .kit-paper input { width: 1.2rem; min-height: 0; height: 1.2rem; padding: 0; }
+.th-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: 0; padding: .8rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.th-pick span { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 640px) { .kit-names > .th-age { flex-basis: 100%; } }
+
+/* ---------- The clues, each with its place ---------- */
+.th-stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1.4rem 1.2rem; }
+.th-stops > li { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.th-stops > li[hidden] { display: none; }
+.th-stops .kit-page { aspect-ratio: 1 / 1.16; padding: 6%; }
+.th-stops > li.is-off .kit-page, .th-more li.is-off .kit-page { opacity: .3; }
+.th-stops > li.is-bad .kit-page { opacity: .45; }
+.th-words { padding-top: .7rem; display: grid; gap: .2rem; }
+.th-world { margin: 0; font-weight: 600; color: #2f3a48; display: flex; align-items: center; gap: .5rem; }
+.th-n { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--brand); color: #fff; font: 700 1.05rem/1 var(--serif); }
+.th-words h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.th-place { display: grid; gap: .3rem; margin-top: .35rem; font-weight: 600; font-size: .98rem; }
+.th-place[hidden] { display: none; }
+.th-place input { width: 100%; min-height: 2.9rem; padding: .5rem .8rem; border: 2px solid #8d93a1; border-radius: 12px; background: #fff; color: var(--ink); font: 600 1.08rem/1.3 var(--sans); }
+.th-place input::placeholder { color: #6b7280; font-weight: 500; }
+.th-place input:focus { border-color: var(--brand); outline: 3px solid rgb(35 57 107 / .22); }
+.is-bad .th-place input { border-color: #9b1c1c; }
+.th-bad { margin: .1rem 0 0; color: #9b1c1c; font-weight: 600; font-size: .98rem; }
+.th-bad:empty { display: none; }
+.th-free { justify-self: start; gap: .4rem; margin-top: .45rem; }
+.th-free[hidden] { display: none; }
+@media (min-width: 1160px) {
+  .th-stops { grid-template-columns: repeat(4, 1fr); }
+  .th-stops > li[data-world="heaven"] { grid-column: span 2; }
+  .th-stops > li[data-world="heaven"] .kit-page { aspect-ratio: 2.07 / 1.16; padding: 2.9%; }
+  .th-stops.is-short { grid-template-columns: repeat(5, 1fr); }
+  .th-stops.is-short > li[data-world="heaven"] { grid-column: auto; }
+  .th-stops.is-short > li[data-world="heaven"] .kit-page { aspect-ratio: 1 / 1.16; padding: 6%; }
+}
+/* On a phone each clue is a row: its page at the left, the words and the place beside it. */
+@media (max-width: 640px) { .th-stops > li { display: grid; grid-template-columns: 42% 1fr; gap: .9rem; align-items: start; } .th-words { padding-top: 0; } .th-words h3 { font-size: 1.1rem; } .th-place input { font-size: 1rem; padding: .5rem .6rem; } }
+.th-also { margin: 2.4rem 0 1rem; }
+.th-more > li { flex-basis: calc((100% - 6rem) / 6); }
+@media (max-width: 1100px) { .th-more > li { flex-basis: calc((100% - 2.4rem) / 3); } }
+@media (max-width: 640px) { .th-more > li { flex-basis: calc((100% - 1.2rem) / 2); } }
+
+/* ---------- One clue on paper ---------- */
+.th-print { display: none; }
+@media print {
+  body.th-printing > *:not(.th-print) { display: none !important; }
+  body.th-printing { margin: 0; padding: 0; background: #fff; }
+  body.th-printing > .th-print { display: block; }
+  body.th-printing > .th-print img { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: contain; }
+}

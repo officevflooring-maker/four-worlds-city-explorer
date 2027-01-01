@@ -12,6 +12,8 @@ $SHOP_INFO = [
   'city-builders' => ['City Builders', '/city-builders/', 'A card game to print at home', 'Collect buildings from every world and build a city that has everything its people need.', '/assets/shop/city-builders-fan.webp', 1100, 513],
   // made on the buyer's own page from the buyer's own city (build/founderskit.php), so it is in no pack and not in the membership
   'founders-kit' => ['City Founder\'s Kit', '/founders-kit/', 'Made from your own city', 'Print the city your child built: a newspaper, play money, a street map, a paper model for the table and six more.', '/assets/shop/founders-kit-fan.webp', 1100, 697],
+  // the clues are written from the buyer's own hiding places (build/treasurehunt.php)
+  'treasure-hunt' => ['Seven Worlds Treasure Hunt', '/treasure-hunt/', 'Made from your own hiding places', 'A treasure hunt for a birthday. Type where the envelopes will hide, and the kit writes the clues: picture signs, codes, a castle and a map.', '/assets/shop/treasure-hunt-fan.webp', 1100, 697],
   // ten lessons with everything to print for them: the Classroom Set, the kit below and a plan of its own (build/cityunit.php)
   'city-unit' => ['The City Unit', '/city-unit/', 'Ten lessons for your class', 'Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.', '/assets/shop/city-unit-fan.webp', 1100, 697],
   // the same for a teacher's whole class (build/classatlas.php)
@@ -47,7 +49,7 @@ const SHOP_PACKS = [
 ];
 // The kits, which print the buyer's own cities ('kit' in config.php), and the unit that has one in it: what one payment covers. In no pack, and
 // not counted with the printables.
-const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach'];
+const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'treasure-hunt' => 'As many hunts as you like', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach'];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
@@ -66,7 +68,8 @@ const SHOP_MORE = [
   'game-night' => ['playset', 'storybook', 'activity', 'classroom-set'],
   'classroom-set' => ['city-unit', 'class-atlas', 'storybook', 'calendar'],
   'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
-  'founders-kit' => ['playset', 'planners', 'city-builders', 'game-night'],
+  'founders-kit' => ['treasure-hunt', 'playset', 'planners', 'city-builders'],
+  'treasure-hunt' => ['game-night', 'founders-kit', 'playset', 'activity'],
   'class-atlas' => ['city-unit', 'classroom-set', 'founders-kit', 'planners'],
   'city-unit' => ['class-atlas', 'classroom-set', 'storybook', 'planners'],
   'journey' => ['trivia', 'city-builders', 'playset', 'memory'],
@@ -336,6 +339,7 @@ function shop_page($slug, $o) {
     $packs = '<section class="wrap section shop-packs" aria-labelledby="packs-h"><div class="sec-head"><h2 id="packs-h">' . h($nextH) . '</h2><p>' . h($nextLine) . '</p></div>' . shop_cards('', $next) . '</section>';
   }
   $trust = shop_trust($slug);
+  $try = empty($o['try']) ? '' : '<p class="shop-try"><a class="btn btn-quiet" href="' . $o['try'][0] . '">' . h($o['try'][1]) . ' <span aria-hidden="true">&darr;</span></a></p>';   // a part of it that works right on the page
   $perfect = empty($o['perfect']) ? '' : '<p class="shop-perfect">Perfect for ' . h(implode(', ', array_slice($o['perfect'], 0, -1)) . ' and ' . end($o['perfect'])) . '</p>';
   $top = $o['dark'] ?? false ? 'band band-dark shop-top shop-top-dark' : 'band shop-top';
   $more = shop_cards($slug, array_slice(array_values(array_filter(SHOP_MORE[$slug] ?? ['game-night', 'classroom-set', 'playset', 'posters'], 'shop_open')), 0, 4));
@@ -353,7 +357,7 @@ function shop_page($slug, $o) {
       <p class="tag">{$o['tag']}</p>
       <h1>{$name}</h1>
       <p class="lead">{$o['lead']}</p>
-      {$buy}
+      {$buy}{$try}
       {$trust}{$sample}
       <ul class="shop-facts">{$facts}</ul>{$perfect}
     </div>
@@ -627,7 +631,7 @@ require __DIR__ . '/packs.php';      // the two packs and the free sampler
 // [heading, line, products]; a product not on a shelf is left off the shop page, so add new ones here
 $SHOP_SHELVES = [
   ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
-  ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
+  ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['treasure-hunt', 'journey', 'city-builders', 'trivia', 'bingo', 'planners']],
   ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],
   ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['city-unit', 'class-atlas', 'classroom-pack', 'wordwall']],
   ['For your wall', 'Posters and a calendar from the seven worlds. The posters are how you can support this site.', ['posters', 'calendar']],

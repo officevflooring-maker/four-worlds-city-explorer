@@ -1,6 +1,6 @@
 {
     "/": [
-        "b04fb4936f6be9b97e012a951607e459",
+        "6468c9faef5a9790d19d57e23a1dd9be",
         "2027-01-01"
     ],
     "/404.html": [
@@ -68,8 +68,8 @@
         "2026-12-31"
     ],
     "/founders-kit/": [
-        "5c1733eed69fbb340244b95c2c6363be",
-        "2026-12-31"
+        "e589c1eb0e210c93c26df74bba7ca815",
+        "2027-01-01"
     ],
     "/founders-kit/maker/": [
         "e081521237701755e8fa829205d12de5",
@@ -200,12 +200,12 @@
         "2026-12-31"
     ],
     "/search/": [
-        "40127dcf6d990c193f0d777c5a5c37e5",
+        "a6e4f5df102282729433b5a82b106a3f",
         "2027-01-01"
     ],
     "/shop/": [
-        "31ee9d423352f08687fc160ac769c0ee",
-        "2026-12-31"
+        "3635ea8e2c51ecc805c7212552f99ea7",
+        "2027-01-01"
     ],
     "/stories/": [
         "f194e4fd1885c097459e0b5a5e4647e1",
@@ -606,6 +606,14 @@
     "/tours/roman-engineering/": [
         "7a697dba172c3ba99346f21e50e1f000",
         "2026-12-31"
+    ],
+    "/treasure-hunt/": [
+        "e8b0a7a42fb34b41e8e0fbebbdc335b3",
+        "2027-01-01"
+    ],
+    "/treasure-hunt/maker/": [
+        "212bd3c15853ef1c52ede8e6893ff9f1",
+        "2027-01-01"
     ],
     "/trivia/": [
         "1db924ae7ea4f3a4de0b776f8d41bfb4",

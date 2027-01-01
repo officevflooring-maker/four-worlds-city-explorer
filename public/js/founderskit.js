@@ -1059,7 +1059,7 @@ window.FoundersKit = function (data) {
     return cv;
   };
   // The same pens for the pages of a whole class (classatlas.js).
-  var tools = { P: P, place: place, survey: survey, scene: scene, flat: flat, lineArt: lineArt, INK: INK, CARD: CARD, setFont: setFont, canSpell: canSpell, T: T, split: split, para: para, cap: cap, low: low, an: an, list: list,
+  var tools = { P: P, rays: rays, place: place, survey: survey, scene: scene, flat: flat, lineArt: lineArt, INK: INK, CARD: CARD, setFont: setFont, canSpell: canSpell, T: T, split: split, para: para, cap: cap, low: low, an: an, list: list,
     count: count, word: word, the: the, where: where, rr: rr, box: box, rule: rule, disc: disc, star: star, round: round, lines: lines, shape: shape, arrow: arrow, border: border, compass: compass, pic: pic, MONTHS: MONTHS };
   return { ready: ready, open: open, preview: preview, standee: standee, read: art.read, art: art, fonts: files, canSpell: canSpell, FONTS: FONTS, data: data, tools: tools };
 };

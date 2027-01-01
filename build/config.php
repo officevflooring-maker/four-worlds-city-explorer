@@ -50,6 +50,8 @@ const SHOP = [
   // The Class Atlas Kit does the same with the cities of a whole class (build/classatlas.php, class-atlas-maker.js).
   'founders-kit'   => ['price' => '$9.99', 'kit' => true],
   'class-atlas'    => ['price' => '$19.99', 'kit' => true],
+  // The treasure hunt makes its clues from the buyer's hiding places (build/treasurehunt.php, treasure-hunt-maker.js).
+  'treasure-hunt'  => ['price' => '$9.99', 'kit' => true],
   // The City Unit (build/cityunit.php): the Classroom Set's five PDFs, the Class Atlas Kit and a plan of ten lessons on one download page.
   // It has finished files too, so it is no 'kit' here. It must cost more than the kit alone and less than the set and the kit bought one by one.
   'city-unit'      => ['price' => '$24.99'],
