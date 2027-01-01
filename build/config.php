@@ -97,10 +97,14 @@ const STORE_ALSO = [
   // A kit for a whole youth group (Dec 31, 2026, atlas-products esp-escape-night): three PDFs and a screen for the TV. Not on Etsy, not in the
   // membership and in no pack.
   'esp-escape-night' => ['name' => 'Before the Water Returns: a Bible escape night', 'line' => 'A Bible escape room for a whole youth group: pages to print, a screen for the TV, and the talk.', 'price' => '$14.99', 'page' => '/youth/escape-night/'],
-  // The measuring game for the TV (Dec 31, 2026, atlas-products esp-beyond-measure): a screen and three PDFs, sold the same way. And both youth
-  // kits together, for less than one by one (the names and prices stand in every-stone-speaks build/beyond-measure.php and build/escape-night.php).
+  // The measuring game for the TV (Dec 31, 2026, atlas-products esp-beyond-measure): a screen and three PDFs, sold the same way.
   'esp-beyond-measure' => ['name' => 'Beyond Measure: a Bible game for your TV', 'line' => 'A measuring game for a whole youth group: the screen for your TV, a leader’s guide, team boards and rulers to take home.', 'price' => '$9.99', 'page' => '/youth/beyond-measure/'],
-  'esp-two-nights' => ['name' => 'Two Youth Nights: Beyond Measure and Before the Water Returns', 'line' => 'The measuring game and the escape night together, each with a screen for your TV and the talk written out.', 'price' => '$19.99', 'page' => '/youth/beyond-measure/#kit'],
+  // A night on 1 Corinthians 13 (Jan 1, 2027, atlas-products esp-unfair-scoreboard): a screen and three PDFs, sold the same way. And the three youth
+  // kits together, for less than one by one (the names and prices stand in every-stone-speaks build/beyond-measure.php, unfair-scoreboard.php and
+  // escape-night.php). The package of two, esp-two-nights, was never sold: an old link to it goes to the page with the three.
+  'esp-unfair-scoreboard' => ['name' => 'The Unfair Scoreboard: a youth night on 1 Corinthians 13', 'line' => 'Twelve short games and a scoreboard that cheats: the screen for your TV, a leader’s guide with the talk, team sheets and cards to draw.', 'price' => '$9.99', 'page' => '/youth/unfair-scoreboard/'],
+  'esp-youth-nights' => ['name' => 'Three Youth Nights: Beyond Measure, The Unfair Scoreboard, Before the Water Returns', 'line' => 'The measuring game, the night on 1 Corinthians 13 and the escape night together, each with a screen for your TV and the talk written out.', 'price' => '$22.99', 'page' => '/youth/unfair-scoreboard/#kit'],
+  'esp-two-nights' => ['name' => 'Two Youth Nights', 'line' => 'Now three youth nights together.', 'price' => '$19.99', 'page' => '/youth/unfair-scoreboard/#kit', 'paused' => true],
   // The paper scene for Holy Week (Dec 31, 2026, atlas-products esp-easter-scene): four PDFs. Its name and price stand in every-stone-speaks
   // build/easter-scene.php. Not on Etsy, not in the membership and in no pack.
   'esp-easter-scene' => ['name' => 'Eight Days in Jerusalem: a paper scene for Holy Week', 'line' => 'A paper scene of Jerusalem to build one piece a day, from Palm Sunday to Easter morning: 15 sheets in color and in black lines, and the guide.', 'price' => '$9.99', 'page' => '/easter/paper-scene/'],

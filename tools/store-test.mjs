@@ -338,12 +338,12 @@ await t('download page: the escape night kit opens its screen in the browser, an
   eq((await get(env, home + 'other.html')).status, 404, 'another name');
   eq((await get(env, `/dl/${'Q'.repeat(32)}/${name}`)).status, 404, 'without an order');
 });
-await t('download page: both youth kits together hold two screens, each with its own buttons', async () => {
-  const slug = 'esp-two-nights', one = CATALOG['esp-beyond-measure'], page = 'https://everystonespeaks.com/youth/beyond-measure/';
-  eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 1999, 'price of both');
-  ok(CATALOG[slug].price < one.price + CATALOG['esp-escape-night'].price, 'both cost less than one by one');
-  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'before-the-water-returns.html'];
-  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Two Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
+await t('download page: the three youth kits together hold three screens, each with its own buttons', async () => {
+  const slug = 'esp-youth-nights', one = CATALOG['esp-beyond-measure'], page = 'https://everystonespeaks.com/youth/beyond-measure/';
+  eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 2299, 'price of all three');
+  ok(CATALOG[slug].price < one.price + CATALOG['esp-unfair-scoreboard'].price + CATALOG['esp-escape-night'].price, 'the three cost less than one by one');
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'unfair-scoreboard.html', 'before-the-water-returns.html'];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Three Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
   for (const n of names) await env.FILES.put('f:' + n, '<!doctype html>' + n);
   await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk3', slug));
   const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`, html = await (await get(env, home)).text();

@@ -358,14 +358,34 @@
         "page": "https://everystonespeaks.com/youth/beyond-measure/",
         "image": "https://everystonespeaks.com/assets/products/esp-beyond-measure.jpg"
     },
+    "esp-unfair-scoreboard": {
+        "name": "The Unfair Scoreboard: a youth night on 1 Corinthians 13",
+        "line": "Twelve short games and a scoreboard that cheats: the screen for your TV, a leader’s guide with the talk, team sheets and cards to draw.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/unfair-scoreboard/",
+        "image": "https://everystonespeaks.com/assets/products/esp-unfair-scoreboard.jpg"
+    },
+    "esp-youth-nights": {
+        "name": "Three Youth Nights: Beyond Measure, The Unfair Scoreboard, Before the Water Returns",
+        "line": "The measuring game, the night on 1 Corinthians 13 and the escape night together, each with a screen for your TV and the talk written out.",
+        "price": 2299,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/unfair-scoreboard/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-youth-nights.jpg"
+    },
     "esp-two-nights": {
-        "name": "Two Youth Nights: Beyond Measure and Before the Water Returns",
-        "line": "The measuring game and the escape night together, each with a screen for your TV and the talk written out.",
+        "name": "Two Youth Nights",
+        "line": "Now three youth nights together.",
         "price": 1999,
         "tax": "txcd_10503000",
         "kind": "pdf",
         "site": "esp",
-        "page": "https://everystonespeaks.com/youth/beyond-measure/#kit",
+        "page": "https://everystonespeaks.com/youth/unfair-scoreboard/#kit",
         "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg"
     },
     "esp-easter-scene": {
