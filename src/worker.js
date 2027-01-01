@@ -191,7 +191,10 @@ function packPage(p, isNew) {
   } else if (!p.files.length) {
     main = '<p>Your files are being prepared. Please reload this page in a little while.</p>';
   } else {
-    main = `<p>${lead} in two paper sizes. Choose <b>US Letter</b> in the United States and Canada, and <b>A4</b> almost everywhere else. Bookmark this page: you can come back and download again whenever you like.</p>
+    const kits = p.files.every((f) => f.kit);   // a package of kits has nothing to download: each kit makes its own PDFs, for either paper
+    main = kits ? `<p>Your ${p.files.length} kits are here. Open one, choose a city and make your PDF. Bookmark this page: it is the way back to ${p.files.length === 2 ? 'both' : 'all'} of them.</p>
+<ul>${rows}</ul>
+<p class="tips">The kits are for ${site.use}, so please don't share the PDFs or this page's address.</p>` : `<p>${lead} in two paper sizes. Choose <b>US Letter</b> in the United States and Canada, and <b>A4</b> almost everywhere else. Bookmark this page: you can come back and download again whenever you like.</p>
 <ul>${rows}</ul>
 <p class="tips">Print at 100% or "actual size". The files are for ${site.use}, so please don't share them or this page's address.</p>`;
   }
@@ -219,12 +222,13 @@ ${testNote}${hello}${main}
 <p class="tips"><a href="${site.home}">${esc(site.home.replace(/^https:\/\/|\/$/g, ''))}</a>: ${site.line}</p>
 </main></body></html>`);
 }
-// The three kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php) with the
+// The four kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php, detectivepages.php) with the
 // buyer's script in it, which makes the PDFs in the buyer's browser. The scripts are in the FILES store and not in this repo.
 const KITS = {
   'founders-kit': { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js', covers: 'every city your family builds' },
   'class-atlas': { page: '/class-atlas/maker/', script: 'f:class-atlas-maker.js', covers: 'every class you teach' },
   'treasure-hunt': { page: '/treasure-hunt/maker/', script: 'f:treasure-hunt-maker.js', covers: 'as many hunts as you like' },
+  'city-detective': { page: '/city-detective/maker/', script: 'f:city-detective-maker.js', covers: 'as many cases as you like' },
 };
 const KIT_CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 // home: the page's own address after /dl/, "TOKEN" or, in a package, "TOKEN/class-atlas"

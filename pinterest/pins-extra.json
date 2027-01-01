@@ -107,6 +107,24 @@
         "board": "Printable Games for Kids"
     },
     {
+        "file": "shop-city-detective",
+        "own": true,
+        "on": "2027-01-27",
+        "title": "Detective Game for Kids, Set in the City They Built",
+        "desc": "The giant soap is missing, or the honey, or the baker's kitten. Four helpers carried baskets through the city this morning, and one of them has it without knowing. Your family reads the helper cards, follows their ways on the map and crosses out names until one is left. It plays in your child's own city from the free City Builder, with your own names on the cards.",
+        "link": "https://atlasofcities.org/city-detective/",
+        "board": "Printable Games for Kids"
+    },
+    {
+        "file": "shop-free-case",
+        "own": true,
+        "on": "2027-02-12",
+        "title": "Free Logic Game for Kids: Solve a Small City Mystery",
+        "desc": "Something is missing in the city, and nobody took it. Four helpers carried the same baskets with a blue cloth. Children find each stop on the map, read three clues and work out who has the basket. Free in the browser, with map squares, north and south, and a little logic.",
+        "link": "https://atlasofcities.org/play/city-detective/",
+        "board": "Printable Games for Kids"
+    },
+    {
         "file": "shop-escape-night",
         "own": true,
         "on": "2027-01-25",

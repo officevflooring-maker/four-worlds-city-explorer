@@ -257,6 +257,7 @@ shop_page('founders-kit', [
       ['What do I need?', 'A color printer, plain paper, scissors and a glue stick. Thick paper (card stock) is better for the cards, the postcards and the stand-ups.'],
       ['What if the city is small?', 'It works from the first building. The pages just say less: a city with five buildings has five cards and a shorter newspaper.'],
       ['What about a Heavenly City?', 'It gets a page with a Bible verse in place of the charter. It has no newspaper and no money, so there are eight things to print.'],
+      ...(shop_open('city-detective') ? [['Can we play in our city, too?', 'Yes. <a href="/city-detective/">City Detective</a> prints mystery cases that happen on its streets, and the first one is <a href="/play/city-detective/">free on the screen</a>. The <a href="/family-city/">Family City Pack</a> has both kits for less.']] : []),
       ['How is this different from the Build-a-City Play Set?', 'The Play Set has 109 stand-ups from all seven worlds and one big mat, the same for everyone. This kit prints your own city: its streets, its buildings and its name.'],
       ['Is it part of the Everything Bundle or the membership?', 'No. Those are finished PDFs. The kit makes new pages for every city, so it is sold on its own.'],
     ]) . '</section>' . kit_dialog(false),

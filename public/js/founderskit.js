@@ -1058,8 +1058,8 @@ window.FoundersKit = function (data) {
     ctx.strokeStyle = '#c9c1b0'; ctx.lineWidth = 1.2; ctx.strokeRect(.6, .6, t.w - 1.2, t.h - 1.2);
     return cv;
   };
-  // The same pens for the pages of a whole class (classatlas.js).
+  // The same pens for the pages of a whole class (classatlas.js), the treasure hunt and the detective cases.
   var tools = { P: P, rays: rays, place: place, survey: survey, scene: scene, flat: flat, lineArt: lineArt, INK: INK, CARD: CARD, setFont: setFont, canSpell: canSpell, T: T, split: split, para: para, cap: cap, low: low, an: an, list: list,
-    count: count, word: word, the: the, where: where, rr: rr, box: box, rule: rule, disc: disc, star: star, round: round, lines: lines, shape: shape, arrow: arrow, border: border, compass: compass, pic: pic, MONTHS: MONTHS };
+    count: count, word: word, the: the, where: where, rr: rr, box: box, rule: rule, disc: disc, star: star, round: round, lines: lines, shape: shape, arrow: arrow, border: border, compass: compass, chart: chart, pic: pic, MONTHS: MONTHS };
   return { ready: ready, open: open, preview: preview, standee: standee, read: art.read, art: art, fonts: files, canSpell: canSpell, FONTS: FONTS, data: data, tools: tools };
 };

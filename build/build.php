@@ -181,7 +181,7 @@ function page($path, $o) {
     $li = "<li><a href=\"$href\"$cur$wc>$text</a></li>";
     if ($wc) $nav .= $li; else $navMore .= $li;
   }
-  $year = substr(LASTMOD, 0, 4);
+  $year = date('Y');
   $help = HELP_EMAIL;
   // free pages end with one or two things from the shop that fit them (build/shop.php)
   if (function_exists('shop_promo_for')) $o['body'] .= shop_promo_for($path);
@@ -341,6 +341,7 @@ require __DIR__ . '/teachpages.php';
 // The world maps and their pages, after the tours they point to.
 foreach (WORLD_ORDER as $w) { full_world($w); if (!empty($PEOPLE[$w])) people_page($w); }
 require __DIR__ . '/herocards.php';    // the cards, for the Play page's picture of them
+require __DIR__ . '/citydetective.php'; // City Detective: its stories, and its band for the Play page and City Builder
 require __DIR__ . '/play.php';
 require __DIR__ . '/hieropage.php';     // write your name in hieroglyphs: after the Play page, whose cards it uses
 require __DIR__ . '/racepage.php';      // the chariot race: after the Play page too
@@ -356,6 +357,7 @@ require __DIR__ . '/unitpages.php';      // a page for each of its weeks
 require __DIR__ . '/classmap.php';      // every student's city on one map: after the Play page, whose pieces it uses
 require __DIR__ . '/founderskit.php';   // the City Founder's Kit: after the class map, whose list of pieces it uses
 require __DIR__ . '/classatlas.php';    // the Class Atlas Kit: after both, whose pieces and pens it uses
+require __DIR__ . '/detectivepages.php'; // and its pages, after the kit, whose cities and pens it uses
 require __DIR__ . '/treasurehunt.php';   // the treasure hunt: after the hieroglyphs, whose signs it uses, and the kit
 require __DIR__ . '/cityunit.php';      // The City Unit, which has that kit in it
 require __DIR__ . '/home.php';
@@ -721,6 +723,8 @@ $urls['/city-builders/'] = '0.5';
 $urls['/founders-kit/'] = '0.6';
 $urls['/class-atlas/'] = '0.6';
 $urls['/treasure-hunt/'] = '0.6';
+$urls['/city-detective/'] = '0.6';
+$urls['/family-city/'] = '0.5';
 $urls['/city-unit/'] = '0.6';
 $urls['/classroom-pack/'] = '0.5';
 $urls['/posters/'] = '0.5';
@@ -779,6 +783,7 @@ $llm .= "\n## Classroom tools and games\n\n"
 $llm .= "\n## Printables to buy\n\n- [Shop](" . url('/shop/') . "): games, activity books, classroom packs, posters and a calendar as PDFs in US Letter and A4, one payment each, 30-day refund.\n";
 if (shop_open('founders-kit')) $llm .= '- [' . $SHOP_INFO['founders-kit'][0] . '](' . url($SHOP_INFO['founders-kit'][1]) . '): ' . $SHOP_INFO['founders-kit'][3] . ' ' . SHOP['founders-kit']['price'] . ", one payment for every city a family builds.\n";
 if (shop_open('treasure-hunt')) $llm .= '- [' . $SHOP_INFO['treasure-hunt'][0] . '](' . url($SHOP_INFO['treasure-hunt'][1]) . '): ' . $SHOP_INFO['treasure-hunt'][3] . ' ' . SHOP['treasure-hunt']['price'] . ", one payment for every hunt a family makes.\n";
+if (shop_open('city-detective')) $llm .= '- [' . $SHOP_INFO['city-detective'][0] . '](' . url($SHOP_INFO['city-detective'][1]) . '): ' . $SHOP_INFO['city-detective'][3] . ' ' . SHOP['city-detective']['price'] . ", one payment for every city a family builds. The first case of every city is free on the screen: " . url('/play/city-detective/') . "\n";
 if (shop_open('city-unit')) $llm .= '- [' . $SHOP_INFO['city-unit'][0] . '](' . url($SHOP_INFO['city-unit'][1]) . '): ' . $SHOP_INFO['city-unit'][3] . ' ' . SHOP['city-unit']['price'] . ", one payment for every class a teacher has.\n";
 if (shop_open('class-atlas')) $llm .= '- [' . $SHOP_INFO['class-atlas'][0] . '](' . url($SHOP_INFO['class-atlas'][1]) . '): ' . $SHOP_INFO['class-atlas'][3] . ' ' . SHOP['class-atlas']['price'] . ", one payment for every class a teacher has.\n";
 foreach (array_keys(SHOP_PACKS) as $s) if (shop_open($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . ' ' . SHOP[$s]['price'] . ".\n";

@@ -52,6 +52,10 @@ const SHOP = [
   'class-atlas'    => ['price' => '$19.99', 'kit' => true],
   // The treasure hunt makes its clues from the buyer's hiding places (build/treasurehunt.php, treasure-hunt-maker.js).
   'treasure-hunt'  => ['price' => '$9.99', 'kit' => true],
+  // City Detective makes mystery cases that play in the buyer's own city (build/citydetective.php, city-detective-maker.js). The Family City
+  // Pack is the Founder's Kit and City Detective on one download page: more than one of them, less than both one by one.
+  'city-detective' => ['price' => '$9.99', 'kit' => true],
+  'family-city'    => ['price' => '$14.99'],
   // The City Unit (build/cityunit.php): the Classroom Set's five PDFs, the Class Atlas Kit and a plan of ten lessons on one download page.
   // It has finished files too, so it is no 'kit' here. It must cost more than the kit alone and less than the set and the kit bought one by one.
   'city-unit'      => ['price' => '$24.99'],

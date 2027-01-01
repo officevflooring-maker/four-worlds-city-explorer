@@ -113,7 +113,7 @@ shop_page('treasure-hunt', [
     ]) . '</section>'
     . '<section class="band" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><h2 id="fit-h">Is it for you?</h2></div><div class="kit-fit">'
     . '<div><h3>Yes, if</h3><ul><li>you have a birthday at home and want one big thing to do</li><li>your child likes codes, maps and secrets</li><li>you have an hour the evening before to print, cut and hide</li></ul></div>'
-    . '<div class="kit-no"><h3>Something else fits better, if</h3><ul><li>your guests can\'t read yet. They can build with the <a href="/playset/">Build-a-City Play Set</a>.</li><li>you want to stay at the table. The <a href="/game-night/">Family Game Night Pack</a> has board and card games.</li><li>you have a youth group of teens. <a href="https://everystonespeaks.com/youth/escape-night/">Before the Water Returns</a> is an escape night made for them.</li></ul></div>'
+    . '<div class="kit-no"><h3>Something else fits better, if</h3><ul><li>your guests can\'t read yet. They can build with the <a href="/playset/">Build-a-City Play Set</a>.</li><li>you want to stay at the table. <a href="/city-detective/">City Detective</a> has mysteries to solve on a map, and the <a href="/game-night/">Family Game Night Pack</a> has board and card games.</li><li>you have a youth group of teens. <a href="https://everystonespeaks.com/youth/escape-night/">Before the Water Returns</a> is an escape night made for them.</li></ul></div>'
     . '</div></div></section>'
     . '<section class="wrap section narrow" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>'
     . shop_faq([

@@ -52,6 +52,26 @@
         "page": "https://atlasofcities.org/treasure-hunt/",
         "image": "https://atlasofcities.org/assets/og/treasure-hunt.jpg"
     },
+    "city-detective": {
+        "name": "City Detective",
+        "line": "Mystery cases set in the city your child built, with your family's names on the cards. Three levels.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/city-detective/",
+        "image": "https://atlasofcities.org/assets/og/city-detective.jpg"
+    },
+    "family-city": {
+        "name": "Family City Pack",
+        "line": "The City Founder's Kit and City Detective in one payment: print your city, then solve mysteries in it.",
+        "price": 1499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/family-city/",
+        "image": "https://atlasofcities.org/assets/og/family-city.jpg"
+    },
     "city-unit": {
         "name": "The City Unit",
         "line": "Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.",
