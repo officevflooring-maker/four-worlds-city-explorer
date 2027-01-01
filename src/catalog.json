@@ -386,7 +386,8 @@
         "kind": "pdf",
         "site": "esp",
         "page": "https://everystonespeaks.com/youth/unfair-scoreboard/#kit",
-        "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg"
+        "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg",
+        "paused": true
     },
     "esp-easter-scene": {
         "name": "Eight Days in Jerusalem: a paper scene for Holy Week",

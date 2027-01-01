@@ -676,7 +676,7 @@ foreach (SHOP as $slug => $p) {
 foreach (STORE_ALSO as $slug => $p) {
   $catalog[$slug] = ['name' => $p['name'], 'line' => $p['line'], 'price' => $cents($p['price']), 'tax' => $p['tax'] ?? STORE_TAX,
     'kind' => 'pdf', 'site' => 'esp', 'page' => rtrim(SISTER_URL, '/') . $p['page'], 'image' => rtrim(SISTER_URL, '/') . "/assets/products/$slug.jpg"]
-    + (empty($p['etsy']) ? [] : ['etsy' => $p['etsy']]) + (empty($p['free']) ? [] : ['paused' => true]);
+    + (empty($p['etsy']) ? [] : ['etsy' => $p['etsy']]) + (empty($p['free']) && empty($p['paused']) ? [] : ['paused' => true]);
 }
 file_put_contents(__DIR__ . '/../src/catalog.json', json_encode($catalog, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
 echo 'wrote src/catalog.json (' . count($catalog) . " products)\n";
