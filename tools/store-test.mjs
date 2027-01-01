@@ -359,6 +359,16 @@ await t('download page: the Easter paper scene is a kit of PDFs without a screen
   for (const p of parts) ok(html.includes(`${slug}-${p}-letter.pdf`) && html.includes(`${slug}-${p}-a4.pdf`), p);
   ok(html.includes('Every Stone Speaks · Your downloads') && html.includes('for your own family, class or church') && !html.includes('Open it<'), 'its words');
 });
+await t('download page: Dig Week is a kit of five PDFs for a whole church', async () => {
+  const slug = 'esp-dig-week', one = CATALOG[slug];
+  eq(one.price, 3900, 'price'); eq(one.page, 'https://everystonespeaks.com/dig-week/', 'page');
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), parts = ['guide', 'finds', 'scroll', 'room', 'notebook'];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Dig Week', JSON.stringify(parts.flatMap((p) => JSON.parse(files(slug + '-' + p, p)))));
+  await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk5', slug));
+  const html = await (await get(env, `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`)).text();
+  for (const p of parts) ok(html.includes(`${slug}-${p}-letter.pdf`) && html.includes(`${slug}-${p}-a4.pdf`), p);
+  ok(html.includes('Every Stone Speaks · Your downloads') && html.includes('for your own family, class or church') && !html.includes('Open it<'), 'its words');
+});
 await t('download page: a package holds finished pages and a kit that opens at its own address', async () => {
   const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), seen = [];
   env.ASSETS = { fetch: async (r) => { seen.push(new URL(r.url).pathname); return new Response('<div class="kit-maker"><!--kit-note--><p>the page</p><!--kit-script--></div>', { status: 200 }); } };

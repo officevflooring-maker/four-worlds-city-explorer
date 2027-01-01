@@ -102,6 +102,9 @@ const STORE_ALSO = [
   // The paper scene for Holy Week (Dec 31, 2026, atlas-products esp-easter-scene): four PDFs. Its name and price stand in every-stone-speaks
   // build/easter-scene.php. Not on Etsy, not in the membership and in no pack.
   'esp-easter-scene' => ['name' => 'Eight Days in Jerusalem: a paper scene for Holy Week', 'line' => 'A paper scene of Jerusalem to build one piece a day, from Palm Sunday to Easter morning: 15 sheets in color and in black lines, and the guide.', 'price' => '$9.99', 'page' => '/easter/paper-scene/'],
+  // Five days of digging for a small church (Jan 1, 2027, atlas-products esp-dig-week): five PDFs. Its name and price stand in every-stone-speaks
+  // build/dig-week.php. Not on Etsy, not in the membership and in no pack.
+  'esp-dig-week' => ['name' => 'Dig Week: an archaeology VBS for a small church', 'line' => 'Five days of digging in the sand for 6 to 36 children: the leader’s guide, everything to bury, the long scroll, your room and the notebook.', 'price' => '$39.00', 'page' => '/dig-week/'],
 ];
 // Google Search Console verification code (meta tag on the home page). Empty: the domain is verified as a Domain
 // property by a TXT record in Cloudflare's DNS, which needs no tag.

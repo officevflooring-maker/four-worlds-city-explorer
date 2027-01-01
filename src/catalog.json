@@ -367,5 +367,15 @@
         "site": "esp",
         "page": "https://everystonespeaks.com/easter/paper-scene/",
         "image": "https://everystonespeaks.com/assets/products/esp-easter-scene.jpg"
+    },
+    "esp-dig-week": {
+        "name": "Dig Week: an archaeology VBS for a small church",
+        "line": "Five days of digging in the sand for 6 to 36 children: the leader’s guide, everything to bury, the long scroll, your room and the notebook.",
+        "price": 3900,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/dig-week/",
+        "image": "https://everystonespeaks.com/assets/products/esp-dig-week.jpg"
     }
 }
