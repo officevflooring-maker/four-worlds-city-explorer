@@ -243,6 +243,7 @@ $SHEETS[] = ['biomimicry-design-sheet', 'Biomimicry', 'Design it like nature', '
   ''];
 
 array_push($SHEETS, ...hg_sheets($nameLine));   // the hieroglyph alphabet and Egyptian numbers (hieroglyphs.php)
+array_push($SHEETS, ...eweek_sheets($nameLine));   // the log and the inspection of Engineers Week (eweek.php)
 array_push($SHEETS, ...arms_sheets($nameLine));   // two coats of arms to draw and the words of a herald (arms.php)
 array_push($SHEETS, ...mosaic_sheets($nameLine));   // a floor to color, an empty one and mirror lines (mosaic.php)
 array_push($SHEETS, ...aqueduct_sheets($nameLine));   // the parts, a puzzle on squares and a test sheet for a model (aqueduct.php)
@@ -255,6 +256,7 @@ const HUB_SHEETS = [
   'city-project-cards' => 'Four team jobs and six surprises to cut out.',
   'city-project-rubric' => 'Five things to look at, 20 points in all.',
   'city-builder-challenge-cards' => '16 challenges to cut out. Scan one to play it.',
+  'engineers-log' => 'Two tests a day, and another team that signs your work.',
   'city-needs-poster' => 'A picture for every need, for the wall.',
   'city-needs-matching' => 'Match ten places to the need each one meets.',
   'compare-four-cities-chart' => 'How each world gets water, travels and more.',
@@ -286,7 +288,7 @@ const HUB_AQUEDUCT = ['aqueduct-parts', 'draw-an-aqueduct', 'aqueduct-model-test
 const HUB_WATER = ['clean-water-diagram', 'water-treatment-steps', 'water-filter-experiment'];
 // The style sheets a printable needs besides site.css.
 function sheet_css($slug) {
-  foreach ([[HUB_SCRIBE, ['hieroglyphs']], [HUB_ARMS, ['arms']], [HUB_MOSAIC, ['mosaic']], [HUB_AQUEDUCT, ['aqueduct-guide']], [HUB_WATER, ['aqueduct-guide', 'water-guide']]] as [$group, $css]) if (in_array($slug, $group)) return $css;
+  foreach ([[['engineers-log'], ['eweek']], [HUB_SCRIBE, ['hieroglyphs']], [HUB_ARMS, ['arms']], [HUB_MOSAIC, ['mosaic']], [HUB_AQUEDUCT, ['aqueduct-guide']], [HUB_WATER, ['aqueduct-guide', 'water-guide']]] as [$group, $css]) if (in_array($slug, $group)) return $css;
   return [];
 }
 $sheetBy = array_column($SHEETS, null, 0);

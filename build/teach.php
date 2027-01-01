@@ -13,6 +13,8 @@ require_once __DIR__ . '/cities.php';   // the City Builder's challenges and exa
 $ART_COUNT = count(glob(__DIR__ . '/../public/assets/artwork/*/*-thumb.webp'));
 
 $TEACH_SOURCES = [
+  'discovere'     => 'DiscoverE, "Engineers Week" and "Introduce a Girl to Engineering Day" (dates)',
+  'nspe'          => 'National Society of Professional Engineers, "What Is a PE?"',
   'brit-aqueduct' => 'Encyclopaedia Britannica, "Aqueduct"',
   'frontinus'     => 'Frontinus, The Aqueducts of Rome (about AD 97)',
   'natgeo-aqueduct' => 'National Geographic History, "Aqueducts: Quenching Rome\'s Thirst" (2016)',
@@ -290,6 +292,46 @@ $TEACH = [
   ],
   'links' => [],
   'sources' => [],
+],
+'engineers-week-activities' => [
+  'title' => 'Engineers Week Activities for Students: Free 5-Day Plan',
+  'h1' => 'Engineers Week activities for your class',
+  'desc' => 'Free Engineers Week activities for grades 3 to 8: a paper bridge, an aqueduct, clean water and a city in a storm. On day 5 another team inspects your work.',
+  'css' => ['eweek'],
+  'kind' => 'Project', 'grades' => '3-8', 'time' => '5 class periods', 'subjects' => 'Science, engineering, math, teamwork',
+  'quick' => 'Four days of building, with one test and one number a day. On the fifth day the teams swap seats, look for the weakest place in what another team made, and sign it or send it back. You need paper, books, pennies and a few screens. Engineers Week 2027 is February 21 to 27.',
+  'next' => ['/teachers/design-a-city-project/', 'Have more time?', 'Design a city project', 'Teams plan a whole city and present it to a council of classmates.'],
+  'sections' => [
+    ['The five days', ['Plan 15 minutes to build and test, 10 to change one thing, 10 for the second test and 5 for the log. End every day with something for the table on day 5: the best bridge in an envelope, or a printout, a screenshot or a sketch.'], ['draw' => 'eweek_days']],
+    ['The one rule of the week', [
+      'Test it, change one thing, test it again. If a team changes three things at once and the bridge gets stronger, nobody can say which one helped. Both numbers go into the log, also when the second one is worse.',
+    ], ['btn' => ['/teachers/worksheets/engineers-log/', 'Print the engineer\'s log']]],
+    ['Day 1: one sheet of paper, three bridges', ['Let the teams try for ten minutes before you show them this.'], ['draw' => 'eweek_bridges'], [
+      'Ask why it works. A flat sheet bends easily. In a fold, part of the paper stands on its edge, and that way it is much harder to bend. Look for the same zigzag inside the wall of a cardboard box.',
+    ]],
+    ['Day 5: sign it, or send it back', [
+      'In every US state, only a licensed professional engineer may sign and seal engineering plans. So before the teams move, ask them one thing: would you put your own name on this?',
+    ], ['draw' => 'eweek_inspection'], ['These times fit six teams. Work that comes back is normal, so say that before you start.']],
+    ['Less time, or more', [], ['table' => [
+      ['You have', 'Do this'],
+      ['One class period', 'Day 1, and let the next table count the pennies for the second test.'],
+      ['Two class periods', 'Day 1 and day 4. At the end, the next team inspects and signs. Skip the fix.'],
+      ['One screen for the class', 'Do days 2 and 3 together on the big screen: the class votes on every step. Day 4 works on paper.'],
+      ['No screens at all', 'Every day has a paper version. On day 3, count the steps you had in the right place.'],
+      ['Another day', 'Each team draws a surprise card and changes its city until it can handle it.'],
+    ]], ['draw' => 'surprise_band']],
+  ],
+  'faq' => [
+    ['When is Engineers Week?', 'In 2027 it runs from February 21 to 27, and Introduce a Girl to Engineering Day is February 25. In 2028 it runs from February 20 to 26. DiscoverE, the group behind Engineers Week, lists the dates of the coming years.'],
+    ['What do I need for the week?', 'For each team: about six sheets of printer paper, two piles of books, about 100 pennies or other small coins of one kind, one log and a pencil. For days 2 to 4, a computer, tablet or phone for each team, or the printables.'],
+    ['How do I grade it?', 'Look at the log. Did the team change one thing at a time, write down both numbers, and say which change helped most and why? A bridge that fell early can have the best log in the class.'],
+    ['Do students need an account?', 'No. All the games and printables here are free, and nobody signs up.'],
+    ['Does it fit the Next Generation Science Standards?', 'It fits engineering design in grades 3 to 5 (3-5-ETS1) and middle school (MS-ETS1): students work with limits, test, change one thing and compare results.'],
+  ],
+  'links' => ['modern/tower-crane', 'roman/aqueduct', 'modern/water-system', 'roman/crane', 'modern/town-hall', 'egypt/lifting-lever'],
+  'og' => 'engineers-week', 'ogAlt' => 'A paper bridge folded like a fan between two piles of books, with five stacks of pennies on it',
+  'pin' => 'modern/tower-crane',
+  'sources' => ['discovere', 'nspe', 'ngss'],
 ],
 'build-a-roman-aqueduct' => [
   'title' => 'Roman Aqueduct Model for Kids: Build One That Really Works',

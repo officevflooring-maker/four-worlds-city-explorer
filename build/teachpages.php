@@ -10,7 +10,7 @@ const TEACH_UNITS = [
     ['what-does-a-city-need', 'how-local-government-works', 'how-do-cities-get-clean-water', 'urban-planning-for-students', 'explore-your-town-scavenger-hunt'],
     ['city-needs-poster', 'city-needs-matching', 'clean-water-diagram', 'modern-vocabulary', 'modern-word-search', 'water', 'hunt', 'build:small-village', 'story']],
   'design' => ['Design a city', 'Design a city', '', 'modern/tower-crane',
-    ['design-a-city-project', 'city-builder-challenges', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
+    ['design-a-city-project', 'city-builder-challenges', 'engineers-week-activities', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
     ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:two-bridges', 'build:walking-city']],
   'egypt' => ['Ancient Egypt', 'Ancient Egypt', 'egypt', 'egypt/pyramid',
     ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
@@ -44,7 +44,7 @@ const UNIT_STUDIES = [
 ];
 // The order of the lessons in llms.txt and on Pinterest (build.php), with older names for the groups.
 const TEACH_GROUPS = [
-  ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
+  ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'engineers-week-activities', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
   ['Ancient Egypt explained', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt']],
   ['Ancient Rome explained', ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work']],
   ['The Middle Ages explained', ['how-did-castles-work', 'daily-life-in-a-medieval-town']],
@@ -68,6 +68,7 @@ const LESSON_CARDS = [
   'explore-your-town-scavenger-hunt' => ['Explore your town: a scavenger hunt', 'modern', 'people-6', '*clock-tower', 'people-3'],
   'design-a-city-project' => ['Design a city project', 'city', 'riverside'],
   'city-builder-challenges' => ['16 city building challenges', 'city', 'palm-bend'],
+  'engineers-week-activities' => ['Engineers Week: five days', 'picture', 'eweek/bridge.svg', 640, 456],
   'fantasy-city-worldbuilding' => ['How to design a fantasy city', 'city', 'fern-hollow'],
   'discussion-questions-what-makes-a-good-city' => ['What makes a good place to live?', 'ask', 'modern/people-5', 'roman/people-5', 'modern/people-3'],
   'free-images-for-classroom' => ['Free images for the classroom', 'frames', 'egypt/pharaohs-palace', 'roman/amphitheater', 'green/blossom-tree'],
@@ -214,6 +215,7 @@ const FUTURE_SHEETS = ['future-vocabulary', 'future-word-search'];
 const GUIDE_SHEETS = [
   'design-a-city-project' => ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-needs-poster'],
   'city-builder-challenges' => ['city-builder-challenge-cards', 'plan-a-city', 'city-needs-poster'],
+  'engineers-week-activities' => ['engineers-log', 'draw-an-aqueduct', 'water-treatment-steps', 'plan-a-city'],
   'build-a-roman-aqueduct' => ['aqueduct-model-test', 'draw-an-aqueduct', 'aqueduct-parts'], 'roman-engineering-lesson' => [...ROMAN_SHEETS, 'draw-an-aqueduct'], 'daily-life-in-ancient-rome' => [...ROMAN_SHEETS, 'roman-mosaic-template', 'mosaic-symmetry'], 'how-did-roman-aqueducts-work' => ['aqueduct-parts', 'draw-an-aqueduct', 'roman-vocabulary'],
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
   'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
@@ -234,7 +236,7 @@ function sheet_label($slug) {
   global $WORLDS;
   static $names = ['plan-a-city' => 'Plan a city', 'city-project-cards' => 'Job and surprise cards', 'city-project-rubric' => 'Project rubric', 'city-needs-matching' => 'Match the city needs', 'city-needs-poster' => 'City needs poster',
     'rome-and-today-matching' => 'Rome and today matching', 'earth-and-mars-matching' => 'Earth and Mars matching', 'compare-four-cities-chart' => 'Compare seven cities',
-    'city-builder-challenge-cards' => 'Challenge cards', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature',
+    'city-builder-challenge-cards' => 'Challenge cards', 'engineers-log' => 'Engineer\'s log', 'biomimicry-matching' => 'Nature and inventions', 'biomimicry-design-sheet' => 'Design it like nature',
     'hieroglyph-alphabet' => 'Hieroglyph alphabet', 'egyptian-numbers' => 'Egyptian numbers',
     'coat-of-arms-template' => 'Coat of arms template', 'personal-coat-of-arms' => 'Personal coat of arms', 'read-a-coat-of-arms' => 'Read a coat of arms',
     'aqueduct-parts' => 'Label an aqueduct', 'draw-an-aqueduct' => 'Draw an aqueduct', 'aqueduct-model-test' => 'Aqueduct model test',

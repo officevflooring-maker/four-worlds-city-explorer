@@ -1,7 +1,7 @@
 {
     "/": [
-        "f0eda8f5b667888ee606b13cb7c232fe",
-        "2026-12-31"
+        "b04fb4936f6be9b97e012a951607e459",
+        "2027-01-01"
     ],
     "/404.html": [
         "292dad65dbe4f4f3d3f2617acbb32e8a",
@@ -200,8 +200,8 @@
         "2026-12-31"
     ],
     "/search/": [
-        "c497e0dd31ea43ea83f56264b4434f15",
-        "2026-12-31"
+        "40127dcf6d990c193f0d777c5a5c37e5",
+        "2027-01-01"
     ],
     "/shop/": [
         "31ee9d423352f08687fc160ac769c0ee",
@@ -252,8 +252,8 @@
         "2026-12-25"
     ],
     "/teachers/": [
-        "ff88c021df31cd0e427e7deb663065ff",
-        "2026-12-31"
+        "526133b524384c9b5fc3029f2e1f4c34",
+        "2027-01-01"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
         "d2aeeed80f8ddd742a618a325d3ebd06",
@@ -268,8 +268,8 @@
         "2026-12-25"
     ],
     "/teachers/city-builder-challenges/": [
-        "1692128da428ce0c4d7995d9e603950f",
-        "2026-12-31"
+        "6d5372e34d19ae677eb1c89966b67842",
+        "2027-01-01"
     ],
     "/teachers/class-map/": [
         "86acd37f4ad88cdb51f202235216337d",
@@ -288,8 +288,8 @@
         "2026-12-23"
     ],
     "/teachers/design-a-city-project/": [
-        "7a7ea19f2a0a8f148ade03b18e160160",
-        "2026-12-31"
+        "e6ceeef8171c73d8e7870e7fa3bebb80",
+        "2027-01-01"
     ],
     "/teachers/design-a-mars-colony-project/": [
         "6ffc4ef3583344a54d232f6c58cdeae7",
@@ -298,6 +298,10 @@
     "/teachers/discussion-questions-what-makes-a-good-city/": [
         "8b21606c9c4a7ea65763a4b7bc531388",
         "2026-12-31"
+    ],
+    "/teachers/engineers-week-activities/": [
+        "1fe7f73cdb2088cdce58ebf51b358541",
+        "2027-01-01"
     ],
     "/teachers/explore-your-town-scavenger-hunt/": [
         "c22f8257713b295815db91afce5062d3",
@@ -308,16 +312,16 @@
         "2026-12-31"
     ],
     "/teachers/free-images-for-classroom/": [
-        "883b25c18fb63294b30672f7b46ecaa1",
-        "2026-12-25"
+        "1db4b39a2717a4f77f07e8642f172195",
+        "2027-01-01"
     ],
     "/teachers/glossary/": [
         "9a61c5d9e8f5739a6d32ffe13dcabf57",
         "2026-12-31"
     ],
     "/teachers/homeschool/": [
-        "39853f050f9ab3fabbfa6e4c4c381e39",
-        "2026-12-31"
+        "831c9d2ee9d38a5c2068b961f497971d",
+        "2027-01-01"
     ],
     "/teachers/homeschool/ancient-egypt-unit-study/": [
         "7fd5f0b3d594dda1702467c44c25d612",
@@ -408,8 +412,8 @@
         "2026-12-31"
     ],
     "/teachers/worksheets/": [
-        "e533c53203036c2e79b95308d6e19e12",
-        "2026-12-31"
+        "42ea404954372492a768a6c9d179902b",
+        "2027-01-01"
     ],
     "/teachers/worksheets/aqueduct-model-test/": [
         "119d5b1fe93fc0eb9a860c800895fa54",
@@ -432,8 +436,8 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/city-builder-challenge-cards/": [
-        "5e29c9ea3b3a445aa398979059eaca99",
-        "2026-12-23"
+        "6c8351091e7f7aa1039fd58acc49ec7f",
+        "2027-01-01"
     ],
     "/teachers/worksheets/city-needs-matching/": [
         "80e48eee70c97ee2f19e9936e9bbe0a9",
@@ -444,12 +448,12 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/city-project-cards/": [
-        "c019accddda0811df99620c54aaa5ea6",
-        "2026-12-23"
+        "9687f19babb11becc26105da77bea137",
+        "2027-01-01"
     ],
     "/teachers/worksheets/city-project-rubric/": [
-        "89f1362d7ccd1e6321c1e50a1c11d05c",
-        "2026-12-23"
+        "c8e3daee460f87fbe76489621192c3f8",
+        "2027-01-01"
     ],
     "/teachers/worksheets/clean-water-diagram/": [
         "b50cf35144777a40160d9f3782c063b1",
@@ -464,8 +468,8 @@
         "2026-12-31"
     ],
     "/teachers/worksheets/draw-an-aqueduct/": [
-        "4d44360b1c3ed351f24e9e506b2be0f6",
-        "2026-12-24"
+        "ebfc437666db2dca089cc3e333ed922c",
+        "2027-01-01"
     ],
     "/teachers/worksheets/earth-and-mars-matching/": [
         "590679a759b245c3ec0cf6c2ef563575",
@@ -482,6 +486,10 @@
     "/teachers/worksheets/egyptian-numbers/": [
         "b7f8f6974164c0b3e3f58588c77262fe",
         "2026-12-23"
+    ],
+    "/teachers/worksheets/engineers-log/": [
+        "6caad527107b77a66e7f349e593fc1a9",
+        "2027-01-01"
     ],
     "/teachers/worksheets/future-vocabulary/": [
         "23ea216bf6febbf5d14768877944188e",
@@ -536,8 +544,8 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/plan-a-city/": [
-        "3452818258f5b5457da58c925ef180b2",
-        "2026-12-23"
+        "209e0a1c124cf6d1522a5f0b9426d335",
+        "2027-01-01"
     ],
     "/teachers/worksheets/read-a-coat-of-arms/": [
         "e87f9f249d6c953d66a4d206ee349fbe",
@@ -564,8 +572,8 @@
         "2026-12-24"
     ],
     "/teachers/worksheets/water-treatment-steps/": [
-        "038c04f32cfe971b910ca9732da6372f",
-        "2026-12-24"
+        "fc92c507a7dfa9c917eb6faeecbe44af",
+        "2027-01-01"
     ],
     "/tours/": [
         "0e90e7555203c0a2f581ee97d97a2c61",
@@ -676,8 +684,8 @@
         "2026-12-23"
     ],
     "/worlds/egypt/lifting-lever/": [
-        "007727cd702a0293fdbb0d1d597a096b",
-        "2026-12-25"
+        "15e8b40d4c6f4fbe1fd58096a9ea92c1",
+        "2027-01-01"
     ],
     "/worlds/egypt/lotus-garden/": [
         "67f79dbe53cd10a1677018f1d65a6f47",
@@ -1564,20 +1572,20 @@
         "2026-12-22"
     ],
     "/worlds/modern/tower-crane/": [
-        "e3dafe930185926e8c89b38e31a75c4c",
-        "2026-12-22"
+        "0ae5fc51daea87e462445c6b672331a6",
+        "2027-01-01"
     ],
     "/worlds/modern/town-hall/": [
-        "b30a7d6560e5727fc28571fc06bb308d",
-        "2026-12-22"
+        "23f9c45bdcc55f084fae4afe223b74a1",
+        "2027-01-01"
     ],
     "/worlds/modern/warehouse/": [
         "5c3dd374f5b364c87e8dc16c6ee8b4fd",
         "2026-12-22"
     ],
     "/worlds/modern/water-system/": [
-        "479533049e6c9f1c88e1696ce6e59b25",
-        "2026-12-25"
+        "4d1cc4a704c6384998203da33b6d7870",
+        "2027-01-01"
     ],
     "/worlds/roman/": [
         "3964388f162c0e3bab83067add2eeb6f",
@@ -1592,8 +1600,8 @@
         "2026-12-22"
     ],
     "/worlds/roman/aqueduct/": [
-        "cae5898dff6b7ee697457c6acfb1a523",
-        "2026-12-24"
+        "0b0959a80b985a665285c1a56e8730f1",
+        "2027-01-01"
     ],
     "/worlds/roman/basilica/": [
         "57e6639012c15f9848ef84f2fa3aed2d",
@@ -1616,8 +1624,8 @@
         "2026-12-25"
     ],
     "/worlds/roman/crane/": [
-        "2f7b9c44af2ff5d325a891baef0e1c1a",
-        "2026-12-22"
+        "d5db73acee084f5cc62952c0692df136",
+        "2027-01-01"
     ],
     "/worlds/roman/curia/": [
         "b8435e00e7351484e138af89662b995b",

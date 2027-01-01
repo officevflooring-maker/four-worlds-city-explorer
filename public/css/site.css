@@ -1404,7 +1404,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .match-nature .match-list { gap: .35rem; }
 .match-nature .match-list li { padding: .25rem .5rem .25rem .25rem; font-weight: 600; line-height: 1.25; }
 .match-nature .match-list img { width: 92px; height: 70px; }
-.match-nature ~ .lines { height: 3.6rem; }
+.match-nature ~ .lines { height: 58px; }
 .match-nature > div:last-child .match-list li { flex-direction: row; justify-content: flex-start; }
 .idea-strip { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; margin: .5rem 0 .9rem; padding: 0; text-align: center; font-size: .82rem; line-height: 1.25; }
 .idea-strip img { width: 100%; height: auto; }
@@ -1414,7 +1414,7 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .draw-box { height: 21rem; margin-bottom: .8rem; border: 2px solid #999; border-radius: 10px; }
 .test-table thead th:first-child { width: 10%; }
 .test-table tbody th { width: 10%; }
-.test-table ~ .lines { height: 3.6rem; }
+.test-table ~ .lines { height: 58px; }
 .sheet-poster { width: 100%; height: auto; }
 .cut-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; padding: 0; }
 .cut-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1436,8 +1436,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
 .rubric thead th:first-child { width: 16%; }
 .rubric thead th:last-child { width: 10%; }
 .rubric tbody th[colspan] { text-align: right; }
-.rubric ~ .lines { height: 3.6rem; }   /* two lines to write on */
-.lines { height: 5.5rem; background: repeating-linear-gradient(transparent 0 1.75rem, #999 1.75rem calc(1.75rem + 1px)); }
+.rubric ~ .lines { height: 58px; }   /* two lines to write on */
+/* Lines to write on: a small drawing, one line to a tile. Browsers leave backgrounds off the paper, so these ask to be printed. */
+.lines { height: 87px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='29'%3E%3Cpath d='M0 28.5H40' stroke='%23888'/%3E%3C/svg%3E") 0 0 / 40px 29px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .plan-grid { border-collapse: collapse; margin: .5rem auto 1.2rem; }
 .plan-grid td { width: 4.6rem; height: 4.6rem; border: 6px solid #d8d2c6; background: #fff; }
 .plan-needs { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
@@ -1534,9 +1535,9 @@ button.lb { cursor: zoom-in; background: none; border: 0; padding: 0; display: b
   .plan-grid { margin-bottom: .8rem; }
   .plan-grid td { width: 2.9rem; height: 2.9rem; border-width: 4px; }
   .plan-needs th, .plan-needs td { height: auto; padding: .28rem .5rem; }
-  .plan-needs + .sheet-do + .lines { height: 3.6rem; }
+  .plan-needs + .sheet-do + .lines { height: 58px; }
   .test-table td { height: 2.1rem; }
-  .design-top .lines { height: 5.4rem; }
+  .design-top .lines { height: 87px; }
   .draw-box { height: 16.5rem; }
   .chart td { height: 5.8rem; }
   .chart-key td { height: auto; padding: .25rem; font-size: .72rem; line-height: 1.35; }

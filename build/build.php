@@ -32,6 +32,7 @@ require __DIR__ . '/wagon.php';         // the parts of a covered wagon, a quiz 
 require __DIR__ . '/arms.php';          // coats of arms: shields, symbols, the words of a herald, and three printables
 require __DIR__ . '/mosaic.php';        // Roman mosaics: stones, pictures, borders and what lies under a floor
 require __DIR__ . '/aqueduct.php';      // Roman aqueducts: the drawings for the two guides, the printables and the game
+require __DIR__ . '/eweek.php';         // Engineers Week: five days, three paper bridges and the engineer's log
 require __DIR__ . '/water.php';         // clean water: the six machines of a water works, for the game, the guide and the printables
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }

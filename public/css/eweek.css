@@ -1,0 +1,37 @@
+/* Engineers Week: the five days, the three bridges, and the engineer's log (build/eweek.php). */
+.ewds { display: grid; gap: .8rem; margin-bottom: 1rem; }
+.ewd { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.ewd img { width: 100%; height: 138px; object-fit: contain; border-radius: 8px; }
+.ewd h3 { margin: 0 0 .3rem; }
+.ewd p { margin: 0 0 .5rem; }
+.ewd-no { padding: .35rem .7rem; border-left: 4px solid #b7791f; background: var(--cream); }
+.ewd-go { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 0 !important; }
+.ewb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1rem; padding: 0; list-style: none; scroll-margin-top: 90px; }
+.ewb li { display: grid; align-content: start; gap: .25rem; padding: .6rem .8rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); line-height: 1.45; }
+.ewb img { width: 100%; height: auto; }
+.ewb b { font: 700 1.15rem/1.2 var(--serif); }
+@media (max-width: 640px) {
+  .ewd { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .ewd img { height: 150px; }
+  .ewb { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .ewb img { max-width: 260px; justify-self: center; }
+}
+/* day 5, minute by minute */
+.ewi { display: grid; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; scroll-margin-top: 90px; }
+.ewi li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: .9rem; align-items: center; padding: .55rem .9rem .55rem .55rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); line-height: 1.45; }
+.ewi b { display: grid; justify-items: center; padding: .35rem 0 .3rem; border-radius: 10px; background: #fbf0d5; font: 700 1.45rem/1 var(--serif); }
+.ewi small { font: 600 .85rem/1.2 inherit; font-family: inherit; }
+.ewi strong { display: block; }
+/* the sheet */
+.ewl-log + h3 { margin: .2rem 0 .1rem; font-size: 1.05rem; }
+.lines.ewl-two { height: 58px; }
+.ewl-log td { height: 3.4rem; }
+.ewl-log tbody th { width: 21%; }
+.ewl-insp { margin-top: 1.2rem; padding: .9rem 1.1rem 1rem; border: 2px solid #333; border-radius: 10px; }
+.ewl-insp h3 { margin: .6rem 0 .1rem; font-size: 1.05rem; }
+.ewl-insp .lines { height: 58px; }
+.ewl-who { margin: .7rem 0 .2rem; }
+.ewl-say { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; margin: .7rem 0 0; }
+.ewl-say i { flex: 1 1 160px; border-bottom: 1px solid #666; height: 1.3rem; }
+.ewl-box { flex: none; width: 1.15rem; height: 1.15rem; border: 2px solid #333; border-radius: 3px; }
+@media print { .ewl-log td { height: 2.5rem; } .ewl-log tbody th { width: 27%; } .ewl-insp .lines, .lines.ewl-two { height: 58px; } .ewl-insp { margin-top: .7rem; padding: .7rem 1rem .6rem; } .ewl-say { margin-top: .5rem; } }

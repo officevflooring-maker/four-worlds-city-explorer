@@ -236,6 +236,7 @@ function shop_builder_row() {
 // Which printables fit which teacher guide (the rest get the Classroom Pack and the Word Wall).
 const SHOP_FOR_GUIDE = [
   'design-a-city-project' => ['city-unit', 'class-atlas'], 'what-does-a-city-need' => ['city-unit', 'classroom-pack'], 'city-builder-challenges' => ['class-atlas', 'planners'],
+  'engineers-week-activities' => ['city-unit', 'class-atlas'],
   'urban-planning-for-students' => ['city-unit', 'class-atlas'], 'sustainable-city-project-ideas' => ['planners', 'classroom-pack'],
   'fantasy-city-worldbuilding' => ['story-starters', 'planners'], 'discussion-questions-what-makes-a-good-city' => ['classroom-pack', 'story-starters'],
   'free-images-for-classroom' => ['posters', 'wordwall'], 'explore-your-town-scavenger-hunt' => ['bingo', 'activity'],
