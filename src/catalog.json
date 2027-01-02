@@ -439,6 +439,26 @@
         "page": "https://everystonespeaks.com/youth/good-friday/#kit",
         "image": "https://everystonespeaks.com/assets/products/esp-easter-week.jpg"
     },
+    "esp-night-watch": {
+        "name": "The Night Watch: a lock-in for a youth group",
+        "line": "One lamp stays on until the sun comes up, and two people at a time sit with it: the screen for your TV, a book with 44 turns, signs and cards, and a leader’s guide with every talk.",
+        "price": 1499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/night-watch/",
+        "image": "https://everystonespeaks.com/assets/products/esp-night-watch.jpg"
+    },
+    "esp-lock-in": {
+        "name": "A Whole Lock-In: The Night Watch and Before the Water Returns",
+        "line": "The lock-in around one lamp, and the escape night for its free hours before midnight.",
+        "price": 2299,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/night-watch/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-lock-in.jpg"
+    },
     "esp-easter-scene": {
         "name": "Eight Days in Jerusalem: a paper scene for Holy Week",
         "line": "A paper scene of Jerusalem to build one piece a day, from Palm Sunday to Easter morning: 15 sheets in color and in black lines, and the guide.",

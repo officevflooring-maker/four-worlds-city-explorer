@@ -129,7 +129,7 @@
         "own": true,
         "on": "2027-02-01",
         "title": "Ancient Egypt Trading Game for the Classroom: Barter Without Coins",
-        "desc": "Every student is a house in an Egyptian village, and nobody has coins. On the first morning most swaps fail. Then a price list in deben of copper goes up, and the same goods find their way to every house. At the end the class buys an ox for 120 deben and reads the receipt of an ox that was really sold like this. Grades 3 to 7, for a class or a homeschool co-op.",
+        "desc": "Every student is a house in an Egyptian village, and nobody has coins. On the first morning most swaps fail. Then a price list in deben of copper goes up, and the same goods find their way to almost every house. At the end the class buys an ox for 120 deben and reads the receipt of an ox that was really sold like this. Grades 3 to 7, for a class or a homeschool co-op.",
         "link": "https://atlasofcities.org/egypt-market/",
         "board": "Homeschool and Classroom Printables"
     },
@@ -176,6 +176,24 @@
         "title": "Valentine’s Day Youth Group Ideas: Games and a Lesson on Love",
         "desc": "A Valentine’s night for a whole youth group, and nobody needs a date. Tear paper hearts to make teams, sell a stapler as the perfect gift, act out 1 Corinthians 13 without the love, and put your own name where it says love. Games, lesson and four sheets to print, all free.",
         "link": "https://everystonespeaks.com/youth/valentines/",
+        "board": "Sunday School Printables"
+    },
+    {
+        "file": "shop-night-watch",
+        "own": true,
+        "on": "2027-01-29",
+        "title": "Church Lock-In for a Youth Group: The Night Watch",
+        "desc": "At 9 PM you turn on a lamp and promise that it will not be alone until the sun comes up. Two people sit with it, then the next two come. Gideon comes at ten, Paul and Silas at midnight, and the boat on the lake at three. With a screen for your TV that makes the list, a book for the lamp, six games and every talk written out. Move through the night on the page and see it.",
+        "link": "https://everystonespeaks.com/youth/night-watch/",
+        "board": "Sunday School Printables"
+    },
+    {
+        "file": "shop-night-watches",
+        "own": true,
+        "on": "2027-02-03",
+        "title": "Night Watches in the Bible: a Free Chart of the Four Watches",
+        "desc": "The fourth watch is about 3 to 6 in the morning. That is when Jesus walked on the lake. This free chart shows the four watches in the time of Jesus and the three in older times, with twelve things that happened at night: Gideon, Paul and Silas, Peter and the rooster, Jacob at the river. Move through the night on the page, or print the chart.",
+        "link": "https://everystonespeaks.com/night-watches/",
         "board": "Sunday School Printables"
     },
     {

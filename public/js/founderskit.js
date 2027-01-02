@@ -663,7 +663,7 @@ window.FoundersKit = function (data) {
     var m = 30, w = W - 2 * m, y = m + 24, ink = c.look.ink;
     T(ctx, 'Explore ' + c.name, m, y, { f: 'D', s: 27, c: ink, max: w });
     T(ctx, 'Hang up the poster, take a pencil and look closely.', m, y + 17, { f: 'I', s: 10.6, c: '#555b66' });
-    y += 46; T(ctx, 'Can you find them all?', m, y, { f: 'D', s: 16.5, c: c.look.accent }); T(ctx, 'Tick a box for each one.', W - m, y, { f: 'I', s: 10, c: '#555b66', a: 'r' });
+    y += 46; T(ctx, 'Can you find them all?', m, y, { f: 'D', s: 16.5, c: c.look.accent }); T(ctx, 'Check a box for each one.', W - m, y, { f: 'I', s: 10, c: '#555b66', a: 'r' });
     // Twelve things from every corner of the city, most of them small.
     var mix = [], shelves = [c.people, c.places.slice(1), c.vehicles, c.treeKinds, c.places.slice().reverse()], k, i;
     for (k = 0; mix.length < 12 && k < 60; k++) { i = shelves[k % 5][Math.floor(k / 5)]; if (i && mix.indexOf(i) < 0) mix.push(i); }

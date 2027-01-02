@@ -346,6 +346,9 @@ await t('download page: the three youth kits together hold three screens, each w
   const week = CATALOG['esp-easter-week'], friday = CATALOG['esp-everyone-left'];
   eq(friday.price, 999, 'price of the Good Friday evening'); eq(friday.page, 'https://everystonespeaks.com/youth/good-friday/', 'its page');
   ok(week.price === 1499 && week.price < friday.price + CATALOG['esp-easter-scene'].price, 'Easter week costs less than its two parts');
+  const night = CATALOG['esp-night-watch'], lockin = CATALOG['esp-lock-in'];
+  eq(night.price, 1499, 'price of The Night Watch'); eq(night.page, 'https://everystonespeaks.com/youth/night-watch/', 'its page');
+  ok(lockin.price === 2299 && lockin.price < night.price + CATALOG['esp-escape-night'].price, 'a whole lock-in costs less than its two parts');
   const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'unfair-scoreboard.html', 'before-the-water-returns.html'];
   env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Three Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
   for (const n of names) await env.FILES.put('f:' + n, '<!doctype html>' + n);
