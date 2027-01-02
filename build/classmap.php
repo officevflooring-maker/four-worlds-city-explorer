@@ -131,7 +131,7 @@ foreach ($cmFaq as [$q, $a]) $cmFaqH .= '<div class="faq-item"><h3>' . h($q) . '
 
 // The Class Atlas Kit (classatlas.php), beside the three free things to print. Its page shows the class that is on this map.
 $cmAtlas = !shop_open('class-atlas') ? '' : "\n" . '      <li><a href="/class-atlas/" data-buy="free-map-class-atlas"><img class="pr-book" src="/assets/class-atlas/sample/cover.webp" width="620" height="802" alt="" loading="lazy" decoding="async"><strong>A whole atlas <span aria-hidden="true">&rarr;</span></strong><small>A page for every student, awards and more. See it with your cities. ' . ucfirst(shop_terms('class-atlas')) . '</small></a></li>';
-$cmAtlasRow = shop_atlas_row('map');
+$cmAtlasRow = shop_years_row('map') . shop_atlas_row('map');
 
 page('/teachers/class-map/', [
   'title' => 'Class map: see every student\'s city on one map',

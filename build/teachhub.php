@@ -91,7 +91,7 @@ $also = '<ul class="also">'
   . '<li><a href="/teachers/homeschool/">' . card_art('modern', 'people-1', '*single-family-house') . '<span class="lc-text"><span class="guide-title">Homeschool unit studies</span><span>Seven cities in seven weeks, day by day.</span></span></a></li>'
   . '<li><a href="/tours/"><span class="la la-guides">' . $three . '</span><span class="lc-text"><span class="guide-title">' . $tourCount . ' guided tours</span><span>A walk through each world, with a question at every stop.</span></span></a></li>'
   . '<li><a href="/stories/"><span class="la la-pic">' . story_img('medieval', 1, 3, '', '200px') . '</span><span class="lc-text"><span class="guide-title">Picture-book stories</span><span>A painted story in three chapters for every world.</span></span></a></li></ul>';
-$promo = shop_cards('', array_values(array_filter(['city-unit', 'class-atlas', 'classroom-set', 'classroom-pack'], 'shop_open')));
+$promo = shop_cards('', array_values(array_filter(['city-unit', 'ten-years', 'class-atlas', 'classroom-set'], 'shop_open')));
 $classBand = class_band();
 page('/teachers/', [
   'title' => 'Free Lessons for Teachers and Homeschool: Rome, Cities, Mars',

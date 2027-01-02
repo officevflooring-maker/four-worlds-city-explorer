@@ -361,6 +361,8 @@ require __DIR__ . '/detectivepages.php'; // and its pages, after the kit, whose 
 require __DIR__ . '/treasurehunt.php';   // the treasure hunt: after the hieroglyphs, whose signs it uses, and the kit
 require __DIR__ . '/egyptmarket.php';   // The Market Without Money
 require __DIR__ . '/cityunit.php';      // The City Unit, which has that kit in it
+require __DIR__ . '/tenyears.php';      // Ten Years Later: after the Class Atlas Kit, whose example class it uses
+require __DIR__ . '/citycourse.php';    // and the unit together with it
 require __DIR__ . '/home.php';
 
 // ---------- Compare ----------
@@ -727,6 +729,8 @@ $urls['/treasure-hunt/'] = '0.6';
 $urls['/city-detective/'] = '0.6';
 $urls['/family-city/'] = '0.5';
 $urls['/city-unit/'] = '0.6';
+$urls['/ten-years-later/'] = '0.6';
+$urls['/city-course/'] = '0.5';
 $urls['/egypt-market/'] = '0.6';
 $urls['/classroom-pack/'] = '0.5';
 $urls['/posters/'] = '0.5';
@@ -787,6 +791,7 @@ if (shop_open('founders-kit')) $llm .= '- [' . $SHOP_INFO['founders-kit'][0] . '
 if (shop_open('treasure-hunt')) $llm .= '- [' . $SHOP_INFO['treasure-hunt'][0] . '](' . url($SHOP_INFO['treasure-hunt'][1]) . '): ' . $SHOP_INFO['treasure-hunt'][3] . ' ' . SHOP['treasure-hunt']['price'] . ", one payment for every hunt a family makes.\n";
 if (shop_open('city-detective')) $llm .= '- [' . $SHOP_INFO['city-detective'][0] . '](' . url($SHOP_INFO['city-detective'][1]) . '): ' . $SHOP_INFO['city-detective'][3] . ' ' . SHOP['city-detective']['price'] . ", one payment for every city a family builds. The first case of every city is free on the screen: " . url('/play/city-detective/') . "\n";
 if (shop_open('city-unit')) $llm .= '- [' . $SHOP_INFO['city-unit'][0] . '](' . url($SHOP_INFO['city-unit'][1]) . '): ' . $SHOP_INFO['city-unit'][3] . ' ' . SHOP['city-unit']['price'] . ", one payment for every class a teacher has.\n";
+if (shop_open('ten-years')) $llm .= '- [' . $SHOP_INFO['ten-years'][0] . '](' . url($SHOP_INFO['ten-years'][1]) . '): ' . $SHOP_INFO['ten-years'][3] . ' ' . SHOP['ten-years']['price'] . ", one payment for every class a teacher has. One of the ten years is free on its page.\n";
 if (shop_open('egypt-market')) $llm .= '- [' . $SHOP_INFO['egypt-market'][0] . '](' . url($SHOP_INFO['egypt-market'][1]) . '): ' . $SHOP_INFO['egypt-market'][3] . ' ' . SHOP['egypt-market']['price'] . ", one payment for every class a teacher has.\n";
 if (shop_open('class-atlas')) $llm .= '- [' . $SHOP_INFO['class-atlas'][0] . '](' . url($SHOP_INFO['class-atlas'][1]) . '): ' . $SHOP_INFO['class-atlas'][3] . ' ' . SHOP['class-atlas']['price'] . ", one payment for every class a teacher has.\n";
 foreach (array_keys(SHOP_PACKS) as $s) if (shop_open($s)) $llm .= '- [' . $SHOP_INFO[$s][0] . '](' . url($SHOP_INFO[$s][1]) . '): ' . $SHOP_INFO[$s][3] . ' ' . SHOP[$s]['price'] . ".\n";

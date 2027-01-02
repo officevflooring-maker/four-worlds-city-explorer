@@ -82,6 +82,26 @@
         "page": "https://atlasofcities.org/city-unit/",
         "image": "https://atlasofcities.org/assets/og/city-unit.jpg"
     },
+    "ten-years": {
+        "name": "Ten Years Later",
+        "line": "Ten years go by in the cities your students built: a flood, a fire, a fair. The big screen checks every map, and at halftime they repair.",
+        "price": 1499,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/ten-years-later/",
+        "image": "https://atlasofcities.org/assets/og/ten-years.jpg"
+    },
+    "city-course": {
+        "name": "The City Course",
+        "line": "The City Unit and Ten Years Later in one payment: learn what a city needs, build one, print the atlas, then live through ten years in it.",
+        "price": 3499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/city-course/",
+        "image": "https://atlasofcities.org/assets/og/city-course.jpg"
+    },
     "egypt-market": {
         "name": "The Market Without Money",
         "line": "Every student is a house in ancient Egypt, where nobody has coins. First the swaps fail. Then a price list goes up.",

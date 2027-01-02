@@ -1,6 +1,6 @@
 {
     "/": [
-        "5d6135b092a64196bf05c271220c67d5",
+        "b7e2eb1ef65103a757bdbadcd4e8c41f",
         "2027-01-02"
     ],
     "/404.html": [
@@ -35,6 +35,10 @@
         "f71b7937f9874ea0ac122781e973b24a",
         "2027-01-02"
     ],
+    "/city-course/": [
+        "727fa155dea46c90e8569c611cd162cf",
+        "2027-01-02"
+    ],
     "/city-detective/": [
         "c8d307eec758078443160879ea85c25c",
         "2027-01-01"
@@ -44,12 +48,12 @@
         "2027-01-01"
     ],
     "/city-unit/": [
-        "ad1b2bec2ffa5e738ec4b3577e76faff",
+        "39fb0181f863b981b24244014f1fee59",
         "2027-01-02"
     ],
     "/class-atlas/": [
-        "f2196f909826ec07082646bd82ab9ede",
-        "2026-12-31"
+        "9b1998e712db960185823bc05cda5fa2",
+        "2027-01-02"
     ],
     "/class-atlas/maker/": [
         "2a0386728956db82cce27c36684cb9a4",
@@ -76,7 +80,7 @@
         "2026-12-31"
     ],
     "/egypt-market/": [
-        "2f34906b3db948ef99d61055f7996811",
+        "a1b3808967f424ebea2eecfa587c55d0",
         "2027-01-02"
     ],
     "/family-city/": [
@@ -144,8 +148,8 @@
         "2027-01-01"
     ],
     "/play/city-builder/": [
-        "5308b727217a7c0e27fdf116e571412f",
-        "2027-01-01"
+        "5ab4f4b93364fb67dd00f044d228eac6",
+        "2027-01-02"
     ],
     "/play/city-detective/": [
         "0e270c10b2df062773c8902ecd027500",
@@ -220,11 +224,11 @@
         "2027-01-02"
     ],
     "/search/": [
-        "20471f0a5256545db5a995f0543c1194",
+        "81e21f0e6575e9e4f1c13b9f03b659ae",
         "2027-01-02"
     ],
     "/shop/": [
-        "09d6bff3740080e4b7c8024e298f6790",
+        "9dd95d796c33135cb675c7129e6a14ac",
         "2027-01-02"
     ],
     "/stories/": [
@@ -272,7 +276,7 @@
         "2026-12-25"
     ],
     "/teachers/": [
-        "4d1ea98c5998345098f6399e94d8a3df",
+        "60d5b2a6f63881a45b2e32c6240d408c",
         "2027-01-02"
     ],
     "/teachers/ancient-egypt-prices/": [
@@ -292,12 +296,12 @@
         "2026-12-25"
     ],
     "/teachers/city-builder-challenges/": [
-        "6d5372e34d19ae677eb1c89966b67842",
-        "2027-01-01"
+        "69380b889eba61c6aded8d14fcbd0b77",
+        "2027-01-02"
     ],
     "/teachers/class-map/": [
-        "86acd37f4ad88cdb51f202235216337d",
-        "2026-12-31"
+        "cbe14b5f28b66dda321b1bb416437e90",
+        "2027-01-02"
     ],
     "/teachers/daily-life-in-a-medieval-town/": [
         "5aafaca7be7fd0105a3d3f29392577f2",
@@ -428,12 +432,12 @@
         "2026-12-23"
     ],
     "/teachers/urban-planning-for-students/": [
-        "39371097af1128e9a3b505ad40da526d",
-        "2026-12-31"
+        "058ad6ce24f6663d14207cbc7c3e1287",
+        "2027-01-02"
     ],
     "/teachers/what-does-a-city-need/": [
-        "8637229bb4f3ef86ac94b29d98349b7c",
-        "2026-12-31"
+        "eb9b616c98f7dc96741fb49a2c80be84",
+        "2027-01-02"
     ],
     "/teachers/worksheets/": [
         "42ea404954372492a768a6c9d179902b",
@@ -598,6 +602,14 @@
     "/teachers/worksheets/water-treatment-steps/": [
         "fc92c507a7dfa9c917eb6faeecbe44af",
         "2027-01-01"
+    ],
+    "/ten-years-later/": [
+        "d8ee905427dd00ef60589f06b9f690cc",
+        "2027-01-02"
+    ],
+    "/ten-years-later/maker/": [
+        "3b44b03f937d29f98c4f2ef82a1fe08d",
+        "2027-01-02"
     ],
     "/tours/": [
         "0e90e7555203c0a2f581ee97d97a2c61",

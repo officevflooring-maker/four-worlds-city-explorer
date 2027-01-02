@@ -80,6 +80,7 @@ shop_page('city-unit', [
       ['What is the Heavenly City?', 'The city from the last pages of the Bible, Revelation 21 and 22. Its cards quote the Bible and tell about Jesus.'],
       ['What standards does it support?', 'Civics, economics and geography in the C3 Framework, and engineering design in the Next Generation Science Standards (3-5-ETS1 and MS-ETS1). Students say what a city has to do for its people, design one, test it with a surprise and make it better.'],
       ['Can I use it again next year?', 'Yes. You pay once and teach it to every class you have, as often as you like. A colleague buys their own.'],
+      ['What can we do when the cities are done?', '<a href="/ten-years-later/">Ten Years Later</a> plays ten years in them on the big screen, in four more lessons. <a href="/city-course/">The City Course</a> has the unit and that game for ' . shop_price('city-course') . '.'],
       ['Is it part of the Everything Bundle or the membership?', 'No. Those are finished PDFs, and the kit in this unit makes new pages for every class. Members already have the five classroom packs. For them the <a href="/class-atlas/">Class Atlas Kit</a> may be enough: it has a plan of its own, five lessons on one page.'],
     ]) . '</section>',
 ]);

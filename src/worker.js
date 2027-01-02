@@ -111,7 +111,7 @@ async function stats(env, key, file) {
   const table = (rows, a, b, head) => rows.length
     ? `<table><tr><th>${head}</th><th class="n">Count</th></tr>${rows.map((r) => `<tr><td>${esc(r[a])}</td><td class="n">${r[b]}</td></tr>`).join('')}</table>`
     : '<p class="none">Nothing yet.</p>';
-  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-surprise-cards-/, 'Free surprise cards download: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^free-map-/, 'Class map: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made').replace(/^atlas-pdf$/, 'Class Atlas Kit: PDFs made').replace(/^hunt-pdf$/, 'Treasure hunt: PDFs made').replace(/^free-first-clue$/, 'Treasure hunt: first clue printed free');
+  const nice = (name) => name.replace(/^buy-/, 'Buy button: ').replace(/^dl-/, 'Pack download: ').replace(/^order-dl-/, 'Order download: ').replace(/^free-sampler-/, 'Free sampler download: ').replace(/^free-dominoes-/, 'Free City Dominoes download: ').replace(/^free-story-starters-/, 'Free Story Starters download: ').replace(/^free-builder-/, 'City Builder, row for grown-ups: ').replace(/^free-surprise-cards-/, 'Free surprise cards download: ').replace(/^free-shop-/, 'Shop page, first offer: ').replace(/^share-/, 'Shared to Google Classroom: ').replace(/^free-map-/, 'Class map: ').replace(/^kit-pdf$/, 'City Founder’s Kit: PDFs made').replace(/^atlas-pdf$/, 'Class Atlas Kit: PDFs made').replace(/^hunt-pdf$/, 'Treasure hunt: PDFs made').replace(/^years-pdf$/, 'Ten Years Later: PDFs made').replace(/^year-played$/, 'Ten Years Later: free year played').replace(/^free-first-clue$/, 'Treasure hunt: first clue printed free');
   const money = (o) => (o.currency || 'usd').toUpperCase() === 'USD' ? '$' + (o.amount / 100).toFixed(2) : (o.amount / 100).toFixed(2) + ' ' + esc(o.currency.toUpperCase());
   const liveOrders = orders.filter((o) => o.live);
   const orderRows = orders.length
@@ -222,11 +222,12 @@ ${testNote}${hello}${main}
 <p class="tips"><a href="${site.home}">${esc(site.home.replace(/^https:\/\/|\/$/g, ''))}</a>: ${site.line}</p>
 </main></body></html>`);
 }
-// The four kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php, detectivepages.php) with the
+// The five kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php, detectivepages.php, tenyears.php) with the
 // buyer's script in it, which makes the PDFs in the buyer's browser. The scripts are in the FILES store and not in this repo.
 const KITS = {
   'founders-kit': { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js', covers: 'every city your family builds' },
   'class-atlas': { page: '/class-atlas/maker/', script: 'f:class-atlas-maker.js', covers: 'every class you teach' },
+  'ten-years': { page: '/ten-years-later/maker/', script: 'f:ten-years-maker.js', covers: 'every class you teach' },
   'treasure-hunt': { page: '/treasure-hunt/maker/', script: 'f:treasure-hunt-maker.js', covers: 'as many hunts as you like' },
   'city-detective': { page: '/city-detective/maker/', script: 'f:city-detective-maker.js', covers: 'as many cases as you like' },
 };

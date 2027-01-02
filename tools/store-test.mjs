@@ -262,11 +262,11 @@ await t('thanks: a payment still going through says so', async () => {
   const r = await get(env, '/thanks/?session_id=cs_live_ggggggggggggggg1');
   eq(r.status, 202); ok((await r.text()).includes('still going through'), 'text');
 });
-for (const [slug, covers] of [['founders-kit', 'for every city your family builds'], ['class-atlas', 'for every class you teach'], ['treasure-hunt', 'for as many hunts as you like'], ['city-detective', 'for as many cases as you like']]) await t(slug + ': sold when its script is in, then its own page and script for the buyer only', async () => {
+for (const [slug, covers] of [['founders-kit', 'for every city your family builds'], ['class-atlas', 'for every class you teach'], ['treasure-hunt', 'for as many hunts as you like'], ['city-detective', 'for as many cases as you like'], ['ten-years', 'for every class you teach']]) await t(slug + ': sold when its script is in, then its own page and script for the buyer only', async () => {
   const p = CATALOG[slug];
   eq(p.kind, 'kit', 'kind');
   const env = makeEnv({ STRIPE_KEY: LIVE });
-  env.ASSETS = { fetch: async (r) => new Response(new URL(r.url).pathname === `/${slug}/maker/` ? '<div class="kit-maker" data-made-up="make"><!--kit-note--><p>the page</p><!--kit-script--></div>' : 'a site file', { status: 200 }) };
+  env.ASSETS = { fetch: async (r) => new Response(new URL(r.url).pathname === new URL(p.page).pathname + 'maker/' ? '<div class="kit-maker" data-made-up="make"><!--kit-note--><p>the page</p><!--kit-script--></div>' : 'a site file', { status: 200 }) };
   eq((await get(env, `/buy/${slug}/`)).headers.get('Location'), p.page, 'before the script is in, the button leads to the page');
   env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, p.name, '[]');
   const res = await get(env, `/buy/${slug}/`);

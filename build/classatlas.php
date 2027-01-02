@@ -90,6 +90,7 @@ shop_page('class-atlas', [
     . '<section class="band" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><h2 id="fit-h">Is it for you?</h2></div><div class="kit-fit">'
     . '<div><h3>Yes, if</h3><ul><li>your students build in City Builder, or you have a week to try it</li><li>you want something for the wall, the hallway or open house</li><li>you want every student to find their own page in a book</li></ul></div>'
     . '<div class="kit-no"><h3>Something else fits better, if</h3><ul><li>you have one builder at home. The <a href="/founders-kit/">City Founder\'s Kit</a> turns one city into ten things.</li><li>your class has no computers or tablets. The <a href="/classroom-set/">Classroom Set</a> has fact cards, worksheets and posters ready to copy.</li><li>you only want the map on the big screen. The <a href="/teachers/class-map/">class map</a> is free.</li>'
+    . (shop_open('ten-years') ? '<li>you want to play with the cities on the big screen. <a href="/ten-years-later/">Ten Years Later</a> sends a flood, a fire and a fair through them.</li>' : '')
     . (isset(SHOP['city-unit']) && shop_open('city-unit') ? '<li>you want the lessons as well. <a href="/city-unit/">The City Unit</a> has ten of them, with this kit and the Classroom Set in it.</li>' : '') . '</ul></div>'
     . '</div></div></section>'
     . '<section class="wrap section narrow" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>'

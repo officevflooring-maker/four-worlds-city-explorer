@@ -144,6 +144,8 @@ foreach ([
   ['Family City Pack', '/family-city/', 'Shop', 'The City Founder\'s Kit and City Detective in one payment.', 'family city pack bundle founders kit city detective print buy'],
   ['The Market Without Money', '/egypt-market/', 'Shop', 'An ancient Egypt trading game for a class: no coins, 32 houses and an ox for 120 deben.', 'market without money ancient egypt barter trading game simulation classroom economics deben no coins swap trade lesson teachers homeschool co-op buy'],
   ['The City Unit', '/city-unit/', 'Shop', 'Ten lessons on how cities work, with everything to print and an atlas of the cities your students build.', 'city unit ten lessons plan teachers communities social studies grades 3 to 8 project open house city night bundle classroom set atlas buy'],
+  ['Ten Years Later', '/ten-years-later/', 'Shop', 'A class game: ten years go by in the cities your students built.', 'ten years later class game teachers big screen projector simulation city builder students cities flood fire drought river heat school urban planning halftime buy'],
+  ['The City Course', '/city-course/', 'Shop', 'The City Unit and Ten Years Later in one payment: fourteen lessons.', 'city course fourteen lessons unit bundle teachers ten years later city unit class atlas buy'],
   ['Class Atlas Kit', '/class-atlas/', 'Shop', 'Print the cities your students built: a class book, a wall map, awards, cards and worksheets.', 'class atlas kit teachers print students cities book wall map awards certificates cards worksheets city builder open house bulletin board buy'],
   ['City Builders card game', '/city-builders/', 'Shop', 'A card game to print at home about what every city needs.', 'card game print play printable family classroom needs buy'],
   ['Classroom Pack', '/classroom-pack/', 'Shop', 'Fact cards, worksheets and discussion cards in one file to print.', 'classroom pack teachers printable fact cards worksheets discussion buy'],
@@ -465,7 +467,7 @@ $cbFaq = [
   ['Can I use it in class?', "Yes. Students can build a city that meets every need, then try the $chalCount challenges, such as a Roman town, a base on Mars or a city without cars. The Share to Google Classroom button below puts the game in your class, and each challenge has a link and a QR code of its own. Print gives each student a page with their city, the needs it meets and three questions to answer. To hand it in online, they can copy the city's link, and the class map shows every student's city on one map. Students who share a computer can each start a new city: the others stay in My cities. The guide What does a city need? goes with it."],
 ];
 $classBand = class_band();
-$atlasRow = shop_atlas_row('builder');
+$atlasRow = shop_years_row('builder') . shop_atlas_row('builder');
 $cbShop = shop_builder_row();
 $cbCase = '<div class="wrap race-band-wrap cb-case">' . case_band('A mystery in your city', 'Something is missing, and one of four helpers has it without knowing. Can you find it?', 'builder') . '</div>';
 $cbFaqH = '';

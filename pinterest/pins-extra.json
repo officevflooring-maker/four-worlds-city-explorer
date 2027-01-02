@@ -80,6 +80,24 @@
         "board": "Homeschool and Classroom Printables"
     },
     {
+        "file": "shop-ten-years",
+        "own": true,
+        "on": "2027-01-20",
+        "title": "Urban Planning Game for a Class: Ten Years in Their Own Cities",
+        "desc": "Students build a city in the free City Builder. Then ten years go by on the big screen: a dry summer, a flood, a fire at night, new families, a fair. Each year is checked on every student's own map. At halftime they may change three squares. One year is free to play on the page.",
+        "link": "https://atlasofcities.org/ten-years-later/",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
+        "file": "shop-river-rises",
+        "own": true,
+        "on": "2027-02-08",
+        "title": "Free Flood Lesson: Check the Cities Your Students Built",
+        "desc": "It has rained for two weeks, and the water comes over the bank. Students guess how many cities stay dry. Then the map shows every home that stands beside the water. Free in the browser with the example class or your own, and a true story from the Netherlands at the end.",
+        "link": "https://atlasofcities.org/ten-years-later/#try",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
         "file": "shop-founders-kit",
         "own": true,
         "on": "2027-01-22",

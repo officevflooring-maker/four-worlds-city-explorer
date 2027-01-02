@@ -59,6 +59,10 @@ const SHOP = [
   // The City Unit (build/cityunit.php): the Classroom Set's five PDFs, the Class Atlas Kit and a plan of ten lessons on one download page.
   // It has finished files too, so it is no 'kit' here. It must cost more than the kit alone and less than the set and the kit bought one by one.
   'city-unit'      => ['price' => '$24.99'],
+  // Ten Years Later (build/tenyears.php, ten-years-maker.js) plays ten years in the cities of a class. The City Course (build/citycourse.php) is the
+  // City Unit and this game on one download page: more than the unit, less than both one by one.
+  'ten-years'      => ['price' => '$14.99', 'kit' => true],
+  'city-course'    => ['price' => '$34.99'],
   // The Market Without Money (build/egyptmarket.php): an ancient Egypt trading game for a class. On its own, in no pack.
   'egypt-market'   => ['price' => '$9.99'],
   'classroom-pack' => ['price' => '$5.99', 'etsy' => '4607224048'],
