@@ -125,6 +125,24 @@
         "board": "Printable Games for Kids"
     },
     {
+        "file": "shop-egypt-market",
+        "own": true,
+        "on": "2027-02-01",
+        "title": "Ancient Egypt Trading Game for the Classroom: Barter Without Coins",
+        "desc": "Every student is a house in an Egyptian village, and nobody has coins. On the first morning most swaps fail. Then a price list in deben of copper goes up, and the same goods find their way to every house. At the end the class buys an ox for 120 deben and reads the receipt of an ox that was really sold like this. Grades 3 to 7, for a class or a homeschool co-op.",
+        "link": "https://atlasofcities.org/egypt-market/",
+        "board": "Homeschool and Classroom Printables"
+    },
+    {
+        "file": "shop-egypt-prices",
+        "own": true,
+        "on": "2027-01-21",
+        "title": "Ancient Egypt Prices: Free Price List for Your Classroom Wall",
+        "desc": "Egyptians had no coins. They said what things were worth in deben, a weight of copper. Print a free price list with 13 pictures, read two real receipts that are more than 3,000 years old, and let four students try to swap bread, sandals, fish and water jars. Grades 3 to 8.",
+        "link": "https://atlasofcities.org/teachers/ancient-egypt-prices/",
+        "board": "Free Lessons for Teachers and Homeschool"
+    },
+    {
         "file": "shop-escape-night",
         "own": true,
         "on": "2027-01-25",

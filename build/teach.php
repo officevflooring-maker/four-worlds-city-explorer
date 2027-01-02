@@ -81,6 +81,9 @@ $TEACH_SOURCES = [
   'tallet'        => 'Pierre Tallet and Mark Lehner, "The Red Sea Scrolls" (2021), on the papyri of Merer found at Wadi al-Jarf',
   'fall-sand'     => 'Fall, Bonn and colleagues, "Sliding Friction on Wet and Dry Sand", Physical Review Letters (2014)',
   'brit-egypt'    => 'Encyclopaedia Britannica, "Ancient Egypt"',
+  'prices-janssen' => 'Jac. J. Janssen, "Commodity Prices from the Ramessid Period" (1975)',
+  'prices-world-eras' => 'World Eras, "Prices of Commodities" (Encyclopedia.com)',
+  'prices-mcdowell' => 'A. G. McDowell, "Village Life in Ancient Egypt: Laundry Lists and Love Songs", page 75',
   'bm-egypt'      => 'The British Museum, ancient Egypt collection and teaching resources',
   'bsb'           => 'The Berean Standard Bible (2023), placed in the public domain',
   'brit-castle'   => 'Encyclopaedia Britannica, "Castle" and "Motte-and-bailey"',
@@ -1125,6 +1128,69 @@ $TEACH = [
   ],
   'links' => ['egypt/mud-brick-house', 'egypt/village-house', 'egypt/scribe-school', 'egypt/family-house', 'egypt/market', 'egypt/lifting-lever'],
   'sources' => ['brit-egypt', 'bm-egypt', 'lehner'],
+],
+
+'ancient-egypt-prices' => [
+  'title' => 'Ancient Egypt Prices: What Did Things Cost?',
+  'h1' => 'What did things cost in ancient Egypt?',
+  'desc' => 'How Egyptians paid without coins: the deben explained, real prices for grain, sandals, a goat and an ox, a free price list to print and a swap to try in class.',
+  'kind' => 'Explainer and activity', 'grades' => '3-8', 'time' => '20 minutes', 'subjects' => 'History, economics, math',
+  'quick' => 'Egyptians had no coins. They swapped goods for goods, and said what each thing was worth in deben, a weight of about 91 grams of copper. In a village of tomb workers around 1200 BC, a sack of grain was worth 2 deben, a pair of sandals 1 to 3, a linen tunic 5 and an ox about 120.',
+  'sections' => [
+    ['A price without money', [
+      'Imagine you have a goat and you need sandals. The sandal maker doesn\'t want a goat. What now? Egyptians solved this with a number. A goat was worth about 3 deben and a pair of sandals about 2, so both people could see what was missing: 1 deben, which is a small jar of oil or a log of wood.',
+      'A deben was a weight, about 91 grams of copper, or 3 ounces. It was split into ten smaller weights called kite. Most of the time nobody handed over any copper. People used the number to compare things.',
+    ]],
+    ['A price list', [
+      'These prices come from notes that people wrote in the village of Deir el-Medina, mostly between about 1300 and 1070 BC. Each note was about one swap, and prices went up and down, so read them as examples.',
+    ], ['table' => [
+      ['What', 'Worth in deben'],
+      ['A small jar of sesame oil (half a liter)', '1'],
+      ['A log of sycamore wood', '1'],
+      ['A pair of sandals', '1 to 3'],
+      ['A sack of grain (about 77 liters)', '2'],
+      ['A goat', '2 to 3'],
+      ['A linen tunic', '5'],
+      ['A pig', '5'],
+      ['Grain that a tomb worker was paid for a month', 'about 11'],
+      ['A donkey', 'about 25 to 30'],
+      ['An ox', '120'],
+    ]], ['draw' => 'egypt_prices_band']],
+    ['Two real receipts', [
+      'The village was full of people who could write, and they wrote on whatever was lying around: broken pots and flakes of stone, called ostraca. One note says how a coffin worth 25½ deben was paid for, and another tells about an ox worth 120.',
+    ], ['table' => [
+      ['For this', 'The buyer gave', 'Worth all together'],
+      ['A coffin, 25½ deben', 'copper worth 13½, a pig (5), a goat (3), a smaller goat (2) and two logs (2)', '25½'],
+      ['An ox, 120 deben', 'two jars of fat (60), five tunics (25), a fine kilt (20) and a hide (25)', '130'],
+    ]], ['The ox was paid with 10 deben too much. Nobody knows why, so ask your students what they think.']],
+    ['Try it with four students', ['Give each of the four a note with what they have and what they need. Everyone stands up and tries to swap.'], ['table' => [
+      ['Who', 'Has', 'Needs'],
+      ['The baker', '2 baskets of bread', '1 pair of sandals'],
+      ['The sandal maker', '1 pair of sandals', '2 strings of dried fish'],
+      ['The fisher', '2 strings of dried fish', '2 water jars'],
+      ['The potter', '2 water jars', '2 baskets of bread'],
+    ]], ['ordered' => true, 'list' => [
+      'First, nobody may take a thing they don\'t need. How many swaps can they make? None: no two of them want what the other one has.',
+      'Now say that everything here is worth 2 deben, and that they may take a thing to swap it again. How many swaps do they need? Three are enough.',
+      'Ask the class what changed. What does a number do? Why would you take fish if you don\'t want fish?',
+    ]]],
+    ['With the whole class', ['In The Market Without Money, each student is a house of the village, with cards to cut out and a list to fill. All 32 houses fit together. On the last morning the class buys the ox.'],
+      ['btn' => ['/egypt-market/', 'See the trading game']]],
+    ['Questions for students', [], ['list' => [
+      'How many pairs of sandals are worth as much as one ox, if a pair is worth 2 deben?',
+      'How many months did a tomb worker have to work for an ox, if he could save all of his grain?',
+      'Which is better to be paid with, grain or copper? Think about mice, rain and a long trip.',
+      'What can we learn about people from a shopping note that we can\'t learn from a pyramid?',
+    ]], ['Answers: 60 pairs of sandals, and about 11 months. The other two have no single right answer.']],
+  ],
+  'faq' => [
+    ['Did ancient Egyptians have money?', 'They had no coins until about the last centuries of ancient Egypt. For most of their history they swapped goods, and used weights of copper, silver or gold to say what things were worth.'],
+    ['What is a deben?', 'A weight of about 91 grams, or 3 ounces. A thing worth 5 deben was worth as much as 5 deben of copper.'],
+    ['How do we know what things cost?', 'From notes on pieces of pottery and stone. Thousands of them were found at Deir el-Medina, the village of the workers who made the royal tombs.'],
+    ['How were workers paid?', 'Mostly in grain, for bread and beer. The tomb workers got about five and a half sacks a month, and also fish, vegetables and water.'],
+  ],
+  'links' => ['egypt/market', 'egypt/granary', 'egypt/scribe-school', 'egypt/village-house', 'egypt/royal-treasury', 'egypt/papyrus-boat'],
+  'sources' => ['prices-janssen', 'prices-world-eras', 'prices-mcdowell', 'brit-egypt'],
 ],
 
 // ===================== The Middle Ages =====================

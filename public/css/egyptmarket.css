@@ -1,0 +1,24 @@
+/* The Market Without Money, /egypt-market/ (build/egyptmarket.php). "Is it for you?" is the kits' (kit.css). */
+.em-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.em-days > li { display: flex; flex-direction: column; margin: 0; padding: 1.3rem 1.4rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.em-n { align-self: flex-start; padding: .2rem .75rem; border-radius: 99px; background: #a8431f; color: #fff; font: 700 .95rem/1.4 var(--sans); }
+.em-days h3 { margin: .7rem 0 .3rem; font-size: 1.4rem; }
+.em-days p { margin: 0 0 1rem; }
+.em-ten { display: grid; grid-template-columns: repeat(10, 1fr); gap: .3rem; max-width: 20rem; margin-top: auto; }
+.em-ten i { height: 1.9rem; background: #e6dcc6; clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%); }
+.em-ten i.on { background: #2d7a3c; }
+.em-days .em-r { margin: .6rem 0 0; } .em-r b { color: #a8431f; }
+.em-ox { display: block; width: auto; height: 8.5rem; margin: auto auto 0; }
+.em-note { margin: 1.1rem auto 0; max-width: 46rem; text-align: center; color: var(--muted, #5d5a55); }
+.em-fits, .em-real { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem 3rem; align-items: center; }
+.em-fits img { display: block; width: 100%; height: auto; } .em-fits h2, .em-real h2 { margin: 0 0 .7rem; } .em-fits p, .em-real p { font-size: 1.08rem; }
+.em-ck { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .7rem; } .em-ck li { position: relative; margin: 0; padding-left: 1.8rem; } .em-ck li::before { content: "\2713"; position: absolute; left: 0; font-weight: 800; color: #1f7a4d; }
+.em-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.8rem; padding: 1.2rem 1.5rem; background: var(--cream); border: 1px solid var(--cream-line); border-radius: var(--radius); }
+.em-free > div { flex: 1 1 380px; } .em-free h3 { margin: 0 0 .2rem; font-size: 1.25rem; } .em-free p { margin: 0; }
+.em-real { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.em-note2 { justify-self: center; width: min(22rem, 100%); padding: 1.7rem 2.1rem 1.5rem; background: #f3e4c6; color: #4a3517; clip-path: polygon(6% 3%, 38% 0, 74% 4%, 97% 1%, 100% 46%, 96% 97%, 62% 100%, 30% 96%, 3% 99%, 0 52%); font-family: var(--serif); }
+.em-note2 > p { margin: 0 0 .5rem; font-size: 1.45rem; font-weight: 700; } .em-note2 ul { list-style: none; margin: 0; padding: 0; } .em-note2 li, .em-sum { display: flex; justify-content: space-between; margin: 0; padding: .3rem 0; border-bottom: 1px solid #d5bd8d; font-size: 1.1rem; }
+.em-note2 .em-sum { border: 0; margin: .3rem 0 0; font-size: 1.15rem; }
+@media (min-width: 1000px) { .shop-egypt-market .shop-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; } .shop-egypt-market .shop-gallery figcaption { font-size: .95rem; } }
+@media (max-width: 900px) { .em-days, .em-fits, .em-real { grid-template-columns: minmax(0, 1fr); } .em-ox { height: 9.5rem; } }
+@media (max-width: 560px) { .shop-egypt-market .shop-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } .em-days > li { padding: 1.1rem 1.1rem 1rem; } }

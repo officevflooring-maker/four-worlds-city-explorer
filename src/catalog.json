@@ -82,6 +82,16 @@
         "page": "https://atlasofcities.org/city-unit/",
         "image": "https://atlasofcities.org/assets/og/city-unit.jpg"
     },
+    "egypt-market": {
+        "name": "The Market Without Money",
+        "line": "Every student is a house in ancient Egypt, where nobody has coins. First the swaps fail. Then a price list goes up.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/egypt-market/",
+        "image": "https://atlasofcities.org/assets/og/egypt-market.jpg"
+    },
     "classroom-pack": {
         "name": "Classroom Pack",
         "line": "Fact cards, worksheets with answer keys and discussion cards, in one file.",
@@ -240,7 +250,7 @@
     },
     "bundle": {
         "name": "Everything Bundle",
-        "line": "Every game, book, classroom pack, poster and calendar in the shop, in one purchase.",
+        "line": "Thirteen printables in one purchase: games, books, classroom packs, posters and a calendar.",
         "price": 1999,
         "tax": "txcd_10503000",
         "kind": "pdf",

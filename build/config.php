@@ -59,6 +59,8 @@ const SHOP = [
   // The City Unit (build/cityunit.php): the Classroom Set's five PDFs, the Class Atlas Kit and a plan of ten lessons on one download page.
   // It has finished files too, so it is no 'kit' here. It must cost more than the kit alone and less than the set and the kit bought one by one.
   'city-unit'      => ['price' => '$24.99'],
+  // The Market Without Money (build/egyptmarket.php): an ancient Egypt trading game for a class. On its own, in no pack.
+  'egypt-market'   => ['price' => '$9.99'],
   'classroom-pack' => ['price' => '$5.99', 'etsy' => '4607224048'],
   'posters'        => ['price' => '$2', 'etsy' => '4607220706', 'etsy_price' => '$3.99', 'from' => true, 'tax' => 'txcd_10505001'],
   'journey'        => ['price' => '$4.99', 'etsy' => '4607199085'],

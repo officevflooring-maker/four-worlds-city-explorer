@@ -19,12 +19,14 @@ $SHOP_INFO = [
   'family-city' => ['Family City Pack', '/family-city/', 'Two kits for your own city', 'The City Founder\'s Kit and City Detective in one payment: print your city, then solve mysteries in it.', '/assets/shop/family-city-fan.webp', 1100, 697],
   // ten lessons with everything to print for them: the Classroom Set, the kit below and a plan of its own (build/cityunit.php)
   'city-unit' => ['The City Unit', '/city-unit/', 'Ten lessons for your class', 'Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.', '/assets/shop/city-unit-fan.webp', 1100, 697],
+  // a trading game for a class (build/egyptmarket.php)
+  'egypt-market' => ['The Market Without Money', '/egypt-market/', 'A trading game for your class', 'Every student is a house in ancient Egypt, where nobody has coins. First the swaps fail. Then a price list goes up.', '/assets/shop/egypt-market-fan.webp', 1100, 697],
   // the same for a teacher's whole class (build/classatlas.php)
   'class-atlas' => ['Class Atlas Kit', '/class-atlas/', 'Made from your own class', 'Print the cities your students built: an atlas with a page for each of them, a wall map, awards, cards and worksheets.', '/assets/shop/class-atlas-fan.webp', 1100, 697],
   'classroom-pack' => ['Classroom Pack', '/classroom-pack/', 'A teaching pack to print', 'Fact cards, worksheets with answer keys and discussion cards, in one file.', '/assets/shop/classroom-pack-pages.webp', 1100, 697],
   'posters' => ['Poster Set', '/posters/', 'Posters to print', 'Every world, its places and the ten things every city needs, for your wall.', '/assets/shop/posters-fan.webp', 1100, 697],
   // the two packs (build/packs.php): several printables in one purchase
-  'bundle' => ['Everything Bundle', '/bundle/', 'All 13 printables in one pack', 'Every game, book, classroom pack, poster and calendar in the shop, in one purchase.', '/assets/shop/bundle-fan.webp', 1100, 697],
+  'bundle' => ['Everything Bundle', '/bundle/', 'All 13 printables in one pack', 'Thirteen printables in one purchase: games, books, classroom packs, posters and a calendar.', '/assets/shop/bundle-fan.webp', 1100, 697],
   'game-night' => ['Family Game Night Pack', '/game-night/', 'Six games to print', 'A board game, two card games, a quiz, bingo and a memory game: six evenings around the table.', '/assets/shop/game-night-fan.webp', 1100, 697],
   'classroom-set' => ['Classroom Set', '/classroom-set/', 'Five classroom packs in one', 'Fact cards, worksheets, a word wall, bingo for 30, puzzles and posters for a unit on how cities work.', '/assets/shop/classroom-set-fan.webp', 1100, 697],
   'holiday-pack' => ['Family Holiday Pack', '/holiday-pack/', 'Five games, a storybook and a calendar', 'A gift to print: five family games, the Storybook and the 2027 Calendar in one pack.', '/assets/shop/holiday-pack-fan.webp', 1100, 697],
@@ -51,9 +53,9 @@ const SHOP_PACKS = [
   'holiday-pack' => ['city-builders', 'journey', 'trivia', 'memory', 'dominoes', 'storybook', 'calendar'],
   'family-city' => ['founders-kit', 'city-detective'],   // two kits, which have no pages to count: its page is in detectivepages.php
 ];
-// The kits, which print the buyer's own cities ('kit' in config.php), and the unit and the pack that have them in it: what one payment covers.
+// The kits, which print the buyer's own cities ('kit' in config.php), the unit and the pack that have them in it, and the trading game: what one payment covers.
 // Not counted with the printables.
-const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'treasure-hunt' => 'As many hunts as you like', 'city-detective' => 'Every city your family builds', 'family-city' => 'Every city your family builds', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach'];
+const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'treasure-hunt' => 'As many hunts as you like', 'city-detective' => 'Every city your family builds', 'family-city' => 'Every city your family builds', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach', 'egypt-market' => 'Every class you teach'];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
@@ -70,14 +72,15 @@ const SHOP_FREE_NEXT = [
 const SHOP_MORE = [
   'bundle' => ['game-night', 'classroom-set', 'dominoes', 'story-starters'],
   'game-night' => ['playset', 'storybook', 'activity', 'classroom-set'],
-  'classroom-set' => ['city-unit', 'class-atlas', 'storybook', 'calendar'],
+  'classroom-set' => ['city-unit', 'egypt-market', 'class-atlas', 'storybook'],
   'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
   'founders-kit' => ['treasure-hunt', 'playset', 'planners', 'city-builders'],
   'city-detective' => ['treasure-hunt', 'game-night', 'playset', 'activity'],
   'family-city' => ['treasure-hunt', 'playset', 'game-night', 'storybook'],
   'treasure-hunt' => ['city-detective', 'game-night', 'founders-kit', 'playset'],
   'class-atlas' => ['city-unit', 'classroom-set', 'founders-kit', 'planners'],
-  'city-unit' => ['class-atlas', 'classroom-set', 'storybook', 'planners'],
+  'city-unit' => ['egypt-market', 'class-atlas', 'classroom-set', 'storybook'],
+  'egypt-market' => ['city-unit', 'classroom-pack', 'trivia', 'posters'],
   'journey' => ['trivia', 'city-builders', 'playset', 'memory'],
   'city-builders' => ['planners', 'trivia', 'journey', 'playset'],
   'trivia' => ['journey', 'bingo', 'city-builders', 'storybook'],
@@ -150,7 +153,7 @@ function shop_buy($slug) {
     }
     return $out . '<p class="small shop-note">No sign-up, no email. Yours to print for your home or classroom.</p>';
   }
-  $name = ['bundle' => 'the bundle', 'classroom-set' => 'the set', 'city-unit' => 'the unit'][$slug] ?? (isset(SHOP_PACKS[$slug]) ? 'the pack' : h($SHOP_INFO[$slug][0]));   // a pack's own name is too long for a button on a phone
+  $name = ['bundle' => 'the bundle', 'classroom-set' => 'the set', 'city-unit' => 'the unit', 'egypt-market' => 'the game'][$slug] ?? (isset(SHOP_PACKS[$slug]) ? 'the pack' : h($SHOP_INFO[$slug][0]));   // a pack's own name is too long for a button on a phone
   $price = (shop_from($slug) ? 'from ' : '') . shop_price($slug);
   $more = $slug === 'life-rpg' && !empty(SHOP[$slug]['open']) ? ' Already bought it? <a href="' . h(SHOP[$slug]['open']) . '">Open Life RPG</a>' : '';
   $note = shop_etsy() ? 'Opens our Etsy shop, ' . ETSY_NAME . '.' : 'Opens our secure checkout, run by Stripe.';
@@ -259,8 +262,8 @@ const SHOP_FOR_GUIDE = [
   'fantasy-city-worldbuilding' => ['story-starters', 'planners'], 'discussion-questions-what-makes-a-good-city' => ['classroom-pack', 'story-starters'],
   'free-images-for-classroom' => ['posters', 'wordwall'], 'explore-your-town-scavenger-hunt' => ['bingo', 'activity'],
   'story-of-jesus-bible-lesson' => ['storybook', 'posters'],
-  'daily-life-in-ancient-rome' => ['classroom-pack', 'trivia'], 'daily-life-in-ancient-egypt' => ['classroom-pack', 'trivia'],
-  'daily-life-in-a-medieval-town' => ['classroom-pack', 'trivia'], 'medieval-market-day-lesson' => ['classroom-pack', 'bingo'],
+  'daily-life-in-ancient-rome' => ['classroom-pack', 'trivia'], 'daily-life-in-ancient-egypt' => ['egypt-market', 'classroom-pack'], 'ancient-egypt-prices' => ['egypt-market', 'classroom-pack'], 'how-were-the-pyramids-built' => ['egypt-market', 'classroom-pack'],
+  'daily-life-in-a-medieval-town' => ['classroom-pack', 'trivia'], 'medieval-market-day-lesson' => ['egypt-market', 'classroom-pack'],
   'ancient-rome-vs-modern-cities' => ['classroom-pack', 'posters'],
 ];
 // The refund promise, on every product page (the shop page has the full list, #refunds).
@@ -649,7 +652,7 @@ $SHOP_SHELVES = [
   ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
   ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
   ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],
-  ['For the classroom', 'Everything for a unit on how cities work, ready to print and copy.', ['city-unit', 'class-atlas', 'classroom-pack', 'wordwall']],
+  ['For the classroom', 'Lessons, a trading game and everything for a unit on how cities work, ready to print and copy.', ['city-unit', 'egypt-market', 'class-atlas', 'classroom-pack', 'wordwall']],
   ['For your wall', 'Posters and a calendar from the seven worlds. The posters are how you can support this site.', ['posters', 'calendar']],
   ['Free, the whole thing', 'Two complete printables, free to download. No sign-up. The <a href="/free/">free sampler</a> has ten more pages.', ['dominoes', 'story-starters']],
   ['For grown-ups and teens', 'An app that turns real-life goals into quests.', ['life-rpg']],
@@ -665,7 +668,7 @@ foreach ($SHOP_SHELVES as $i => [$head, $line, $slugs]) {
 // The City Founder's Kit has a place of its own at the top: it is the one thing here made from the visitor's own city.
 $kitFeature = !shop_open('founders-kit') ? '' : '<section class="wrap section shop-shelf" aria-labelledby="kit-f">' . shop_kit_feature('kit-f', 'shop') . '</section>';
 $nBundle = count(SHOP_PACKS['bundle']);
-$nProducts = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s) && !isset(SHOP_KITS[$s])));   // the packs hold the same things again; the kits are made for each buyer
+$nProducts = count(array_filter(array_keys($SHOP_INFO), fn($s) => !isset(SHOP_PACKS[$s]) && !shop_paused($s) && !isset(SHOP_KITS[$s])));   // the packs hold the same things again; the kits are made for each buyer, and the trading game is sold on its own
 $nFree = count(array_filter(array_keys($SHOP_INFO), 'shop_free'));
 if ($nProducts - $nFree !== $nBundle) { fwrite(STDERR, "shop: the Everything Bundle has $nBundle printables, but " . ($nProducts - $nFree) . " are for sale. Its page says it has all of them (SHOP_PACKS).\n"); exit(1); }
 $nFreeWord = [1 => 'One of them is', 2 => 'Two of them are', 3 => 'Three of them are', 4 => 'Four of them are'][$nFree] ?? "$nFree of them are";

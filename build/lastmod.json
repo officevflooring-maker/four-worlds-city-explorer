@@ -1,7 +1,7 @@
 {
     "/": [
-        "a077fc39f0e8d52ff261428cb45b35e2",
-        "2027-01-01"
+        "5d6135b092a64196bf05c271220c67d5",
+        "2027-01-02"
     ],
     "/404.html": [
         "292dad65dbe4f4f3d3f2617acbb32e8a",
@@ -12,28 +12,28 @@
         "2026-12-29"
     ],
     "/activity/": [
-        "f77813f845db2fd2f5129423e196348b",
-        "2026-12-31"
+        "61a5a04ee0712f908d8b9ed3585da885",
+        "2027-01-02"
     ],
     "/artwork/": [
         "1624374bd4921c1b69cea91db6ed9f90",
         "2026-12-24"
     ],
     "/bingo/": [
-        "7d9e39244bb46480dbdcf424a31ba883",
-        "2026-12-31"
+        "9fd46496dd58aa810ffe30b11c128291",
+        "2027-01-02"
     ],
     "/bundle/": [
         "60f1bc95e06b0fb240f2da23edae1c43",
         "2026-12-31"
     ],
     "/calendar/": [
-        "faf9f413a51646e76fe780660d58d329",
-        "2026-12-31"
+        "7b8cbd9ebc0a7ee82aa4ee15e701147a",
+        "2027-01-02"
     ],
     "/city-builders/": [
-        "ccd7c17ca8c851c21578331c99320744",
-        "2026-12-31"
+        "f71b7937f9874ea0ac122781e973b24a",
+        "2027-01-02"
     ],
     "/city-detective/": [
         "c8d307eec758078443160879ea85c25c",
@@ -44,8 +44,8 @@
         "2027-01-01"
     ],
     "/city-unit/": [
-        "c5adc3b31dd61ad8b483b33137f9b3f0",
-        "2026-12-31"
+        "ad1b2bec2ffa5e738ec4b3577e76faff",
+        "2027-01-02"
     ],
     "/class-atlas/": [
         "f2196f909826ec07082646bd82ab9ede",
@@ -56,12 +56,12 @@
         "2026-12-31"
     ],
     "/classroom-pack/": [
-        "6cf7bf4680c537dc130649c1714de29d",
-        "2026-12-31"
+        "0b63c3b8d10773ac287c5355875beb0d",
+        "2027-01-02"
     ],
     "/classroom-set/": [
-        "c2f56ad3d7e921dd2d3187f4685b928e",
-        "2026-12-31"
+        "43c07db80234d388ed4d57800d22a176",
+        "2027-01-02"
     ],
     "/compare/": [
         "fed30e7776f0515d51ff3356be4d22c2",
@@ -74,6 +74,10 @@
     "/dominoes/": [
         "746a0e4e154ecbaa9c94fb4e7a3b17fb",
         "2026-12-31"
+    ],
+    "/egypt-market/": [
+        "2f34906b3db948ef99d61055f7996811",
+        "2027-01-02"
     ],
     "/family-city/": [
         "3dab367cb5a1bfca39425f48caf513ac",
@@ -108,20 +112,20 @@
         "2026-11-11"
     ],
     "/journey/": [
-        "fed983097eb3fec6078c697d9ffcf5c5",
-        "2026-12-31"
+        "fbdf542847e956ffe5b45f57e0905d5c",
+        "2027-01-02"
     ],
     "/library/": [
         "23443a56ea32c46e2023321bfeebee4c",
         "2026-11-11"
     ],
     "/memory/": [
-        "8ab038befdd00ba0c51ea29d5e65586b",
-        "2026-12-31"
+        "88a3896578c469f65b7bdc6ebd0bb4a3",
+        "2027-01-02"
     ],
     "/planners/": [
-        "ae31ac920d78c27b6663040d210dbd8c",
-        "2026-12-31"
+        "e37af0cc19b033350664af62f2416f8b",
+        "2027-01-02"
     ],
     "/play/": [
         "f5235074abdb636e3a5e70d7e4857f86",
@@ -208,20 +212,20 @@
         "2027-01-01"
     ],
     "/playset/": [
-        "6058f1ce43858b6c7ae6f70f86c27217",
-        "2026-12-31"
+        "189787d04a39f907cbde2da87ec0b832",
+        "2027-01-02"
     ],
     "/posters/": [
-        "0448fd821272bf478ab2b7865eac07db",
-        "2026-12-31"
+        "9eb4533c156f593472b449416c9dc8e9",
+        "2027-01-02"
     ],
     "/search/": [
-        "5e314819a3cf32c0cd8be75498fa8dab",
-        "2027-01-01"
+        "20471f0a5256545db5a995f0543c1194",
+        "2027-01-02"
     ],
     "/shop/": [
-        "44ab5189440d9eb2baf09b26d277a674",
-        "2027-01-01"
+        "f0245d07bf50daadd43dfe6dd9d79a1c",
+        "2027-01-02"
     ],
     "/stories/": [
         "f194e4fd1885c097459e0b5a5e4647e1",
@@ -260,16 +264,20 @@
         "2026-12-31"
     ],
     "/storybook/": [
-        "88a916207eb1791bc8b86b9ec1ae1f32",
-        "2026-12-31"
+        "51bb61322c5f31fa0582d4e378bb8271",
+        "2027-01-02"
     ],
     "/support/": [
         "73b3c7a113f5d251fc331a29ab50fb48",
         "2026-12-25"
     ],
     "/teachers/": [
-        "f01affbab5b1beed0e4d46638b1284ce",
-        "2027-01-01"
+        "4d1ea98c5998345098f6399e94d8a3df",
+        "2027-01-02"
+    ],
+    "/teachers/ancient-egypt-prices/": [
+        "5e6f0c670a208730038b2f548dab25cd",
+        "2027-01-02"
     ],
     "/teachers/ancient-rome-vs-modern-cities/": [
         "d2aeeed80f8ddd742a618a325d3ebd06",
@@ -296,8 +304,8 @@
         "2026-12-23"
     ],
     "/teachers/daily-life-in-ancient-egypt/": [
-        "801bb813f250155465d9e0924eae58cd",
-        "2026-12-23"
+        "9c3589b79d4b5894801a1397843d4b5d",
+        "2027-01-02"
     ],
     "/teachers/daily-life-in-ancient-rome/": [
         "2b439b2127529ec99f63d716c6a04233",
@@ -336,36 +344,36 @@
         "2026-12-31"
     ],
     "/teachers/homeschool/": [
-        "e385e2e71f7de1d07701827609f4d577",
-        "2027-01-01"
+        "87bb92856109a7571d9bfb68905da84c",
+        "2027-01-02"
     ],
     "/teachers/homeschool/ancient-egypt-unit-study/": [
-        "7fd5f0b3d594dda1702467c44c25d612",
-        "2026-12-31"
+        "47dcab8e4fdeb982d190ba0410906f71",
+        "2027-01-02"
     ],
     "/teachers/homeschool/ancient-rome-unit-study/": [
-        "3f37d5a159073acbc01aa3adf0525f29",
-        "2026-12-31"
+        "4e4b276833b0fb448304278f9e2228ab",
+        "2027-01-02"
     ],
     "/teachers/homeschool/biomimicry-unit-study/": [
-        "0b09c21adf4b469f8da2f781c14dd2d9",
-        "2026-12-31"
+        "be736e41cd38995ff037b79348d06b20",
+        "2027-01-02"
     ],
     "/teachers/homeschool/how-cities-work-unit-study/": [
-        "54b882865b7a2dfd2410ae6ec65efe3e",
-        "2026-12-31"
+        "a1fc781fb22f2d1454cdd81694aeffb3",
+        "2027-01-02"
     ],
     "/teachers/homeschool/life-of-jesus-unit-study/": [
-        "66e401984c43c48fd8f4aff420d79a30",
-        "2026-12-31"
+        "fb310433507c5ad2d53392418c10e754",
+        "2027-01-02"
     ],
     "/teachers/homeschool/mars-unit-study/": [
-        "fcb21ca2d22a05112d2f7b2ee8df17b9",
-        "2026-12-31"
+        "2ef07c94ee8693b67ee416fb8190ede3",
+        "2027-01-02"
     ],
     "/teachers/homeschool/middle-ages-unit-study/": [
-        "18e7026d5f30dccfc95236fd20e30f6b",
-        "2026-12-31"
+        "6ae42fb4707f82f9fbfabb03bca6d28d",
+        "2027-01-02"
     ],
     "/teachers/how-could-humans-live-on-mars/": [
         "711beb7d995b3876bcf339f00b6fb05f",
@@ -388,16 +396,16 @@
         "2026-12-25"
     ],
     "/teachers/how-were-the-pyramids-built/": [
-        "7532f87cec75150704c1c18f5a3433be",
-        "2026-12-25"
+        "cdf54796873e63014049a82d96b875b5",
+        "2027-01-02"
     ],
     "/teachers/life-on-the-space-station/": [
         "9002415af060b38a0bac5b967a3900d3",
         "2026-12-25"
     ],
     "/teachers/medieval-market-day-lesson/": [
-        "34fa0cdc801d7956a3cdc0f30b2e06e7",
-        "2026-12-23"
+        "c7f67d444a8619c8edeb7ba14fbdc105",
+        "2027-01-02"
     ],
     "/teachers/question-bank/": [
         "531cff4c6370235181db755eeeb1dad4",
@@ -492,16 +500,16 @@
         "2026-12-23"
     ],
     "/teachers/worksheets/egypt-vocabulary/": [
-        "1b3514ff3b56e2bb4b8d73539ff5f57a",
-        "2026-12-23"
+        "6dea53012a1b1dad1805a9e7160c9315",
+        "2027-01-02"
     ],
     "/teachers/worksheets/egypt-word-search/": [
         "4f2f41e1b0567fda65c68a726c3bdd73",
         "2026-12-23"
     ],
     "/teachers/worksheets/egyptian-numbers/": [
-        "b7f8f6974164c0b3e3f58588c77262fe",
-        "2026-12-23"
+        "9856e1fcaff6026ed093720e59c2e110",
+        "2027-01-02"
     ],
     "/teachers/worksheets/engineers-log/": [
         "6caad527107b77a66e7f349e593fc1a9",
@@ -632,12 +640,12 @@
         "2027-01-01"
     ],
     "/trivia/": [
-        "1db924ae7ea4f3a4de0b776f8d41bfb4",
-        "2026-12-31"
+        "e05123074016658859d111d8d600383e",
+        "2027-01-02"
     ],
     "/wordwall/": [
-        "ee52dd13e418e80180ecc0faad6c19bb",
-        "2026-12-31"
+        "a81c78502a57644193fb5daff660a23c",
+        "2027-01-02"
     ],
     "/worlds/egypt/": [
         "59b7c4563b038bdb04bbdae979d4e6fe",
@@ -692,8 +700,8 @@
         "2026-12-22"
     ],
     "/worlds/egypt/granary/": [
-        "db6bc5909452871a31bfa9414a4bf60d",
-        "2026-12-25"
+        "2e9eddb751d40799e869110f709c7d83",
+        "2027-01-02"
     ],
     "/worlds/egypt/great-library/": [
         "a32fe66bdbbd07145f19eca2d0e0098e",
@@ -724,8 +732,8 @@
         "2026-12-22"
     ],
     "/worlds/egypt/market/": [
-        "d0f4845e17a530b5f229acda1c1ee454",
-        "2026-12-25"
+        "8e390ad59415ab2f734ff45726b81d17",
+        "2027-01-02"
     ],
     "/worlds/egypt/mud-brick-house/": [
         "1b83e65dfc965cb9c60239d44eecfd43",
@@ -744,8 +752,8 @@
         "2026-12-22"
     ],
     "/worlds/egypt/papyrus-boat/": [
-        "2b3a730d7893acb560dc8efafcaa7fff",
-        "2026-12-22"
+        "f65510e67202485f5a239206bfafd085",
+        "2027-01-02"
     ],
     "/worlds/egypt/people/": [
         "3a9159106d01561240836637317b6eaf",
@@ -772,16 +780,16 @@
         "2026-12-22"
     ],
     "/worlds/egypt/royal-treasury/": [
-        "d4eba6df2775b12013fc08a92e251116",
-        "2026-12-22"
+        "6f59900e92b17fd788f4bbf2179c0560",
+        "2027-01-02"
     ],
     "/worlds/egypt/sailing-boat/": [
         "a8d7eadbe27129e49e6196a67233f70a",
         "2026-12-22"
     ],
     "/worlds/egypt/scribe-school/": [
-        "484c27f23dd642c7a1a677de897a8f4d",
-        "2026-12-22"
+        "927d2fc33c7c16df237a5c40b850a150",
+        "2027-01-02"
     ],
     "/worlds/egypt/sphinx/": [
         "b9336ecc2b26005bbdae2c865ddfbbf4",
@@ -804,8 +812,8 @@
         "2026-12-22"
     ],
     "/worlds/egypt/village-house/": [
-        "ebe00f86de5f0b82cec7aa456700caa8",
-        "2026-12-22"
+        "9491428b5e9ba509f0cd57e843df31f7",
+        "2027-01-02"
     ],
     "/worlds/egypt/watchtower/": [
         "b81c36d6cefa73c1b06cab11d9319cae",

@@ -13,7 +13,7 @@ const TEACH_UNITS = [
     ['design-a-city-project', 'city-builder-challenges', 'engineers-week-activities', 'fantasy-city-worldbuilding', 'discussion-questions-what-makes-a-good-city', 'free-images-for-classroom'],
     ['plan-a-city', 'city-project-cards', 'city-project-rubric', 'city-builder-challenge-cards', 'compare-four-cities-chart', 'build:two-bridges', 'build:walking-city']],
   'egypt' => ['Ancient Egypt', 'Ancient Egypt', 'egypt', 'egypt/pyramid',
-    ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt'],
+    ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt', 'ancient-egypt-prices'],
     ['egypt-vocabulary', 'egypt-word-search', 'hieroglyph-alphabet', 'names', 'hunt', 'build:nile-town', 'story']],
   'rome' => ['Ancient Rome', 'Ancient Rome', 'roman', 'roman/amphitheater',
     ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work', 'roman-engineering-lesson', 'build-a-roman-aqueduct', 'ancient-rome-vs-modern-cities'],
@@ -45,7 +45,7 @@ const UNIT_STUDIES = [
 // The order of the lessons in llms.txt and on Pinterest (build.php), with older names for the groups.
 const TEACH_GROUPS = [
   ['Projects and lessons', ['design-a-city-project', 'city-builder-challenges', 'engineers-week-activities', 'build-a-roman-aqueduct', 'design-a-mars-colony-project', 'roman-engineering-lesson', 'ancient-rome-vs-modern-cities', 'medieval-market-day-lesson', 'how-local-government-works']],
-  ['Ancient Egypt explained', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt']],
+  ['Ancient Egypt explained', ['how-were-the-pyramids-built', 'daily-life-in-ancient-egypt', 'ancient-egypt-prices']],
   ['Ancient Rome explained', ['daily-life-in-ancient-rome', 'how-did-roman-aqueducts-work']],
   ['The Middle Ages explained', ['how-did-castles-work', 'daily-life-in-a-medieval-town']],
   ['Cities today', ['how-do-cities-get-clean-water', 'what-does-a-city-need', 'urban-planning-for-students', 'explore-your-town-scavenger-hunt']],
@@ -73,7 +73,8 @@ const LESSON_CARDS = [
   'discussion-questions-what-makes-a-good-city' => ['What makes a good place to live?', 'ask', 'modern/people-5', 'roman/people-5', 'modern/people-3'],
   'free-images-for-classroom' => ['Free images for the classroom', 'frames', 'egypt/pharaohs-palace', 'roman/amphitheater', 'green/blossom-tree'],
   'how-were-the-pyramids-built' => ['How were the pyramids built?', 'egypt', '*pyramid', 'stone-sledge'],
-  'daily-life-in-ancient-egypt' => ['Daily life in ancient Egypt', 'egypt', 'people-1', '*market', 'people-3'],
+  'daily-life-in-ancient-egypt' => ['Daily life in ancient Egypt', 'egypt', 'people-1', '*village-house', 'people-3'],
+  'ancient-egypt-prices' => ['What did things cost in ancient Egypt?', 'egypt', 'people-2', '*market', 'people-5'],
   'daily-life-in-ancient-rome' => ['Daily life in ancient Rome', 'roman', 'people-5', '*apartment-block', 'people-3'],
   'how-did-roman-aqueducts-work' => ['How did Roman aqueducts work?', 'picture', 'aqueduct/arches-480.webp', 480, 294],
   'roman-engineering-lesson' => ['Roman engineering: arches, roads and domes', 'roman', 'triumphal-arch', '*pantheon'],
@@ -218,7 +219,7 @@ const GUIDE_SHEETS = [
   'engineers-week-activities' => ['engineers-log', 'draw-an-aqueduct', 'water-treatment-steps', 'plan-a-city'],
   'build-a-roman-aqueduct' => ['aqueduct-model-test', 'draw-an-aqueduct', 'aqueduct-parts'], 'roman-engineering-lesson' => [...ROMAN_SHEETS, 'draw-an-aqueduct'], 'daily-life-in-ancient-rome' => [...ROMAN_SHEETS, 'roman-mosaic-template', 'mosaic-symmetry'], 'how-did-roman-aqueducts-work' => ['aqueduct-parts', 'draw-an-aqueduct', 'roman-vocabulary'],
   'ancient-rome-vs-modern-cities' => ['rome-and-today-matching', 'compare-four-cities-chart'],
-  'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'],
+  'how-were-the-pyramids-built' => EGYPT_SHEETS, 'daily-life-in-ancient-egypt' => [...EGYPT_SHEETS, 'hieroglyph-alphabet', 'egyptian-numbers'], 'ancient-egypt-prices' => ['egyptian-numbers', 'egypt-vocabulary'],
   'medieval-market-day-lesson' => MEDIEVAL_SHEETS, 'how-did-castles-work' => [...MEDIEVAL_SHEETS, 'coat-of-arms-template', 'read-a-coat-of-arms'], 'daily-life-in-a-medieval-town' => [...MEDIEVAL_SHEETS, 'personal-coat-of-arms', 'coat-of-arms-template'],
   'how-local-government-works' => MODERN_SHEETS, 'how-do-cities-get-clean-water' => ['clean-water-diagram', 'water-treatment-steps', 'water-filter-experiment'],
   'what-does-a-city-need' => ['city-needs-matching', 'city-needs-poster', 'plan-a-city'],   // shown as cards on the page itself
@@ -300,6 +301,17 @@ function surprise_buttons() {
 function surprise_band() {
   return '<div class="class-band surprise-band"><img src="/assets/shop/city-unit-surprise.webp" width="640" height="828" alt="A page of twelve cards to cut out: The river rises, The bridge is closed, Twenty new families and nine more." loading="lazy" decoding="async">'
     . '<span class="cb-text"><strong>Twelve surprise cards, free</strong><span>The river rises. The bridge is closed. A singer is coming, and thousands want to hear her. One page to print and cut apart.</span><span class="sb-go">' . surprise_buttons() . '</span></span></div>';
+}
+// The price list of The Market Without Money, free for everyone (files from atlas-products egypt-market/site.sh).
+function egypt_prices_band() {
+  $out = '';
+  foreach (['letter' => ['btn btn-sm', 'US Letter'], 'a4' => ['btn btn-sm btn-quiet', 'A4']] as $size => [$class, $paper]) {
+    $f = "/assets/free/egypt-prices-$size.pdf";
+    if (!is_file(PUB . $f)) { fwrite(STDERR, "public$f is missing (atlas-products: bash egypt-market/site.sh)\n"); exit(1); }
+    $out .= "<a class=\"$class\" href=\"$f\" download data-buy=\"free-egypt-prices-$size\">Download · $paper (" . number_format(filesize(PUB . $f) / 1048576, 1) . ' MB)</a> ';
+  }
+  return '<div class="class-band surprise-band"><img src="/assets/shop/egypt-market-prices.webp" width="640" height="828" alt="The price list: pictures of 13 goods in five rows, from bread for 1 deben to a pig for 5." loading="lazy" decoding="async">'
+    . '<span class="cb-text"><strong>A price list for your wall, free</strong><span>13 things from an Egyptian market with pictures, in deben of copper. A check mark shows the prices that stand in the old notes. The others are our guess.</span><span class="sb-go">' . rtrim($out) . '</span></span></div>';
 }
 // $page: '' on the City Builder's own page.
 function city_cards($page = '/play/city-builder/') {
