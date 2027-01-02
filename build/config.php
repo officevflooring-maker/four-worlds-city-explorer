@@ -105,12 +105,13 @@ const STORE_ALSO = [
   'esp-escape-night' => ['name' => 'Before the Water Returns: a Bible escape night', 'line' => 'A Bible escape room for a whole youth group: pages to print, a screen for the TV, and the talk.', 'price' => '$14.99', 'page' => '/youth/escape-night/'],
   // The measuring game for the TV (Dec 31, 2026, atlas-products esp-beyond-measure): a screen and three PDFs, sold the same way.
   'esp-beyond-measure' => ['name' => 'Beyond Measure: a Bible game for your TV', 'line' => 'A measuring game for a whole youth group: the screen for your TV, a leader’s guide, team boards and rulers to take home.', 'price' => '$9.99', 'page' => '/youth/beyond-measure/'],
-  // A night on 1 Corinthians 13 (Jan 1, 2027, atlas-products esp-unfair-scoreboard): a screen and three PDFs, sold the same way. And the three youth
-  // kits together, for less than one by one (the names and prices stand in every-stone-speaks build/beyond-measure.php, unfair-scoreboard.php and
-  // escape-night.php). The package of two, esp-two-nights, was never sold: an old link to it goes to the page with the three.
+  // A night on 1 Corinthians 13 (Jan 1, 2027, atlas-products esp-unfair-scoreboard): a screen and three PDFs, sold the same way. And all five youth kits
+  // together with one plan for the year (atlas-products esp-big-nights), for less than one by one (name and price: every-stone-speaks build/big-nights.php).
+  // The packages of two and of three were never sold: an old link to them goes to the page with the five.
   'esp-unfair-scoreboard' => ['name' => 'The Unfair Scoreboard: a youth night on 1 Corinthians 13', 'line' => 'Twelve short games and a scoreboard that cheats: the screen for your TV, a leader’s guide with the talk, team sheets and cards to draw.', 'price' => '$9.99', 'page' => '/youth/unfair-scoreboard/'],
-  'esp-youth-nights' => ['name' => 'Three Youth Nights: Beyond Measure, The Unfair Scoreboard, Before the Water Returns', 'line' => 'The measuring game, the night on 1 Corinthians 13 and the escape night together, each with a screen for your TV and the talk written out.', 'price' => '$22.99', 'page' => '/youth/unfair-scoreboard/#kit'],
-  'esp-two-nights' => ['name' => 'Two Youth Nights', 'line' => 'Now three youth nights together.', 'price' => '$19.99', 'page' => '/youth/unfair-scoreboard/#kit', 'paused' => true],
+  'esp-big-nights' => ['name' => 'Five Big Nights: all five youth kits with one plan for the year', 'line' => 'The Night Watch, The Unfair Scoreboard, The Night Everyone Left, Beyond Measure and Before the Water Returns, with your dates, what to do and when, and an invitation for each night.', 'price' => '$34.99', 'page' => '/youth/big-nights/#kit'],
+  'esp-youth-nights' => ['name' => 'Three Youth Nights', 'line' => 'Now five youth nights together.', 'price' => '$22.99', 'page' => '/youth/big-nights/#kit', 'paused' => true],
+  'esp-two-nights' => ['name' => 'Two Youth Nights', 'line' => 'Now five youth nights together.', 'price' => '$19.99', 'page' => '/youth/big-nights/#kit', 'paused' => true],
   // An evening for Holy Week (Jan 1, 2027, atlas-products esp-everyone-left): a screen and three PDFs, sold the same way. And the same week for two
   // groups of one church, this evening and the paper scene below, for less than one by one (names and prices: every-stone-speaks build/everyone-left.php).
   'esp-everyone-left' => ['name' => 'The Night Everyone Left: a Good Friday evening for a youth group', 'line' => 'A supper where everybody has a small lamp and is one of the people who were there: the screen for your TV, a card for each person, the reading, and a leader’s guide with the talk.', 'price' => '$9.99', 'page' => '/youth/good-friday/'],

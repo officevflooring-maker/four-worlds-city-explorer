@@ -338,19 +338,19 @@ await t('download page: the escape night kit opens its screen in the browser, an
   eq((await get(env, home + 'other.html')).status, 404, 'another name');
   eq((await get(env, `/dl/${'Q'.repeat(32)}/${name}`)).status, 404, 'without an order');
 });
-await t('download page: the three youth kits together hold three screens, each with its own buttons', async () => {
-  const slug = 'esp-youth-nights', one = CATALOG['esp-beyond-measure'], page = 'https://everystonespeaks.com/youth/beyond-measure/';
-  eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 2299, 'price of all three');
-  ok(CATALOG[slug].price < one.price + CATALOG['esp-unfair-scoreboard'].price + CATALOG['esp-escape-night'].price, 'the three cost less than one by one');
-  ok(CATALOG['esp-two-nights'].paused && CATALOG['esp-two-nights'].page.endsWith('/youth/unfair-scoreboard/#kit'), 'the old package of two only leads to the page with the three');
+await t('download page: the five youth kits together hold every screen and the plan, each with its own buttons', async () => {
+  const slug = 'esp-big-nights', one = CATALOG['esp-beyond-measure'], page = 'https://everystonespeaks.com/youth/beyond-measure/';
+  eq(one.price, 999, 'price of the game'); eq(one.page, page, 'its page'); eq(CATALOG[slug].price, 3499, 'price of all five');
+  ok(CATALOG[slug].price < ['esp-beyond-measure', 'esp-unfair-scoreboard', 'esp-everyone-left', 'esp-escape-night', 'esp-night-watch'].reduce((a, k) => a + CATALOG[k].price, 0), 'the five cost less than one by one');
+  for (const old of ['esp-two-nights', 'esp-youth-nights']) ok(CATALOG[old].paused && CATALOG[old].page.endsWith('/youth/big-nights/#kit'), old + ' only leads to the page with the five');
   const week = CATALOG['esp-easter-week'], friday = CATALOG['esp-everyone-left'];
   eq(friday.price, 999, 'price of the Good Friday evening'); eq(friday.page, 'https://everystonespeaks.com/youth/good-friday/', 'its page');
   ok(week.price === 1499 && week.price < friday.price + CATALOG['esp-easter-scene'].price, 'Easter week costs less than its two parts');
   const night = CATALOG['esp-night-watch'], lockin = CATALOG['esp-lock-in'];
   eq(night.price, 1499, 'price of The Night Watch'); eq(night.page, 'https://everystonespeaks.com/youth/night-watch/', 'its page');
   ok(lockin.price === 2299 && lockin.price < night.price + CATALOG['esp-escape-night'].price, 'a whole lock-in costs less than its two parts');
-  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['beyond-measure.html', 'unfair-scoreboard.html', 'before-the-water-returns.html'];
-  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Three Youth Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
+  const env = makeEnv({ STRIPE_WEBHOOK_SECRET: WHSEC }), names = ['five-big-nights.html', 'the-night-watch.html', 'unfair-scoreboard.html', 'the-night-everyone-left.html', 'beyond-measure.html', 'before-the-water-returns.html'];
+  env.DB.raw.prepare('INSERT INTO items (slug, title, files) VALUES (?, ?, ?)').run(slug, 'Five Big Nights', JSON.stringify(names.map((n) => ({ name: n, note: 'For the TV', screen: [n, 20] }))));
   for (const n of names) await env.FILES.put('f:' + n, '<!doctype html>' + n);
   await hook(env, paidEvent('cs_live_kkkkkkkkkkkkkkk3', slug));
   const home = `/dl/${env.DB.raw.prepare('SELECT token FROM orders').get().token}/`, html = await (await get(env, home)).text();

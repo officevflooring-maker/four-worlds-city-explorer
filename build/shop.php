@@ -685,7 +685,7 @@ page('/shop/', [
 <section class="wrap section page-head">
   <p class="tag">Shop · For grown-ups</p>
   <h1>Games, activities and classroom packs</h1>
-  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site. {$nFreeWord} free. Buy the others one at a time, or save with a pack: the Everything Bundle has all {$nBundle} in one purchase. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
+  <p class="lead">{$nProducts} things to print and play, all made from the worlds of this site. {$nFreeWord} free. Buy the others one at a time, or save with a pack: the Everything Bundle has {$nBundle} of them in one purchase. You get your files right after paying, and the rest of The Atlas of Cities stays free.</p>
   <ul class="shop-jump">{$jump}</ul>
 </section>
 {$kitFeature}

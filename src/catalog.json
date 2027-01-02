@@ -398,24 +398,35 @@
         "page": "https://everystonespeaks.com/youth/unfair-scoreboard/",
         "image": "https://everystonespeaks.com/assets/products/esp-unfair-scoreboard.jpg"
     },
+    "esp-big-nights": {
+        "name": "Five Big Nights: all five youth kits with one plan for the year",
+        "line": "The Night Watch, The Unfair Scoreboard, The Night Everyone Left, Beyond Measure and Before the Water Returns, with your dates, what to do and when, and an invitation for each night.",
+        "price": 3499,
+        "tax": "txcd_10503000",
+        "kind": "pdf",
+        "site": "esp",
+        "page": "https://everystonespeaks.com/youth/big-nights/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-big-nights.jpg"
+    },
     "esp-youth-nights": {
-        "name": "Three Youth Nights: Beyond Measure, The Unfair Scoreboard, Before the Water Returns",
-        "line": "The measuring game, the night on 1 Corinthians 13 and the escape night together, each with a screen for your TV and the talk written out.",
+        "name": "Three Youth Nights",
+        "line": "Now five youth nights together.",
         "price": 2299,
         "tax": "txcd_10503000",
         "kind": "pdf",
         "site": "esp",
-        "page": "https://everystonespeaks.com/youth/unfair-scoreboard/#kit",
-        "image": "https://everystonespeaks.com/assets/products/esp-youth-nights.jpg"
+        "page": "https://everystonespeaks.com/youth/big-nights/#kit",
+        "image": "https://everystonespeaks.com/assets/products/esp-youth-nights.jpg",
+        "paused": true
     },
     "esp-two-nights": {
         "name": "Two Youth Nights",
-        "line": "Now three youth nights together.",
+        "line": "Now five youth nights together.",
         "price": 1999,
         "tax": "txcd_10503000",
         "kind": "pdf",
         "site": "esp",
-        "page": "https://everystonespeaks.com/youth/unfair-scoreboard/#kit",
+        "page": "https://everystonespeaks.com/youth/big-nights/#kit",
         "image": "https://everystonespeaks.com/assets/products/esp-two-nights.jpg",
         "paused": true
     },
