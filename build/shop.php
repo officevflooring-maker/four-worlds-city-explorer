@@ -16,6 +16,7 @@ $SHOP_INFO = [
   'treasure-hunt' => ['Seven Worlds Treasure Hunt', '/treasure-hunt/', 'Made from your own hiding places', 'A treasure hunt for a birthday. Type where the envelopes will hide, and the kit writes the clues: picture signs, codes, a castle and a map.', '/assets/shop/treasure-hunt-fan.webp', 1100, 697],
   // mystery cases in the buyer's own city (build/citydetective.php), and the pack with both of the family's kits
   'city-detective' => ['City Detective', '/city-detective/', 'Made from your own city', 'Mystery cases set in the city your child built, with your family\'s names on the cards. Three levels.', '/assets/shop/city-detective-fan.webp', 1100, 697],
+  'city-mail' => ['City Mail', '/city-mail/', 'Made from your own city', 'Six letters to your child from the people who live in the city they built. Each one answers what your child wrote.', '/assets/shop/city-mail-fan.webp', 1100, 697],
   'family-city' => ['Family City Pack', '/family-city/', 'Two kits for your own city', 'The City Founder\'s Kit and City Detective in one payment: print your city, then solve mysteries in it.', '/assets/shop/family-city-fan.webp', 1100, 697],
   // ten lessons with everything to print for them: the Classroom Set, the kit below and a plan of its own (build/cityunit.php)
   'city-unit' => ['The City Unit', '/city-unit/', 'Ten lessons for your class', 'Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.', '/assets/shop/city-unit-fan.webp', 1100, 697],
@@ -59,7 +60,7 @@ const SHOP_PACKS = [
 ];
 // The kits, which print the buyer's own cities ('kit' in config.php), the unit and the pack that have them in it, and the trading game: what one payment covers.
 // Not counted with the printables.
-const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'treasure-hunt' => 'As many hunts as you like', 'city-detective' => 'Every city your family builds', 'family-city' => 'Every city your family builds', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach', 'ten-years' => 'Every class you teach', 'city-course' => 'Every class you teach', 'egypt-market' => 'Every class you teach'];
+const SHOP_KITS = ['founders-kit' => 'Every city your family builds', 'treasure-hunt' => 'As many hunts as you like', 'city-detective' => 'Every city your family builds', 'family-city' => 'Every city your family builds', 'city-mail' => 'Every child in your family', 'class-atlas' => 'Every class you teach', 'city-unit' => 'Every class you teach', 'ten-years' => 'Every class you teach', 'city-course' => 'Every class you teach', 'egypt-market' => 'Every class you teach'];
 // The free sampler (/free/, made by atlas-products packs.sh): one page from each of these, and what that page is.
 const SHOP_SAMPLER = [
   'posters' => 'The Seven Worlds poster', 'calendar' => 'the January 2027 page', 'activity' => 'a maze', 'city-builders' => 'nine building cards',
@@ -79,8 +80,9 @@ const SHOP_MORE = [
   'classroom-set' => ['city-unit', 'egypt-market', 'class-atlas', 'storybook'],
   'holiday-pack' => ['playset', 'activity', 'posters', 'game-night'],
   'founders-kit' => ['treasure-hunt', 'playset', 'planners', 'city-builders'],
-  'city-detective' => ['treasure-hunt', 'game-night', 'playset', 'activity'],
-  'family-city' => ['treasure-hunt', 'playset', 'game-night', 'storybook'],
+  'city-detective' => ['city-mail', 'treasure-hunt', 'game-night', 'playset'],
+  'city-mail' => ['family-city', 'treasure-hunt', 'storybook', 'activity'],
+  'family-city' => ['city-mail', 'treasure-hunt', 'playset', 'storybook'],
   'treasure-hunt' => ['city-detective', 'game-night', 'founders-kit', 'playset'],
   'class-atlas' => ['ten-years', 'city-unit', 'classroom-set', 'founders-kit'],
   'city-unit' => ['egypt-market', 'class-atlas', 'classroom-set', 'storybook'],
@@ -661,7 +663,7 @@ require __DIR__ . '/packs.php';      // the two packs and the free sampler
 /* ---------- the shop page: products on shelves by who they are for ---------- */
 // [heading, line, products]; a product not on a shelf is left off the shop page, so add new ones here
 $SHOP_SHELVES = [
-  ['Made just for you', 'You type the names and the places, and the pages come out different for every family.', ['city-detective', 'family-city', 'treasure-hunt']],
+  ['Made just for you', 'You type the names and the places, and the pages come out different for every family.', ['city-mail', 'city-detective', 'family-city', 'treasure-hunt']],
   ['Packs', 'Several printables in one purchase, for less than buying each one.', ['bundle', 'game-night', 'classroom-set', 'holiday-pack']],
   ['Games to print', 'Board, card and party games for families and classrooms. Print them tonight, play them tomorrow.', ['journey', 'city-builders', 'trivia', 'bingo', 'planners']],
   ['For young builders', 'For ages 3 to 10: build a city on the table, match pictures, read a story or puzzle through seven worlds.', ['playset', 'activity', 'storybook', 'memory']],

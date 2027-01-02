@@ -222,7 +222,7 @@ ${testNote}${hello}${main}
 <p class="tips"><a href="${site.home}">${esc(site.home.replace(/^https:\/\/|\/$/g, ''))}</a>: ${site.line}</p>
 </main></body></html>`);
 }
-// The five kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php, detectivepages.php, tenyears.php) with the
+// The six kits have no files. Their buyer's page is the site's own page (build/founderskit.php, classatlas.php, treasurehunt.php, detectivepages.php, citymail.php, tenyears.php) with the
 // buyer's script in it, which makes the PDFs in the buyer's browser. The scripts are in the FILES store and not in this repo.
 const KITS = {
   'founders-kit': { page: '/founders-kit/maker/', script: 'f:founders-kit-maker.js', covers: 'every city your family builds' },
@@ -230,6 +230,7 @@ const KITS = {
   'ten-years': { page: '/ten-years-later/maker/', script: 'f:ten-years-maker.js', covers: 'every class you teach' },
   'treasure-hunt': { page: '/treasure-hunt/maker/', script: 'f:treasure-hunt-maker.js', covers: 'as many hunts as you like' },
   'city-detective': { page: '/city-detective/maker/', script: 'f:city-detective-maker.js', covers: 'as many cases as you like' },
+  'city-mail': { page: '/city-mail/maker/', script: 'f:city-mail-maker.js', covers: 'every child in your family' },
 };
 const KIT_CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 // home: the page's own address after /dl/, "TOKEN" or, in a package, "TOKEN/class-atlas"

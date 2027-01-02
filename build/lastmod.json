@@ -1,6 +1,6 @@
 {
     "/": [
-        "b7e2eb1ef65103a757bdbadcd4e8c41f",
+        "26758a22da5361ef5370d7fed5e892e3",
         "2027-01-02"
     ],
     "/404.html": [
@@ -40,12 +40,20 @@
         "2027-01-02"
     ],
     "/city-detective/": [
-        "c8d307eec758078443160879ea85c25c",
-        "2027-01-01"
+        "417481b617fdbc52d41fc58cf9a732ff",
+        "2027-01-02"
     ],
     "/city-detective/maker/": [
         "99c43fc74f34fd99c7a10cae901e8813",
         "2027-01-01"
+    ],
+    "/city-mail/": [
+        "180f4eda8ae7c790c2b22f27ce0a7ac8",
+        "2027-01-02"
+    ],
+    "/city-mail/maker/": [
+        "ddfa7b2dea204045f364b6db3107db0e",
+        "2027-01-02"
     ],
     "/city-unit/": [
         "39fb0181f863b981b24244014f1fee59",
@@ -84,8 +92,8 @@
         "2027-01-02"
     ],
     "/family-city/": [
-        "3dab367cb5a1bfca39425f48caf513ac",
-        "2027-01-01"
+        "e2a3eabbb5bc5e475d63095672eab8ba",
+        "2027-01-02"
     ],
     "/founders-kit/": [
         "bfccbbcec8374ac62a23765fa483c9f2",
@@ -132,88 +140,92 @@
         "2027-01-02"
     ],
     "/play/": [
-        "f5235074abdb636e3a5e70d7e4857f86",
-        "2027-01-01"
+        "077b03082775acde14ab2744b007b0b7",
+        "2027-01-02"
     ],
     "/play/aqueduct/": [
-        "5213a8c2bd7a9bc7b4083e4d3898c0da",
-        "2027-01-01"
+        "841c9896140faa9a537cf11b48f8e28a",
+        "2027-01-02"
     ],
     "/play/card-memory/": [
-        "4229972dbd12a3d1ef8380195dbf1ff0",
-        "2027-01-01"
+        "07bbe4595743375bd4c2e94aae9e8980",
+        "2027-01-02"
     ],
     "/play/chariot-race/": [
-        "bc0819fa2ecf96fa704496eaea0db531",
-        "2027-01-01"
+        "7133e837312342a56a9111067faa2bd6",
+        "2027-01-02"
     ],
     "/play/city-builder/": [
-        "5ab4f4b93364fb67dd00f044d228eac6",
+        "fc873d16d914ee4b9a89f128e9b0bf6c",
         "2027-01-02"
     ],
     "/play/city-detective/": [
-        "0e270c10b2df062773c8902ecd027500",
-        "2027-01-01"
+        "e14ab53a63c8f14a613280e8779c3b15",
+        "2027-01-02"
+    ],
+    "/play/city-mail/": [
+        "48712a5289e4cce4196c14a24365c4a0",
+        "2027-01-02"
     ],
     "/play/clean-water/": [
-        "d29b043c8053057076256a91c2ded6e0",
-        "2027-01-01"
+        "e8f64ba986816607abfb47b2c53b4c55",
+        "2027-01-02"
     ],
     "/play/coat-of-arms/": [
         "5d581db2969bb07554eec26480cce302",
         "2026-12-23"
     ],
     "/play/hero-cards/": [
-        "27bb3d0f79ca873fc5fc70f0b2b32c4b",
-        "2027-01-01"
+        "efaf47ab0f9b5dd9bd2703572daad3af",
+        "2027-01-02"
     ],
     "/play/hieroglyphs/": [
         "a295d7ea1e1457820de8be2a5dbd40cd",
         "2026-12-22"
     ],
     "/play/map-hunt/": [
-        "c3c7ac9ec01f9c266c78792b1d68cc79",
-        "2027-01-01"
+        "6174786fc4862a7f24dc35a0f249fde6",
+        "2027-01-02"
     ],
     "/play/memory/": [
-        "3f1827b671b28defdc4ab4abecfed4dd",
-        "2027-01-01"
+        "cd534f5b6ee17a07e04b300888032747",
+        "2027-01-02"
     ],
     "/play/mosaic/": [
         "56dab75b6dfba608e4c62f5c46df4657",
         "2026-12-23"
     ],
     "/play/odd-one-out/": [
-        "d9cd317242ce8c28f76bcf49d0483943",
-        "2027-01-01"
+        "9af573a13f188062d97116f1448d6736",
+        "2027-01-02"
     ],
     "/play/passport/": [
-        "498f7d4b8fdea5bbc56d8c9e1855c0dd",
-        "2027-01-01"
+        "910b2950bd36ec68f7564c98afff6a76",
+        "2027-01-02"
     ],
     "/play/puzzle/": [
-        "146d651fd358dde0062a848cad4a159a",
-        "2027-01-01"
+        "0a57a53938dfd668db78086d81a729ec",
+        "2027-01-02"
     ],
     "/play/quiz/": [
-        "ec7ca52ff39bb4cd6010f9e801c553b0",
-        "2027-01-01"
+        "73a740e5eadb0ebcdf7dd431dc32d963",
+        "2027-01-02"
     ],
     "/play/shadows/": [
-        "5bed899d6c78d3cdc4cf89acd59ffa60",
-        "2027-01-01"
+        "eb86b150a3f509caea30f9a9bf163101",
+        "2027-01-02"
     ],
     "/play/word-search/": [
-        "6ef5a101dc39142c44dbfea9dabb4cb4",
-        "2027-01-01"
+        "28bf85569f1fd1e7d6c4af0985f30544",
+        "2027-01-02"
     ],
     "/play/world-sort/": [
-        "3cfba40ee8f6ffba7c7a420c5b334727",
-        "2027-01-01"
+        "d057173d140e1b1c100f90640eb851da",
+        "2027-01-02"
     ],
     "/play/zoom/": [
-        "c48d0092d204817fe633a8765eb65c1a",
-        "2027-01-01"
+        "6815c34a272e234dabeeadc72b8a8a16",
+        "2027-01-02"
     ],
     "/playset/": [
         "189787d04a39f907cbde2da87ec0b832",
@@ -224,11 +236,11 @@
         "2027-01-02"
     ],
     "/search/": [
-        "81e21f0e6575e9e4f1c13b9f03b659ae",
+        "f47dc58a2fd54748a16494cd1742d0ed",
         "2027-01-02"
     ],
     "/shop/": [
-        "9dd95d796c33135cb675c7129e6a14ac",
+        "15b731e773c2e06fec4b57b37e7a7562",
         "2027-01-02"
     ],
     "/stories/": [
@@ -276,7 +288,7 @@
         "2026-12-25"
     ],
     "/teachers/": [
-        "60d5b2a6f63881a45b2e32c6240d408c",
+        "712d4735d51ae8e784e769e2d97e9e8a",
         "2027-01-02"
     ],
     "/teachers/ancient-egypt-prices/": [
@@ -348,7 +360,7 @@
         "2026-12-31"
     ],
     "/teachers/homeschool/": [
-        "87bb92856109a7571d9bfb68905da84c",
+        "4318b244e6209f157265d1e06c0ade99",
         "2027-01-02"
     ],
     "/teachers/homeschool/ancient-egypt-unit-study/": [

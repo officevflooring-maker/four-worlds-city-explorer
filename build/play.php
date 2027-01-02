@@ -116,6 +116,7 @@ foreach ([
   ['What is under a Roman mosaic?', '/play/mosaic/#layers', 'Activity', 'Stones, lime, crushed tile, mortar, tiles: the layers of a floor, with a quiz.', 'how were roman mosaics made layers floor tesserae mortar statumen rudus nucleus quiz'],
   ['Build an aqueduct', '/play/aqueduct/', 'Activity', 'Bring water from the spring to a Roman city: draw the channel, build arches, dig tunnels.', 'roman aqueduct aqueducts game build engineer water channel arches bridge tunnel slope gravity pont du gard rome stem online construct'],
   ['Clean the water', '/play/clean-water/', 'Activity', 'Turn river, lake, well and sea water into clean tap water: pick the machines and put them in the right order.', 'clean water treatment plant game drinking water purification filter filtration sand screen coagulation flocculation sedimentation settling disinfection chlorine reverse osmosis desalination germs turbidity river lake well sea salt stem science'],
+  ['City Mail', '/play/city-mail/', 'Activity', 'Somebody lives in the city you built, and has written you a letter.', 'mail letter write answer envelope pen pal neighbor city builder post stamp postcard read'],
   ['City Detective', '/play/city-detective/', 'Activity', 'Something is missing in the city you built. Follow the map and the clues, and find the basket.', 'detective mystery game map coordinates grid letters numbers clues logic puzzle case city builder directions north south who has it'],
   ['City quiz', '/play/quiz/', 'Activity', 'Ten picture questions about the seven worlds.', 'quiz test game questions'],
   ['World sort', '/play/world-sort/', 'Activity', 'A race against the clock: send each picture home to its world.', 'sort sorting speed race timer game worlds'],
@@ -141,6 +142,7 @@ foreach ([
   ['City Founder\'s Kit', '/founders-kit/', 'Shop', 'Print the city you built: a newspaper, play money, a map and a paper model.', 'founders kit print my city builder newspaper money map paper model poster charter postcard gift buy'],
   ['Seven Worlds Treasure Hunt', '/treasure-hunt/', 'Shop', 'A printable treasure hunt with clues made from your own hiding places.', 'treasure hunt birthday party printable clues scavenger hunt kids codes hieroglyphs cipher maze map mirror hiding places envelopes invitation church buy'],
   ['City Detective: cases to print', '/city-detective/', 'Shop', 'Mystery cases in the city your family built, with your own names on the cards.', 'city detective printable mystery game kids family logic puzzle map clue cards whodunit print buy'],
+  ['City Mail: six letters to print', '/city-mail/', 'Shop', 'Letters to your child from the people who live in the city they built.', 'city mail letters kids printable pen pal envelope grandparents gift writing reading print buy'],
   ['Family City Pack', '/family-city/', 'Shop', 'The City Founder\'s Kit and City Detective in one payment.', 'family city pack bundle founders kit city detective print buy'],
   ['The Market Without Money', '/egypt-market/', 'Shop', 'An ancient Egypt trading game for a class: no coins, 32 houses and an ox for 120 deben.', 'market without money ancient egypt barter trading game simulation classroom economics deben no coins swap trade lesson teachers homeschool co-op buy'],
   ['The City Unit', '/city-unit/', 'Shop', 'Ten lessons on how cities work, with everything to print and an atlas of the cities your students build.', 'city unit ten lessons plan teachers communities social studies grades 3 to 8 project open house city night bundle classroom set atlas buy'],
@@ -232,7 +234,7 @@ const PLAY_GROUPS = [
   'Cards and stamps' => ['/play/hero-cards/', '/play/card-memory/', '/play/memory/', '/play/passport/'],
 ];
 function play_games() {
-  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/city-detective/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
+  return array_values(array_diff(array_merge(['/play/city-builder/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/city-detective/', '/play/city-mail/', '/play/chariot-race/'], ...array_values(PLAY_GROUPS)), ['/play/passport/']));
 }
 $gameCount = count(play_games());   // also on the home page
 
@@ -276,6 +278,7 @@ function play_cards($only, $short = false) {
     '/play/aqueduct/' => ['Build an aqueduct', 'Bring the water down through hills and over valleys.', '8 lands', '<span class="pa pa-aqueduct" aria-hidden="true">' . aqueduct_img('card', '', '(min-width: 900px) 280px, 46vw') . '</span>'],
     '/play/clean-water/' => ['Clean the water', 'Put the machines in the right order and watch the mud disappear.', '6 waters', '<span class="pa pa-aqueduct" aria-hidden="true">' . water_img('card', '', '(min-width: 900px) 280px, 46vw') . '</span>'],
     '/play/city-detective/' => ['City Detective', 'Something is missing in your city. Who has it?', '4 helpers', '<span class="pa pa-aqueduct" aria-hidden="true"><img src="/assets/city-detective/card.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></span>'],
+    '/play/city-mail/' => ['City Mail', 'Somebody in the city you built has written to you.', '1 letter', '<span class="pa pa-aqueduct" aria-hidden="true">' . mail_picture('card-play', '') . '</span>'],
     '/play/shadows/' => ['Shadow match', 'Find the building, person or vehicle that fits the shadow.', '10 shadows', '<span class="pa pa-shadow" aria-hidden="true"><span class="pa-sil">' . thumb_img(thumb('green', 'deer-statue')) . '</span><span class="pa-col">' . thumb_img(thumb('green', 'deer-statue')) . '</span></span>'],
     '/play/zoom/' => ['Zoom detective', 'A close-up slowly zooms out. Name it early to score more.', '10 pictures', '<span class="pa pa-zoom" aria-hidden="true"><span class="pa-zf">' . thumb_img(thumb('medieval', 'windmill')) . '</span></span>'],
     '/play/odd-one-out/' => ['Odd one out', 'Four pictures, and one does not belong. Can you spot it?', '10 puzzles', '<span class="pa pa-odd" aria-hidden="true"><span class="pa-oddgrid">' . $odd . '</span></span>'],
@@ -312,6 +315,17 @@ $armsArt = arms_trio(false);
 $mosaicArt = mosaic_trio(false);
 $raceBand = race_band('Race a chariot', 'Drive for Red, White, Blue or Green. 1 to 4 players.', false);
 $aqueductBand = aqueduct_band('Build an aqueduct', 'Bring the water to the city, over valleys and through hills.', false);
+function mail_picture($id, $alt, $more = 'loading="lazy"') {
+  $f = "/assets/city-mail/$id.webp";
+  if (!is_file(PUB . $f)) { fwrite(STDERR, "citymail.php: public$f is missing (uv run -q --with pillow python tools/make-mail-pictures.py)\n"); return ''; }
+  [$w, $h] = getimagesize(PUB . $f);
+  return '<img src="' . $f . '" width="' . $w . '" height="' . $h . '" alt="' . h($alt) . "\" $more decoding=\"async\">";
+}
+// The way to the free letter of City Mail (citymail.php), right under City Builder and on the Play page.
+function mail_band($title, $line, $from) {
+  return '<a class="race-band aqueduct-band mail-band" href="/play/city-mail/" data-buy="free-' . $from . '-mail">' . mail_picture('band', '') . '<span class="race-band-text"><b>' . h($title) . '</b><span>' . h($line) . '</span><span class="btn">Open the mailbox</span></span></a>';
+}
+$mailBand = mail_band('You\'ve got mail', 'Somebody lives in the city you built, and has written you a letter.', 'hub');
 $caseBand = case_band('City Detective', 'Something is missing in your city. Four helpers carried a basket. Which one has it?', 'hub');
 $waterBand = water_band('Clean the water', 'The river is brown, and the town is thirsty. Which machine comes first?');
 // More to explore: stories, comparing, tours and printables.
@@ -356,6 +370,7 @@ page('/play/', [
   {$aqueductBand}
   {$raceBand}
   </div>
+  {$mailBand}
   {$caseBand}
   {$waterBand}
   {$playGroups}
@@ -469,7 +484,7 @@ $cbFaq = [
 $classBand = class_band();
 $atlasRow = shop_years_row('builder') . shop_atlas_row('builder');
 $cbShop = shop_builder_row();
-$cbCase = '<div class="wrap race-band-wrap cb-case">' . case_band('A mystery in your city', 'Something is missing, and one of four helpers has it without knowing. Can you find it?', 'builder') . '</div>';
+$cbCase = '<div class="wrap race-band-wrap cb-case">' . mail_band('You\'ve got mail', 'Somebody has moved into your city. They have written you a letter.', 'builder') . case_band('A mystery in your city', 'Something is missing, and one of four helpers has it without knowing. Can you find it?', 'builder') . '</div>';
 $cbFaqH = '';
 foreach ($cbFaq as [$q, $a]) $cbFaqH .= '<div class="faq-item"><h3>' . h($q) . '</h3><p>' . h($a) . '</p></div>';
 $cbFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $cbFaq)];

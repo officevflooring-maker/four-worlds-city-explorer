@@ -72,6 +72,16 @@
         "page": "https://atlasofcities.org/family-city/",
         "image": "https://atlasofcities.org/assets/og/family-city.jpg"
     },
+    "city-mail": {
+        "name": "City Mail",
+        "line": "Six letters to your child from the people who live in the city they built. Each one answers what your child wrote.",
+        "price": 999,
+        "tax": "txcd_10503000",
+        "kind": "kit",
+        "site": "atlas",
+        "page": "https://atlasofcities.org/city-mail/",
+        "image": "https://atlasofcities.org/assets/og/city-mail.jpg"
+    },
     "city-unit": {
         "name": "The City Unit",
         "line": "Ten lessons with everything to print, and the kit that makes an atlas of the cities your students build.",

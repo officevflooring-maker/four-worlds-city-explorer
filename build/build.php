@@ -358,6 +358,7 @@ require __DIR__ . '/classmap.php';      // every student's city on one map: afte
 require __DIR__ . '/founderskit.php';   // the City Founder's Kit: after the class map, whose list of pieces it uses
 require __DIR__ . '/classatlas.php';    // the Class Atlas Kit: after both, whose pieces and pens it uses
 require __DIR__ . '/detectivepages.php'; // and its pages, after the kit, whose cities and pens it uses
+require __DIR__ . '/citymail.php';      // City Mail: letters from the people in a visitor's city, after the kit, too
 require __DIR__ . '/treasurehunt.php';   // the treasure hunt: after the hieroglyphs, whose signs it uses, and the kit
 require __DIR__ . '/egyptmarket.php';   // The Market Without Money
 require __DIR__ . '/cityunit.php';      // The City Unit, which has that kit in it
@@ -711,7 +712,7 @@ $urls['/play/passport/'] = '0.5';
 $urls['/play/map-hunt/'] = '0.8';
 $urls['/play/memory/'] = '0.8';
 $urls['/play/word-search/'] = '0.8';
-foreach (['/play/hieroglyphs/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/city-detective/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
+foreach (['/play/hieroglyphs/', '/play/coat-of-arms/', '/play/mosaic/', '/play/aqueduct/', '/play/clean-water/', '/play/city-detective/', '/play/city-mail/', '/play/chariot-race/', '/play/world-sort/', '/play/shadows/', '/play/zoom/', '/play/odd-one-out/', '/play/puzzle/', '/play/card-memory/', '/play/hero-cards/'] as $u) $urls[$u] = '0.8';
 $urls['/teachers/worksheets/'] = '0.9';
 foreach ($SHEETS as [$slug]) $urls["/teachers/worksheets/$slug/"] = '0.8';
 $urls['/teachers/glossary/'] = '0.8';
@@ -728,6 +729,7 @@ $urls['/class-atlas/'] = '0.6';
 $urls['/treasure-hunt/'] = '0.6';
 $urls['/city-detective/'] = '0.6';
 $urls['/family-city/'] = '0.5';
+$urls['/city-mail/'] = '0.6';
 $urls['/city-unit/'] = '0.6';
 $urls['/ten-years-later/'] = '0.6';
 $urls['/city-course/'] = '0.5';
@@ -790,6 +792,7 @@ $llm .= "\n## Printables to buy\n\n- [Shop](" . url('/shop/') . "): games, activ
 if (shop_open('founders-kit')) $llm .= '- [' . $SHOP_INFO['founders-kit'][0] . '](' . url($SHOP_INFO['founders-kit'][1]) . '): ' . $SHOP_INFO['founders-kit'][3] . ' ' . SHOP['founders-kit']['price'] . ", one payment for every city a family builds.\n";
 if (shop_open('treasure-hunt')) $llm .= '- [' . $SHOP_INFO['treasure-hunt'][0] . '](' . url($SHOP_INFO['treasure-hunt'][1]) . '): ' . $SHOP_INFO['treasure-hunt'][3] . ' ' . SHOP['treasure-hunt']['price'] . ", one payment for every hunt a family makes.\n";
 if (shop_open('city-detective')) $llm .= '- [' . $SHOP_INFO['city-detective'][0] . '](' . url($SHOP_INFO['city-detective'][1]) . '): ' . $SHOP_INFO['city-detective'][3] . ' ' . SHOP['city-detective']['price'] . ", one payment for every city a family builds. The first case of every city is free on the screen: " . url('/play/city-detective/') . "\n";
+if (shop_open('city-mail')) $llm .= '- [' . $SHOP_INFO['city-mail'][0] . '](' . url($SHOP_INFO['city-mail'][1]) . '): ' . $SHOP_INFO['city-mail'][3] . ' ' . SHOP['city-mail']['price'] . ", one payment for every child in a family. The first letter is free: " . url('/play/city-mail/') . "\n";
 if (shop_open('city-unit')) $llm .= '- [' . $SHOP_INFO['city-unit'][0] . '](' . url($SHOP_INFO['city-unit'][1]) . '): ' . $SHOP_INFO['city-unit'][3] . ' ' . SHOP['city-unit']['price'] . ", one payment for every class a teacher has.\n";
 if (shop_open('ten-years')) $llm .= '- [' . $SHOP_INFO['ten-years'][0] . '](' . url($SHOP_INFO['ten-years'][1]) . '): ' . $SHOP_INFO['ten-years'][3] . ' ' . SHOP['ten-years']['price'] . ", one payment for every class a teacher has. One of the ten years is free on its page.\n";
 if (shop_open('egypt-market')) $llm .= '- [' . $SHOP_INFO['egypt-market'][0] . '](' . url($SHOP_INFO['egypt-market'][1]) . '): ' . $SHOP_INFO['egypt-market'][3] . ' ' . SHOP['egypt-market']['price'] . ", one payment for every class a teacher has.\n";

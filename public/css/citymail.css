@@ -1,0 +1,99 @@
+/* City Mail (build/citymail.php): the free letter at /play/city-mail/, the product page and the buyer's page. The chips, the parts
+   and the viewer are kit.css, the fields of the first step are detective.css. */
+@font-face { font-family: "Mail script"; src: url("/assets/founders-kit/fonts/yellowtail.ttf"); font-display: swap; }
+
+/* ---------- The free letter ---------- */
+.lt { padding-block: 1.4rem 2rem; }
+.lt [hidden] { display: none; }
+.lt-first { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.4rem 2.4rem; align-items: center; }
+.lt-first > * { min-width: 0; }
+.lt-first h1 { margin: 0 0 .4rem; }
+.lt-first h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.lt-first .lead { margin: 0 0 1rem; }
+.lt-pic { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .lt-first { grid-template-columns: 1fr; gap: .6rem; } .lt-pic { order: -1; max-height: 34vh; object-fit: contain; } }
+.lt-start.is-busy { opacity: .6; }
+.lt-desk { margin-top: 1.6rem; padding: clamp(1rem, 3vw, 2.4rem) clamp(.7rem, 3vw, 2rem); border-radius: 22px; background: linear-gradient(180deg, #e9d9b8, #dcc79c); scroll-margin-top: 5rem; }
+.lt-desk:focus, .lt-paper:focus { outline: none; }
+.lt-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; justify-items: center; }
+.lt-stage > * { opacity: 0; transform: translateY(1.2rem); transition: opacity .5s, transform .5s; }
+.lt-stage > .is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lt-stage > * { transition: none; } }
+.lt-envelope { appearance: none; display: grid; justify-items: center; gap: 1.1rem; width: min(560px, 100%); padding: 0; border: 0; background: none; cursor: pointer; }
+.lt-envelope canvas { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 14px 34px rgb(60 40 8 / .4); transition: transform .25s; }
+.lt-envelope:hover canvas { transform: rotate(-1deg) scale(1.01); }
+.lt-envelope:focus-visible { outline: 4px solid var(--brand); outline-offset: 6px; border-radius: 8px; }
+.lt-paper { box-sizing: border-box; width: min(720px, 100%); padding: clamp(1rem, 4vw, 2.4rem); padding-top: 1rem; background: #fff; border-radius: 4px; box-shadow: 0 14px 34px rgb(60 40 8 / .35); font: 500 1.16rem/1.62 "Kit lora", Lora, var(--serif); color: #1d2433; scroll-margin-top: 5rem; display: flow-root; }
+.lt-paper p { margin: 0 0 .9rem; }
+.lt-strip { display: block; width: 100%; height: auto; margin-bottom: .9rem; }
+.lt-photo { float: right; width: min(46%, 260px); height: auto; margin: -.4rem -.6rem .4rem .8rem; }
+.lt-paper .lt-place { margin: .3rem 0 0; font-style: italic; font-size: 1rem; color: #555b66; }
+.lt-dear { margin: .2rem 0 .7rem; font: 400 2.3rem/1.2 "Mail script", cursive; color: var(--ink); }
+.lt-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 1.2rem; clear: both; }
+.lt-end > div { flex: 1 1 auto; }
+.lt-who { flex: 0 0 auto; width: clamp(110px, 30%, 190px); height: auto; }
+.lt-paper .lt-sign { margin: 0; font: 400 2.5rem/1.15 "Mail script", cursive; color: var(--ink); }
+.lt-paper .lt-job { font-style: italic; font-size: 1rem; color: #555b66; }
+@media (max-width: 480px) { .lt-photo { width: 54%; } .lt-paper { font-size: 1.1rem; } .lt-dear { font-size: 2rem; } }
+.lt-card { box-sizing: border-box; width: min(720px, 100%); display: grid; gap: 1rem; padding: clamp(1rem, 4vw, 2rem); background: #fffdf5; border: 2px dashed #8d93a1; border-radius: 10px; }
+.lt-card h2 { margin: 0; }
+.lt-card .btn { justify-self: start; }
+.lt-line { display: grid; gap: .35rem; font-weight: 700; }
+.lt-line input { box-sizing: border-box; width: 100%; min-height: 2.9rem; padding: .5rem .8rem; border: 2px solid #8d93a1; border-radius: 12px; background: #fff; color: var(--ink); font: 500 1.05rem/1.3 var(--sans); }
+.lt-line input:focus { border-color: var(--brand); outline: 3px solid rgb(35 57 107 / .22); }
+.lt-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.lt-pick legend { padding: 0; margin-bottom: .4rem; font-weight: 700; }
+.lt-pick label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .3rem 1rem; border: 2px solid #8d93a1; border-radius: 12px; background: #fff; font-weight: 600; cursor: pointer; }
+.lt-pick label:has(:checked) { border-color: var(--brand); background: #eef3fb; }
+.lt-pick input { width: 1.2rem; height: 1.2rem; accent-color: var(--brand); flex: none; }
+.lt-after { width: min(720px, 100%); margin: 1.4rem auto 0; text-align: center; }
+.lt-after p { margin: 0 0 .8rem; font-weight: 600; color: #2b2413; }
+.lt-go { display: flex; flex-wrap: wrap; gap: .7rem 1rem; justify-content: center; align-items: center; }
+
+/* three pages alone on the paper */
+.lt-print { display: none; }
+@page mail { margin: 0; }
+@media print {
+  body.is-lt-print { background: #fff; }
+  body.is-lt-print > *:not(.lt-print) { display: none !important; }
+  body.is-lt-print > .lt-print { display: block; page: mail; }
+  .lt-print canvas { display: block; width: 100%; height: 99vh; object-fit: contain; break-after: page; }
+  .lt-print canvas:last-child { break-after: auto; }
+}
+
+/* ---------- The product page ---------- */
+.lt-three > li { flex-basis: calc((100% - 2.4rem) / 3); max-width: 350px; }
+.lt-three .kit-page { aspect-ratio: 5 / 6; padding: 6%; }
+@media (max-width: 640px) { .lt-three > li { flex-basis: 100%; } }
+.lt-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 1.1rem; }
+.lt-list li { margin: 0; display: flex; gap: .9rem; padding: 1.1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.lt-n { flex: none; display: grid; place-items: center; width: 2.5rem; height: 3rem; border: 3px dotted #b3261e; border-radius: 4px; background: #fff; color: #b3261e; font: 700 1.35rem/1 var(--serif); }
+.lt-list h3 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.lt-list p { margin: 0; line-height: 1.45; }
+.lt-list .lt-with { margin-top: .45rem; font-size: .98rem; color: #3d4757; }
+.lt-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+.lt-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 20px rgb(50 36 10 / .18); }
+@media (max-width: 640px) { .lt-shots { gap: .6rem; } }
+
+/* ---------- The buyer's page ---------- */
+.lt-kids { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.lt-kids [aria-pressed="true"] { background: var(--brand); color: #fff; }
+.lt-six { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
+.lt-six li { margin: 0; }
+.lt-no { display: grid; justify-items: center; align-content: start; gap: .15rem; width: 100%; height: 100%; min-height: 6.6rem; padding: .6rem .4rem; border: 2px solid #8d93a1; border-radius: 14px; background: #fff; color: var(--ink); cursor: pointer; font: 600 .98rem/1.25 var(--sans); text-align: center; }
+.lt-no b { font: 700 1.5rem/1.1 var(--serif); color: #b3261e; }
+.lt-no small { font-weight: 600; font-size: .9rem; color: #1f7a4d; }
+.lt-no:hover { border-color: var(--brand); }
+.lt-no[aria-pressed="true"] { border-color: var(--brand); background: #eef3fb; box-shadow: 0 0 0 1px var(--brand); }
+@media (max-width: 800px) { .lt-six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lt-hint { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 12px; background: #fff3cd; border: 1px solid #e6cf7a; font-weight: 600; }
+.lt-ask-box { margin: 0 0 1.4rem; padding: 1.1rem 1.2rem 1.3rem; border: 2px dashed #8d93a1; border-radius: 12px; background: #fffdf5; }
+.lt-ask-box[hidden], .lt-hint[hidden] { display: none; }
+.lt-ask-box h2, .lt-ps h2 { margin: 0 0 .8rem; font-size: 1.3rem; }
+.lt-ps h2 small { font: 500 1rem/1.2 var(--sans); color: var(--muted); }
+.lt-ask { display: grid; gap: 1rem; }
+.lt-ps { margin: 0 0 1.6rem; }
+.lt-ps .kit-names > label:first-child { flex: 3 1 320px; max-width: 640px; }
+.lt-made > li { flex-basis: calc((100% - 3.6rem) / 4); max-width: 330px; }
+.lt-made .kit-page { aspect-ratio: 5 / 6; padding: 6%; }
+@media (max-width: 1100px) { .lt-made > li { flex-basis: calc((100% - 1.2rem) / 2); } }

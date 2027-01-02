@@ -134,6 +134,15 @@
         "board": "Printable Games for Kids"
     },
     {
+        "file": "shop-city-mail",
+        "own": true,
+        "on": "2027-02-18",
+        "title": "Letters for Kids to Print: Pen Pals From the City They Built",
+        "desc": "Your child builds a city in the free City Builder, and the people who live there write back. They ask for a street name, hide something under a flat stone, and argue about an empty square until the builder decides. Each letter has an envelope to fold and a card to fill in, and the next letter uses the answers. The first letter prints free.",
+        "link": "https://atlasofcities.org/city-mail/",
+        "board": "Printable Games for Kids"
+    },
+    {
         "file": "shop-free-case",
         "own": true,
         "on": "2027-02-12",

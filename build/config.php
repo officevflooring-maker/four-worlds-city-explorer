@@ -56,6 +56,8 @@ const SHOP = [
   // Pack is the Founder's Kit and City Detective on one download page: more than one of them, less than both one by one.
   'city-detective' => ['price' => '$9.99', 'kit' => true],
   'family-city'    => ['price' => '$14.99'],
+  // City Mail: six letters to a child from the people in the city that child built (build/citymail.php, city-mail-maker.js). Letter 1 is free.
+  'city-mail'      => ['price' => '$9.99', 'kit' => true],
   // The City Unit (build/cityunit.php): the Classroom Set's five PDFs, the Class Atlas Kit and a plan of ten lessons on one download page.
   // It has finished files too, so it is no 'kit' here. It must cost more than the kit alone and less than the set and the kit bought one by one.
   'city-unit'      => ['price' => '$24.99'],
